@@ -5,7 +5,7 @@ const about={contact:'',imprint:''}
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
 function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
-const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['Say less.','Alles klar.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
+const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
 const newTopics=[20,21,22,23,24,25,26]
@@ -332,8 +332,8 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-61')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-61')
+  if(!reg?.active||!names.includes('vybsy-62')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-62')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')

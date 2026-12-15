@@ -1,4 +1,4 @@
-const version='vybsy-61',media='vybsy-audio-v1'
+const version='vybsy-62',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=56",
@@ -11,7 +11,7 @@ const core=[
  "/heartbeat.js?v=38",
  "/moods.js?v=42",
  "/playground.js?v=43",
- "/app.js?v=54",
+ "/app.js?v=55",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
