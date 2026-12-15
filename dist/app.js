@@ -115,7 +115,7 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Loot','Brain Check','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -130,6 +130,7 @@ function loadState(){
   fresh.theme=Number.isInteger(saved.theme)&&saved.theme>=0&&saved.theme<8?saved.theme:0
   fresh.display=saved.night?1:0
   for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
+  fresh.miamiArt=saved.miamiArt===true
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
   fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:0
@@ -332,8 +333,8 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-62')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-62')
+  if(!reg?.active||!names.includes('vybsy-63')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-63')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')
@@ -373,7 +374,7 @@ function applyTheme(i){
  state.theme=i
  state.night=state.display===2?!!autoNight?.matches:state.display===1
  const root=document.documentElement
- Object.assign(root.dataset,{theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
+ Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim())
  scenery()
@@ -383,11 +384,13 @@ function styleChoice(key,i){
  state[key]=i
  applyTheme(state.theme);save()
  document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ document.getElementById('miamiLook').hidden=state.season!==2
  document.getElementById('colors').hidden=!!state.season
  document.getElementById('paletteName').textContent=state.season?seasons[state.season]:themes[state.theme]
 }
 function resetLook(){
  for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,0)
+ state.miamiArt=false;document.getElementById('miamiArt').checked=false;document.documentElement.dataset.miamiArt='false'
  state.skyMotion=true;document.getElementById('skyMotion').checked=true;scenery();save()
 }
 function optionTab(i){
@@ -396,7 +399,7 @@ function optionTab(i){
  if(i===3)statusCheck()
 }
 function options(){
- const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery()">${title}</label>`
+ const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery();if(this.id==='miamiArt')document.documentElement.dataset.miamiArt=this.checked">${title}</label>`
  const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
  return `<div class="settings"><h2>Optionen</h2>
  <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
@@ -407,6 +410,7 @@ function options(){
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
  <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
+ <div id="miamiLook" ${state.season===2?'':'hidden'}>${toggle('miamiArt','Palmen und Sonne anzeigen',state.miamiArt)}</div>
  ${toggle('skyMotion','Hintergrund-Animation (Sterne, Schnee, Miami)',state.skyMotion)}
  <details class="more"><summary>Mehr Einstellungen</summary><h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
  <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</details></section>

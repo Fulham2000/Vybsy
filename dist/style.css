@@ -543,12 +543,15 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .settings .credits,.settings .imprint{font-size:12px;color:var(--muted)}
 /* v1.2: Playground */
 .playground .pIcon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.slangDay{background:var(--ink);color:#fff;border-radius:24px;padding:20px 20px 18px;margin:4px 0 14px}
-.slangDay small{opacity:.7;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
-.slangDay h2{font-family:var(--display-font);font-weight:400!important;font-size:34px!important;line-height:1.05;margin:8px 0 4px!important;color:#fff}
-.slangDay .de{margin:0 0 8px;font-size:16px;opacity:.9}.slangDay .ex{margin:0 0 14px;font-size:14px;opacity:.75;font-style:italic}
-.slangDay .slangBtns{display:flex;gap:8px}.slangDay .sample{background:#ffffff22;color:#fff;display:inline-flex;align-items:center;gap:6px}
-.slangDay .sample svg{stroke:#fff;color:#fff;width:18px;height:18px}
+#app .slangDay{--slang-text:#154a4b;--slang-sub:#325c5c;background:#cef3ed;color:var(--slang-text);border-radius:var(--card-radius);padding:13px 16px 10px;margin:4px 0 12px}
+.night #app .slangDay{--slang-text:#c6fff7;--slang-sub:#b5dedb;background:#174448}
+#app .slangDay small{color:var(--slang-sub);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+#app .slangDay h2{color:var(--slang-text);font:400 clamp(24px,6vw,27px)/1.1 var(--display-font);margin:4px 0 3px;overflow-wrap:anywhere}
+#app .slangDay .de{margin:0 0 4px;color:var(--slang-text);font-size:15px;line-height:1.35}
+#app .slangDay .ex{margin:0 0 6px;color:var(--slang-sub);font-size:13px;line-height:1.4;font-style:italic}
+.slangDay .slangBtns{display:flex;gap:8px;flex-wrap:wrap}
+#app .slangDay .sample{margin:0;background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--slang-text);display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:6px 12px}
+#app .slangDay .sample svg{stroke:currentColor;color:inherit;width:16px;height:16px}
 .playground .dailyPlay{background:color-mix(in srgb,var(--lime) 70%,white);border-radius:22px;padding:16px 18px;margin-bottom:6px}
 .dailyPlay small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#33342f}
 .dailyPlay b{font-size:20px!important;color:#191a17}
@@ -587,8 +590,6 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .bubble.me.bad{background:#c94b4b}.bubble.me.good{background:#2f8a3e}
 .sceneNote{font-size:14px;line-height:1.45}.sceneAsk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
 .night .playTile,.night .sceneCard,.night .mCard{background:var(--card)}
-#app .slangDay :is(p,small,h2,.de,.ex){color:#fff!important}
-#app .slangDay .ex{opacity:.78}
 /* v1.3: Startseite */
 #points{display:inline-flex;align-items:center;gap:8px}
 #points .flame{background:#ff7a3d;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
@@ -640,7 +641,6 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .mascotPick button[aria-pressed=true]{border-color:#191a17;box-shadow:0 3px #191a17}
 .mascotPick img{width:64px;height:60px;object-fit:contain}
 /* v1.3: Design-Kontrolle – Night-Mode-Kontraste */
-.slangDay{background:#2f2462!important}
 .night .power.play{border:1.5px solid #3a3a46}
 .night .mascotPick button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 3px var(--ink)}
 .night .arcade{border:1.5px solid #3a3a46}
@@ -664,8 +664,8 @@ html,body{overflow-x:clip}
 /* v1.5 Miami: Logo-Rosa, Sonnenuntergang, Palmen, Neon */
 :root[data-season="2"]{--paper:#fff2f9;--lime:#fab0e1;--pop:#9ee9e4;--ink:#d81b7e;--card:#fff;--border:#f6cfe6}
 :root.night[data-season="2"]{--paper:#1a0f28;--card:#2a183c;--border:#4f2e68;--ink:#ff8fd6;--lime:#fab0e1;--pop:#3fd6d0}
-[data-season="2"] #app .hero{background:url(miami.svg) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#fab0e1 0%,#ffc4d8 55%,#ffd9b0 100%)}
-.night[data-season="2"] #app .hero{background:url(miami.svg) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#3a1658 0%,#6a1f6e 60%,#b8406e 100%);box-shadow:0 0 0 2px #ff8fd6,0 0 22px #ff4fa366}
+[data-season="2"] #app .hero{background:var(--miami-scene,none) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#fab0e1 0%,#ffc4d8 55%,#ffd9b0 100%)}
+.night[data-season="2"] #app .hero{background:var(--miami-scene,none) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#3a1658 0%,#6a1f6e 60%,#b8406e 100%);box-shadow:0 0 0 2px #ff8fd6,0 0 22px #ff4fa366}
 .night[data-season="2"] #app .hero h1,.night[data-season="2"] #app .hero p,.night[data-season="2"] #app .hero small{color:#fff}
 .night[data-season="2"] #app .hero h1{text-shadow:0 0 10px #ff4fa3,0 0 2px #ff8fd6}
 [data-season="2"] #app .hero .cta{background:#191a17;color:#fff}
@@ -883,3 +883,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  .welcomeCard{padding:14px}.welcomeCard>img,.welcomeCard>svg{max-height:54px}
  #app{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 }
+
+:root[data-season="2"][data-miami-art="true"]{--miami-scene:url(miami.svg)}
+#miamiLook[hidden]{display:none}
