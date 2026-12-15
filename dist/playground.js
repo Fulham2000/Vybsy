@@ -262,8 +262,7 @@ function exerciseFeedback(g,id,k){
  if(k==='spell')answer=target(id,true).missing+' · '+de
  if(k==='talk')answer=bank[id-1].a[1]+' — '+de
  if(k==='fake'||k==='flip')answer=en+' → '+de
- const wrong=k==='classic'||k==='listen'?bank[g.pick].a[1]:k==='gap'?target(g.pick).missing:k==='flip'||k==='talk'?bank[g.pick].a[0]:k==='fake'?bank[g.pick].a[0]+' war richtig zugeordnet.':''
- return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?'Richtig! +10 XP · ':('<span class="missed">'+(wrong?'Deine Wahl · '+wrong:'Noch üben')+'</span>Lösung · '))+answer+'</p>'
+ return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?'Richtig! +10 XP · ':'Lösung · ')+answer+'</p>'
 }
 let rushTimer
 function tickRush(){

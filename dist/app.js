@@ -334,8 +334,8 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-65')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-65')
+  if(!reg?.active||!names.includes('vybsy-66')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-66')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')

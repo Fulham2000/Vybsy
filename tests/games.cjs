@@ -11,6 +11,8 @@ for(const k of ['talk','flip','fake','gap','listen','spell','recall','mix','clas
   assert(g.opts.includes(id)&&new Set(g.opts).size===3)
   const html=exerciseBody(g,id,m)
   g.pick=g.opts.find(x=>x!==id)
+  const feedback=exerciseFeedback(g,id,m).split('role="status">').at(-1)
+  assert(feedback.startsWith("Lösung · ") && !feedback.includes("Deine Wahl") && !feedback.includes("Noch üben"))
   assert(!html.includes('undefined')&&!exerciseFeedback(g,id,m).includes('undefined'))
  }
  console.log(k,ids.length)
