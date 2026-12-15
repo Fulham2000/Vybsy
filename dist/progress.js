@@ -347,7 +347,7 @@ function stickerBook(){
 function records(){
  const p=state.progress
  const table=(title,rows)=>'<section class="box"><h3>'+title+'</h3>'+(rows.length?rows.slice(0,9).map(([label,v],i)=>stat((i+1)+'. '+label,v)).join(''):emptyNote('Noch kein Eintrag.'))+'</section>'
- return '<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button><button class="toplink" onclick="show(5)"><b>★ Top 9</b> Hall of Slang '+icon('arrow')+'</button>'+
+ return '<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button><button class="toplink" onclick="show(5)"><b class="bestLabel" lang="en">★ Best of</b> Bestenlisten '+icon('arrow')+'</button>'+
  table('Absolute Legends · 75/75',p.perfect75.map(x=>[topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)]))+
  (p.perfect.length?table('Archiv · 50/50',p.perfect.map(x=>[topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)])):'')+
  (Object.keys(state.records.almost||{}).length?table('Archiv · 49/50',Object.entries(state.records.almost).sort((a,b)=>a[1]-b[1]).map(([t,v])=>[topics[t],secs(v)])):'')+

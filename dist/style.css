@@ -268,7 +268,7 @@ body:has(.coach)>header{position:relative;margin-top:60px}
 #skyline.animate i{animation:glint ease-in-out infinite}
 }
 
-/* Hall of Slang */
+/* Best of */
 #app .toplink,#app .fineHead{color:inherit;background:transparent;border-radius:0;padding:13px 3px;gap:10px}
 #app .toplink{border-block:1px solid var(--border,#deddd6);font-size:13px}
 #app .toplink b{font-weight:600;font-size:15px;letter-spacing:-.3px}
@@ -596,7 +596,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 
 .power>span{font-size:12.5px;line-height:1.35;margin-top:6px;opacity:.85;max-width:85%}
 .power.play{background:#17171c;color:#fff}.power.play b{color:#e5ff7a}
-#app .power.top{background:var(--lime-accent);color:#283315;border:1.5px solid #c3df59}
+#app .power.top{background:var(--lime-accent);color:#17171c;border:1.5px solid var(--lime-accent)}
 .pwrIco{position:absolute;right:12px;bottom:10px;font-style:normal;font-size:30px;transform:rotate(-8deg)}
 .pwrIco svg{width:34px;height:34px;fill:#e5ff7a;stroke:none}
 .ticker{overflow:hidden;margin:18px -20px 6px;background:#17171c;color:#e5ff7a;transform:rotate(-1.5deg);border-block:1px solid #17171c}
@@ -611,7 +611,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .spotGroup{scroll-margin-top:60px}
 .tile{position:relative}
 .tSticker{position:absolute;top:10px;right:30px;font-style:normal;font-size:11px;font-weight:900;letter-spacing:.06em;padding:3px 7px;border-radius:6px;border:2px solid #17171c;transform:rotate(6deg);box-shadow:2px 2px 0 #17171c}
-.tSticker.new{background:#e5ff7a;color:#17171c}.tSticker.hot{background:#ff7a3d;color:#fff}
+.tSticker.new{background:var(--lime-accent);color:#17171c}.tSticker.hot{background:#ff7a3d;color:#fff}
 .welcome{position:fixed;inset:0;z-index:50;background:#17171ccc;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:24px}
 .welcomeCard{background:#e5ff7a;color:#17171c;border-radius:28px;padding:26px 22px;max-width:360px;text-align:center;display:grid;justify-items:center;gap:6px;border:3px solid #17171c;box-shadow:6px 6px 0 #17171c}
 .welcomeCard img,.welcomeCard svg{max-width:150px}
@@ -639,7 +639,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 html,body{overflow-x:clip}
 /* v1.3: Mindestschriftgröße 11px */
 #app .box .row small,.lookPreview small{font-size:11px}
-/* v1.4: kompakte Kacheln für Playground und Top 9 */
+/* v1.4: kompakte Kacheln für Playground und Best of */
 .powerTiles{gap:10px;margin:12px 0 2px}
 .power{display:flex;align-items:center;gap:11px;min-height:64px;padding:11px 14px;border-radius:18px;text-align:left}
 .power .pwrIco{position:static;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:20px;transform:none}
@@ -745,12 +745,12 @@ html,body{overflow-x:clip}
 #app .lootRoom .award .pin{height:48px;width:48px;border-radius:16px;transform:none;font-size:26px}
 .lootRoom .award .charm{width:40px;height:40px}
 .lootRoom .award b{font-size:14px;line-height:1.25;font-weight:600}
-.hall .brainIntro{position:relative;background:linear-gradient(115deg,#e5ff7a,#f3ffcb);color:#263322}
+.hall .brainIntro{position:relative;background:var(--lime-accent);color:#263322}
 .hall .brainIntro h1{margin-bottom:0;font-size:clamp(29px,7vw,39px)}
 .hall .brainIntro>b{position:absolute;right:16px;top:24px;padding:9px 11px;background:#fff;border-radius:12px;transform:rotate(5deg);font-size:15px}
 #app .hall .fineTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 #app .hall .fineTabs button{grid-column:auto;font-size:clamp(11px,2.9vw,14px);color:var(--text)}
-#app .hall .fineTabs button[aria-pressed=true]{background:#e5ff7a;color:#243413}
+#app .hall .fineTabs button[aria-pressed=true]{background:var(--lime-accent);color:#243413}
 #app .hall .ranks h3{margin-top:0}
 #app .hall .rank{grid-template-columns:29px minmax(0,1fr) auto;gap:10px;padding:10px 0;margin:0}
 #app .hall .rank strong{background:var(--wash);opacity:1;border-radius:10px;line-height:29px}
@@ -887,3 +887,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .modeSwitch select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
 .modeSwitch:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .quiz .counter{white-space:nowrap;flex-shrink:0}
+
+#app .toplink .bestLabel{padding:5px 8px;border-radius:8px;background:var(--lime-accent);color:#17171c}
+#app .power.top .pwrTxt b{white-space:nowrap}
