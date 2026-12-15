@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'1.4',date:'15.12.2026'}
+const appVersion={n:'1.5',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
@@ -48,7 +48,7 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -266,7 +266,7 @@ function styleChoice(key,i){
  applyTheme(state.theme);save()
  document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  document.getElementById('colors').hidden=!!state.season
- document.getElementById('paletteName').textContent=state.season?'Christmas':themes[state.theme]
+ document.getElementById('paletteName').textContent=state.season?seasons[state.season]:themes[state.theme]
 }
 function resetLook(){
  for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,0)
@@ -283,13 +283,13 @@ function options(){
  return `<div class="settings"><h2>Optionen</h2>
  <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
- <div class="lookPreview"><div><small id="paletteName">${state.season?'Christmas':themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar?</span></div>${art(0)}</div>
+ <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar?</span></div>${art(0)}</div>
  <section class="box"><h3>Maskottchen</h3><div class="mascotPick" role="group" aria-label="Maskottchen">${mascots.map((m,i)=>`<button aria-pressed="${state.mascot===i}" onclick="pickMascot(${i})"><img src="${m[0]}" alt="">${m[1]}</button>`).join('')}</div></section>
  <section class="box"><h3>Erscheinungsbild</h3>${group('display','Darstellung',['Hell','Night','System'])}
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
  <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
- ${toggle('skyMotion','Sterne und Weihnachtsanimation',state.skyMotion)}
+ ${toggle('skyMotion','Hintergrund-Animation (Sterne, Schnee, Miami)',state.skyMotion)}
  <details class="more"><summary>Mehr Einstellungen</summary><h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
  <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</details></section>
  <button class="restoreLook" onclick="resetLook()">Nur den Look zurücksetzen</button></div>

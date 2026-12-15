@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 170">
+<defs>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe46b"/><stop offset=".5" stop-color="#ff9e5e"/><stop offset="1" stop-color="#ff4fa3"/></linearGradient>
+<mask id="m"><rect width="220" height="170" fill="#fff"/><g fill="#000"><rect y="92" width="220" height="4"/><rect y="104" width="220" height="5"/><rect y="117" width="220" height="6"/><rect y="131" width="220" height="7"/></g></mask>
+</defs>
+<circle cx="120" cy="100" r="62" fill="url(#s)" mask="url(#m)"/>
+<g fill="#3b1a5a">
+<path d="M28 170c4-38 10-66 22-92l5 2c-11 26-16 53-19 90Z"/>
+<path d="M52 80c-12-10-30-12-44-4 14-2 27 1 38 9Z"/>
+<path d="M52 80c-4-14-16-24-32-26 12 5 21 14 26 26Z"/>
+<path d="M52 80c6-14 20-22 36-20-14 3-25 10-31 22Z"/>
+<path d="M52 80c14-6 30-2 40 10-12-6-25-8-36-4Z"/>
+<path d="M52 80c-2 12-10 22-22 28 9-8 15-17 17-28Z"/>
+<path d="M196 170c-3-30-8-52-17-72l-5 2c8 20 12 41 14 70Z"/>
+<path d="M177 100c9-9 24-11 36-4-12-1-23 1-32 8Z"/>
+<path d="M177 100c3-12 13-20 27-22-10 5-18 12-22 23Z"/>
+<path d="M177 100c-5-12-17-18-30-16 11 3 20 9 25 18Z"/>
+<path d="M177 100c-12-4-25-1-33 9 10-5 21-6 30-3Z"/>
+</g>
+</svg>

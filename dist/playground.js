@@ -72,7 +72,7 @@ function playground(){
  const tile=k=>`<button class="playTile" style="--tile:${tileColors[k]}" onclick="${k==='scene'?'scenes()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${k==='scene'?'Scenes':games[k][0]}</b><span>${k==='scene'?'Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat':games[k][1]}</span></button>`
  const best=k=>{const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
  const arcade=k=>`<button class="arcade" onclick="${k==='match'?'matchUp()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${k==='match'?'Match Up':games[k][0]}</b><span>${k==='match'?'6 Paare zuordnen · gegen die Uhr':games[k][1]}</span></span><small>${best(k)}</small></button>`
- const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n+' fällig':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
+ const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n.toLocaleString('de-DE')+(k==='fresh'?' neu':' fällig'):k==='fresh'?'Alles gesehen ✓':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
  <section class="slangDay"><small>Slang of the Day · ${pretty(dayKey())}</small><h2 lang="en">${word.a[0]}</h2><p class="de">${word.a[1]}</p><p lang="en" class="ex">„${word.a[2]}“</p><div class="slangBtns"><button class="sample" onclick="speak(${word.i})">${icon('sound')} Anhören</button><button class="sample" onclick="shareSlang()">${pIcon('share')} Teilen</button></div></section>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Five</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
@@ -85,7 +85,7 @@ function playground(){
 function shareSlang(){
  const w=bank[todayCard()],text=`Slang of the Day: „${w.a[0]}“ = ${w.a[1]}\n${w.a[2]}\n– gelernt mit Vybsy`
  if(navigator.share)navigator.share({text,url:location.origin}).catch(()=>{})
- else navigator.clipboard?.writeText(text+' '+location.origin).then(()=>notify('In die Zwischenablage kopiert'),()=>notify('Teilen nicht möglich'))
+ else (navigator.clipboard?.writeText(text+' '+location.origin)||Promise.reject()).then(()=>notify('In die Zwischenablage kopiert'),()=>notify('Teilen nicht möglich'))
 }
 // Match Up: 6 Paare gegen die Uhr
 let match=null

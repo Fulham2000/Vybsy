@@ -663,3 +663,24 @@ html,body{overflow-x:clip}
 .power.play b{color:#fff}.power.top{border-width:1.5px}
 .night .jumpBar{background:color-mix(in srgb,#141318 90%,transparent)}
 .night .jumpBar button{background:#24232b;border-color:#3a3a46;color:#fff}
+
+/* v1.5 Miami: Logo-Rosa, Sonnenuntergang, Palmen, Neon */
+:root[data-season="2"]{--paper:#fff2f9;--lime:#fab0e1;--pop:#9ee9e4;--ink:#d81b7e;--card:#fff;--border:#f6cfe6}
+:root.night[data-season="2"]{--paper:#1a0f28;--card:#2a183c;--border:#4f2e68;--ink:#ff8fd6;--lime:#fab0e1;--pop:#3fd6d0}
+[data-season="2"] #app .hero{background:url(miami.svg) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#fab0e1 0%,#ffc4d8 55%,#ffd9b0 100%)}
+.night[data-season="2"] #app .hero{background:url(miami.svg) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#3a1658 0%,#6a1f6e 60%,#b8406e 100%);box-shadow:0 0 0 2px #ff8fd6,0 0 22px #ff4fa366}
+.night[data-season="2"] #app .hero h1,.night[data-season="2"] #app .hero p,.night[data-season="2"] #app .hero small{color:#fff}
+.night[data-season="2"] #app .hero h1{text-shadow:0 0 10px #ff4fa3,0 0 2px #ff8fd6}
+[data-season="2"] #app .hero .cta{background:#191a17;color:#fff}
+.night[data-season="2"] #app .hero .cta{background:#3fd6d0;color:#191a17;box-shadow:0 0 14px #3fd6d088}
+[data-season="2"] #app .hero>img{filter:drop-shadow(0 4px 0 #3b1a5a33)}
+[data-season="2"] .logo{color:#191a17}
+[data-season="2"] .logo:after,[data-season="2"] header .logo span{color:#ff4fa3}
+.night[data-season="2"] .logo{color:#fff;text-shadow:0 0 12px #ff4fa3aa}
+[data-season="2"] #skyline i:nth-child(odd){color:#ff4fa3}
+[data-season="2"] #skyline i:nth-child(even){color:#22c3bd}
+[data-season="2"] #skyline i{opacity:.55;text-shadow:0 0 6px currentColor}
+[data-season="2"] .spotGroup h2>span{background:linear-gradient(90deg,#ff4fa3,#ff9e5e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.night[data-season="2"] .spotGroup h2>span{background:linear-gradient(90deg,#ff8fd6,#3fd6d0);-webkit-background-clip:text;background-clip:text}
+[data-season="2"] .karma.good>rect{fill:#ffd9ef}
+.night[data-season="2"] .karma.good>rect{fill:#ffc6e6}
