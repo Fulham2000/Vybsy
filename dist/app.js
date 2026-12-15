@@ -1,8 +1,8 @@
 // App-Infos
-const appVersion={n:'1.3',date:'15.12.2026'}
+const appVersion={n:'1.4',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
-const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns']]
+const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
 function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['Say less.','Alles klar.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
@@ -77,7 +77,7 @@ function loadState(){
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
   fresh.welcomed=saved.welcomed===true||Number(saved.n)>0
-  if([0,1,2].includes(saved.mascot))fresh.mascot=saved.mascot
+  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<6)fresh.mascot=saved.mascot
   if(Number.isFinite(saved.matchBest)&&saved.matchBest>0)fresh.matchBest=saved.matchBest
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
@@ -161,7 +161,7 @@ function show(p){
  nav.querySelector('.on')?.setAttribute('aria-current','page')
  if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
  ${homeStrip()}
- <div class="powerTiles"><button class="power play" onclick="show(7)"><small>The</small><b>Playground</b><span>${playTeaser()}</span><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg></i></button><button class="power top" onclick="show(5)"><small>Top 9</small><b>Hall of Slang</b><span>Die Sprüche, die gerade alle feiern</span><i class="pwrIco" aria-hidden="true">🏆</i></button></div>
+ <div class="powerTiles"><button class="power play" onclick="show(7)"><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5Z"/></svg></i><span class="pwrTxt"><b>Playground</b><span>Mini-Games</span></span></button><button class="power top" onclick="show(5)"><i class="pwrIco" aria-hidden="true">🏆</i><span class="pwrTxt"><b>Top 9</b><span>Hall of Slang</span></span></button></div>
  ${ticker(0)}
  <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
  ${topicSections()}`

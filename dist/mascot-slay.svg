@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 196" stroke="#181915" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<g transform="rotate(-8 105 100)">
+<circle cx="44" cy="40" r="17" fill="#b99cff"/><circle cx="166" cy="40" r="17" fill="#b99cff"/><path d="M36 32q8-6 16 1M158 32q8-6 16 1" stroke="#8a6be0" stroke-width="2.5"/>
+<path d="M103 52C151 50 168 88 153 120Q146 140 126 144L104 164L103 148C38 150 36 52 103 52Z" fill="#fbfff6"/>
+<path d="M60 78Q60 34 104 32Q148 34 150 78Z" fill="#ff5fae"/>
+<text x="104" y="67" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="900" fill="#fff" stroke="none" letter-spacing="1">SLAY</text>
+<path d="M56 78Q104 92 154 78Q152 90 104 96Q56 90 56 78Z" fill="#e8338c"/>
+<path d="M82 108q8-6 16 0M112 108q8-6 16 0" stroke-width="4.5"/>
+<path d="M98 124q4-6 8-1q4-5 8 1q-4 7-8 4q-4 3-8-4Z" fill="#e8336d"/>
+<path d="M76 120l2 4 4 1-4 2-2 4-2-4-4-2 4-1Z" fill="#ffd052" stroke-width="1.5"/>
+<path d="M134 120l2 4 4 1-4 2-2 4-2-4-4-2 4-1Z" fill="#ffd052" stroke-width="1.5"/>
+<path d="M44 112C18 -4 192 -4 166 112" stroke-width="15"/>
+<path d="M44 112C18 -4 192 -4 166 112" stroke="#fff" stroke-width="5"/>
+<rect x="22" y="82" width="32" height="62" rx="15" fill="#a898ff"/><rect x="156" y="82" width="32" height="62" rx="15" fill="#a898ff"/>
+<path d="M30 92v40M164 92v40" stroke="#fff" stroke-width="3" opacity=".55"/>
+</g>
+<path d="M188 150q0 13 11 13-11 0-11 13 0-13-11-13 11 0 11-13" fill="#ff9ecb" stroke-width="3"/>
+</svg>
