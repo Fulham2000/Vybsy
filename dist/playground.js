@@ -94,7 +94,13 @@ function prepare(g,id,k){
  const label=i=>k==='gap'?target(i).missing.toLowerCase():bank[i].a[k==='talk'||k==='flip'?0:1].trim().toLowerCase()
  seen.add(label(id))
  const pool=k==='talk'?replies:k==='gap'?gapIds:decks[bank[id].t]
- for(const i of shuffle(pool)){
+ // Harte Distraktoren: ähnliche Form (Frage, Artikel, Ausruf), ähnliche Länge, gemeinsame Wörter
+ const raw=i=>bank[i].a[k==='flip'?0:1].trim(),words=s=>new Set(s.toLowerCase().match(/[\p{L}’']{4,}/gu)||[])
+ const form=s=>[/\?$/.test(s),/^(ein|eine|einen|einem|einer|der|die|das|a|an|the)\b/i.test(s),/!$/.test(s)]
+ const ref=raw(id),refForm=form(ref),refWords=words(ref)
+ const score=i=>{const s=raw(i),f=form(s);let n=(f[0]===refForm[0]?3:0)+(f[1]===refForm[1]?2:0)+(f[2]===refForm[2]?1:0)-Math.abs(s.length-ref.length)/10;for(const w of words(s))if(refWords.has(w))n+=1.5;return n+Math.random()*1.5}
+ const ordered=k==='talk'||k==='gap'?shuffle(pool):pool.map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
+ for(const i of ordered){
   if(seen.has(label(i))||bank[i].a[0]===bank[id].a[0]||bank[i].a[1]===bank[id].a[1])continue
   if(k==='talk'&&bank[i].t===bank[id].t)continue
   seen.add(label(i));opts.push(i);if(opts.length===3)break

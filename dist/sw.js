@@ -1,5 +1,5 @@
-const version='vybsy-38'
-self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['/','/style.css?v=37','/phrases.js?v=38','/art.js?v=29','/weather.js?v=25','/jump.js?v=25','/heartbeat.js?v=38','/moods.js?v=33','/playground.js?v=38','/app.js?v=38','/progress.js?v=38','/face.svg','/clips.js?v=15',...Array.from({length:20},(_,t)=>'/audio/'+t+'.mp3'),'/manifest.webmanifest','/vybsy-v23.webmanifest','/homescreen.html','/crush-v23-1024.png','/apple-touch-icon.png','/apple-touch-icon-precomposed.png','/crush-v23-180.png','/crush-v23-192.png','/crush-v23-512.png'])).then(()=>self.skipWaiting()))
+const version='vybsy-39'
+self.oninstall=e=>e.waitUntil(caches.open(version).then(c=>c.addAll(['/','/style.css?v=38','/phrases.js?v=38','/art.js?v=29','/weather.js?v=25','/jump.js?v=25','/heartbeat.js?v=38','/moods.js?v=33','/playground.js?v=39','/app.js?v=38','/progress.js?v=38','/face.svg','/clips.js?v=15',...Array.from({length:20},(_,t)=>'/audio/'+t+'.mp3'),'/manifest.webmanifest','/vybsy-v23.webmanifest','/homescreen.html','/crush-v23-1024.png','/apple-touch-icon.png','/apple-touch-icon-precomposed.png','/crush-v23-180.png','/crush-v23-192.png','/crush-v23-512.png'])).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{await self.clients.claim();for(const k of await caches.keys())if(k.startsWith("vybsy-")&&k!==version)await caches.delete(k)})())
 self.onfetch=e=>{
  if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return
