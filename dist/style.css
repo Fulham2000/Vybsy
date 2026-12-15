@@ -530,3 +530,14 @@ body,body *{font-family:Inter,system-ui,-apple-system,sans-serif!important;font-
 .spotGroup h2{font-size:27px}.settings h2,.fineHead h1{font-size:34px}.playground h1{font-size:37px}
 .spotGroup h2 small{font-family:Inter,system-ui,sans-serif!important}
 .logo,.logo *{letter-spacing:-.06em}
+/* v22: neue Optionen */
+.favTopics{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.favTopics button{padding:7px 11px;border-radius:999px;border:1px solid var(--rule);font-size:13px;background:var(--card)}
+.favTopics button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.settings .selectLine[data-choice]{margin-bottom:6px}
+.settings details.more{margin-top:10px;border-top:1px solid var(--rule);padding-top:8px}
+.settings details.more summary{cursor:pointer;font-size:14px;color:var(--muted);padding:8px 0;list-style-position:inside}
+.backupRow{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.fileBtn{cursor:pointer;display:inline-flex;align-items:center}
+#backupCode{width:100%;margin-top:10px;font:12px/1.4 ui-monospace,monospace!important;border:1px solid var(--rule);border-radius:12px;padding:10px;background:var(--card);color:inherit}
+.settings .credits,.settings .imprint{font-size:12px;color:var(--muted)}

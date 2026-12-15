@@ -1,3 +1,25 @@
+// App-Infos
+const appVersion={n:'1.1',date:'15.12.2026'}
+const about={contact:'',imprint:''}
+// Einstellungen: Auswahlgruppen und Lieblingskategorien
+function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
+function setChoice(key,v){state[key]=v;save();document.querySelectorAll('[data-choice="'+key+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`setChoice('${key}',${v})`))}
+function toggleFavTopic(t,b){const f=state.favTopics;const i=f.indexOf(t);if(i<0)f.push(t);else f.splice(i,1);b.setAttribute('aria-pressed',i<0);save()}
+// Backup
+function backupText(){save();return localStorage.getItem(key)||JSON.stringify(state)}
+function exportBackup(){try{const blob=new Blob([backupText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vybsy-backup-'+dayKey()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);notify('Backup gespeichert')}catch{notify('Backup nicht möglich')}}
+function copyBackup(){const code='VYBSY1:'+btoa(unescape(encodeURIComponent(backupText())));(navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>notify('Backup-Code kopiert'),()=>{const t=document.getElementById('backupCode');t.hidden=false;t.value=code;t.select();notify('Code markiert, bitte kopieren')})}
+function restoreBackup(text){
+ try{
+  text=text.trim();if(text.startsWith('VYBSY1:'))text=decodeURIComponent(escape(atob(text.slice(7))))
+  const data=JSON.parse(text)
+  if(!data||typeof data!=='object'||!Array.isArray(data.learned)||!data.progress)throw 0
+  if(!confirm('Backup laden? Dein aktueller Lernstand auf diesem Gerät wird ersetzt.'))return
+  localStorage.setItem(key,JSON.stringify(data));location.reload()
+ }catch{notify('Das ist kein gültiges Vybsy-Backup')}
+}
+function importFile(input){const f=input.files?.[0];if(!f)return;f.text().then(restoreBackup);input.value=''}
+function importCode(){const t=document.getElementById('backupCode');if(t.hidden||!t.value.trim()){t.hidden=false;t.value='';t.focus();notify('Code einfügen und nochmal tippen');return}restoreBackup(t.value)}
 // Begrüßung je nach Tageszeit
 function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
@@ -5,7 +27,7 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[]}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -30,6 +52,10 @@ function loadState(){
   if(['en-GB','en-US'].includes(saved.accent))fresh.accent=saved.accent
   if([.6,.7,.85,1,1.15,1.3].includes(saved.rate))fresh.rate=saved.rate
   fresh.effects=saved.effects!==false
+  if([10,20,50,100].includes(saved.goal))fresh.goal=saved.goal
+  if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
+  if([0,1,2].includes(saved.level))fresh.level=saved.level
+  if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
@@ -108,7 +134,7 @@ function show(p){
  nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,2,6,3][i]?'on':'')+'" onclick="show('+[0,1,2,6,3][i]+')">'+icon(['home','heart','stats','cup','gear'][i])+s+'</button>').join('')
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
- if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':greeting()[0]}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):'Deine 10 Sätze für heute'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
+ if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':greeting()[0]}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · Ziel '+Math.min(state.progress.days[dayKey()]?.ok||0,state.goal)+'/'+state.goal}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
  ${homeRewards()}<button class="toplink" onclick="show(5)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V11M11 19V5M18 19V8"/></svg><b>Top 9</b><span>Hall of Slang</span>${icon('arrow')}</button><button class="toplink playLink" onclick="show(7)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8Z"/></svg><b>The Playground</b><span>${state.five?.day===dayKey()&&state.five.score!=null?'Daily Five · '+state.five.score+'/5':'Übungen'}</span>${icon('arrow')}</button>${topicSections()}`
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
@@ -123,8 +149,10 @@ function start(t,mode='classic'){
  if(t>=0&&t<mix)state.lastMode=mode
  let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
  if(t===mix){
-  const first=shuffle(decks).slice(0,10).map(deck=>shuffle(deck)[0])
-  ids=first.concat(shuffle(decks.flat().filter(id=>!first.includes(id))).slice(0,10-first.length))
+  const len=state.roundLen||10,fav=(state.favTopics||[]).filter(t=>decks[t]?.length)
+  const favPick=fav.length?shuffle(fav.flatMap(t=>decks[t])).slice(0,Math.round(len*.6)):[]
+  const first=favPick.concat(shuffle(decks.slice(0,mix)).slice(0,len).map(deck=>shuffle(deck)[0]).filter(id=>!favPick.includes(id))).slice(0,len)
+  ids=first.concat(shuffle(decks.flat().filter(id=>!first.includes(id))).slice(0,len-first.length))
  }
  if(!ids?.length)return notify('Keine offenen Fehler')
  state.game={mode,ids:shuffle(ids),topic:t>=0&&t<mix?t:null,elapsed:0,name:t===-1?'Survival':topics[t]||['Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'][t-mix],j:0,combo:0,wrong:0,score:0}
@@ -170,6 +198,7 @@ function pick(i){
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
  const awarded=updateProgress(g,id,ok,ms)
+ if(ok&&!awarded.length&&(state.progress.days[dayKey()]?.ok||0)===state.goal)setTimeout(()=>notify('Tagesziel geschafft: '+state.goal+' richtige Antworten heute!'),600)
  state.progress.words[id].slow=ok&&ms>8000
  if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
  if(state.haptic&&navigator.vibrate)try{navigator.vibrate(ok?14:[18,35,18])}catch{}
@@ -230,11 +259,18 @@ function options(){
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
  <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
- <h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
- <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}
- ${toggle('skyMotion','Sterne und Weihnachtsanimation',state.skyMotion)}</section>
+ ${toggle('skyMotion','Sterne und Weihnachtsanimation',state.skyMotion)}
+ <details class="more"><summary>Mehr Einstellungen</summary><h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
+ <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</details></section>
  <button class="restoreLook" onclick="resetLook()">Nur den Look zurücksetzen</button></div>
  <div class="optionPane" hidden>
+ <section class="box"><h3>Training</h3>
+ <h3>Tagesziel</h3>${choice('goal','Tagesziel',[10,20,50,100],n=>n+' richtig')}
+ <h3>Quick Spin</h3>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}
+ <h3>Schwierigkeit</h3>${choice('level','Schwierigkeit',[0,1,2],n=>['Entspannt','Normal','Hardcore'][n])}
+ <p>Entspannt mischt die falschen Antworten zufällig. Bei Hardcore sehen alle Antworten fast gleich aus.</p>
+ <h3>Lieblingskategorien</h3><div class="favTopics" role="group" aria-label="Lieblingskategorien">${topics.map((n,t)=>`<button aria-pressed="${state.favTopics.includes(t)}" onclick="toggleFavTopic(${t},this)">${n}</button>`).join('')}</div>
+ <p>Kommen im Quick Spin häufiger dran.</p></section>
  <section class="box"><h3>Aussprache</h3>${toggle('auto','Automatisch vorlesen',state.auto)}
  <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
  <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
@@ -242,7 +278,16 @@ function options(){
  <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
  <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
  <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Erneut prüfen</button></section>
- <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section><small class="versionMark">Vybsy · Version 21</small></div></div>`
+ <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section>
+ <section class="box"><h3>Backup</h3><p>Sichere deinen Lernstand, um ihn auf ein anderes Gerät oder eine andere Adresse mitzunehmen.</p>
+ <div class="backupRow"><button class="sample" onclick="exportBackup()">Als Datei sichern</button><button class="sample" onclick="copyBackup()">Code kopieren</button></div>
+ <div class="backupRow"><label class="sample fileBtn">Datei laden<input type="file" accept=".json,application/json,text/plain" hidden onchange="importFile(this)"></label><button class="sample" onclick="importCode()">Code einfügen</button></div>
+ <textarea id="backupCode" rows="3" placeholder="Backup-Code hier einfügen" hidden></textarea></section>
+ <section class="box"><h3>Über Vybsy</h3><p>Englisch, wie es wirklich gesprochen wird: 2.025 Lernkarten in ${mix} Kategorien.</p>
+ <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Die Website wird bei Vercel gehostet, das beim Aufruf technisch notwendige Zugriffsdaten verarbeitet.</p>
+ ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
+ <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE</p></section>
+ <small class="versionMark">Vybsy · Version ${appVersion.n} · Stand ${appVersion.date}</small></div></div>`
 }
 let audio,voice,source,lastTrack
 function stopSpeech(){
@@ -344,4 +389,5 @@ initProgress()
 applyTheme(state.theme)
 show(0)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})
+
 
