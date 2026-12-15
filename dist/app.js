@@ -1,0 +1,344 @@
+const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
+const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
+const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
+let page=0,timer,started=0,chartIndex=0
+function loadState(){
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0}
+ const valid=id=>Number.isInteger(id)&&!!bank[id]
+ try{
+  const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
+  if(!saved)return fresh
+  fresh.progress=readProgress(saved.progress)
+  fresh.haptic=saved.haptic===true
+  if(['classic','flip','listen','mix'].includes(saved.lastMode))fresh.lastMode=saved.lastMode
+  if(Array.isArray(saved.five?.ids)&&saved.five.ids.length===5&&saved.five.ids.every(valid)&&saved.five.day===dayKey())fresh.five={day:saved.five.day,ids:saved.five.ids,score:Number.isInteger(saved.five.score)?saved.five.score:null}
+  for(const [k,b] of Object.entries(saved.pbs||{}))if(Object.hasOwn(bestLabels,k)&&Number.isInteger(b?.score)&&b.score>0&&b.score<=b.total&&Number.isInteger(b.total)&&/^\d{4}-\d{2}-\d{2}$/.test(b.day))fresh.pbs[k==='classic'&&saved.bestVersion!==21?'legacy':k]=b
+  for(const field of ['ok','n','best'])if(Number.isSafeInteger(saved[field])&&saved[field]>=0)fresh[field]=saved[field]
+  for(const field of ['fav','broken','learned','errors'])if(Array.isArray(saved[field]))fresh[field]=[...new Set(saved[field].filter(valid))]
+  fresh.theme=Number.isInteger(saved.theme)&&saved.theme>=0&&saved.theme<8?saved.theme:0
+  fresh.display=saved.night?1:0
+  for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
+  fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
+  fresh.night=saved.night===true
+  fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:0
+  fresh.sound=Number.isInteger(saved.sound)&&sounds[saved.sound-1]?saved.sound:0
+  fresh.auto=saved.auto===true
+  fresh.lootSound=saved.lootSound!==false
+  fresh.chime=saved.chime!==false
+  if(['en-GB','en-US'].includes(saved.accent))fresh.accent=saved.accent
+  if([.6,.7,.85,1,1.15,1.3].includes(saved.rate))fresh.rate=saved.rate
+  fresh.effects=saved.effects!==false
+  fresh.dark=saved.dark!==false
+  const g=saved.game
+  if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
+   const id=g.ids[g.j]
+   if(g.mode!=='rush')delete g.deadline
+   if(g.mode!=='listen')delete g.textOnly
+   if(g.mode==='talk'&&!g.ids.every(i=>replies.includes(i))||g.mode==='spell'&&!g.ids.every(i=>spellSet.has(i)))g.mode='classic'
+   if(g.mode==='bonus'&&!g.gapV2)g.oldBonus=true
+   if(g.pick===undefined&&!g.gapV2&&(g.mode==='gap'||['mix','daily','death'].includes(g.mode)&&g.j%5===1))delete g.opts
+   if(g.topic!=null&&(!Number.isInteger(g.topic)||!decks[g.topic]))g.topic=null
+   if(kind(g,id)==='fake'&&!valid(g.decoy)&&g.pick===undefined)delete g.opts
+   const options=Array.isArray(g.opts)&&g.opts.length===3&&g.opts.every(valid)&&g.opts.includes(id)&&new Set(g.opts).size===3
+   if(!options)delete g.opts
+   if(g.pick===undefined||options&&g.opts.includes(g.pick)){
+    if(g.name==='Favoriten')g.name='Heart Eyes'
+    if(g.name==='Daily Mix')g.name='Quick Spin'
+    if(g.mode!=='classic'&&Object.hasOwn(games,g.mode)&&g.topic==null)g.name=games[g.mode][0]
+    else if(![...topics,'Replay','Survival','Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'].includes(g.name))g.name='Training'
+    fresh.game=g
+   }
+  }
+  for(const k of ['miss','tries','back','speed','streak','almost','almost75','night']){
+   const rows=Object.entries(saved.records?.[k]||{}).filter(([id,n])=>(k==='night'?/^\d{4}-\d{2}-\d{2}$/.test(id):valid(Number(id)))&&Number.isFinite(n)&&n>0)
+   fresh.records[k]=Object.fromEntries(rows)
+  }
+ }catch{setTimeout(()=>notify('Speicher nicht lesbar. Neue Sitzung gestartet.'),0)}
+ return fresh
+}
+function resetData(){
+ if(!confirm('Lernstand und Favoriten löschen?'))return
+ try{localStorage.removeItem(key);location.reload()}catch{notify('Speicher nicht verfügbar')}
+}
+function pauseQuestion(){
+ const g=state.game
+ if(page!==4||!started||!g||g.pick!==undefined)return
+ g.activeMs=(Number.isFinite(g.activeMs)?g.activeMs:0)+performance.now()-started
+ started=0
+ save()
+}
+document.addEventListener('visibilitychange',()=>{
+ if(document.hidden)pauseQuestion()
+ else if(page===4&&state.game&&state.game.pick===undefined&&!started)started=performance.now()
+})
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notify('Speichern nicht möglich')}}
+function notify(s){msg.hidden=false;msg.textContent=s;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,1800)}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function tileProgress(i){
+ if(i===mix)return '<span>'+state.errors.length+' zum Üben</span>'
+ const n=state.learned.filter(id=>bank[id].t===i).length,total=decks[i].length
+ return '<span class="tileScore"><b>'+n+' / '+total+'</b> richtig<i aria-hidden="true" style="--pct:'+100*n/total+'%"></i></span>'
+}
+const homeSections=[
+ ["What’s Poppin’?", "Zeitgeist 2026", [20,23]],
+ ["Street Talk", "Slang Spots", [0,5,2,6,17,7,24,26]],
+ ["The Daily Grind", "Alltag & Job", [14,15,18,19,8,25]],
+ ["After Hours", "Dating & Nachtleben", [12,13,11,16]],
+ ["Gen Check", "Gen Alpha bis Gen Z", [10,4,21,9]],
+ ["Bot or Not?", "AI & Co.", [1,22,3]]
+]
+function topicSections(){
+ return homeSections.map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
+ <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
+ <div class="grid spots-${ids.length}">${ids.map(topicTile).join('')}</div></section>`).join('')+
+ `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
+}
+function topicTile(i){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${state.learned.filter(id=>bank[id].t===i).length/decks[i].length*100}%">${art(i)}${decks[i].every(id=>state.learned.includes(id))?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i)}</button>`}
+function show(p){
+ clearTimeout(rushTimer)
+ if(state.game?.deadline<=Date.now()&&p!==4){
+  const g=state.game
+  recordBest(g,g.j+Number(g.pick!==undefined));save()
+ }
+ pauseQuestion()
+ clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
+ points.textContent='✦ '+state.ok*10+' XP'
+ nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,2,6,3][i]?'on':'')+'" onclick="show('+[0,1,2,6,3][i]+')">'+icon(['home','heart','stats','cup','gear'][i])+s+'</button>').join('')
+ const g=state.game
+ nav.querySelector('.on')?.setAttribute('aria-current','page')
+ if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':'Real talk.'}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):'10 Fragen · 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):'Los geht’s'} ${icon('arrow')}</button></div>${homeFace()}</section>
+ ${homeRewards()}<button class="toplink" onclick="show(5)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V11M11 19V5M18 19V8"/></svg><b>Top 9</b><span>Hall of Slang</span>${icon('arrow')}</button><button class="toplink playLink" onclick="show(7)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8Z"/></svg><b>The Playground</b><span>${state.five?.day===dayKey()&&state.five.score!=null?'Daily Five · '+state.five.score+'/5':'Übungen'}</span>${icon('arrow')}</button>${topicSections()}`
+ if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
+ if(p===2)brain()
+ if(p===6)loot()
+ if(p===3)app.innerHTML=options()
+ if(p===5)charts()
+ if(p===7)playground()
+ if(p===4)quiz()
+
+}
+function start(t,mode='classic'){
+ if(t>=0&&t<mix)state.lastMode=mode
+ let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
+ if(t===mix){
+  const first=shuffle(decks).slice(0,10).map(deck=>shuffle(deck)[0])
+  ids=first.concat(shuffle(decks.flat().filter(id=>!first.includes(id))).slice(0,10-first.length))
+ }
+ if(!ids?.length)return notify('Keine offenen Fehler')
+ state.game={mode,ids:shuffle(ids),topic:t>=0&&t<mix?t:null,elapsed:0,name:t===-1?'Survival':topics[t]||['Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'][t-mix],j:0,combo:0,wrong:0,score:0}
+ save();show(4)
+}
+function heart(id){
+ return '<div class="hearts">'+['fav','broken'].map(k=>'<button aria-label="'+(k==='fav'?'Heart Eyes – Liebling':'Heartbreak Club – üben')+'" aria-pressed="'+state[k].includes(id)+'" class="circle '+(state[k].includes(id)?'saved':'')+'" onclick="favorite('+id+',\''+k+'\')">'+(k==='fav'?icon('heart'):'<svg viewBox="0 0 60 60">'+brokenHeart.replaceAll('#ff798e','inherit')+'</svg>')+'</button>').join('')+'</div>'
+}
+function favorite(id,k='fav'){
+ const was=state[k].includes(id)
+ for(const list of ['fav','broken'])state[list]=state[list].filter(x=>x!==id)
+ if(!was)state[k].push(id)
+ const awarded=[];heartCheck(dayKey(),awarded)
+ save()
+ if(page===4)document.querySelector('.hearts').outerHTML=heart(id)
+ else library(shelf,true)
+ if(awarded.length)celebrateLoot(awarded);else notify(was?'Entfernt':k==='fav'?'In Heart Eyes gespeichert':'Im Heartbreak Club gespeichert')
+}
+function entry(id,full){
+ let [en,de,ex]=bank[id].a
+ return `<section class="box"><div class="row"><button class="circle" aria-label="Aussprache" onclick="speak(${id})">${icon('sound')}</button>${state.game.name===topics[bank[id].t]?'':'<small>'+topics[bank[id].t]+'</small>'}${heart(id)}</div><h1 lang="en">${en}</h1>${full?'<b>'+de+'</b>':''}<button class="example" aria-label="Beispielsatz vorlesen" onclick="speak(${id},2)">${icon("sound")}<span lang="en">${ex}</span></button>${bank[id].t>=8&&bank[id].t<=10?'<small class="usage">'+topicHints[bank[id].t]+' · '+['Alltag & frühe soziale Medien','Chats & Popkultur','Gaming & Memes'][bank[id].t-8]+' · auch anderswo gebräuchlich</small>':bank[id].t===5?'<small class="usage">Bronx · Auch in anderen Teilen von NYC und den USA gebräuchlich</small>':bank[id].t===6?'<small class="usage">US-Englisch · In den 80ern populär, heute teils retro</small>':''}</section>`
+}
+function quiz(play=false){
+ let g=state.game,id=g.ids[g.j]
+ if(id===undefined||g.deadline&&Date.now()>=g.deadline)return finishPlay(g)
+ const done=g.pick!==undefined,k=g.textOnly?'classic':kind(g,id)
+ if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
+ const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
+ app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span></div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':''}</div>`
+ if(g.deadline){tickRush();if(!state.game)return}
+ if(!done&&(k==='listen'||state.auto&&['classic','recall'].includes(k)&&!g.textOnly))speak(id,0,true)
+ if(!done&&!started)started=performance.now()
+ if(done&&state.effects)jump(g.pick===id,play)
+}
+function pick(i){
+ let g=state.game,id=g.ids[g.j],ok=i===id
+ if(g.pick!==undefined||!g.opts.includes(i))return
+ if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g)
+ g.known=state.learned.includes(id)||state.errors.includes(id)
+ stopSpeech();const ms=recordAnswer(g,id,ok)
+ g.lost=ok?0:g.combo;g.pick=i;state.n++;state.errors??=[]
+ if(ok){state.ok++;g.score++;g.combo++;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
+ else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
+ if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
+ const awarded=updateProgress(g,id,ok,ms)
+ state.progress.words[id].slow=ok&&ms>8000
+ if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
+ if(state.haptic&&navigator.vibrate)try{navigator.vibrate(ok?14:[18,35,18])}catch{}
+ if(!(ok&&state.chime&&g.combo%10===0)&&!(awarded.length&&state.lootSound))playAnswer(ok)
+ save();celebrateLoot(awarded);points.textContent='✦ '+state.ok*10+' XP';quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
+}
+function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;save();quiz();window.scrollTo(0,0)}
+
+async function statusCheck(){
+ const el=document.getElementById('offline')
+ try{
+  const ready=await navigator.serviceWorker?.getRegistration()
+  const names=await caches.keys()
+  const name=names.filter(n=>/^vybsy-[0-9]+$/.test(n)).sort((a,b)=>parseInt(b.slice(6))-parseInt(a.slice(6)))[0]
+  if(!name){el.textContent='Offline-Dateien noch nicht bereit.';return}
+  const cache=await caches.open(name)
+  const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg',...Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3')]
+  const all=await Promise.all(files.map(f=>cache.match(f)))
+  el.textContent=ready?.active&&all.every(Boolean)?'Offline-Dateien gespeichert.':'Offline-Dateien noch nicht bereit.'
+ }catch{el.textContent='Offline-Speicher nicht verfügbar.'}
+}
+const themes=['Lime','Berry','Sky','Peach','Sage','Lilac','Sand','Ocean']
+const autoNight=window.matchMedia?.('(prefers-color-scheme: dark)')
+autoNight?.addEventListener?.('change',()=>{if(state.display===2)applyTheme(state.theme)})
+function applyTheme(i){
+ state.theme=i
+ state.night=state.display===2?!!autoNight?.matches:state.display===1
+ const root=document.documentElement
+ Object.assign(root.dataset,{theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
+ root.classList.toggle('night',state.night)
+ scenery()
+ document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--paper').trim()
+}
+function styleChoice(key,i){
+ state[key]=i
+ applyTheme(state.theme);save()
+ document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
+ document.getElementById('colors').hidden=!!state.season
+ document.getElementById('paletteName').textContent=state.season?'Christmas':themes[state.theme]
+}
+function resetLook(){
+ for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,0)
+ state.skyMotion=true;document.getElementById('skyMotion').checked=true;scenery();save()
+}
+function optionTab(i){
+ document.querySelectorAll('.optionNav button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ document.querySelectorAll('.optionPane').forEach((el,j)=>el.hidden=i!==j)
+ if(i===3)statusCheck()
+}
+function options(){
+ const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery()">${title}</label>`
+ const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
+ return `<div class="settings"><h2>Optionen</h2>
+ <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
+ <div class="optionPane">
+ <div class="lookPreview"><div><small id="paletteName">${state.season?'Christmas':themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar?</span></div>${art(0)}</div>
+ <section class="box"><h3>Erscheinungsbild</h3>${group('display','Darstellung',['Hell','Night','System'])}
+ ${group('season','Motiv',seasons)}
+ <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
+ <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
+ <h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
+ <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}
+ ${toggle('skyMotion','Sterne und Weihnachtsanimation',state.skyMotion)}</section>
+ <button class="restoreLook" onclick="resetLook()">Nur den Look zurücksetzen</button></div>
+ <div class="optionPane" hidden>
+ <section class="box"><h3>Aussprache</h3>${toggle('auto','Automatisch vorlesen',state.auto)}
+ <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
+ <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
+ <button class="sample" onclick="speak(0,2)">${icon('sound')} Stimme testen</button><p>Für alle Karten empfiehlt sich eine englische Systemstimme. Für die ersten 1.000 Karten ist zusätzlich eine US-Stimme gespeichert.</p></section>
+ <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
+ <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
+ <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Erneut prüfen</button></section>
+ <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section><small class="versionMark">Vybsy · Version 21</small></div></div>`
+}
+let audio,voice,source,lastTrack
+function stopSpeech(){
+ voice=null;window.speechSynthesis?.cancel();source?.stop();source=null
+}
+async function clip(id,part){
+ if(!clips[id])return notify('Für diese Karte ist eine englische Systemstimme erforderlich.')
+ const request=voice={}
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)()
+  if(audio.state!=='running')await audio.resume()
+  const t=bank[id].t
+  if(lastTrack?.t!==t){
+   const response=await fetch('/audio/'+t+'.mp3')
+   const buffer=await audio.decodeAudioData(await response.arrayBuffer())
+   if(voice!==request)return
+   lastTrack={t,buffer}
+  }
+  if(voice!==request)return
+  source=audio.createBufferSource()
+  source.buffer=lastTrack.buffer;source.playbackRate.value=state.rate
+  source.connect(audio.destination)
+  source.start(0,...clips[id][part===2?1:0])
+ }catch{if(voice===request)notify('Audio nicht verfügbar')}
+}
+function speak(id,part=0,automatic=false){
+ stopSpeech();if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)return clip(id,part)
+ const lang=state.accent==='Auto'?([5,6,8,9,10].includes(bank[id].t)?'en-US':'en-GB'):state.accent
+ const utter=new SpeechSynthesisUtterance(bank[id].a[part])
+ voice=utter
+ speechSynthesis.cancel()
+ utter.lang=lang;utter.rate=state.rate
+ const voices=speechSynthesis.getVoices()
+ const match=voices.find(v=>v.lang===lang&&v.localService)||voices.find(v=>v.lang===lang)
+ if(match)utter.voice=match;else if(voices.length&&!voices.some(v=>v.lang.startsWith('en')))return clip(id,part)
+ utter.onerror=e=>{if(voice===utter&&!['interrupted','canceled'].includes(e.error))clip(id,part)}
+ speechSynthesis.speak(utter)
+}
+let lastTone=-Infinity
+async function jingle(){
+ if(performance.now()-lastTone<850)return
+ lastTone=performance.now()
+ try{
+  audio??=new (window.AudioContext||window.webkitAudioContext)()
+  if(audio.state!=='running')await audio.resume()
+  const now=audio.currentTime
+  ;[523.25,659.25,783.99,1046.5,1318.51].forEach((frequency,i)=>{
+   const tone=audio.createOscillator(),gain=audio.createGain(),t=now+i*.09
+   tone.frequency.value=frequency;tone.connect(gain);gain.connect(audio.destination)
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.11,t+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+.48)
+   tone.start(t);tone.stop(t+.5)
+  })
+ }catch{notify('Ton ist auf diesem Gerät nicht verfügbar')}
+}
+function recordAnswer(g,id,ok){
+ const r=state.records
+ for(const name of ['miss','tries','back','speed','streak','almost','almost75','night'])r[name]??={}
+ const ms=Math.round((Number.isFinite(g.activeMs)?g.activeMs:0)+(started?performance.now()-started:0))
+ delete g.activeMs
+ if(ms>0&&Number.isFinite(g.elapsed))g.elapsed+=ms
+ else g.elapsed=null
+ if(ok){
+  if(ms>0)r.speed[id]=Math.min(ms,r.speed[id]||Infinity)
+  if(r.tries[id]){r.back[id]=Math.max(r.tries[id],r.back[id]||0);delete r.tries[id]}
+  const d=new Date()
+  if(d.getHours()<5){
+   const date=[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+   r.night[date]=(r.night[date]||0)+1
+  }
+  if((g.combo+1)%10===0){notify((g.combo+1)+' in Folge!');if(state.chime)jingle()}
+ }else{
+  r.miss[id]=(r.miss[id]||0)+1
+  r.tries[id]=(r.tries[id]||0)+1
+  if(g.combo)r.streak[id]=Math.max(r.streak[id]||0,g.combo)
+ }
+ if(g.j===g.ids.length-1&&g.topic!=null&&g.elapsed&&g.score+Number(ok)===g.ids.length-1)
+   {const times=g.ids.length===75?r.almost75:r.almost;times[g.topic]=Math.min(g.elapsed,times[g.topic]||Infinity)}
+ started=0;return ms
+}
+function charts(i=chartIndex){
+ chartIndex=i
+ const counts=ids=>topics.map((name,t)=>[name,ids.filter(id=>bank[id]?.t===t).length])
+ const rows=(key)=>Object.entries(state.records[key]||{}).map(([id,n])=>[key==='night'?id.split('-').reverse().join('.'):key==='almost75'?topics[id]:bank[id].a[0],n])
+ const lists=[
+ ['Slang-Bosse','Verschiedene Ausdrücke mindestens einmal richtig',counts(state.learned),10],
+ ['Baustellen','Noch offene Fehler pro Thema',counts(state.errors),0],
+ ['Herzensbrecher','Favoriten pro Thema',counts(state.fav),11],
+ ['R.I.P. Serie','Längste Serie, die an diesem Ausdruck endete',rows('streak'),7],
+ ['Comeback Kids','Meiste Fehlversuche vor einem Treffer',rows('back'),2],
+ ['Erzfeinde','Häufigste falsche Antworten pro Ausdruck',rows('miss'),4],
+ ['Blitzbirnen','Schnellste richtige Antwort pro Ausdruck',rows('speed'),1,true],
+ ['Fast perfekt','Schnellste reine Antwortzeit pro Thema mit genau einem Fehler',rows('almost75'),6,true],
+ ['Nachtschicht','Meiste Treffer pro Nacht von 0 bis 5 Uhr',rows('night'),8]]
+ const [title,hint,items,badge,timed]=lists[i]
+ const best=items.filter(x=>x[1]).sort((a,b)=>timed?a[1]-b[1]:b[1]-a[1]).slice(0,9)
+ app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="chartHead fineHead"><small>Top 9</small><h1>Hall of Slang</h1></div><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank"><strong>0${k+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}`
+}
+initProgress()
+applyTheme(state.theme)
+show(0)
+if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})

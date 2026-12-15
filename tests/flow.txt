@@ -1,0 +1,79 @@
+;function weather(){}
+function jump(){}
+speak=()=>{};state.effects=state.lootSound=state.chime=false
+function clean(){
+ assert(!/undefined|NaN|\[object Object\]/.test(app.innerHTML),app.innerHTML.match(/.{0,45}(undefined|NaN|\[object Object\]).{0,45}/)?.[0])
+}
+function reply(ok){
+ const g=state.game,id=g.ids[g.j],n=state.n
+ assert(g.opts.includes(id))
+ const i=ok?id:g.opts.find(x=>x!==id)
+ started=performance.now()-9000
+ if(kind(g,id)==='spell')checkSpell({elements:{letters:{value:ok?target(id,true).missing:'999'}}})
+ else pick(i)
+ pick(i)
+ assert.equal(state.n,n+1)
+ assert.equal(g.pick,i)
+ assert.equal(state.progress.words[id].slow,ok)
+ clean()
+}
+function restore(){
+ const old=state.game
+ Object.assign(state,loadState())
+ assert.deepEqual(state.game.ids,old.ids)
+ assert.deepEqual(state.game.opts,old.opts)
+ assert.equal(state.game.pick,old.pick)
+ show(4);clean()
+}
+function complete(n){
+ for(let j=0;j<n;j++){
+  clean()
+  if(j===0)restore()
+  reply(j!==n-1||n===1)
+  if(j===n-1)restore()
+  advance()
+ }
+ assert(!state.game);clean()
+}
+show(0);clean()
+for(const k of ['daily','talk','gap','spell','flip','fake','listen','recall','fresh','close','bonus','death']){
+ launch(k);complete(k==='death'?6:state.game.ids.length);console.log(k,'OK')
+}
+assert.equal(state.five.score,4)
+start(-1);complete(4);start(mix);complete(10)
+assert.equal(state.pbs.spin.score,9);assert.equal(state.pbs.survival.score,3)
+for(const k of ['classic','mix','listen','flip']){start(26,k);complete(75)}
+start(errors);complete(state.game.ids.length)
+launch('rush');reply(true);advance();state.game.deadline=Date.now()-1;const n=state.n;pick(state.game.ids[1]);assert.equal(state.n,n);assert(!state.game);assert.equal(state.pbs.rush.score,1)
+for(let t=0;t<27;t++){chooseCategory(t);clean()}
+for(let t=0;t<9;t++){charts(t);clean()}
+for(let t=0;t<4;t++){brain(t);clean()}
+for(let t=0;t<4;t++){loot(t);clean()}
+for(let t of [0,3,7]){show(t);clean()}
+assert.equal(shift('2026-03-29',1),'2026-03-30');assert.equal(shift('2026-10-25',-1),'2026-10-24')
+for(const id of gapIds){const q=target(id);assert(bank[id].a[0].toLowerCase().includes(q.missing.toLowerCase()));assert.equal(q.text.replace('____',q.missing),bank[id].a[2])}
+console.log('PASS',state.n,state.ok,Object.keys(state.pbs))
+clearTimeout(timer)
+const original=JSON.parse(storage)
+original.pbs.classic={score:1,total:1,day:dayKey()}
+delete original.bestVersion
+original.fav=[0,1350,2024]
+original.progress.days[shift(dayKey(),-7)]={topics:[[1,1]],hours:[],words:{0:[1,1]}}
+original.progress.words[1350]={lv:2,last:shift(dayKey(),-15)}
+original.learned.push(1350)
+for(const [mode,id] of [['gap',0],['gap',gapIds[1]],['spell',spellIds[1]],['talk',replies[1]],['bonus',4],['fake',100],['classic',0]]){
+ original.game={mode,name:'Quick Spin',j:0,combo:0,wrong:0,score:0,ids:[id,2,3],opts:[id,5,6],elapsed:0}
+ if(mode==='talk')original.game.ids=replies.slice(1,4)
+ if(mode==='spell')original.game.ids=spellIds.slice(1,4)
+ storage=JSON.stringify(original)
+ Object.assign(state,loadState());assert(state.pbs.legacy);assert(!state.pbs.classic)
+ assert.deepEqual(state.fav,original.fav)
+ assert(personalPools().flash.includes(0));assert(personalPools().rusty.includes(1350))
+ show(4);clean();reply(true);advance();clean()
+}
+for(const k of ['flash','rusty']){launch(k);complete(state.game.ids.length)}
+for(const t of [favorites,-1,mix]){start(t);complete(t===-1?3:state.game.ids.length)}
+review([0,2024]);complete(2);restoreCheck()
+function restoreCheck(){const s=loadState();assert(s.pbs.legacy&&s.pbs.review&&s.pbs.spin&&s.pbs.survival&&s.pbs.favorites)}
+console.log('Migration, historical pools, replay, favorites PASS')
+clearTimeout(timer)

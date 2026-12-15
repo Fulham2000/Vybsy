@@ -1,0 +1,284 @@
+// Local calendar days, including across daylight-saving changes.
+const dayKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+function shift(day,n){const d=new Date(day+'T12:00:00'); d.setDate(d.getDate()+n);return dayKey(d)}
+const pretty=d=>d?.split('-').reverse().join('.')||'–'
+const pct=(a,n)=>n?Math.round(a*100/n)+' %':'–'
+const secs=(ms,n=1)=>n?(ms/n/1000).toLocaleString('de-DE',{maximumFractionDigits:2})+' s':'–'
+const intervals=[1,3,7,14,30]
+const levels=['Who Dis?','Send Help','Work in Progress','Looking Good','Big Brain','Zombie Mode']
+const levelInfo=['Noch nicht abgefragt','Unsicher','Im Lernprozess','Gut gelernt','Langfristig beherrscht','Wiederholung fällig']
+const daily=[10,20,30,50,75,100,150,250,500]
+const combos=[5,10,20,30,50,75,100,150,200]
+const prizes=['Barely Awake','Banana Brain','Golden Sock','Platinum Toilet Roll','Pizza Professor','Big Brain Energy','Touch Grass','Not Human','Get a Life']
+const streaks=['Warm Up','Hot Stuff','No Mistakes, Just Vibes','Certified Genius','Built Different','Main Character','God Mode','Suspiciously Smart','Final Boss']
+const secrets=['Bathroom Scholar','Vampire','Last Orders','Back From The Dead','Serial Heartbreaker','Hopeless Romantic','Professional Clown','Plot Twist','Windows 95']
+const clues=['Quick Spin in unter 60 Sekunden beendet','Zwischen 3 und 4 Uhr trainiert','Samstag ab 23 Uhr trainiert','Nach mindestens 30 Tagen zurück','50 Ausdrücke im Heartbreak Club','50 Ausdrücke in Heart Eyes','Dasselbe Wort fünfmal verfehlt','Danach dreimal in Folge richtig','Über eine Minute für eine Antwort']
+const titles=['Tea Dealer','Human CAPTCHA','VAR Survivor','Couch Potato','Cringe Lord','Bodega Boss','Cassette King','Santa’s Worst Nightmare','Avocado Toast CEO','Certified Delulu','Aura Overlord','Red Flag Collector','Swipe Victim','Left on Read', 'Deadlift Legend','Meeting Survivor','Regret Collector','Roast Royalty','Budget Ghost','Eggspert']
+titles.push(...["Routine Royalty", "Certified Unc", "Slop Detective", "Quirk Collector", "Plot Survivor", "Monday Master", "Scene Stealer"])
+const ranks=['Original','Gold','Holo']
+const icons=['☕','🍌','🧦','🧻','🍕','🧠','🌱','🛸','💀','🔥','🌶️','🎆','🎓','🚀','📸','👑','🕵️','👾','🚽','🦇','🍻','🧟','💔','❤️','🤡','🎭','🐌']
+const dailyLines=['Der Kaffee hat bestanden.','Schale ab. Hirn an.','Die zweite Socke bleibt vermisst.','Eine Rolle für die Ewigkeit.','Magna cum Salami.','Dein Gehirn verlangt eine Gehaltserhöhung.','Der Rasen vermisst dich.','Der CAPTCHA-Test wird wiederholt.','Du hast Englisch gelernt. Jetzt geh bitte raus.']
+function readProgress(raw){
+ const p={words:{},days:{},badges:{},last:'',run:0,top:0,over:[],perfect:[],perfect75:[],fast:[]}
+ if(raw&&typeof raw==='object'){
+  for(const name of ['words','days','badges'])if(raw[name]&&typeof raw[name]==='object'){
+   for(const [k,v] of Object.entries(raw[name])){
+    if(name==='words'&&bank[+k]&&Number.isInteger(v?.lv)&&v.lv>=0&&v.lv<=5){
+     const validDate=d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)
+     p.words[k]={...v,last:validDate(v.last)?v.last:'',due:validDate(v.due)?v.due:dayKey()}
+     for(const field of ['n','ok','row','miss'])if(!Number.isSafeInteger(v[field]))p.words[k][field]=0
+    }
+    if(name==='badges'&&/^[dsth]\d+$/.test(k)&&/^\d{4}-\d\d-\d\d$/.test(v))p.badges[k]=v
+    if(name==='days'&&/^\d{4}-\d\d-\d\d$/.test(k)&&v&&typeof v==='object'){
+     const pair=a=>Array.isArray(a)&&a.length===2&&a.every(Number.isSafeInteger)?a:[0,0]
+     const d=p.days[k]={words:{}}
+     for(const field of ['n','ok','time','timed','best'])d[field]=Number.isFinite(v[field])?v[field]:0
+     for(const field of ['first','late','early','recall'])d[field]=pair(v[field])
+     d.topics=topics.map((_,i)=>pair(v.topics?.[i]))
+     d.hours=Array.from({length:24},(_,i)=>pair(v.hours?.[i]))
+     for(const [id,row] of Object.entries(v.words||{}))if(bank[+id])d.words[id]=pair(row)
+    }
+   }
+  }
+  for(const key of ['over','perfect','perfect75','fast'])if(Array.isArray(raw[key]))p[key]=raw[key].filter(x=>bank[x?.id]&&Number.isFinite(x.value)&&/^\d{4}-\d\d-\d\d$/.test(x.date)).slice(0,9)
+  if(p.days[raw.last])p.last=raw.last
+  p.run=Number(raw.run)||0;p.top=Number(raw.top)||0
+ }
+ return p
+}
+function tier(id,today=dayKey()){
+ const w=state.progress.words[id]
+ if(!w)return state.errors.includes(id)?1:state.learned.includes(id)?2:0
+ if(!w.lv)return 1
+ if(w.due<=today)return 5
+ return w.lv===5?4:w.lv>=3?3:2
+}
+function dueIds(date=dayKey()){
+ return Object.keys(state.progress.words).map(Number).filter(i=>state.progress.words[i].due<=date).sort((a,b)=>state.progress.words[a].due.localeCompare(state.progress.words[b].due))
+}
+function milestone(k,day,won){
+ const p=state.progress
+ if(!p.badges[k]){p.badges[k]=day;won.push(k)}
+}
+function stickerCheck(t,day,won){
+ const ids=decks[t],seen=ids.filter(i=>state.learned.includes(i)).length
+ if(seen>=25)milestone('h'+(3*t),day,won)
+ if(seen===ids.length){
+  milestone('h'+(3*t+1),day,won)
+  if(ids.every(i=>tier(i,day)===4))milestone('h'+(3*t+2),day,won)
+ }
+}
+function heartCheck(day,won){
+ if(state.broken.length>=50)milestone('s4',day,won)
+ if(state.fav.length>=50)milestone('s5',day,won)
+}
+function updateProgress(g,id,ok,ms,now=new Date()){
+ const p=state.progress,t=bank[id].t,date=dayKey(now),hour=now.getHours(),won=[]
+ const day=p.days[date]??={n:0,ok:0,time:0,timed:0,topics:topics.map(()=>[0,0]),hours:Array.from({length:24},()=>[0,0]),first:[0,0],late:[0,0],early:[0,0],recall:[0,0],best:0,words:{}}
+ while(day.topics.length<topics.length)day.topics.push([0,0])
+ const fresh=!p.words[id]&&!g.known
+ const w=p.words[id]??={lv:0,n:0,ok:0,miss:0,row:0}
+ const pair=a=>{a[0]+=Number(ok);a[1]++}
+ if(fresh)pair(day.first)
+ if(w.last&&shift(w.last,7)<=date)pair(day.recall)
+ if(g.j<5)pair(day.early)
+ if(g.j>=15)pair(day.late)
+ day.n++;day.ok+=Number(ok);day.best=Math.max(day.best,g.combo)
+ pair(day.topics[t]);pair(day.hours[hour]);pair(day.words[id]??=[0,0])
+ if(ms>0){day.time+=ms;day.timed++}
+ w.n++;w.ok+=Number(ok);w.last=date
+ if(ok){
+  if(!w.lv||w.due<=date){
+   w.lv=Math.min(5,w.lv+1)
+   w.due=shift(date,intervals[w.lv-1])
+  }
+  if(w.miss>=5&&++w.row>=3)milestone('s7',date,won)
+ }else{
+  w.lv=0;w.miss++;w.row=0;w.due=shift(date,1)
+  if(w.miss>=5)milestone('s6',date,won)
+ }
+ if(p.last!==date){
+  if(p.last&&shift(p.last,30)<=date)milestone('s3',date,won)
+  p.run=p.last===shift(date,-1)?p.run+1:1;p.top=Math.max(p.run,p.top);p.last=date
+ }
+ const push=(list,value,dir)=>{list.push({id,date,value});list.sort((a,b)=>dir*(a.value-b.value));list.splice(9)}
+ if(g.lost)push(p.over,g.lost,-1)
+ if(hour===3)milestone('s1',date,won)
+ if(hour===23&&now.getDay()===6)milestone('s2',date,won)
+ if(ms>60000)milestone('s8',date,won)
+ if(g.j+1===g.ids.length&&g.elapsed>0){
+  if(g.name==='Quick Spin'&&g.elapsed<60000)milestone('s0',date,won)
+  if(g.score===g.ids.length){
+   if(g.topic!=null)push(g.ids.length===75?p.perfect75:p.perfect,g.elapsed,1)
+   if(g.name==='Quick Spin')push(p.fast,g.elapsed,1)
+  }
+ }
+ if(ok){
+  const n=daily.indexOf(day.ok)
+  if(n!==-1)won.push('d'+n)
+  combos.forEach((v,i)=>{if(g.combo>=v)milestone('t'+i,date,won)})
+  stickerCheck(t,date,won)
+ }
+ return won
+}
+function review(ids=dueIds()){
+ if(!ids.length)return notify('Alles erledigt!')
+ state.game={ids:ids.slice(0,20),name:'Replay',j:0,score:0,combo:0,wrong:0,elapsed:0}
+ save();show(4)
+}
+function homeRewards(){
+ const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
+ return `<button class="dayloot" onclick="show(6)"><span class="pin">${charm(i)}</span><span><small>${n<0?'Alles abgeräumt':'Trophy of the Day'}</small><b>${prizes[i]}</b><span class="meter"><i style="width:${Math.min(100,today/daily[i]*100)}%"></i></span></span><strong>${today}/${daily[i]}</strong></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
+}
+function badgeMeta(k){
+ const i=+k.slice(1)
+ if(k[0]==='h')return [titles[Math.floor(i/3)],ranks[i%3]+' · '+topics[Math.floor(i/3)],art(Math.floor(i/3))]
+ const z='dts'.indexOf(k[0])
+ return [[prizes,streaks,secrets][z][i],[daily[i]+' an einem Tag',combos[i]+' in Folge',clues[i]][z],z===0?charm(i):icons[i+9*z]]
+}
+function celebrateLoot(won){
+ if(!won.length)return
+ const k=won.at(-1),[name,reason,pic]=badgeMeta(k)
+ clearTimeout(timer)
+ msg.hidden=false
+ msg.innerHTML=`<div data-win="${k[0]}" class="celebrate ${state.effects?'bounce':''}"><span>${pic}</span><div><b>${name}</b><br>${state.dark&&k[0]==='d'?dailyLines[+k.slice(1)]:reason}${won.length>1?' · +'+(won.length-1)+' weitere':''}</div></div>`
+ timer=setTimeout(()=>msg.hidden=true,2600)
+ if(state.lootSound&&(!state.chime||!state.game?.combo||state.game.combo%10!==0))jingle()
+}
+let brainTab=0,lootTab=0,selectedLevel=0
+function switcher(names,index,fn){
+ return '<div class="switcher">'+names.map((s,i)=>`<button aria-pressed="${index===i}" onclick="${fn}(${i})">${s}</button>`).join('')+'</div>'
+}
+function stat(label,value){return '<div class="fact"><span>'+label+'</span><b>'+value+'</b></div>'}
+function meter(n){return '<span class="meter"><i style="width:'+Math.min(100,n||0)+'%"></i></span>'}
+function sumDays(days){
+ const s={n:0,ok:0,time:0,timed:0,best:0,words:{},topics:topics.map(()=>[0,0]),hours:Array.from({length:24},()=>[0,0]),first:[0,0],early:[0,0],late:[0,0],recall:[0,0]}
+ const add=(a,b)=>{a[0]+=b[0];a[1]+=b[1]}
+ for(const d of days){
+  for(const k of ['n','ok','time','timed'])s[k]+=d[k]
+  for(const k of ['first','early','late','recall'])add(s[k],d[k])
+  for(const k of ['hours','topics'])d[k].forEach((a,i)=>add(s[k][i],a))
+  for(const [id,pair] of Object.entries(d.words))add(s.words[id]??=[0,0],pair)
+  s.best=Math.max(s.best,d.best)
+ }
+ return s
+}
+const rateText=a=>a[1]?pct(...a)+' · '+a[0]+'/'+a[1]:'–'
+function summary(days,today){
+ const s=sumDays(Object.values(days)),since=(lo,hi)=>sumDays(Object.keys(days).filter(k=>k>=lo&&k<=hi).map(k=>days[k]))
+ const monday=shift(today,-((new Date(today+'T12:00').getDay()+6)%7))
+ const month=today.slice(0,7)+'-01'
+ const h=(from,to)=>s.hours.slice(from,to).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0])
+ const period=(a,b)=>{const v=since(a,b);return rateText([v.ok,v.n])}
+ const calendar=Array.from({length:28},(_,i)=>shift(today,i-27))
+ const dateBest=Object.entries(days).sort((a,b)=>b[1].ok-a[1].ok)[0]
+ const p=state.progress
+ return `<div class="metrics"><section><small>Hit Rate</small><b>${pct(state.ok,state.n)}</b>${state.ok} von ${state.n}</section><section><small>Brain Speed</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>On Fire</small><b>${state.game?.combo||0}</b>Rekord · ${state.best}</section><section><small>Brain Damage</small><b>${pct(state.n-state.ok,state.n)}</b>${state.n-state.ok} Fehler</section></div>
+ <section class="box"><h3>Keep it up</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
+ ${stat('Tage in Folge',p.last>=shift(today,-1)?p.run:0)}${stat('Rekord',p.top+' Tage')}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
+ <section class="box"><h3>Time Machine</h3>${stat('Heute',period(today,today))}${stat('Diese Woche',period(monday,today))}${stat('Vorwoche',period(shift(monday,-7),shift(monday,-1)))}${stat('Dieser Monat',period(month,today))}${stat('Vormonat',period(shift(month,-1).slice(0,7)+'-01',shift(month,-1)))}</section>
+ <section class="box"><h3>Before Coffee · After Dark</h3>${stat('Morgens · 5–12 Uhr',rateText(h(5,12)))}${stat('Mittags · 12–18 Uhr',rateText(h(12,18)))}${stat('Abends · 18–24 Uhr',rateText(h(18,24)))}${stat('Nachts · 0–5 Uhr',rateText(h(0,5)))}<details><summary>Alle aktiven Stunden</summary>${s.hours.map((a,i)=>a[1]?stat(i+' Uhr',rateText(a)):'').join('')||'Noch keine Daten'}</details></section>
+ <section class="box"><h3>Brain Melt</h3>${stat('Fragen 1–5',rateText(s.early))}${stat('Ab Frage 16',rateText(s.late))}${stat('Erster Versuch',rateText(s.first))}${stat('Nach 7+ Tagen Pause',rateText(s.recall))}${stat('Vom Fehler zu Big Brain',bank.filter(x=>p.words[x.i]?.miss&&tier(x.i,today)===4).length)}</section>
+ <details class="box"><summary>Category Ranking</summary>${s.topics.map((v,t)=>[topics[t],v]).filter(x=>x[1][1]).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]).map(([name,v])=>stat(name,rateText(v))).join('')||'Starte deine erste Runde.'}</details>
+ <p class="hint">Hit Rate, Fehler und Serienrekord enthalten frühere Ergebnisse. Zeitvergleiche und Detailwerte zählen seit dem Brain-Check-Update. Wochen beginnen montags.</p>`
+}
+function collection(today){
+ const groups=levels.map(()=>[])
+ for(const x of bank)groups[tier(x.i,today)].push(x.i)
+ const ids=groups[selectedLevel]
+ const due=dueIds(today)
+ return `<section class="box"><h3>Replay · ${due.length} fällig</h3><p>Wiederholen nach 1, 3, 7, 14 und 30 Tagen. Ein Fehler setzt den Abstand auf einen Tag zurück.</p>${due.length?'<button class="cta" onclick="review()">Bis zu 20 üben</button>':''}</section>
+ <div class="statusgrid">${groups.map((a,k)=>`<button aria-pressed="${selectedLevel===k}" onclick="selectedLevel=${k};brain(1)"><small>${['🥚','🫠','🩹','💪','👑','🧟'][k]} ${a.length}</small><b>${levels[k]}</b>${levelInfo[k]}</button>`).join('')}</div>
+ <section class="box"><div class="row"><h3>${levels[selectedLevel]}</h3>${ids.length?`<button class="sample" onclick="review(shuffle(bank.filter(x=>tier(x.i)===selectedLevel).map(x=>x.i)))">Üben</button>`:''}</div>
+ ${ids.map(id=>`<details class="worddetail"><summary>${bank[id].a[0]}</summary><p>${bank[id].a[1]}</p>${state.progress.words[id]?stat('Fällig',pretty(state.progress.words[id].due)):''}<button class="sample" onclick="speak(${id})">Anhören</button></details>`).join('')||'<p>Noch kein Eintrag.</p>'}</section>`
+}
+function profile(days,today){
+ const start=shift(today,-6)
+ const s=sumDays(Object.entries(days).filter(([date])=>date>=start&&date<=today).map(x=>x[1]))
+ const rows=s.topics.map(([n],i)=>({n,i})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
+ const phrases=['Tee im Blut. Smalltalk im Schlaf.','Du bringst sogar Bots zum Nachdenken.','Der Schiri lernt jetzt bei dir.','Nur noch eine Folge. Ganz bestimmt.','Dein Wörterbuch braucht ein Update.','Die Bodega kennt schon deine Bestellung.','Dein Mixtape hat zwei A-Seiten.','Santa hat dich auf lautlos gestellt.','Dein Avocadotoast hat Karriere gemacht.','Der Gruppenchat zitiert dich.','Du sammelst Aura im Vorbeigehen.','Dein Herz schreibt die Untertitel.','Dein Profiltext hat einen Fanclub.','Dein erster Satz braucht keinen zweiten Versuch.', 'Deine Hantel braucht einen Ruhetag.','Das letzte Meeting hätte ein Emoji sein können.','Dein Handy schweigt auf Anraten seines Anwalts.','Dein Konter braucht einen Brandschutzbeauftragten.','Selbst dein Minus ist im Minus.','Dein Frühstück hat dich zuerst fotografiert.']
+phrases.push(...["Du optimierst sogar deine Pausen.", "Du kennst den Hit noch im Original.", "Kein Fake entgeht dir.", "Du erkennst jede kleine Macke.", "Peinlich? Das wird eine gute Geschichte.", "Der Montag kann kommen.", "Die Bühne gehört dir."])
+ let total=0
+ return `<section class="box dna"><small>Slang DNA · 7 Tage</small>${rows.length?art(rows[0].i)+'<h2>'+titles[rows[0].i]+'</h2><p>'+phrases[rows[0].i]+'</p>':'<h2>Dein Profil wartet</h2><p>Dein erster Treffer bringt deine DNA zum Leuchten.</p>'}</section>
+ <section class="box"><h3>Dein Mix</h3><p>Anteil an ${s.ok} richtigen Antworten seit ${pretty(start)}. Das zeigt, was du trainierst.</p>${rows.map(({i,n})=>{const before=Math.round(total*100/s.ok);total+=n;return stat(topics[i],Math.round(total*100/s.ok)-before+' %')+meter(n*100/s.ok)}).join('')}</section>`
+}
+function brain(tab=brainTab){
+ brainTab=tab
+ const today=dayKey(),d=state.progress.days
+ app.innerHTML='<div class="chartHead"><div><small>✦ '+state.learned.length+' / '+bank.length+' getroffen</small><h1>Brain Check</h1></div>'+art(1)+'</div>'+switcher(['Overview','Wörter','Slang DNA','Rückblick'],tab,'brain')+[()=>summary(d,today),()=>collection(today),()=>profile(d,today),()=>recap(d,today)][tab]()
+}
+let periodKey='',recapLines=[]
+function recap(days,today){
+ const keys=[...new Set([today,...Object.keys(days)].sort().reverse().flatMap(k=>[k.slice(0,7),k.slice(0,4)]))]
+ if(!keys.includes(periodKey))periodKey=keys[0]
+ const data=Object.entries(days).filter(([k])=>k.startsWith(periodKey))
+ const s=sumDays(data.map(x=>x[1]))
+ const top=fn=>Object.entries(s.words).filter(x=>fn(x[1])>0).sort((a,b)=>fn(b[1])-fn(a[1]))[0]?.[0]
+ const best=top(x=>x[0]),worst=top(x=>x[1]-x[0])
+ const champion=s.topics.map(x=>x[0])
+ const hour=s.hours.map(x=>x[0])
+ recapLines=[['Treffer',s.ok+' / '+s.n],['Aktive Tage',data.length],['Längste Serie',s.best],['Meiste Treffer',s.ok?topics[champion.indexOf(Math.max(...champion))]:'–'],['Stärkste Stunde',s.ok?hour.indexOf(Math.max(...hour))+' Uhr':'–'],['Dauerbrenner',best?bank[best].a[0]:'–'],['Endgegner',worst?bank[worst].a[0]:'–']]
+ return '<section class="box"><h2>Vybsy Unfiltered</h2><label>Zeitraum <select onchange="periodKey=this.value;brain(3)">'+keys.map(k=>'<option '+(k===periodKey?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+recapLines.map(row=>stat(...row)).join('')+(s.n?'<button class="cta" onclick="exportRecap()">Als Bild speichern ↓</button>':'<p>Spiele deine erste Runde für deinen Rückblick.</p>')+'</section>'
+}
+function exportRecap(){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
+ canvas.width=1080;canvas.height=1350
+ ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--lime').trim()
+ ctx.fillRect(0,0,1080,1350)
+ ctx.fillStyle='#191a17';ctx.font='bold 92px Arial';ctx.fillText('vybsy. ✦',65,125)
+ ctx.font='bold 52px Arial';ctx.fillText('Unfiltered   /   '+periodKey,65,215)
+ ctx.fillStyle='#fffef9';ctx.beginPath();ctx.roundRect(45,268,990,1035,48);ctx.fill()
+ recapLines.forEach(([label,v],i)=>{
+  ctx.fillStyle='#555';ctx.font='34px Arial';ctx.fillText(label,95,348+i*139)
+  ctx.fillStyle='#191a17';ctx.font='bold 54px Arial';ctx.fillText(String(v),95,412+i*139,885)
+ })
+ const a=document.createElement('a');a.download='Vybsy-'+periodKey+'.png';a.href=canvas.toDataURL();a.click()
+}
+function badgeGrid(prefix,items){
+ const p=state.progress,days=Object.keys(p.days).sort().reverse()
+ return '<div class="badges">'+items.map((name,i)=>{
+  const key=prefix+i,[,info,pic]=badgeMeta(key)
+  const date=prefix==='d'?days.find(d=>p.days[d].ok>=daily[i]):p.badges[key]
+  const hidden=prefix==='s'&&!date
+  const unlocked=date?pretty(date):prefix==='d'?daily[i]+' pro Tag':info
+  return `<article class="award ${date?'':'locked'}"><span class="pin">${hidden?'?':pic}</span><b>${hidden?'Secret #'+(i+1):name}</b><span>${hidden?'Noch geheim':date?info+' · '+unlocked:unlocked}</span></article>`
+ }).join('')+'</div>'
+}
+function stickerBook(){
+ const p=state.progress
+ return '<p class="hint">Original ab 25 verschiedenen Treffern, Gold bei 75, Holo bei 75 × Big Brain. Deine Sticker bleiben erhalten.</p><div class="album '+(state.effects?'shine':'')+'">'+titles.map((title,t)=>{
+ const count=decks[t].filter(id=>state.learned.includes(id)).length
+ const mastered=decks[t].filter(id=>tier(id)===4).length
+ return `<article class="box"><small>${topics[t]}</small><h3>${title}</h3><div class="stickerRow">${ranks.map((rank,k)=>`<div class="sticker ${p.badges['h'+(3*t+k)]?'level'+k:'locked'}">${art(t)}<b>${rank}</b><span>${p.badges['h'+(3*t+k)]?'✓':k===2?mastered+'/'+decks[t].length:count+'/'+(k?decks[t].length:25)}</span></div>`).join('')}</div></article>`
+ }).join('')+'</div>'
+}
+function records(){
+ const p=state.progress
+ const table=(title,rows)=>'<section class="box"><h3>'+title+'</h3>'+(rows.length?rows.slice(0,9).map(([label,v],i)=>stat((i+1)+'. '+label,v)).join(''):'<p>Noch kein Eintrag.</p>')+'</section>'
+ return '<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button><button class="toplink" onclick="show(5)"><b>★ Top 9</b> Hall of Slang '+icon('arrow')+'</button>'+
+ table('Absolute Legends · 75/75',p.perfect75.map(x=>[topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)]))+
+ (p.perfect.length?table('Archiv · 50/50',p.perfect.map(x=>[topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)])):'')+
+ (Object.keys(state.records.almost||{}).length?table('Archiv · 49/50',Object.entries(state.records.almost).sort((a,b)=>a[1]-b[1]).map(([t,v])=>[topics[t],secs(v)])):'')+
+ table('Fast & Curious · 10/10',p.fast.map(x=>['Quick Spin · '+pretty(x.date),secs(x.value)]))+
+ table('Rest in Streak',p.over.map(x=>[bank[x.id].a[0]+' · '+pretty(x.date),x.value]))+
+ table('Daily Charts',Object.keys(p.days).sort((a,b)=>p.days[b].ok-p.days[a].ok).map(d=>[pretty(d),p.days[d].ok+' richtig']))+
+ table('Again? Seriously?',Object.entries(p.words).sort((a,b)=>b[1].n-a[1].n).map(([id,w])=>[bank[id].a[0],w.ok+' / '+w.n+' richtig']))+
+ '<p class="hint">Bestzeiten zählen die Antwortzeiten ununterbrochener Runden. Alle Listen zeigen bis zu neun Einträge seit dem Update.</p>'
+}
+function loot(tab=lootTab){
+ lootTab=tab
+ const p=state.progress,earned=prefix=>Object.keys(p.badges).filter(k=>k.startsWith(prefix)).length
+ const today=p.days[dayKey()]?.ok||0
+ app.innerHTML=`<div class="chartHead"><div><small>${earned('h')} / ${topics.length*ranks.length} Sticker · ${earned('s')} / 9 Secrets</small><h1>Loot</h1></div>${art(10)}</div>${switcher(['Trophäen','Secrets','Sticker','Rekorde'],tab,'loot')}`
+ if(tab===0)app.innerHTML+='<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button><h2>The Trophy Trash</h2><p class="hint">Heute '+today+' richtig. Angezeigt wird der letzte Gewinn jeder Tagesstufe.</p>'+badgeGrid('d',prizes)+'<h2>Streak Freak</h2><p class="hint">Dein Rekord · '+state.best+' Treffer in einer Runde</p>'+badgeGrid('t',streaks)
+ if(tab===1)app.innerHTML+='<h2>Secret Achievements</h2><p>Versteckte Erfolge ohne Bonuspunkte.</p>'+badgeGrid('s',secrets)
+ if(tab===2)app.innerHTML+='<h2>Sticker Collection</h2>'+stickerBook()
+ if(tab===3)app.innerHTML+=records()
+}
+function initProgress(){
+ const day=dayKey(),won=[]
+ heartCheck(day,won)
+ topics.forEach((_,i)=>stickerCheck(i,day,won))
+ combos.forEach((n,i)=>{if(state.best>=n)milestone('t'+i,day,won)})
+ if(won.length)save()
+}
