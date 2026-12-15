@@ -268,7 +268,7 @@ body:has(.coach)>header{position:relative;margin-top:60px}
 #skyline.animate i{animation:glint ease-in-out infinite}
 }
 
-/* Best of */
+/* Charts */
 #app .toplink,#app .fineHead{color:inherit;background:transparent;border-radius:0;padding:13px 3px;gap:10px}
 #app .toplink{border-block:1px solid var(--border,#deddd6);font-size:13px}
 #app .toplink b{font-weight:600;font-size:15px;letter-spacing:-.3px}
@@ -639,7 +639,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 html,body{overflow-x:clip}
 /* v1.3: Mindestschriftgröße 11px */
 #app .box .row small,.lookPreview small{font-size:11px}
-/* v1.4: kompakte Kacheln für Playground und Best of */
+/* v1.4: kompakte Kacheln für Playground und Charts */
 .powerTiles{gap:10px;margin:12px 0 2px}
 .power{display:flex;align-items:center;gap:11px;min-height:64px;padding:11px 14px;border-radius:18px;text-align:left}
 .power .pwrIco{position:static;flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;font-size:20px;transform:none}
@@ -890,3 +890,4 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 #app .toplink .bestLabel{padding:5px 8px;border-radius:8px;background:var(--lime-accent);color:#17171c}
 #app .power.top .pwrTxt b{white-space:nowrap}
+#app .power.top .pwrTxt span{white-space:normal;line-height:1.15;text-overflow:clip}
