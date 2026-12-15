@@ -20,7 +20,6 @@ function homeStrip(){
  const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
  return `<button class="homeStrip" onclick="show(6)"><span><b>🎯 ${Math.min(today,state.goal)}/${state.goal}</b> Tagesziel</span><span class="sep"></span><span><b>🏆 ${prizes[i]}</b> ${today}/${daily[i]}</span><i style="--pct:${Math.min(100,today/state.goal*100)}%"></i></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
 }
-function playTeaser(){const w=bank[todayCard()];return state.matchBest?'Match Up · Best '+state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Slang of the Day: „'+w.a[0]+'“'}
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
 function welcomeScreen(){return `<div class="welcome" role="dialog" aria-modal="true" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1 lang="en">Learn English like a local.</h1><p>Not like a textbook. 2.025 Ausdrücke aus London, New York und dem Internet. Starte mit einer kurzen Runde.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
@@ -335,8 +334,8 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-64')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-64')
+  if(!reg?.active||!names.includes('vybsy-65')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-65')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')

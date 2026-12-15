@@ -543,15 +543,6 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .settings .credits,.settings .imprint{font-size:12px;color:var(--muted)}
 /* v1.2: Playground */
 .playground .pIcon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#app .slangDay{--slang-text:#154a4b;--slang-sub:#325c5c;background:#cef3ed;color:var(--slang-text);border-radius:var(--card-radius);padding:13px 16px 10px;margin:4px 0 12px}
-.night #app .slangDay{--slang-text:#c6fff7;--slang-sub:#b5dedb;background:#174448}
-#app .slangDay small{color:var(--slang-sub);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
-#app .slangDay h2{color:var(--slang-text);font:400 clamp(24px,6vw,27px)/1.1 var(--display-font);margin:4px 0 3px;overflow-wrap:anywhere}
-#app .slangDay .de{margin:0 0 4px;color:var(--slang-text);font-size:15px;line-height:1.35}
-#app .slangDay .ex{margin:0 0 6px;color:var(--slang-sub);font-size:13px;line-height:1.4;font-style:italic}
-.slangDay .slangBtns{display:flex;gap:8px;flex-wrap:wrap}
-#app .slangDay .sample{margin:0;background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--slang-text);display:inline-flex;align-items:center;gap:5px;font-size:13px;padding:6px 12px}
-#app .slangDay .sample svg{stroke:currentColor;color:inherit;width:16px;height:16px}
 .playground .dailyPlay{background:color-mix(in srgb,var(--lime) 70%,white);border-radius:22px;padding:16px 18px;margin-bottom:6px}
 .dailyPlay small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#33342f}
 .dailyPlay b{font-size:20px!important;color:#191a17}
