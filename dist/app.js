@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'1.1',date:'15.12.2026'}
+const appVersion={n:'1.2',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
@@ -27,7 +27,7 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[]}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{}}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -55,6 +55,8 @@ function loadState(){
   if([10,20,50,100].includes(saved.goal))fresh.goal=saved.goal
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
+  if(Number.isFinite(saved.matchBest)&&saved.matchBest>0)fresh.matchBest=saved.matchBest
+  if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
   const g=saved.game

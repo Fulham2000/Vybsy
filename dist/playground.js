@@ -49,17 +49,125 @@ function dailySet(){
  const ids=[...new Set([...shuffle(state.errors).slice(0,2),...shuffle(dueIds()).slice(0,2),...shuffle(pool.close).slice(0,1),...shuffle(pool.fresh),...shuffle(allCards)])].slice(0,5)
  state.five={day:dayKey(),ids};save();return state.five
 }
+// Playground-Icons (Strichgrafiken)
+const playIcons={
+ listen:'<path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+ flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+ talk:'<path d="M4 5h11v8H8l-4 3Z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
+ gap:'<path d="M3 15h4M10 15h4M17 15h4"/><path d="M10 11h4" stroke-dasharray="1.5 2"/><path d="M12 5v3"/>',
+ spell:'<path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 18V9m0 0h3a2 2 0 0 1 0 4h-3"/>',
+ recall:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="2.5"/>',
+ rush:'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M10 3h4M18 6l1.5-1.5"/>',
+ fake:'<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 5 5M9 9l4 4M13 9l-4 4"/>',
+ death:'<path d="M6 11a6 6 0 1 1 12 0v4h-2v3h-8v-3H6Z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><path d="M11 18v-2M13 18v-2"/>',
+ match:'<rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h3a2 2 0 0 1 2 2V13"/>',
+ scene:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/>',
+ share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
+}
+const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
+const tileColors={listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',recall:'#c8f2e4',scene:'#ffdcc8'}
 function playground(){
- const pools=personalPools(),daily= dailySet(),word=bank[todayCard()]
- const row=k=>`<button class="exercise" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span>${pools[k]?'<small>'+pools[k].length+'</small>':''}${icon('arrow')}</button>`
- const group=(title,keys)=>'<h2>'+title+'</h2><div class="box playList">'+keys.map(row).join('')+'</div>'
+ const pools=personalPools(),daily=dailySet(),word=bank[todayCard()],g=state.game
+ const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
+ const tile=k=>`<button class="playTile" style="--tile:${tileColors[k]}" onclick="${k==='scene'?'scenes()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${k==='scene'?'Scenes':games[k][0]}</b><span>${k==='scene'?'Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat':games[k][1]}</span></button>`
+ const best=k=>{const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
+ const arcade=k=>`<button class="arcade" onclick="${k==='match'?'matchUp()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${k==='match'?'Match Up':games[k][0]}</b><span>${k==='match'?'6 Paare zuordnen · gegen die Uhr':games[k][1]}</span></span><small>${best(k)}</small></button>`
+ const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n+' fällig':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
- <button class="dailyPlay" onclick="launch('daily')"><span><small>${pretty(dayKey())}</small><b>Daily Five</b> ${daily.score!=null?'Heute '+daily.score+'/5 · Noch einmal':'Dein persönlicher Mix · 5 Fragen'}</span>${icon('arrow')}</button>
- ${group('Üben',['listen','flip','talk','gap','spell','recall'])}
- ${group('Challenges',['rush','fake','death'])}
- ${group('Für dich',['flash','rusty','fresh','close'])}
- <section class="box"><small>Slang of the Day</small><h2 lang="en">${word.a[0]}</h2>${word.a[1]}<p lang="en">${word.a[2]}</p><button class="sample" onclick="speak(${word.i})">${icon('sound')} Anhören</button></section>
+ <section class="slangDay"><small>Slang of the Day · ${pretty(dayKey())}</small><h2 lang="en">${word.a[0]}</h2><p class="de">${word.a[1]}</p><p lang="en" class="ex">„${word.a[2]}“</p><div class="slangBtns"><button class="sample" onclick="speak(${word.i})">${icon('sound')} Anhören</button><button class="sample" onclick="shareSlang()">${pIcon('share')} Teilen</button></div></section>
+ <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Five</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
+ <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','recall'].map(tile).join('')}</div>
+ <div class="playGrid single">${tile('scene')}</div>
+ <h2>Challenges</h2><div class="arcadeList">${['match','rush','fake','death'].map(arcade).join('')}</div>
+ <h2>Für dich</h2><div class="box playList">${['flash','rusty','fresh','close'].map(row).join('')}</div>
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
+}
+function shareSlang(){
+ const w=bank[todayCard()],text=`Slang of the Day: „${w.a[0]}“ = ${w.a[1]}\n${w.a[2]}\n– gelernt mit Vybsy`
+ if(navigator.share)navigator.share({text,url:location.origin}).catch(()=>{})
+ else navigator.clipboard?.writeText(text+' '+location.origin).then(()=>notify('In die Zwischenablage kopiert'),()=>notify('Teilen nicht möglich'))
+}
+// Match Up: 6 Paare gegen die Uhr
+let match=null
+function matchUp(){
+ show(8)
+ const seenDe=new Set(),ids=[]
+ for(const id of shuffle(allCards)){const [en,de]=bank[id].a;if(en.length>34||de.length>40||seenDe.has(de))continue;seenDe.add(de);ids.push(id);if(ids.length===6)break}
+ match={ids,left:shuffle(ids),right:shuffle(ids),sel:null,done:[],miss:0,t0:Date.now()}
+ drawMatch()
+}
+function drawMatch(){
+ const m=match,cell=(id,side)=>{const d=m.done.includes(id);return `<button class="mCard ${d?'done':''} ${m.sel===id&&side==='en'?'sel':''}" ${d?'disabled':''} data-side="${side}" data-id="${id}" onclick="matchPick(${id},'${side}',this)" ${side==='en'?'lang="en"':''}>${bank[id].a[side==='en'?0:1]}</button>`}
+ app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Match Up</h1><p>Tippe links den englischen Ausdruck und rechts die passende Übersetzung.</p>
+ <div class="matchHead"><span>${m.done.length}/6 Paare</span><span>${m.miss} Fehler</span></div>
+ <div class="matchGrid"><div>${m.left.map(id=>cell(id,'en')).join('')}</div><div>${m.right.map(id=>cell(id,'de')).join('')}</div></div></div>`
+}
+function matchPick(id,side,el){
+ const m=match
+ if(side==='en'){m.sel=id;document.querySelectorAll('.mCard[data-side=en]').forEach(b=>b.classList.toggle('sel',b===el));return}
+ if(m.sel==null)return notify('Zuerst links den englischen Ausdruck wählen')
+ if(id===m.sel){m.done.push(id);m.sel=null;if(state.haptic&&navigator.vibrate)try{navigator.vibrate(14)}catch{}
+  if(m.done.length===6)return finishMatch()
+  drawMatch()}
+ else{m.miss++;el.classList.add('wrong');if(state.haptic&&navigator.vibrate)try{navigator.vibrate([18,35,18])}catch{};setTimeout(drawMatch,450)}
+}
+function finishMatch(){
+ const m=match,sec=Math.round((Date.now()-m.t0)/100)/10+m.miss*3,rec=!state.matchBest||sec<state.matchBest
+ if(rec){state.matchBest=sec;save()}
+ app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>${rec?'New record!':'Nice one!'}</h1>
+ <section class="box resultBox"><b>${sec.toLocaleString('de-DE',{maximumFractionDigits:1})} s</b><p>${m.miss?m.miss+' Fehler · je 3 Strafsekunden':'Ohne Fehler!'} · Rekord ${state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})} s</p></section>
+ <div class="box playList">${m.ids.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>
+ <button class="cta" onclick="matchUp()">Nochmal ${icon('arrow')}</button></div>`
+}
+// Scenes: kleine Rollenspiele
+const sceneList=[
+ {id:'pub',title:'Pub in London',sub:'Ein Abend im Local',flag:'🇬🇧',steps:[
+  ['Barkeeper','Alright, mate? What can I get you?','Na, alles klar? Was darf’s sein?',['A pint of lager, cheers.','I’m knackered, innit.','Give us a bell later.'],'„Cheers“ heißt in Großbritannien auch einfach „danke“.'],
+  ['Ein Fremder','Fancy a game of darts?','Lust auf eine Runde Darts?',['Go on then, I’m game.','That’s a rip-off.','Mind the gap.'],'„Go on then“ ist die typisch britische Art, Ja zu sagen.'],
+  ['Dein Kumpel','This round’s on me.','Die Runde geht auf mich.',['You’re a legend, cheers!','I’m skint, so pay up.','Not my cup of tea.'],'„You’re a legend“ ist ein herzliches Dankeschön unter Freunden.'],
+  ['Barkeeper','Last orders, lads!','Letzte Bestellung, Jungs!',['One for the road, then.','Is it brunch already?','Let’s circle back on that.'],'„One for the road“ ist das letzte Getränk vor dem Heimweg.']]},
+ {id:'date',title:'Erstes Date in NYC',sub:'Dinner im East Village',flag:'🇺🇸',steps:[
+  ['Dein Date','Hey! Sorry I’m late, the subway was a mess.','Sorry für die Verspätung, die U-Bahn war ein Chaos.',['No worries, I just got here.','Took you long enough, bro.','Bless your heart.'],'„No worries“ ist locker und freundlich, perfekt für den Anfang.'],
+  ['Dein Date','So, what do you do for fun?','Und was machst du so in deiner Freizeit?',['I collect vinyl, it’s kind of my thing.','None of your business.','I’m low-key a wizard.'],'„It’s kind of my thing“ bedeutet „das ist so mein Ding“.'],
+  ['Dein Date','This place is fire, right?','Der Laden ist mega, oder?',['No cap, the food is amazing.','It’s giving hospital cafeteria.','I’m skint, you’re paying.'],'„No cap“ heißt „ohne Witz, ehrlich“.'],
+  ['Dein Date','Wanna do this again sometime?','Wollen wir das mal wiederholen?',['I’d love that. Text me!','Let me ask my mom.','New phone, who dis?'],'„Text me!“ ist die lockere Einladung, sich zu melden.']]},
+ {id:'office',title:'Erster Tag im Büro',sub:'Meetings, Kaffee, Smalltalk',flag:'💼',steps:[
+  ['Deine Chefin','Welcome aboard! Settling in okay?','Willkommen! Lebst du dich gut ein?',['Yeah, so far so good, thanks!','Ugh, Mondays, am I right?','Bet.'],'„So far so good“ heißt „bis jetzt läuft’s gut“.'],
+  ['Ein Kollege','Can we circle back on this after lunch?','Können wir nach dem Mittag nochmal darauf zurückkommen?',['Sure, let’s touch base at two.','Lunch? I’m out till Thursday.','Hard pass.'],'„Touch base“ ist Bürosprache für „kurz abstimmen“.'],
+  ['Deine Chefin','Could you take this off my plate?','Könntest du mir das abnehmen?',['Absolutely, I’ll get on it.','That’s above my pay grade, bro.','My plate is full, sorry not sorry.'],'„I’ll get on it“ heißt „ich kümmere mich sofort darum“.'],
+  ['Ein Kollege','Drinks after work?','Auf einen Drink nach Feierabend?',['Count me in!','I’d rather die.','Let’s take this offline.'],'„Count me in“ heißt „ich bin dabei“.']]},
+ {id:'chat',title:'Gruppenchat',sub:'Gen Z am Sonntagmorgen',flag:'💬',steps:[
+  ['Mia','Guys, the party last night was lowkey insane.','Leute, die Party gestern war echt krass.',['Fr, it was a whole vibe.','Indeed, a most delightful soirée.','Cool beans, daddy-o.'],'„Fr“ steht für „for real“, „a whole vibe“ für richtig gute Stimmung.'],
+  ['Leo','Did you see what Jake posted? 💀','Habt ihr gesehen, was Jake gepostet hat?',['I’m dead, he’s so cringe.','Gnarly, dude!','I shall have a look presently.'],'„I’m dead“ heißt „ich lach mich tot“.'],
+  ['Mia','Are you coming to brunch tomorrow?','Kommst du morgen zum Brunch?',['Bet, I’ll be there.','Affirmative, I shall attend.','Totally tubular!'],'„Bet“ ist ein lockeres „Klar, abgemacht“.'],
+  ['Leo','Ok but who’s paying? I’m broke af.','Okay, aber wer zahlt? Ich bin total pleite.',['Say less, I got you.','Not my problem, peasant.','Groovy, man.'],'„Say less, I got you“ heißt „kein Wort mehr, ich übernehm das“.']]}
+]
+let sceneRun=null
+function scenes(){
+ show(8)
+ app.innerHTML=`<div class="playground"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Scenes</h1><p>Wähle die Antwort, die in der Situation wirklich passt.</p>
+ <div class="arcadeList">${sceneList.map((s,i)=>`<button class="sceneCard" onclick="playScene(${i})"><span class="flag">${s.flag}</span><span class="arcText"><b>${s.title}</b><span>${s.sub}</span></span><small>${state.sceneBest?.[s.id]!=null?'Best '+state.sceneBest[s.id]+'/4':'4 Szenen'}</small></button>`).join('')}</div></div>`
+}
+function playScene(i){sceneRun={i,step:0,score:0,opts:null,picked:null};show(8);drawScene()}
+function drawScene(){
+ const r=sceneRun,s=sceneList[r.i],st=s.steps[r.step]
+ r.opts??=shuffle([0,1,2])
+ const answered=r.picked!=null
+ app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Scenes</button>
+ <div class="sceneTop"><span>${s.flag} ${s.title}</span><span>${r.step+1}/4</span></div>
+ <div class="bubble them"><small>${st[0]}</small><b lang="en">${st[1]}</b><span>${st[2]}</span></div>
+ ${answered?`<div class="bubble me ${r.picked===0?'good':'bad'}" lang="en">${st[3][r.picked]}</div><p class="sceneNote">${r.picked===0?'Passt perfekt! ':'Eher nicht. Besser wäre „'+st[3][0]+'“ – '}${st[4]}</p><button class="cta" onclick="nextScene()">${r.step<3?'Weiter':'Ergebnis'} ${icon('arrow')}</button>`
+ :`<p class="sceneAsk">Was sagst du?</p>${r.opts.map(o=>`<button class="box choice" lang="en" onclick="answerScene(${o})">${st[3][o]}</button>`).join('')}`}
+ </div>`
+}
+function answerScene(o){const r=sceneRun;if(r.picked!=null)return;r.picked=o;if(o===0)r.score++;if(typeof playAnswer==='function')playAnswer(o===0);drawScene()}
+function nextScene(){
+ const r=sceneRun,s=sceneList[r.i]
+ if(r.step<3){r.step++;r.picked=null;r.opts=null;return drawScene()}
+ state.sceneBest??={};if(!(state.sceneBest[s.id]>=r.score))state.sceneBest[s.id]=r.score;save()
+ app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Scenes</button><h1>${r.score===4?'Smooth operator!':r.score>=2?'Not bad at all!':'Awkward…'}</h1>
+ <section class="box resultBox"><b>${r.score}/4</b><p>${s.flag} ${s.title}</p></section>
+ <button class="cta" onclick="playScene(${r.i})">Nochmal ${icon('arrow')}</button> <button class="sample" onclick="scenes()">Andere Szene</button></div>`
 }
 function chooseCategory(t){
  const list=['classic','flip','listen','mix']

@@ -541,3 +541,51 @@ body,body *{font-family:Inter,system-ui,-apple-system,sans-serif!important;font-
 .fileBtn{cursor:pointer;display:inline-flex;align-items:center}
 #backupCode{width:100%;margin-top:10px;font:12px/1.4 ui-monospace,monospace!important;border:1px solid var(--rule);border-radius:12px;padding:10px;background:var(--card);color:inherit}
 .settings .credits,.settings .imprint{font-size:12px;color:var(--muted)}
+/* v1.2: Playground */
+.playground .pIcon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.slangDay{background:var(--ink);color:#fff;border-radius:24px;padding:20px 20px 18px;margin:4px 0 14px}
+.slangDay small{opacity:.7;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.slangDay h2{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;font-size:34px!important;line-height:1.05;margin:8px 0 4px!important;color:#fff}
+.slangDay .de{margin:0 0 8px;font-size:16px;opacity:.9}.slangDay .ex{margin:0 0 14px;font-size:14px;opacity:.75;font-style:italic}
+.slangDay .slangBtns{display:flex;gap:8px}.slangDay .sample{background:#ffffff22;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.slangDay .sample svg{stroke:#fff;color:#fff;width:18px;height:18px}
+.playground .dailyPlay{background:color-mix(in srgb,var(--lime) 70%,white);border-radius:22px;padding:16px 18px;margin-bottom:6px}
+.dailyPlay small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#33342f}
+.dailyPlay b{font-size:20px!important;color:#191a17}
+.dots{display:flex;gap:7px;margin-top:6px}.dots i{width:11px;height:11px;border-radius:50%;border:2px solid #191a17}.dots i.on{background:#191a17}
+.playGo{display:inline-flex!important;align-items:center;gap:6px;background:#191a17;color:#fff;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:600;flex:none!important}
+.playGo svg{stroke:#fff!important;color:#fff!important}
+.playGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.playGrid.single{grid-template-columns:1fr;margin-top:10px}
+.playTile{display:grid;gap:4px;text-align:left;align-content:start;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--rule);min-height:128px}
+.playTile .tileIco,.arcade .tileIco{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;background:var(--tile);color:#24232a;margin-bottom:6px}
+.playTile b{font-size:16px;font-weight:600;letter-spacing:-.02em}.playTile>span:last-child{font-size:12.5px;color:var(--muted);line-height:1.35}
+.playGrid.single .playTile{min-height:0;grid-template-columns:auto 1fr;column-gap:12px}.playGrid.single .playTile .tileIco{grid-row:1/3;margin:0}
+.arcadeList{display:grid;gap:10px}
+.arcade,.sceneCard{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:14px 16px;border-radius:20px;background:#17171c;color:#fff}
+.arcade .tileIco{background:#ffffff1a;color:#e5ff7a;margin:0;flex:none}
+.arcText{display:grid;gap:2px;flex:1;min-width:0}.arcText b{font-size:16px;font-weight:600}.arcText span{font-size:12.5px;opacity:.7}
+.arcade small,.sceneCard small{font-size:11.5px;font-weight:600;color:#e5ff7a;white-space:nowrap}
+.sceneCard{background:var(--card);color:inherit;border:1px solid var(--rule)}.sceneCard small{color:var(--ink)}
+.sceneCard .flag{font-size:26px;width:40px;text-align:center}
+.exercise small.due{background:var(--ink);color:var(--card);padding:3px 8px;border-radius:999px;font-weight:600}
+.exercise.calm small{color:var(--muted)}.exercise.calm b{color:var(--muted)}
+.matchHead{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:4px 2px 10px}
+.matchGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.matchGrid>div{display:grid;gap:8px;align-content:start}
+.mCard{min-height:58px;padding:10px;border-radius:14px;border:1.5px solid var(--rule);background:var(--card);font-size:13.5px;line-height:1.3;text-align:left;transition:transform .15s,background .2s}
+.mCard.sel{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 10%,var(--card))}
+.mCard.done{background:#d9f7c8;border-color:#8fd16a;color:#2b4b1c;opacity:.75}
+.mCard.wrong{background:#ffd9d9;border-color:#e06666;animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.resultBox{text-align:center}.resultBox b{font-size:44px;font-weight:700;letter-spacing:-.03em}
+.pairRow{display:grid;gap:2px;margin:0;padding:10px 0;border-top:1px solid var(--rule)}.pairRow:first-child{border-top:0}
+.sceneTop{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin:10px 2px 14px}
+.bubble{max-width:86%;padding:12px 14px;border-radius:18px;margin-bottom:10px;display:grid;gap:4px}
+.bubble.them{background:var(--card);border:1px solid var(--rule);border-bottom-left-radius:6px}
+.bubble.them small{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}.bubble.them b{font-size:18px;font-weight:600}.bubble.them span{font-size:13px;color:var(--muted)}
+.bubble.me{margin-left:auto;background:var(--ink);color:var(--card);border-bottom-right-radius:6px;font-size:16px}
+.bubble.me.bad{background:#c94b4b}.bubble.me.good{background:#2f8a3e}
+.sceneNote{font-size:14px;line-height:1.45}.sceneAsk{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:16px 2px 8px}
+.night .playTile,.night .sceneCard,.night .mCard{background:var(--card)}
+#app .slangDay :is(p,small,h2,.de,.ex){color:#fff!important}
+#app .slangDay .ex{opacity:.78}
