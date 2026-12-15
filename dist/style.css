@@ -521,3 +521,12 @@ nav svg,.circle svg,.back svg{stroke-width:1.7}
 #app .grid .tile[data-topic]:nth-child(8n+6) .pic{background:#c8f2e4}
 #app .grid .tile[data-topic]:nth-child(8n+7) .pic{background:#ffdcc8}
 #app .grid .tile[data-topic]:nth-child(8n+8) .pic{background:#cfefff}
+/* v22: einheitliche Schriften – Inter für alles, Instrument Serif für Abschnittstitel */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+body,body *{font-family:Inter,system-ui,-apple-system,sans-serif!important;font-feature-settings:"cv11","ss01"}
+.spotGroup h2,.spotGroup h2>span,.settings h2,.fineHead h1,.playground h1{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400;letter-spacing:-.2px}
+.spotGroup h2{font-size:27px}.settings h2,.fineHead h1{font-size:34px}.playground h1{font-size:37px}
+.spotGroup h2 small{font-family:Inter,system-ui,sans-serif!important}
+.logo,.logo *{letter-spacing:-.06em}
