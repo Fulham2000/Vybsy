@@ -1,4 +1,4 @@
-# Vybsy · Version 1.2
+# Vybsy · Version 1.3
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 

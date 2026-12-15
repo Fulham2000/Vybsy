@@ -1,6 +1,27 @@
 // App-Infos
-const appVersion={n:'1.2',date:'15.12.2026'}
+const appVersion={n:'1.3',date:'15.12.2026'}
 const about={contact:'',imprint:''}
+// Maskottchen-Auswahl
+const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns']]
+function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
+// Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
+const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['Say less.','Alles klar.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
+function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
+function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
+const newTopics=[20,21,22,23,24,25,26]
+function tileSticker(i){
+ if(newTopics.includes(i)&&!state.learned.some(id=>bank[id].t===i))return '<em class="tSticker new">NEW</em>'
+ const counts=decks.slice(0,mix).map((d,t)=>state.learned.filter(id=>bank[id].t===t).length),max=Math.max(...counts)
+ return max>=5&&counts[i]===max?'<em class="tSticker hot">HOT</em>':''
+}
+function homeStrip(){
+ const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
+ return `<button class="homeStrip" onclick="show(6)"><span><b>🎯 ${Math.min(today,state.goal)}/${state.goal}</b> Tagesziel</span><span class="sep"></span><span><b>🏆 ${prizes[i]}</b> ${today}/${daily[i]}</span><i style="--pct:${Math.min(100,today/state.goal*100)}%"></i></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
+}
+function playTeaser(){const w=bank[todayCard()];return state.matchBest?'Match Up · Best '+state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Slang of the Day: „'+w.a[0]+'“'}
+const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
+function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
+function welcomeScreen(){return `<div class="welcome" role="dialog" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1>Learn English like a local.</h1><p>Not like a textbook. 2.025 Ausdrücke aus London, New York und dem Internet, in 2-Minuten-Runden.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
 function setChoice(key,v){state[key]=v;save();document.querySelectorAll('[data-choice="'+key+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`setChoice('${key}',${v})`))}
@@ -27,7 +48,7 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{}}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -55,6 +76,8 @@ function loadState(){
   if([10,20,50,100].includes(saved.goal))fresh.goal=saved.goal
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
+  fresh.welcomed=saved.welcomed===true||Number(saved.n)>0
+  if([0,1,2].includes(saved.mascot))fresh.mascot=saved.mascot
   if(Number.isFinite(saved.matchBest)&&saved.matchBest>0)fresh.matchBest=saved.matchBest
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
@@ -120,10 +143,10 @@ const homeSections=[
 function topicSections(){
  return homeSections.map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
- <div class="grid spots-${ids.length}">${ids.map(topicTile).join('')}</div></section>`).join('')+
+ <div class="grid spots-${ids.length}">${ids.map(topicTile).join('')}</div></section>${k===2?ticker(1):''}`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
 }
-function topicTile(i){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${state.learned.filter(id=>bank[id].t===i).length/decks[i].length*100}%">${art(i)}${decks[i].every(id=>state.learned.includes(id))?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i)}</button>`}
+function topicTile(i){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${state.learned.filter(id=>bank[id].t===i).length/decks[i].length*100}%">${art(i)}${decks[i].every(id=>state.learned.includes(id))?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i)}</button>`}
 function show(p){
  clearTimeout(rushTimer)
  if(state.game?.deadline<=Date.now()&&p!==4){
@@ -132,12 +155,16 @@ function show(p){
  }
  pauseQuestion()
  clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
- points.textContent='✦ '+state.ok*10+' XP'
+ points.innerHTML='✦ '+state.ok*10+' XP'+(streakDays()?'<span class="flame">🔥 '+streakDays()+'</span>':'')
  nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,2,6,3][i]?'on':'')+'" onclick="show('+[0,1,2,6,3][i]+')">'+icon(['home','heart','stats','cup','gear'][i])+s+'</button>').join('')
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
- if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':greeting()[0]}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · Ziel '+Math.min(state.progress.days[dayKey()]?.ok||0,state.goal)+'/'+state.goal}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
- ${homeRewards()}<button class="toplink" onclick="show(5)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V11M11 19V5M18 19V8"/></svg><b>Top 9</b><span>Hall of Slang</span>${icon('arrow')}</button><button class="toplink playLink" onclick="show(7)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8Z"/></svg><b>The Playground</b><span>${state.five?.day===dayKey()&&state.five.score!=null?'Daily Five · '+state.five.score+'/5':'Übungen'}</span>${icon('arrow')}</button>${topicSections()}`
+ if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
+ ${homeStrip()}
+ <div class="powerTiles"><button class="power play" onclick="show(7)"><small>The</small><b>Playground</b><span>${playTeaser()}</span><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 4l13 8-13 8Z"/></svg></i></button><button class="power top" onclick="show(5)"><small>Top 9</small><b>Hall of Slang</b><span>Die Sprüche, die gerade alle feiern</span><i class="pwrIco" aria-hidden="true">🏆</i></button></div>
+ ${ticker(0)}
+ <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
+ ${topicSections()}`
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
  if(p===6)loot()
@@ -257,6 +284,7 @@ function options(){
  <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?'Christmas':themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar?</span></div>${art(0)}</div>
+ <section class="box"><h3>Maskottchen</h3><div class="mascotPick" role="group" aria-label="Maskottchen">${mascots.map((m,i)=>`<button aria-pressed="${state.mascot===i}" onclick="pickMascot(${i})"><img src="${m[0]}" alt="">${m[1]}</button>`).join('')}</div></section>
  <section class="box"><h3>Erscheinungsbild</h3>${group('display','Darstellung',['Hell','Night','System'])}
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>

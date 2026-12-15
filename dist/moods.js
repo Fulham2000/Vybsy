@@ -3,7 +3,7 @@ function seasonArt(i){
  return '<svg aria-hidden="true" viewBox="0 0 60 60">'+[drawings[10],santaFace][i]+'</svg>'
 }
 function homeFace(){
- if(!state.season)return '<img src="face.svg" alt="">'
+ if(!state.season)return '<img src="'+(mascots[state.mascot||0]?.[0]||'face.svg')+'" alt="">'
  return '<div class="seasonFace" aria-hidden="true">'+seasonArt(state.season)+'<i>✦</i><i>✧</i></div>'
 }
 // Each note is [start frequency, end frequency, duration in seconds].
@@ -60,7 +60,7 @@ function scenery(){
  const winter=state.season===1
  sky.innerHTML=''
  if(!winter&&!state.night)return
- const decor=winter?['🎄','✦','❄','🎄','❅','★']:['✦','⋆','✧']
+ const decor=winter?['❄','❅','•','❆','•','❄']:['✦','⋆','✧']
  const bits=Array.from({length:winter?54:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
  sky.innerHTML=(state.skyMotion?bits:'')+(winter?coach:'')
