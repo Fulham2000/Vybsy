@@ -1,3 +1,5 @@
+// Begrüßung je nach Tageszeit
+function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
 const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
@@ -106,7 +108,7 @@ function show(p){
  nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,2,6,3][i]?'on':'')+'" onclick="show('+[0,1,2,6,3][i]+')">'+icon(['home','heart','stats','cup','gear'][i])+s+'</button>').join('')
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
- if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':'Real talk.'}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):'10 Fragen · 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):'Los geht’s'} ${icon('arrow')}</button></div>${homeFace()}</section>
+ if(!p)app.innerHTML=`<section class="hero"><div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?'Alright, mate?':greeting()[0]}</h1><p>${g?g.name+' · '+(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):'Deine 10 Sätze für heute'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
  ${homeRewards()}<button class="toplink" onclick="show(5)"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V11M11 19V5M18 19V8"/></svg><b>Top 9</b><span>Hall of Slang</span>${icon('arrow')}</button><button class="toplink playLink" onclick="show(7)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 8-14 8Z"/></svg><b>The Playground</b><span>${state.five?.day===dayKey()&&state.five.score!=null?'Daily Five · '+state.five.score+'/5':'Übungen'}</span>${icon('arrow')}</button>${topicSections()}`
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
@@ -342,3 +344,4 @@ initProgress()
 applyTheme(state.theme)
 show(0)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})
+
