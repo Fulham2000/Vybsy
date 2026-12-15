@@ -1466,8 +1466,8 @@ topicHints.push(...["Selbstoptimierung & Wellness-Wahn", "Slang, bei dem du dich
   "Er gibt seinen Zimmerpflanzen Namen."
  ],
  [
-  "Is that a dealbreaker?",
-  "Ist das ein Ausschlussgrund?",
+  "Would that put you off?",
+  "Würde dich das abschrecken?",
   "It's more of a quirk.",
   "Das ist eher eine Eigenart."
  ],

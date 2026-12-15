@@ -218,13 +218,13 @@ function prepare(g,id,k){
 }
 function exerciseBody(g,id,k){
  const [en,de]=bank[id].a
- const box=(label,text,below='')=>`<section class="box"><div class="row"><small>${label}</small>${heart(id)}</div><h1>${text}</h1>${below}</section>`
- const choices=fn=>g.opts.map(i=>`<button class="box choice" onclick="pick(${i})">${fn(i)}</button>`).join('')
- const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0])
+ const box=(label,text,below='')=>`<section class="box"><div class="row"><small>${label}</small>${heart(id)}</div><h1 lang="${['talk','gap','spell','recall'].includes(k)?'en':'de'}">${text}</h1>${below}</section>`
+ const choices=(fn,lang="de")=>g.opts.map(i=>`<button class="box choice" lang="${lang}" onclick="pick(${i})">${fn(i)}</button>`).join('')
+ const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0],'en')
  if(k==='listen')return box('Say What?','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
  if(k==='flip')return box('Wie heißt das auf Englisch?',de)+english()
  if(k==='talk')return box('Wie antwortest du?',bank[id-1].a[0],'<button class="textAction" onclick="speak('+(id-1)+')">Frage anhören</button>')+english()
- if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase())
+ if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase(),'en')
  if(k==='fake')return box('Spot the Fake','Welches Paar ist falsch?')+choices(i=>bank[i].a[0]+'<span class="pairDe">'+bank[i===id?g.decoy:i].a[1]+'</span>')
  if(k==='spell')return box('Ergänze die Buchstaben',target(id,true).text,'<p>'+de+'</p>')+`<form class="spellForm" onsubmit="checkSpell(this);return false"><input name="letters" aria-label="Fehlende Buchstaben" placeholder="Fehlende Buchstaben" required maxlength="70" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="cta full">Prüfen</button></form>`
  if(k==='recall')return box('Was bedeutet das?',en)+`<button class="cta full" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Aufdecken</button><div hidden><h3>${de}</h3><button class="box choice" onclick="pick(${id})">Gewusst</button><button class="box choice" onclick="pick(${g.opts.find(i=>i!==id)})">Noch üben</button></div>`
@@ -264,7 +264,7 @@ function finishPlay(g){
  const n=Math.min(g.ids.length,g.j+Number(g.pick!==undefined)),key=bestKey(g)
  const best=recordBest(g,n)
  state.game=null;save();window.scrollTo(0,0)
- app.innerHTML=`<section class="box"><small>${g.name}</small><h1>${g.score} / ${n} richtig</h1><p>+${g.score*10} XP${best?' · Personal Best':''}</p>
+ app.innerHTML=`<section class="box"><small>${g.name}</small><h1>${g.score} / ${n} richtig</h1><p>+${g.score*10} XP${best?' <span class="personalBest">★ Persönlicher Rekord</span>':'' }</p>
  ${g.score<n&&state.errors.length?'<button class="box choice" onclick="start(errors)">Offene Fehler üben</button>':''}
  ${key!=='bonus'?'<button class="box choice" onclick="launch(\'bonus\')">One More Thing · Bonusfrage</button>':''}
  <button class="cta" onclick="show(0)">Zur Startseite</button> <button class="textAction" onclick="show(7)">Playground</button></section>`

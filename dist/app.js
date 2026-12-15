@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'1.7',date:'15.12.2026'}
+const appVersion={n:'1.8',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
@@ -9,9 +9,9 @@ const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['Say l
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
 const newTopics=[20,21,22,23,24,25,26]
-function tileSticker(i){
- if(newTopics.includes(i)&&!state.learned.some(id=>bank[id].t===i))return '<em class="tSticker new">NEW</em>'
- const counts=decks.slice(0,mix).map((d,t)=>state.learned.filter(id=>bank[id].t===t).length),max=Math.max(...counts)
+function tileSticker(i,counts){
+ if(newTopics.includes(i)&&!counts[i])return '<em class="tSticker new">NEW</em>'
+ const max=Math.max(...counts)
  if(max>=5&&counts[i]===max)return '<em class="tSticker hot">HOT</em>'
  const tag={2:'GOAL',11:'CRUSH',6:'RETRO',19:'EASY',16:'HARD'}[i]
  return tag&&counts[i]<decks[i].length?'<em class="tSticker '+tag.toLowerCase()+'">'+tag+'</em>':''
@@ -23,25 +23,90 @@ function homeStrip(){
 function playTeaser(){const w=bank[todayCard()];return state.matchBest?'Match Up · Best '+state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Slang of the Day: „'+w.a[0]+'“'}
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
-function welcomeScreen(){return `<div class="welcome" role="dialog" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1>Learn English like a local.</h1><p>Not like a textbook. 2.025 Ausdrücke aus London, New York und dem Internet, in 2-Minuten-Runden.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
+function welcomeScreen(){return `<div class="welcome" role="dialog" aria-modal="true" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1 lang="en">Learn English like a local.</h1><p>Not like a textbook. 2.025 Ausdrücke aus London, New York und dem Internet. Starte mit einer kurzen Runde.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
 function setChoice(key,v){state[key]=v;save();document.querySelectorAll('[data-choice="'+key+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`setChoice('${key}',${v})`))}
 function toggleFavTopic(t,b){const f=state.favTopics;const i=f.indexOf(t);if(i<0)f.push(t);else f.splice(i,1);b.setAttribute('aria-pressed',i<0);save()}
 // Backup
-function backupText(){save();return localStorage.getItem(key)||JSON.stringify(state)}
+function backupText(){return JSON.stringify({...state,backupVersion:2,appVersion:appVersion.n})}
+function storageWarning(message){
+ const el=document.getElementById?.('storageWarning')
+ if(el){el.hidden=!message;el.textContent=message}
+}
+function validBackup(d){
+ const obj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x)
+ const nat=x=>Number.isSafeInteger(x)&&x>=0
+ const id=x=>nat(x)&&x<bank.length
+ const idx=(k,len)=>String(+k)===k&&nat(+k)&&+k<len
+ const date=x=>typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&dayKey(new Date(x+'T12:00:00'))===x
+ const ids=x=>Array.isArray(x)&&x.every(id)&&new Set(x).size===x.length
+ const dict=(x,test)=>obj(x)&&Object.entries(x).every(([k,v])=>test(k,v))
+ const pair=x=>Array.isArray(x)&&x.length===2&&x.every(nat)&&x[0]<=x[1]
+ const score=x=>obj(x)&&nat(x.ok)&&nat(x.n)&&x.ok<=x.n
+ const list=x=>Array.isArray(x)&&x.length<=9&&x.every(r=>obj(r)&&id(r.id)&&date(r.date)&&Number.isFinite(r.value)&&r.value>=0)
+ if(!score(d)||!nat(d.best)||![undefined,1,2].includes(d.backupVersion))return false
+ if(!['learned','fav','broken','errors'].every(k=>ids(d[k])))return false
+ const p=d.progress
+ if(!obj(p)||!nat(p.run)||!nat(p.top)||p.run>p.top||p.last&&!date(p.last))return false
+ if(!dict(p.words,(k,w)=>idx(k,bank.length)&&score(w)&&nat(w.lv)&&w.lv<=5&&nat(w.miss)&&nat(w.row)&&(!w.last||date(w.last))&&date(w.due)))return false
+ if(!dict(p.badges,(k,v)=>/^[dsth]\d+$/.test(k)&&idx(k.slice(1),k[0]==='h'?topics.length*3:9)&&date(v)))return false
+ if(!dict(p.days,(k,v)=>date(k)&&score(v)&&nat(v.timed)&&nat(v.time)&&nat(v.best)&&v.timed<=v.n&&
+   ['first','early','late','recall'].every(f=>pair(v[f]))&&Array.isArray(v.hours)&&v.hours.length===24&&v.hours.every(pair)&&
+   Array.isArray(v.topics)&&v.topics.length<=topics.length&&v.topics.every(pair)&&dict(v.words,(key,a)=>idx(key,bank.length)&&pair(a))))return false
+ if(!['over','perfect','perfect75','fast'].every(k=>list(p[k]??[])))return false
+ if(p.fastBySize!==undefined&&!dict(p.fastBySize,(k,v)=>['5','10','20'].includes(k)&&list(v)))return false
+ if(!dict(d.records,(k,rows)=>['miss','tries','back','speed','streak','almost','almost75','night'].includes(k)&&dict(rows,(a,n)=>(k==='night'?date(a):idx(a,k.startsWith('almost')?topics.length:bank.length))&&Number.isFinite(n)&&n>0)))return false
+ if(!dict(d.pbs??{},(k,b)=>Object.hasOwn(bestLabels,k)&&obj(b)&&nat(b.score)&&nat(b.total)&&b.score<=b.total&&date(b.day)))return false
+ if(d.roundLen!==undefined&&![5,10,20].includes(d.roundLen))return false
+ if(d.goal!==undefined&&![10,20,50,100].includes(d.goal))return false
+ if(d.favTopics!==undefined&&(!Array.isArray(d.favTopics)||!d.favTopics.every(i=>nat(i)&&i<topics.length)))return false
+ if(!dict(d.sceneBest??{},(k,n)=>/^[a-z]+$/.test(k)&&nat(n)&&n<=4))return false
+ if(d.matchBest!=null&&(!Number.isFinite(d.matchBest)||d.matchBest<0))return false
+ if(d.five!=null&&(!date(d.five.day)||!ids(d.five.ids)||d.five.ids.length!==5||d.five.score!=null&&(!nat(d.five.score)||d.five.score>5)))return false
+ const g=d.game
+ if(g!=null){
+  if(!obj(g)||!ids(g.ids)||!nat(g.j)||g.j>=g.ids.length||![g.combo,g.score,g.wrong].every(nat)||g.score>g.j+Number(g.pick!==undefined)||g.combo>g.score)return false
+  if(g.mode!=null&&!Object.hasOwn(games,g.mode)||g.mode==='rush'&&!Number.isFinite(g.deadline))return false
+  if(g.topic!=null&&(!nat(g.topic)||g.topic>=topics.length)||g.day!=null&&!date(g.day))return false
+  if(g.opts!==undefined&&(!ids(g.opts)||g.opts.length!==3||!g.opts.includes(g.ids[g.j])))return false
+  if(g.pick!==undefined&&!g.opts?.includes(g.pick)||g.decoy!==undefined&&!id(g.decoy))return false
+  if(['elapsed','activeMs','lost'].some(k=>g[k]!=null&&(!Number.isFinite(g[k])||g[k]<0)))return false
+ }
+ return true
+}
+function restoreBackup(text,undo=false){
+ let data
+ try{
+  text=text.trim()
+  if(text.startsWith('VYBSY1:'))text=decodeURIComponent(escape(atob(text.slice(7))))
+  data=JSON.parse(text)
+  if(!validBackup(data))throw Error()
+ }catch{return notify('Ungültige Sicherung. Dein Lernstand bleibt erhalten.')}
+ if(!confirm((undo?'Vorherigen Stand wiederherstellen?':'Sicherung laden?')+' '+data.n+' Antworten, '+data.fav.length+' Favoriten. Der jetzige Stand wird zuvor gesichert.'))return
+ try{
+  const previous=backupText()
+  if(!validBackup(JSON.parse(previous)))throw Error()
+  localStorage.setItem(key+'-undo',previous)
+  localStorage.setItem(key,JSON.stringify(data))
+ }catch{return storageWarning('Import abgebrochen. Sichere deinen Stand als Datei und prüfe den Gerätespeicher.')}
+ location.reload()
+}
+function restorePrevious(){
+ try{
+  const old=localStorage.getItem(key+'-undo')
+  if(old)restoreBackup(old,true)
+  else notify('Noch keine Sicherung vor einem Import vorhanden.')
+ }catch{storageWarning('Kein Zugriff auf die lokale Sicherung.')}
+}
+async function importFile(input){
+ const f=input.files?.[0]
+ if(!f)return
+ try{restoreBackup(await f.text())}catch{notify('Datei konnte nicht gelesen werden.')}
+ finally{input.value=''}
+}
 function exportBackup(){try{const blob=new Blob([backupText()],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='vybsy-backup-'+dayKey()+'.json';document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);notify('Backup gespeichert')}catch{notify('Backup nicht möglich')}}
 function copyBackup(){const code='VYBSY1:'+btoa(unescape(encodeURIComponent(backupText())));(navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>notify('Backup-Code kopiert'),()=>{const t=document.getElementById('backupCode');t.hidden=false;t.value=code;t.select();notify('Code markiert, bitte kopieren')})}
-function restoreBackup(text){
- try{
-  text=text.trim();if(text.startsWith('VYBSY1:'))text=decodeURIComponent(escape(atob(text.slice(7))))
-  const data=JSON.parse(text)
-  if(!data||typeof data!=='object'||!Array.isArray(data.learned)||!data.progress)throw 0
-  if(!confirm('Backup laden? Dein aktueller Lernstand auf diesem Gerät wird ersetzt.'))return
-  localStorage.setItem(key,JSON.stringify(data));location.reload()
- }catch{notify('Das ist kein gültiges Vybsy-Backup')}
-}
-function importFile(input){const f=input.files?.[0];if(!f)return;f.text().then(restoreBackup);input.value=''}
 function importCode(){const t=document.getElementById('backupCode');if(t.hidden||!t.value.trim()){t.hidden=false;t.value='';t.focus();notify('Code einfügen und nochmal tippen');return}restoreBackup(t.value)}
 // Begrüßung je nach Tageszeit
 function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
@@ -88,6 +153,8 @@ function loadState(){
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
    const id=g.ids[g.j]
    if(g.mode!=='rush')delete g.deadline
+   if(!Number.isFinite(g.activeMs))delete g.activeMs
+   if(!Number.isFinite(g.elapsed))g.elapsed=null
    if(g.mode!=='listen')delete g.textOnly
    if(g.mode==='talk'&&!g.ids.every(i=>replies.includes(i))||g.mode==='spell'&&!g.ids.every(i=>spellSet.has(i)))g.mode='classic'
    if(g.mode==='bonus'&&!g.gapV2)g.oldBonus=true
@@ -112,8 +179,8 @@ function loadState(){
  return fresh
 }
 function resetData(){
- if(!confirm('Lernstand und Favoriten löschen?'))return
- try{localStorage.removeItem(key);location.reload()}catch{notify('Speicher nicht verfügbar')}
+ if(!confirm('Lernstand, Favoriten und lokale Wiederherstellungskopie löschen?'))return
+ try{localStorage.removeItem(key+'-undo');localStorage.removeItem(key);location.reload()}catch{notify('Speicher nicht verfügbar')}
 }
 function pauseQuestion(){
  const g=state.game
@@ -126,12 +193,12 @@ document.addEventListener('visibilitychange',()=>{
  if(document.hidden)pauseQuestion()
  else if(page===4&&state.game&&state.game.pick===undefined&&!started)started=performance.now()
 })
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{notify('Speichern nicht möglich')}}
+function save(){try{localStorage.setItem(key,JSON.stringify(state));storageWarning('');return true}catch{storageWarning('Speichern fehlgeschlagen. Jetzt unter Optionen → App als Datei sichern.');return false}}
 function notify(s){msg.hidden=false;msg.textContent=s;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,1800)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function tileProgress(i){
+function tileProgress(i,count){
  if(i===mix)return '<span>'+state.errors.length+' zum Üben</span>'
- const n=state.learned.filter(id=>bank[id].t===i).length,total=decks[i].length
+ const n=count??state.learned.filter(id=>bank[id].t===i).length,total=decks[i].length
  return '<span class="tileScore"><b>'+n+' / '+total+'</b> richtig<i aria-hidden="true" style="--pct:'+100*n/total+'%"></i></span>'
 }
 const homeSections=[
@@ -143,12 +210,14 @@ const homeSections=[
  ["Bot or Not?", "AI & Co.", [1,22,3]]
 ]
 function topicSections(){
+ const counts=topics.map(()=>0)
+ for(const id of state.learned)counts[bank[id].t]++
  return homeSections.map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
- <div class="grid spots-${ids.length}">${ids.map(topicTile).join('')}</div></section>${k===2?ticker(1):''}`).join('')+
+ <div class="grid spots-${ids.length}">${ids.map(i=>topicTile(i,counts)).join('')}</div></section>${k===2?ticker(1):''}`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
 }
-function topicTile(i){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${state.learned.filter(id=>bank[id].t===i).length/decks[i].length*100}%">${art(i)}${decks[i].every(id=>state.learned.includes(id))?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i)}</button>`}
+function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
 function show(p){
  clearTimeout(rushTimer)
  if(state.game?.deadline<=Date.now()&&p!==4){
@@ -165,7 +234,7 @@ function show(p){
  ${homeStrip()}
  <div class="powerTiles"><button class="power play" onclick="show(7)"><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5Z"/></svg></i><span class="pwrTxt"><b>Playground</b><span>Mini-Games</span></span></button><button class="power top" onclick="show(5)"><i class="pwrIco" aria-hidden="true">🏆</i><span class="pwrTxt"><b>Top 9</b><span>Hall of Slang</span></span></button></div>
  ${ticker(0)}
- <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
+ <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
  ${topicSections()}`
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
@@ -174,8 +243,25 @@ function show(p){
  if(p===5)charts()
  if(p===7)playground()
  if(p===4)quiz()
+ if(app.querySelector){
+  const dialog=app.querySelector('.welcome')
+  for(const node of [...app.children,nav,document.querySelector('header')])node.inert=!!dialog&&node!==dialog
+  const target=dialog?.querySelector('button')||app.querySelector('h1,h2')||app
+  if(!dialog)target.tabIndex=-1
+  target.focus({preventScroll:true})
+ }
 
 }
+document.addEventListener('keydown',e=>{
+ const dialog=document.querySelector('.welcome')
+ if(!dialog)return
+ if(e.key==='Escape'){state.welcomed=true;save();show(0)}
+ if(e.key==='Tab'){
+  const buttons=dialog.querySelectorAll('button')
+  e.preventDefault()
+  buttons[document.activeElement===buttons[0]?1:0].focus()
+ }
+})
 function start(t,mode='classic'){
  if(t>=0&&t<mix)state.lastMode=mode
  let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
@@ -213,6 +299,8 @@ function quiz(play=false){
  if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
  const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
  app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span></div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':''}</div>`
+ const focus=app.querySelector?.(done?'.full':'h1')
+ if(focus){if(!done)focus.tabIndex=-1;focus.focus({preventScroll:true})}
  if(g.deadline){tickRush();if(!state.game)return}
  if(!done&&(k==='listen'||state.auto&&['classic','recall'].includes(k)&&!g.textOnly))speak(id,0,true)
  if(!done&&!started)started=performance.now()
@@ -240,16 +328,43 @@ function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadli
 
 async function statusCheck(){
  const el=document.getElementById('offline')
+ if(!el)return
  try{
-  const ready=await navigator.serviceWorker?.getRegistration()
+  const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  const name=names.filter(n=>/^vybsy-[0-9]+$/.test(n)).sort((a,b)=>parseInt(b.slice(6))-parseInt(a.slice(6)))[0]
-  if(!name){el.textContent='Offline-Dateien noch nicht bereit.';return}
-  const cache=await caches.open(name)
-  const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg',...Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3')]
+  if(!reg?.active||!names.includes('vybsy-61')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-61')
+  const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
-  el.textContent=ready?.active&&all.every(Boolean)?'Offline-Dateien gespeichert.':'Offline-Dateien noch nicht bereit.'
+  const audio=await caches.open('vybsy-audio-v1')
+  const count=(await audio.keys()).filter(r=>/\/audio\/\d+\.mp3$/.test(r.url)).length
+  el.textContent=all.every(Boolean)?'Grundpaket bereit · '+count+' / 20 Audiopakete offline.':'Grundpaket unvollständig.'
  }catch{el.textContent='Offline-Speicher nicht verfügbar.'}
+}
+async function checkRelease(manual=false){
+ const el=document.getElementById('releaseStatus')
+ const note=document.getElementById('releaseNote')
+ try{
+  if(manual&&el)el.textContent='Suche nach Updates …'
+  const response=await fetch('/version.json',{cache:'no-store'})
+  if(!response.ok)throw Error()
+  const v=(await response.json()).version
+  if(!/^\d+\.\d+$/.test(v))throw Error()
+  const newer=v.localeCompare(appVersion.n,'en',{numeric:true})>0
+  if(newer){note.hidden=false;note.querySelector('span').textContent='Version '+v+' verfügbar.'}
+  if(manual&&el)el.textContent=newer?'Update verfügbar. Deine Runde bleibt gespeichert.':'Version '+appVersion.n+' ist aktuell.'
+  if(manual&&navigator.serviceWorker){
+   const reg=await navigator.serviceWorker.getRegistration()
+   await reg?.update()
+   reg?.active?.postMessage('retry-media')
+  }
+ }catch{
+  if(manual&&el)el.textContent='Prüfung nicht möglich. Bitte online erneut versuchen.'
+ }
+}
+function reloadSafely(){
+ if(page===4){notify('Bitte zuerst die Runde verlassen.');return}
+ if(save())location.reload()
 }
 const themes=['Lime','Berry','Sky','Peach','Sage','Lilac','Sand','Ocean']
 const autoNight=window.matchMedia?.('(prefers-color-scheme: dark)')
@@ -260,6 +375,7 @@ function applyTheme(i){
  const root=document.documentElement
  Object.assign(root.dataset,{theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
+ document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim())
  scenery()
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--paper').trim()
 }
@@ -309,17 +425,18 @@ function options(){
  <button class="sample" onclick="speak(0,2)">${icon('sound')} Stimme testen</button><p>Für alle Karten empfiehlt sich eine englische Systemstimme. Für die ersten 1.000 Karten ist zusätzlich eine US-Stimme gespeichert.</p></section>
  <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
  <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
- <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Erneut prüfen</button></section>
+ <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Offline-Status prüfen</button><button class="sample" onclick="checkRelease(true)">Nach Updates suchen</button><p id="releaseStatus" role="status"></p></section>
  <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section>
- <section class="box"><h3>Backup</h3><p>Sichere deinen Lernstand, um ihn auf ein anderes Gerät oder eine andere Adresse mitzunehmen.</p>
+ <section class="box"><h3>Backup</h3><p>Speichere die Datei an einem sicheren Ort. Zum Übertragen auf dem anderen Gerät „Datei laden“ wählen. Vor jedem Import bleibt der letzte Stand hier als lokale Kopie erhalten.</p>
  <div class="backupRow"><button class="sample" onclick="exportBackup()">Als Datei sichern</button><button class="sample" onclick="copyBackup()">Code kopieren</button></div>
- <div class="backupRow"><label class="sample fileBtn">Datei laden<input type="file" accept=".json,application/json,text/plain" hidden onchange="importFile(this)"></label><button class="sample" onclick="importCode()">Code einfügen</button></div>
- <textarea id="backupCode" rows="3" placeholder="Backup-Code hier einfügen" hidden></textarea></section>
+ <div class="backupRow"><button class="sample" onclick="document.getElementById('backupFile').click()">Datei laden</button><input id="backupFile" type="file" accept=".json,application/json,text/plain" hidden onchange="importFile(this)"><button class="sample" onclick="importCode()">Code einfügen</button></div>
+ <button class="sample" onclick="restorePrevious()">Letzten Import rückgängig machen</button><textarea aria-label="Backup-Code" id="backupCode" rows="3" placeholder="Backup-Code hier einfügen" hidden></textarea></section>
  <section class="box"><h3>Über Vybsy</h3><p>Englisch, wie es wirklich gesprochen wird: 2.025 Lernkarten in ${mix} Kategorien.</p>
- <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Die Website wird bei Vercel gehostet, das beim Aufruf technisch notwendige Zugriffsdaten verarbeitet.</p>
+ <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
- <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE</p></section>
- <small class="versionMark">Vybsy · Version ${appVersion.n} · Stand ${appVersion.date}</small></div></div>`
+ <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
+ <details class="box"><summary>Was ist neu?</summary><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Top 9 und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div></div>`
 }
 let audio,voice,source,lastTrack
 function stopSpeech(){
@@ -400,6 +517,7 @@ function recordAnswer(g,id,ok){
  started=0;return ms
 }
 function charts(i=chartIndex){
+ const retain=!!document.activeElement?.closest?.('.fineTabs')
  chartIndex=i
  const counts=ids=>topics.map((name,t)=>[name,ids.filter(id=>bank[id]?.t===t).length])
  const rows=(key)=>Object.entries(state.records[key]||{}).map(([id,n])=>[key==='night'?id.split('-').reverse().join('.'):key==='almost75'?topics[id]:bank[id].a[0],n])
@@ -415,12 +533,22 @@ function charts(i=chartIndex){
  ['Nachtschicht','Meiste Treffer pro Nacht von 0 bis 5 Uhr',rows('night'),8]]
  const [title,hint,items,badge,timed]=lists[i]
  const best=items.filter(x=>x[1]).sort((a,b)=>timed?a[1]-b[1]:b[1]-a[1]).slice(0,9)
- app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall"><section class="brainIntro"><small>Deine Bestenlisten</small><h1>Hall of Slang</h1><b>Top 9</b></section><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank"><strong>${k+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}</div>`
+ app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall"><section class="brainIntro"><small>Deine Bestenlisten</small><h1>Hall of Slang</h1><b>Top 9</b></section><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank" data-place="${best.findIndex(row=>row[1]===n)+1}"><strong aria-label="Rang ${best.findIndex(row=>row[1]===n)+1}">${best.findIndex(row=>row[1]===n)+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n+' '+[n===1?'Karte':'Karten','offen','♥','in Folge',n===1?'Versuch':'Versuche','Fehler','','','richtig'][i]}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}</div>`
+ if(retain)app.querySelector('.fineTabs [aria-pressed=true]')?.focus({preventScroll:true})
 }
 initProgress()
-if(new URLSearchParams(location.search).get("look")==="miami"){state.season=2;save();history.replaceState(null,"",location.pathname+location.hash)}
+if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!==2){state.season=2;save()}history.replaceState(null,"",location.pathname+location.hash)}
 applyTheme(state.theme)
 show(0)
-if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})
+checkRelease()
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{
+  const el=document.getElementById('offline')
+  if(el)el.textContent='Offline-Installation fehlgeschlagen.'
+  notify('Offline-Installation fehlgeschlagen. Online weiterlernen ist möglich.')
+ })
+ navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='media-ready')statusCheck()})
+ window.addEventListener('online',()=>{navigator.serviceWorker.controller?.postMessage('retry-media');checkRelease()})
+}
 
 

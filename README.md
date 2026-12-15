@@ -1,4 +1,4 @@
-# Vybsy · Version 1.7
+# Vybsy · Version 1.8 · Quality Edition
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -31,6 +31,27 @@ Die Tests laufen mit simuliertem Browserspeicher ohne weitere Pakete.
 node tests/cards.cjs
 node tests/games.cjs
 node tests/stress.cjs
+node tests/quality.cjs
+node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 1.8
+
+[Miami öffnen](https://vybsy.fulham1969.chatgpt.site/?look=miami)
+
+- Unter Optionen → App kann der aktuelle Stand als Datei gesichert werden. Ein geprüfter Import legt vor dem Austausch eine lokale Wiederherstellungskopie an. Löschen der Browserdaten entfernt auch diese Kopie.
+- Persönliche Empfehlungen setzen je Thema oder Tageszeit mindestens zehn Antworten voraus. Ab 80 Prozent zählt ein Thema als Stärke.
+- Quick Spin trennt 5, 10 und 20 Fragen. Frühere Zeiten bleiben im Archiv.
+- Das Grundpaket wird vor den optionalen Audiopaketen installiert. Ein Update lädt keine laufende Runde automatisch neu.
+
+## Freigabe und Versionsabgleich
+
+Vor jeder freigegebenen Veröffentlichung alle Tests ausführen, App-Version und version.json abgleichen und bei neuen Dateien die Cacheliste in sw.js prüfen. Den getesteten Stand zusammen mit README und Tests in GitHub sichern. Dieselben Dateien aus dist auf der bestehenden Site bereitstellen. Nach Veröffentlichung die Dateihashes der zwei Stände abgleichen und die Versionsanzeige der Live-App unter Optionen → App prüfen.
+
+## Verlauf
+
+- 1.7 · Lernverlauf, Top 9 und Loot. Historischer Zweig archive/v1.7.
+- 1.6 · Navigation, Brain Check und Playground-Farben.
+- 1.5 · Miami-Design.
