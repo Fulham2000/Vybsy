@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'1.5',date:'15.12.2026'}
+const appVersion={n:'1.7',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
@@ -12,7 +12,9 @@ const newTopics=[20,21,22,23,24,25,26]
 function tileSticker(i){
  if(newTopics.includes(i)&&!state.learned.some(id=>bank[id].t===i))return '<em class="tSticker new">NEW</em>'
  const counts=decks.slice(0,mix).map((d,t)=>state.learned.filter(id=>bank[id].t===t).length),max=Math.max(...counts)
- return max>=5&&counts[i]===max?'<em class="tSticker hot">HOT</em>':''
+ if(max>=5&&counts[i]===max)return '<em class="tSticker hot">HOT</em>'
+ const tag={2:'GOAL',11:'CRUSH',6:'RETRO',19:'EASY',16:'HARD'}[i]
+ return tag&&counts[i]<decks[i].length?'<em class="tSticker '+tag.toLowerCase()+'">'+tag+'</em>':''
 }
 function homeStrip(){
  const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
@@ -45,7 +47,7 @@ function importCode(){const t=document.getElementById('backupCode');if(t.hidden|
 function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
 const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
-const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Brain Check','Loot','Optionen']
+const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Loot','Brain Check','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
  const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
@@ -156,7 +158,7 @@ function show(p){
  pauseQuestion()
  clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
  points.innerHTML='✦ '+state.ok*10+' XP'+(streakDays()?'<span class="flame">🔥 '+streakDays()+'</span>':'')
- nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,2,6,3][i]?'on':'')+'" onclick="show('+[0,1,2,6,3][i]+')">'+icon(['home','heart','stats','cup','gear'][i])+s+'</button>').join('')
+ nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,6,2,3][i]?'on':'')+'" onclick="show('+[0,1,6,2,3][i]+')">'+icon(['home','heart','cup','stats','gear'][i])+s+'</button>').join('')
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
  if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
@@ -413,9 +415,10 @@ function charts(i=chartIndex){
  ['Nachtschicht','Meiste Treffer pro Nacht von 0 bis 5 Uhr',rows('night'),8]]
  const [title,hint,items,badge,timed]=lists[i]
  const best=items.filter(x=>x[1]).sort((a,b)=>timed?a[1]-b[1]:b[1]-a[1]).slice(0,9)
- app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="chartHead fineHead"><small>Top 9</small><h1>Hall of Slang</h1></div><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank"><strong>0${k+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}`
+ app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall"><section class="brainIntro"><small>Deine Bestenlisten</small><h1>Hall of Slang</h1><b>Top 9</b></section><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank"><strong>${k+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}</div>`
 }
 initProgress()
+if(new URLSearchParams(location.search).get("look")==="miami"){state.season=2;save();history.replaceState(null,"",location.pathname+location.hash)}
 applyTheme(state.theme)
 show(0)
 if('serviceWorker' in navigator)navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{})

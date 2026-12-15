@@ -684,3 +684,100 @@ html,body{overflow-x:clip}
 .night[data-season="2"] .spotGroup h2>span{background:linear-gradient(90deg,#ff8fd6,#3fd6d0);-webkit-background-clip:text;background-clip:text}
 [data-season="2"] .karma.good>rect{fill:#ffd9ef}
 .night[data-season="2"] .karma.good>rect{fill:#ffc6e6}
+
+/* Vybsy 1.6 */
+#app .power.play{background:color-mix(in srgb,var(--pop) 65%,white);color:#203639;border:1.5px solid #20363933}
+#app .power.play b{color:inherit}
+#app .power.play .pwrIco{background:#ffffff80}
+#app .power.play svg{fill:currentColor}
+[data-season="2"] #app .power.play{background:linear-gradient(115deg,#a4eee8,#caf5f0);color:#105556;border-color:#76d6cf}
+[data-season="2"] #app .power.top{background:#ffd6eb;border-color:#f6a8ce;color:#792354}
+.night[data-season="2"] #app .power.play{background:#174448;color:#b1fff6;border-color:#327478}
+.night[data-season="2"] #app .power.top{background:#522243;color:#ffe1f1;border-color:#a35887}
+.tSticker.easy{background:#aff3e7;color:#154848}
+.tSticker.hard{background:#ffc9dc;color:#67204b}
+.tSticker.retro{background:#e2d6ff;color:#472677}
+.brainStats{font-variant-numeric:tabular-nums;color:var(--text)}
+.brainIntro{padding:18px 19px;border-radius:21px;background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 36%,var(--card)),color-mix(in srgb,var(--pop) 30%,var(--card)))}
+.brainIntro small,.brainStats .metrics small{font-size:11px;font-weight:600;letter-spacing:.065em;text-transform:uppercase}
+.brainIntro h1,.brainStats .box h3{font-family:"Instrument Serif",Georgia,serif!important;letter-spacing:-.02em;font-weight:400}
+.brainIntro h1{font-size:38px;margin:3px 0 16px;line-height:1.08}
+.brainIntro div{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:13px}
+.brainIntro .meter{display:block;height:6px;background:#ffffffa8;margin:9px 0 0;border-radius:8px;overflow:hidden}
+.brainIntro .meter i{display:block;height:100%;background:#167974}
+#app .brainStats .switcher{grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;padding:4px;margin:12px 0}
+#app .brainStats .switcher button{font-size:clamp(10px,2.85vw,13px);padding:8px 0;color:var(--text)}
+#app .brainStats .switcher [aria-pressed=true]{background:var(--pop);color:#152d30}
+.brainStats .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#app .brainStats .metrics section{background:var(--card);color:var(--text);font-size:12px;padding:14px;border:1px solid var(--rule);text-align:left}
+#app .brainStats .metrics section:first-child{background:color-mix(in srgb,var(--pop) 23%,var(--card))}
+.brainStats .metrics b{font-size:clamp(25px,6vw,32px);font-weight:550;margin:5px 0}
+.brainStats .box h3{font-size:25px;margin:0 0 10px}
+.brainStats .fact{padding:11px 0;margin:0}
+.brainStats .fact+.fact{border-top:1px solid var(--rule)}
+.brainStats .fact span,.brainStats .fact b{font-size:13px}
+.brainStats .fact b{font-weight:550}
+.brainStats .calendar .active{background:var(--pop);color:#152d30}
+.brainStats .calendar .now{box-shadow:inset 0 0 0 2px var(--ink)}
+@media(min-width:640px){.brainStats .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:380px){#app .power{gap:6px;padding:9px}#app .pwrTxt b{font-size:14px}#app .power .pwrIco{width:28px;height:30px}}
+
+/* Vybsy 1.7 */
+#app .power.top{background:#e5ff7a!important;color:#283315!important;border-color:#c3df59!important}
+.tSticker.goal{background:#baf3ce;color:#124632}
+.tSticker.crush{background:#ffbfde;color:#66204d}
+.brainStats .box,.hall .box{color:var(--text);background:var(--card)}
+#trend .rangePick,.lootCounts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.rangePick{background:var(--wash);padding:4px;border-radius:14px}
+.rangePick button,.lootCounts button{font-size:13px;border-radius:11px;min-height:40px;color:var(--text);font-weight:550}
+.rangePick button[aria-pressed=true]{background:var(--pop);color:#163d3c}
+.trendScore,.axis,.trendRow>div,.focusTopic{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.trendScore{margin:18px 0 12px}
+.trendScore b{font-size:32px;font-weight:550;letter-spacing:-.04em}
+.trendScore span,.axis,.plotKey,.nextPrize span,.lootRoom .award span:last-child{font-size:12px;line-height:1.55;color:var(--muted)}
+.trendScore span{text-align:right}
+.plot{display:flex;gap:4px;height:104px}
+.plot>div{flex:1;display:flex;align-items:end;border-radius:6px;overflow:hidden;background:var(--wash)}
+.plot i,.plot b{width:100%;display:flex;align-items:end;background:#f58bb5;border-radius:5px 5px 0 0}
+.plot b,.plotKey:before,#trend .meter i,.nextPrize .meter i{background:#32b5ab}
+.plotKey{display:flex;align-items:center;justify-content:center;margin:6px 0}
+.plotKey:before,.plotKey span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.plotKey span:before{background:#f58bb5;margin-left:15px}
+.axis{margin-top:5px}
+.trendRow{margin:16px 0;font-size:13px}
+.trendRow b{font-weight:550;text-align:right;flex-shrink:0}
+#trend .meter,.nextPrize .meter{display:block;height:6px;background:var(--wash);border-radius:8px;overflow:hidden;margin:7px 0}
+#trend .meter i,.nextPrize .meter i{display:block;height:100%}
+.focusTopic{width:100%;background:color-mix(in srgb,var(--lime) 32%,var(--card));border-radius:14px;padding:14px;text-align:left;color:var(--text);font-size:13px}
+.focusTopic b,.lootCounts strong{display:block;font-size:16px;margin-top:3px;font-weight:600}
+#trend details summary,.brainStats details.box>summary{font-size:14px;padding:7px 0}
+.lootRoom .brainIntro .lootCounts{display:grid;grid-template-columns:repeat(3,1fr)}
+.lootCounts button{background:color-mix(in srgb,var(--card) 76%,transparent);padding:8px 2px;font-size:12px}
+.lootCounts strong{margin:0 0 3px}
+.nextPrize{display:grid;grid-template-columns:60px 1fr;gap:14px;align-items:center}
+.nextPrize .pin{width:60px;height:60px;background:#e5ff7a;border-radius:20px;display:grid;place-items:center}
+.nextPrize .charm{width:48px;height:48px}
+.lootRoom .nextPrize h3{line-height:1.05;margin:5px 0}
+.nextPrize small{font-size:12px;color:var(--muted)}
+.lootRoom h2,#app .hall .ranks h3{font:400 27px/1.1 "Instrument Serif",Georgia,serif;letter-spacing:-.01em;margin:22px 0 6px}
+.lootRoom .badges{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}
+#app .lootRoom .award{padding:14px 8px;gap:6px;background:var(--card);color:var(--text);position:relative;justify-content:flex-start}
+#app .lootRoom .award.locked{background:var(--wash)}
+#app .lootRoom .award:not(.locked):after{content:'✓';position:absolute;top:8px;right:9px;border-radius:50%;background:var(--pop);color:#143737;width:20px;line-height:20px;font-size:13px}
+#app .lootRoom .award .pin{height:48px;width:48px;border-radius:16px;transform:none;font-size:26px}
+.lootRoom .award .charm{width:40px;height:40px}
+.lootRoom .award b{font-size:14px;line-height:1.25;font-weight:600}
+.hall .brainIntro{position:relative;background:linear-gradient(115deg,#e5ff7a,#f3ffcb);color:#263322}
+.hall .brainIntro h1{margin-bottom:0;font-size:clamp(29px,7vw,39px)}
+.hall .brainIntro>b{position:absolute;right:16px;top:24px;padding:9px 11px;background:#fff;border-radius:12px;transform:rotate(5deg);font-size:15px}
+#app .hall .fineTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#app .hall .fineTabs button{grid-column:auto;font-size:clamp(11px,2.9vw,14px);color:var(--text)}
+#app .hall .fineTabs button[aria-pressed=true],#app .hall .rank:first-of-type strong{background:#e5ff7a;color:#243413}
+#app .hall .ranks h3{margin-top:0}
+#app .hall .rank{grid-template-columns:29px minmax(0,1fr) auto;gap:10px;padding:10px 0;margin:0}
+#app .hall .rank strong{background:var(--wash);opacity:1;border-radius:10px;line-height:29px}
+#app .hall .rank .bar{background:var(--wash);height:5px;border-radius:5px}
+#app .hall .rank .bar i{background:#32b5ab}
+#app .hall .rank:first-of-type .bar i{background:#b2cd3c}
+#app .hall .rank b{font-weight:600;font-size:15px}
+@media(max-width:365px){.lootRoom .badges{grid-template-columns:repeat(2,minmax(0,1fr))}.trendRow{font-size:12px}.hall .brainIntro>b{font-size:12px;right:10px}}

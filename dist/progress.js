@@ -164,23 +164,55 @@ function sumDays(days){
  return s
 }
 const rateText=a=>a[1]?pct(...a)+' · '+a[0]+'/'+a[1]:'–'
+let trendLength=7
+function selectTrend(n){
+ trendLength=n
+ document.getElementById('trend').innerHTML=trendPanel(state.progress.days,dayKey())
+ document.querySelector('#trend [aria-pressed=true]').focus({preventScroll:true})
+}
+function trendPanel(days,today){
+ const n=trendLength,dates=Array.from({length:n},(_,i)=>shift(today,i+1-n))
+ const sum=offset=>sumDays(dates.map(k=>days[shift(k,offset)]).filter(Boolean))
+ const s=sum(0),prev=sum(-n),peak=Math.max(1,...dates.map(k=>days[k]?.n||0))
+ const delta=s.n&&prev.n?Math.round(100*s.ok/s.n-100*prev.ok/prev.n):null
+ const pair=(label,a)=>`<div class="trendRow"><div><span>${label}</span><b>${rateText(a)}</b></div>${meter(a[1]?100*a[0]/a[1]:0)}</div>`
+ const slots=[[5,12,'Morgens'],[12,18,'Mittags'],[18,24,'Abends'],[0,5,'Nachts']]
+ const compared=s.topics.map((v,t)=>[topics[t],v,t]).filter(x=>x[1][1]).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]||b[1][1]-a[1][1])
+ const weak=compared.filter(x=>x[1][1]>x[1][0]).sort((a,b)=>(b[1][1]-b[1][0])-(a[1][1]-a[1][0]))[0]
+ return `<section class="box"><h3>Dein Lernverlauf</h3>
+ <div class="rangePick">${[7,14,28].map(k=>`<button aria-pressed="${n===k}" onclick="selectTrend(${k})">${k} Tage</button>`).join('')}</div>
+ <div class="trendScore"><b>${pct(s.ok,s.n)}</b><span>${s.ok} von ${s.n} richtig<br>${secs(s.time,s.timed)} Ø Antwortzeit</span></div>
+ ${s.n?`<div class="plot" aria-label="Antworten pro Tag">${dates.map(k=>{
+ const d=days[k],count=d?.n||0
+ return `<div role="img" aria-label="${pretty(k)} · ${d?.ok||0} von ${count} richtig" title="${pretty(k)} · ${d?.ok||0} von ${count} richtig"><i style="height:${100*count/peak}%"><b style="height:${count?100*d.ok/count:0}%"></b></i></div>`
+ }).join('')}</div><div class="axis"><span>${pretty(dates[0])}</span><span>Heute</span></div><div class="plotKey">Richtig <span>Fehler</span></div>`:'<p>Deine erste Runde füllt das Diagramm.</p>'}
+ ${stat('Vorherige '+n+' Tage',rateText([prev.ok,prev.n]))}
+ ${delta===null?'':stat('Veränderung',(delta>0?'+':'')+delta+' Prozentpunkte')}
+ ${stat('Aktive Tage',dates.filter(k=>days[k]?.n).length+' / '+n)}
+ ${stat('Verschiedene Ausdrücke',Object.keys(s.words).length)}
+ ${weak?`<button class="focusTopic" onclick="chooseCategory(${weak[2]})"><span>Am meisten Fehler · ${weak[1][1]-weak[1][0]}<b>${weak[0]}</b></span>Üben →</button>`:''}</section>
+ ${s.n?`<section class="box"><h3>Deine Themen</h3>${compared.slice(0,3).map(([name,v])=>pair(name,v)).join('')}${compared.length>3?`<details><summary>Weitere ${compared.length-3} Themen</summary>${compared.slice(3).map(([name,v])=>pair(name,v)).join('')}</details>`:''}</section>
+ <section class="box"><h3>Dein Tagesrhythmus</h3>${slots.map(([a,b,label])=>pair(label+' · '+a+'–'+b+' Uhr',s.hours.slice(a,b).reduce((x,y)=>[x[0]+y[0],x[1]+y[1]],[0,0]))).join('')}<details><summary>Einzelne Stunden</summary>${s.hours.map((v,i)=>v[1]?stat(i+' Uhr',rateText(v)):'').join('')}</details></section>
+ <section class="box"><h3>Was bleibt hängen?</h3>${pair('Neue Ausdrücke',s.first)}${pair('Nach mindestens 7 Tagen',s.recall)}${pair('Fragen 1–5',s.early)}${pair('Ab Frage 16',s.late)}</section>`:''}`
+}
 function summary(days,today){
- const s=sumDays(Object.values(days)),since=(lo,hi)=>sumDays(Object.keys(days).filter(k=>k>=lo&&k<=hi).map(k=>days[k]))
- const monday=shift(today,-((new Date(today+'T12:00').getDay()+6)%7))
- const month=today.slice(0,7)+'-01'
- const h=(from,to)=>s.hours.slice(from,to).reduce((a,b)=>[a[0]+b[0],a[1]+b[1]],[0,0])
- const period=(a,b)=>{const v=since(a,b);return rateText([v.ok,v.n])}
+ const s=sumDays(Object.values(days))
  const calendar=Array.from({length:28},(_,i)=>shift(today,i-27))
  const dateBest=Object.entries(days).sort((a,b)=>b[1].ok-a[1].ok)[0]
  const p=state.progress
- return `<div class="metrics"><section><small>Hit Rate</small><b>${pct(state.ok,state.n)}</b>${state.ok} von ${state.n}</section><section><small>Brain Speed</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>On Fire</small><b>${state.game?.combo||0}</b>Rekord · ${state.best}</section><section><small>Brain Damage</small><b>${pct(state.n-state.ok,state.n)}</b>${state.n-state.ok} Fehler</section></div>
- <section class="box"><h3>Keep it up</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
+ return `<div class="metrics"><section><small>Trefferquote</small><b>${pct(state.ok,state.n)}</b>${state.ok} von ${state.n}</section><section><small>Tempo</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>Serie</small><b>${state.game?.combo||0}</b>Rekord · ${state.best}</section><section><small>Fehlerquote</small><b>${pct(state.n-state.ok,state.n)}</b>${state.n-state.ok} Fehler</section></div>
+ <section class="box"><h3>Aktivität</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
  ${stat('Tage in Folge',p.last>=shift(today,-1)?p.run:0)}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
- <section class="box"><h3>Time Machine</h3>${stat('Heute',period(today,today))}${stat('Diese Woche',period(monday,today))}${stat('Vorwoche',period(shift(monday,-7),shift(monday,-1)))}${stat('Dieser Monat',period(month,today))}${stat('Vormonat',period(shift(month,-1).slice(0,7)+'-01',shift(month,-1)))}</section>
- <section class="box"><h3>Before Coffee · After Dark</h3>${stat('Morgens · 5–12 Uhr',rateText(h(5,12)))}${stat('Mittags · 12–18 Uhr',rateText(h(12,18)))}${stat('Abends · 18–24 Uhr',rateText(h(18,24)))}${stat('Nachts · 0–5 Uhr',rateText(h(0,5)))}<details><summary>Alle aktiven Stunden</summary>${s.hours.map((a,i)=>a[1]?stat(i+' Uhr',rateText(a)):'').join('')||'Noch keine Daten'}</details></section>
- <section class="box"><h3>Brain Melt</h3>${stat('Fragen 1–5',rateText(s.early))}${stat('Ab Frage 16',rateText(s.late))}${stat('Erster Versuch',rateText(s.first))}${stat('Nach 7+ Tagen Pause',rateText(s.recall))}${stat('Vom Fehler zu Big Brain',bank.filter(x=>p.words[x.i]?.miss&&tier(x.i,today)===4).length)}</section>
- <details class="box"><summary>Category Ranking</summary>${s.topics.map((v,t)=>[topics[t],v]).filter(x=>x[1][1]).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]).map(([name,v])=>stat(name,rateText(v))).join('')||'Starte deine erste Runde.'}</details>
- <p class="hint">Hit Rate, Fehler und Serienrekord enthalten frühere Ergebnisse. Zeitvergleiche und Detailwerte zählen seit dem Brain-Check-Update. Wochen beginnen montags.</p>`
+ <div id="trend">${trendPanel(days,today)}</div>
+ <details class="box"><summary>Kalendervergleich · alle Daten</summary>${calendarPeriods(days,today)}${stat('Vom Fehler zu Big Brain',bank.filter(x=>p.words[x.i]?.miss&&tier(x.i,today)===4).length)}</details>`
+}
+function calendarPeriods(days,today){
+ const monday=shift(today,-((new Date(today+'T12:00').getDay()+6)%7)),month=today.slice(0,7)+'-01'
+ return [['Heute',today,today],['Diese Woche',monday,today],['Vorwoche',shift(monday,-7),shift(monday,-1)],['Dieser Monat',month,today],['Vormonat',shift(month,-1).slice(0,7)+'-01',shift(month,-1)]].map(([label,a,b])=>{
+ const v=sumDays(Object.keys(days).filter(k=>k>=a&&k<=b).map(k=>days[k]))
+ return stat(label,rateText([v.ok,v.n]))
+ }).join('')
+
 }
 function collection(today){
  const groups=levels.map(()=>[])
@@ -205,7 +237,13 @@ phrases.push(...["Du optimierst sogar deine Pausen.", "Du kennst den Hit noch im
 function brain(tab=brainTab){
  brainTab=tab
  const today=dayKey(),d=state.progress.days
- app.innerHTML='<div class="chartHead"><div><small>✦ '+state.learned.length+' / '+bank.length+' getroffen</small><h1>Brain Check</h1></div>'+art(1)+'</div>'+switcher(['Overview','Wörter','Slang DNA','Rückblick'],tab,'brain')+[()=>summary(d,today),()=>collection(today),()=>profile(d,today),()=>recap(d,today)][tab]()
+ const learned=state.learned.length
+ app.innerHTML=`<div class="brainStats">
+ <section class="brainIntro"><small>Deine Statistik</small><h1>Brain Check</h1>
+ <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
+ ${meter(100*learned/bank.length)}</section>
+ ${switcher(['Übersicht','Wörter','Slang DNA','Rückblick'],tab,'brain')}
+ ${[()=>summary(d,today),()=>collection(today),()=>profile(d,today),()=>recap(d,today)][tab]()}</div>`
 }
 let periodKey='',recapLines=[]
 function recap(days,today){
@@ -269,11 +307,20 @@ function loot(tab=lootTab){
  lootTab=tab
  const p=state.progress,earned=prefix=>Object.keys(p.badges).filter(k=>k.startsWith(prefix)).length
  const today=p.days[dayKey()]?.ok||0
- app.innerHTML=`<div class="chartHead"><div><small>${earned('h')} / ${topics.length*ranks.length} Sticker · ${earned('s')} / 9 Secrets</small><h1>Loot</h1></div>${art(10)}</div>${switcher(['Trophäen','Secrets','Sticker','Rekorde'],tab,'loot')}`
- if(tab===0)app.innerHTML+='<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button><h2>The Trophy Trash</h2><p class="hint">Heute '+today+' richtig. Angezeigt wird der letzte Gewinn jeder Tagesstufe.</p>'+badgeGrid('d',prizes)+'<h2>Streak Freak</h2><p class="hint">Dein Rekord · '+state.best+' Treffer in einer Runde</p>'+badgeGrid('t',streaks)
- if(tab===1)app.innerHTML+='<h2>Secret Achievements</h2><p>Versteckte Erfolge ohne Bonuspunkte.</p>'+badgeGrid('s',secrets)
- if(tab===2)app.innerHTML+='<h2>Sticker Collection</h2>'+stickerBook()
- if(tab===3)app.innerHTML+=records()
+ const bestDay=Math.max(0,...Object.values(p.days).map(d=>d.ok))
+ const totals=[daily.filter(x=>x<=bestDay).length+earned('t'),earned('s'),earned('h')]
+ const caps=[daily.length+combos.length,secrets.length,topics.length*ranks.length]
+ const labels=['Trophäen','Secrets','Sticker']
+ const next=daily.findIndex(x=>x>today)
+ const target=next<0?daily[daily.length-1]:daily[next]
+ const head=`<section class="brainIntro"><small>Deine Sammlung</small><h1>Loot</h1>
+ <div class="lootCounts">${labels.map((name,i)=>`<button onclick="loot(${i})"><strong>${totals[i]} / ${caps[i]}</strong>${name}</button>`).join('')}</div></section>`
+ const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Tagesziele erreicht':'Nächste Tagestrophäe'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
+ const panels=[
+ ()=>goal+'<h2>Tagestrophäen</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks)+'<button class="dayloot" onclick="start(-1)">'+art(10)+'<span><b>Survival</b>Bis zum ersten Fehler</span>'+icon('arrow')+'</button>',
+ ()=>'<h2>Secrets</h2><p class="hint">Versteckte Erfolge ohne Bonuspunkte.</p>'+badgeGrid('s',secrets),
+ ()=>'<h2>Stickeralbum</h2>'+stickerBook(),records]
+ app.innerHTML='<div class="brainStats lootRoom">'+head+switcher([...labels,'Rekorde'],tab,'loot')+panels[tab]()+'</div>'
 }
 function initProgress(){
  const day=dayKey(),won=[]
