@@ -886,3 +886,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 :root[data-season="2"][data-miami-art="true"]{--miami-scene:url(miami.svg)}
 #miamiLook[hidden]{display:none}
+
+.trainingModes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:12px 0}
+#app .trainingModes button{background:var(--wash);color:var(--text);border-radius:var(--button-radius);min-height:44px;font-size:13px;font-weight:550;padding:8px 4px}
+#app .trainingModes button[aria-pressed=true]{background:var(--pop);color:#163d3c}
+#app .trainingModes button[aria-pressed=true]:before{content:'✓ ';font-weight:700}
+.quiz .row .modeSwitch{position:relative;display:grid;place-items:center;flex:0 0 44px;width:44px;height:44px;border-radius:14px;color:var(--text);background:var(--wash);margin:0;padding:0}
+.modeSwitch svg{width:21px;height:21px}
+#app .modeSwitch select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.modeSwitch:focus-within{outline:2px solid var(--focus);outline-offset:2px}
+.quiz .counter{white-space:nowrap;flex-shrink:0}

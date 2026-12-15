@@ -169,10 +169,34 @@ function nextScene(){
  <section class="box resultBox"><b>${r.score}/4</b><p>${s.flag} ${s.title}</p></section>
  <button class="cta" onclick="playScene(${r.i})">Nochmal ${icon('arrow')}</button> <button class="sample" onclick="scenes()">Andere Szene</button></div>`
 }
+const trainingModes={classic:'Englisch → Deutsch',flip:'Deutsch → Englisch',listen:'Listening',mix:'Mixed Mode'}
 function chooseCategory(t){
- const list=['classic','flip','listen','mix']
- show(8)
- app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>${topics[t]}</h1><p>75 Karten · Übungsart wählen</p><div class="box playList">${list.map(k=>`<button class="exercise" onclick="start(${t},'${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span>${state.lastMode===k?'<small>Zuletzt</small>':''}${icon('arrow')}</button>`).join('')}</div></div>`
+ if(state.game?.topic===t){show(4);return}
+ start(t,state.trainingMode)
+}
+function applyTrainingMode(g,mode){
+ g.mode=mode
+ delete g.opts
+ delete g.decoy
+ delete g.textOnly
+}
+function setTrainingMode(mode){
+ if(!Object.hasOwn(trainingModes,mode))return
+ state.trainingMode=mode
+ const g=state.game
+ if(g?.topic!=null&&g.pick===undefined&&g.mode!==mode){
+  stopSpeech()
+  applyTrainingMode(g,mode)
+  if(page===4)quiz()
+ }
+ save()
+ document.querySelectorAll?.('.trainingModes button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
+ if(page===4)notify(g.pick===undefined?trainingModes[mode]:'Ab der nächsten Frage · '+trainingModes[mode])
+}
+function modeSwitcher(){
+ return `<label class="modeSwitch" title="Trainingsmodus · ${trainingModes[state.trainingMode]}">
+ <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h15l-4-4M20 17H5l4 4"/></svg>
+ <select aria-label="Trainingsmodus für alle Kategorien" onchange="setTrainingMode(this.value)">${Object.entries(trainingModes).map(([k,label])=>`<option value="${k}" ${k===state.trainingMode?'selected':''}>${label}</option>`).join('')}</select></label>`
 }
 function launch(k){
  if(k==='daily'&&state.game?.mode===k&&state.game.day===dayKey()&&!(state.game.j===4&&state.game.pick!==undefined))return show(4)

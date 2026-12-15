@@ -58,6 +58,7 @@ function validBackup(d){
  if(p.fastBySize!==undefined&&!dict(p.fastBySize,(k,v)=>['5','10','20'].includes(k)&&list(v)))return false
  if(!dict(d.records,(k,rows)=>['miss','tries','back','speed','streak','almost','almost75','night'].includes(k)&&dict(rows,(a,n)=>(k==='night'?date(a):idx(a,k.startsWith('almost')?topics.length:bank.length))&&Number.isFinite(n)&&n>0)))return false
  if(!dict(d.pbs??{},(k,b)=>Object.hasOwn(bestLabels,k)&&obj(b)&&nat(b.score)&&nat(b.total)&&b.score<=b.total&&date(b.day)))return false
+ if(d.trainingMode!==undefined&&!Object.hasOwn(trainingModes,d.trainingMode))return false
  if(d.roundLen!==undefined&&![5,10,20].includes(d.roundLen))return false
  if(d.goal!==undefined&&![10,20,50,100].includes(d.goal))return false
  if(d.favTopics!==undefined&&(!Array.isArray(d.favTopics)||!d.favTopics.every(i=>nat(i)&&i<topics.length)))return false
@@ -115,14 +116,14 @@ const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Loot','Brain Check','Optionen']
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,lastMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
   if(!saved)return fresh
   fresh.progress=readProgress(saved.progress)
   fresh.haptic=saved.haptic===true
-  if(['classic','flip','listen','mix'].includes(saved.lastMode))fresh.lastMode=saved.lastMode
+  if(Object.hasOwn(trainingModes,saved.trainingMode))fresh.trainingMode=saved.trainingMode
   if(Array.isArray(saved.five?.ids)&&saved.five.ids.length===5&&saved.five.ids.every(valid)&&saved.five.day===dayKey())fresh.five={day:saved.five.day,ids:saved.five.ids,score:Number.isInteger(saved.five.score)?saved.five.score:null}
   for(const [k,b] of Object.entries(saved.pbs||{}))if(Object.hasOwn(bestLabels,k)&&Number.isInteger(b?.score)&&b.score>0&&b.score<=b.total&&Number.isInteger(b.total)&&/^\d{4}-\d{2}-\d{2}$/.test(b.day))fresh.pbs[k==='classic'&&saved.bestVersion!==21?'legacy':k]=b
   for(const field of ['ok','n','best'])if(Number.isSafeInteger(saved[field])&&saved[field]>=0)fresh[field]=saved[field]
@@ -169,6 +170,7 @@ function loadState(){
     if(g.name==='Daily Mix')g.name='Quick Spin'
     if(g.mode!=='classic'&&Object.hasOwn(games,g.mode)&&g.topic==null)g.name=games[g.mode][0]
     else if(![...topics,'Replay','Survival','Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'].includes(g.name))g.name='Training'
+    if(g.topic!=null&&g.pick===undefined&&g.mode!==fresh.trainingMode)applyTrainingMode(g,fresh.trainingMode)
     fresh.game=g
    }
   }
@@ -264,7 +266,7 @@ document.addEventListener('keydown',e=>{
  }
 })
 function start(t,mode='classic'){
- if(t>=0&&t<mix)state.lastMode=mode
+ if(t>=0&&t<mix)state.trainingMode=mode
  let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
  if(t===mix){
   const len=state.roundLen||10,fav=(state.favTopics||[]).filter(t=>decks[t]?.length)
@@ -299,7 +301,7 @@ function quiz(play=false){
  const done=g.pick!==undefined,k=g.textOnly?'classic':kind(g,id)
  if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
  const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
- app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span></div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':''}</div>`
+ app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':''}</div>`
  const focus=app.querySelector?.(done?'.full':'h1')
  if(focus){if(!done)focus.tabIndex=-1;focus.focus({preventScroll:true})}
  if(g.deadline){tickRush();if(!state.game)return}
@@ -325,7 +327,7 @@ function pick(i){
  if(!(ok&&state.chime&&g.combo%10===0)&&!(awarded.length&&state.lootSound))playAnswer(ok)
  save();celebrateLoot(awarded);points.textContent='✦ '+state.ok*10+' XP';quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
 }
-function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;save();quiz();window.scrollTo(0,0)}
+function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;if(g.topic!=null)g.mode=state.trainingMode;save();quiz();window.scrollTo(0,0)}
 
 async function statusCheck(){
  const el=document.getElementById('offline')
@@ -333,8 +335,8 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-63')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-63')
+  if(!reg?.active||!names.includes('vybsy-64')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-64')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')
@@ -416,6 +418,9 @@ function options(){
  <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</details></section>
  <button class="restoreLook" onclick="resetLook()">Nur den Look zurücksetzen</button></div>
  <div class="optionPane" hidden>
+ <section class="box"><h3>Trainingsmodus</h3>
+ <div class="trainingModes" role="group" aria-label="Trainingsmodus für alle Kategorien">${Object.entries(trainingModes).map(([mode,label])=>`<button data-mode="${mode}" aria-pressed="${state.trainingMode===mode}" onclick="setTrainingMode(this.dataset.mode)">${label}</button>`).join('')}</div>
+ <p>Gilt für alle Kategorien. Mit ⇄ kannst du den Modus auch während einer Runde wechseln. Die Übungen im Playground bleiben unabhängig.</p></section>
  <section class="box"><h3>Training</h3>
  <h3>Tagesziel</h3>${choice('goal','Tagesziel',[10,20,50,100],n=>n+' richtig')}
  <h3>Quick Spin</h3>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}

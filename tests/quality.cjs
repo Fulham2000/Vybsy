@@ -51,6 +51,27 @@ for(const n of [7,14,28]){
 }
 for(let i=0;i<4;i++){brain(i);assert(!/NaN|undefined/.test(app.innerHTML));loot(i);assert(!/NaN|undefined/.test(app.innerHTML))}
 for(let i=0;i<9;i++){charts(i);assert(!/NaN|undefined/.test(app.innerHTML))}
+assert.equal(state.trainingMode,'classic')
+chooseCategory(0)
+assert.equal(state.game.mode,'classic')
+assert.equal(state.game.opts.length,3)
+const originalIds=state.game.ids.slice()
+for(const mode of ['flip','listen','mix','classic']){
+ setTrainingMode(mode)
+ assert.equal(loadState().trainingMode,mode)
+ assert.deepEqual(state.game.ids,originalIds)
+ assert.equal(state.game.mode,mode)
+}
+pick(originalIds[0]);setTrainingMode('flip')
+assert.equal(state.game.mode,'classic')
+advance()
+assert.equal(state.game.mode,'flip')
+assert.equal(state.game.j,1)
+assert.equal(state.game.score,1)
+chooseCategory(0);assert.equal(state.game.j,1)
+chooseCategory(1);assert.equal(state.game.mode,'flip')
+launch('listen');setTrainingMode('classic');assert.equal(state.game.mode,'listen')
+console.log('PASS category defaults, three answers, mode changes, resume and Playground')
 clearTimeout(timer);clearTimeout(rushTimer)
 console.log('PASS backups, undo, quota, 2025 prompts, split records, charts and views')
 `)
