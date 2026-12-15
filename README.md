@@ -21,7 +21,6 @@ Danach [localhost öffnen](http://localhost:8000/). Beim Hosting muss der Inhalt
 - `dist/progress.js` und `dist/heartbeat.js` verwalten Lernfortschritt und Merklisten.
 - `dist/audio/` enthält die Aussprache für die ersten 1.000 Karten und die FLITE-Lizenz. Für die übrigen Karten nutzt die App eine englische Systemstimme.
 - Lernstände und Favoriten bleiben im lokalen Browserspeicher der jeweiligen Website. Sie sind nicht Teil dieses Repositorys.
-- `preview/` enthält die frühere Vorschau.
 
 ## Tests mit Node.js
 
