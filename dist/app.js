@@ -21,8 +21,47 @@ function armAutoNext(g,ok){
  autoTimer=setTimeout(()=>{autoTimer=0;if(state.game===g&&page===4&&g.pick!==undefined)advance()},state.autoNext)
 }
 document.addEventListener('pointerdown',e=>{if(autoTimer&&!e.target.closest?.('.quiz .full'))stopAutoNext()},true)
+// Tägliche Erinnerung (nur iPhone-App): höchstens eine pro Tag, für die nächsten 7 Tage geplant
+const remindHours=[8,12,18,20,22]
+const remindLines=[['Oi, mate! 👋','Zwei Minuten Slang? Dein Quick Spin wartet.'],['Vibe check ✨','Fünf Karten, dann bist du wieder up to date.'],['No cap 🧢','Heute schon was Neues gelernt? Jetzt geht’s fix.'],['Lowkey Zeit für Vybsy','Eine kurze Runde, dann ist die Daily Quest drin.'],['Cheers, mate! ☕','Kaffee in der einen Hand, Slang in der anderen?']]
+const reminderApi=()=>iphoneApp?globalThis.Capacitor?.Plugins?.LocalNotifications:null
+async function scheduleReminder(){
+ const LN=reminderApi();if(!LN)return
+ try{
+  const ids=[1,2,3,4,5,6,7].map(n=>({id:100+n}))
+  await LN.cancel({notifications:ids}).catch(()=>{})
+  if(!state.remindOn)return
+  const now=new Date(),done=(state.progress.days[dayKey()]?.ok||0)>=state.goal,list=[]
+  for(let d=0;list.length<7&&d<8;d++){
+   const at=new Date(now.getFullYear(),now.getMonth(),now.getDate()+d,state.remindAt,0,0)
+   if(at<=now||d===0&&done)continue
+   const streak=streakDays(),[title,body]=remindLines[(at.getDate()+d)%remindLines.length]
+   list.push({id:101+list.length,title,body:d<=1&&streak>1?'🔥 '+streak+' Tage in Folge. '+body:body,schedule:{at,allowWhileIdle:true}})
+  }
+  if(list.length)await LN.schedule({notifications:list})
+ }catch{}
+}
+async function setReminder(on){
+ const LN=reminderApi()
+ if(!LN)return notify('Erinnerungen gibt es in der iPhone-App.')
+ if(on){
+  let perm=await LN.checkPermissions().catch(()=>({}))
+  if(perm.display!=='granted')perm=await LN.requestPermissions().catch(()=>({}))
+  if(perm.display!=='granted'){on=false;notify('Mitteilungen sind aus. In den iOS-Einstellungen unter Vybsy erlauben.')}
+ }
+ state.remindOn=on;save();await scheduleReminder()
+ const box=document.getElementById('remindBox');if(box)box.outerHTML=reminderBox()
+ if(on)notify('Erinnerung jeden Tag um '+state.remindAt+' Uhr')
+}
+function setRemindAt(h){state.remindAt=h;save();scheduleReminder();const box=document.getElementById('remindBox');if(box)box.outerHTML=reminderBox()}
+function reminderBox(){
+ if(!iphoneApp)return `<section class="box" id="remindBox"><h3>Tägliche Erinnerung</h3><p>Eine freundliche Mitteilung am Tag, zur Uhrzeit deiner Wahl. Gibt es in der iPhone-App.</p></section>`
+ return `<section class="box" id="remindBox"><h3>Tägliche Erinnerung</h3><label><input type="checkbox" ${state.remindOn?'checked':''} onchange="setReminder(this.checked)">Jeden Tag erinnern</label>
+ ${state.remindOn?`<div class="selectLine" role="group" aria-label="Uhrzeit">${remindHours.map(h=>`<button aria-pressed="${state.remindAt===h}" onclick="setRemindAt(${h})">${h} Uhr</button>`).join('')}</div>`:''}
+ <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
+}
 // App-Infos
-const appVersion={n:'5.0',date:'16.12.2026'}
+const appVersion={n:'5.1',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -188,7 +227,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -233,6 +272,8 @@ function loadState(){
   fresh.tapFeel=saved.tapFeel!==false
   if(Number.isSafeInteger(saved.bonusXp)&&saved.bonusXp>0)fresh.bonusXp=saved.bonusXp
   if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
+  fresh.remindOn=saved.remindOn===true
+  if(remindHours.includes(saved.remindAt))fresh.remindAt=saved.remindAt
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
@@ -467,6 +508,7 @@ function pick(i){
  const goalHit=ok&&(state.progress.days[dayKey()]?.ok||0)===state.goal
  if(goalHit&&!awarded.length)setTimeout(()=>notify('Daily Quest geschafft: '+state.goal+' richtige Antworten heute!'),600)
  if(goalHit)setTimeout(()=>fxRun('goal'),450)
+ if(goalHit&&state.remindOn)scheduleReminder()
  state.progress.words[id].slow=ok&&ms>8000
  if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
  answerFeedback(ok)
@@ -606,6 +648,7 @@ function options(){
  <p>Entspannt mischt die falschen Antworten zufällig. Bei Hardcore sehen alle Antworten fast gleich aus.</p>
  <h3>Lieblingskategorien</h3><div class="favTopics" role="group" aria-label="Lieblingskategorien">${topics.map((n,t)=>`<button aria-pressed="${state.favTopics.includes(t)}" onclick="toggleFavTopic(${t},this)">${n}</button>`).join('')}</div>
  <p>Kommen im Quick Spin häufiger dran.</p></section>
+ ${reminderBox()}
  <section class="box"><h3>Aussprache</h3>${toggle('auto','Automatisch vorlesen',state.auto)}
  <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
  <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
@@ -760,6 +803,8 @@ if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!=
 applyTheme(state.theme)
 show(0)
 checkRelease()
+scheduleReminder()
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleReminder()})
 if(!iphoneApp&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{
   const el=document.getElementById('offline')
