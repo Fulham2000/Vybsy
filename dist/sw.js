@@ -1,5 +1,5 @@
 const images='vybsy-img-v1'
-const version='vybsy-124',media='vybsy-audio-v1'
+const version='vybsy-126',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=98",
@@ -16,7 +16,7 @@ const core=[
  "/heartbeat.js?v=39",
  "/moods.js?v=59",
  "/playground.js?v=48",
- "/fx.js?v=8",
+ "/fx.js?v=9",
  "/app.js?v=114",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
@@ -42,13 +42,13 @@ const core=[
  "/fonts/instrument-serif.woff2",
  "/fonts/instrument-serif-italic.woff2",
  "/manifest.webmanifest",
- "/vybsy-v23.webmanifest",
+ "/vybsy-v24.webmanifest",
  "/homescreen.html",
  "/apple-touch-icon.png",
  "/apple-touch-icon-precomposed.png",
- "/crush-v23-180.png",
- "/crush-v23-192.png",
- "/crush-v23-512.png"
+ "/crush-v24-180.png",
+ "/crush-v24-192.png",
+ "/crush-v24-512.png"
 ]
 const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading
