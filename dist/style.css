@@ -1397,3 +1397,25 @@ svg.karma{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.wrapBody{animation:none}}
 .wrapCard:focus{outline:none}
 .wrapTap:focus:not(:focus-visible){outline:none}
+/* 5.20 Look-Reiter aufgeräumt */
+.settings .lookPreview{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.12)}
+.settings .lookSec .lookLabel{margin:16px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.settings .lookSec h3+.lookLabel{margin-top:4px}
+.settings .lookSec .mascotChooser+label{margin-top:12px}
+.fxMore{margin-top:4px;border-top:1px solid var(--line,#e6e6df)}
+.fxMore>summary{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:48px;cursor:pointer;font-weight:600;list-style:none}
+.fxMore>summary::-webkit-details-marker{display:none}
+.fxMore>summary::after{content:'›';font-size:22px;line-height:1;transition:transform .2s;margin-left:4px}
+.fxMore[open]>summary::after{transform:rotate(90deg)}
+.fxMore>summary small{margin-left:auto;font-size:12px;opacity:.7;text-transform:none;letter-spacing:0}
+.fxMore .fxAll{font-weight:700}
+@media (prefers-reduced-motion:reduce){.fxMore>summary::after{transition:none}}
+.mascotRow>.mascotPick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:10px -20px 0;padding:4px 20px 8px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.mascotRow>.mascotPick::-webkit-scrollbar{display:none}
+.mascotRow>.mascotPick>button{flex:0 0 96px;scroll-snap-align:start}
+.settings .lookSec .lookHint{font-size:12px;opacity:.7;margin:2px 0 0}
+.settings .lookSec .lookHint+label{margin-top:10px}
+.settings .lookSec .lookHint{margin:-4px 0 0}
+.settings .lookSec .mascotRow+label{margin-top:10px}
+@media (max-height:700px){.settings .lookPreview{padding:10px 16px}.settings .lookPreview strong{font-size:18px}.settings .lookPreview .pic{width:42px;height:42px}}
+.settings .optionPane :is(.box,.mascotPanel,.fxMore){scroll-margin-top:120px}
