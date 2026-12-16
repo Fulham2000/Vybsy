@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'2.2',date:'16.12.2026'}
+const appVersion={n:'2.3',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
@@ -117,7 +117,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={lookV:3,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -139,7 +139,8 @@ function loadState(){
   fresh.miamiArt=saved.miamiArt===true
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
-  fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:0
+  const oldLook=saved.lookV!==3&&Number.isInteger(saved.season)&&saved.season>2?({3:0,4:3,5:0})[saved.season]??0:saved.season
+  fresh.season=Number.isInteger(oldLook)&&seasons[oldLook]?oldLook:0
   fresh.sound=Number.isInteger(saved.sound)&&sounds[saved.sound-1]?saved.sound:0
   fresh.auto=saved.auto===true
   fresh.lootSound=saved.lootSound!==false
@@ -156,6 +157,7 @@ function loadState(){
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
+  if(saved.chartSeen&&typeof saved.chartSeen==='object')for(const [k,v] of Object.entries(saved.chartSeen))if(/^\d{1,2}$/.test(k)&&Array.isArray(v)&&v.length<=30&&v.every(valid))fresh.chartSeen[k]=v
   fresh.lookProps=saved.lookProps!==false
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
@@ -256,7 +258,7 @@ function show(p){
  if(p===2)brain()
  if(p===6)loot()
  if(p===3)app.innerHTML=options()
- if(p===5)charts()
+ if(p===5)charts(chartIndex,true)
  if(p===7)playground()
  if(typeof fxIdleArm==='function')fxIdleArm(true)
  if(p===4)quiz()
@@ -507,7 +509,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.3</b><br>Charts mit Spotlight und Auf- und Absteigern. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }
@@ -624,9 +626,11 @@ function chartValue(v,unit){
  if(unit==='%')return (v*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %'
  return v+unit
 }
-function charts(i=chartIndex){
+function charts(i=chartIndex,open=false){
  chartIndex=i
  const [title,subtitle,rule,,unit]=chartDefs[i],rows=chartRows(i)
+ const show=typeof fxOn!=='function'||fxOn('charts'),prev=state.chartSeen?.[i],seen=new Set()
+ const move=(id,j)=>{if(!show||!prev)return '';const was=prev.indexOf(id);if(was<0)return '<em class="moveTag new" style="--d:'+(j*90+300)+'ms">NEW ENTRY</em>';if(was>j)return '<em class="moveTag up" style="--d:'+(j*90+300)+'ms">▲ +'+(was-j)+'</em>';if(was<j)return '<em class="moveTag down" style="--d:'+(j*90+300)+'ms">▼ '+(j-was)+'</em>';return ''}
  const max=unit==='%'?1:Math.max(...rows.map(r=>r.value))
  app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall chartsV">
  <section class="brainIntro"><small>Deine Ranglisten</small><h1>Charts</h1>${chartTrophy()}</section>
@@ -634,9 +638,10 @@ function charts(i=chartIndex){
  <section class="box ranks" aria-live="polite"><h3 lang="en">${title}</h3><p>${subtitle}</p>
  ${rows.length?rows.map(({id,value,n},j)=>{
  const rank=rows.findIndex(r=>r.value===value)+1
- return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span><div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
+ return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span>${move(id,j)}<div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
  }).join(''):'<p class="chartEmpty">Noch keine passenden Antworten.</p>'}
- <p class="hint">${rule}</p></section></div>`
+ <p class="hint">${rule}</p>${open&&show&&rows.length?'<i class="spotlight" aria-hidden="true"></i>':''}</section></div>`
+ state.chartSeen={...state.chartSeen,[i]:rows.slice(0,30).map(r=>r.id)};save()
 }
 
 initProgress()

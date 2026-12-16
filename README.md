@@ -1,4 +1,4 @@
-# Vybsy · Version 2.2
+# Vybsy · Version 2.3
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,11 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.3
+
+- Charts-Show beim Öffnen: Ein Spotlight schwenkt über die Liste und bleibt auf Platz 1 stehen. Sticker „▲ +2“, „▼ 1“ und „NEW ENTRY“ zeigen, was sich seit dem letzten Besuch verändert hat. Abschaltbar unter Freche Animationen → Charts-Show.
+- Looks Lo-Fi Chill und London Calling entfernt (wer sie gewählt hatte, landet bei Original). NYC Subway bleibt.
 
 ## Version 2.2
 
