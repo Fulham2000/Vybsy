@@ -1217,3 +1217,15 @@ svg.karma{overflow:hidden}
 .chest.open .chestFront{transform:rotateY(0)}
 @keyframes vyWiggle{0%,82%,100%{rotate:0deg}86%{rotate:-2deg}90%{rotate:2deg}94%{rotate:-1deg}}
 @media (prefers-reduced-motion:reduce){.chestBack{animation:none}.chest>span{transition:none}}
+/* 5.6 · Playground: Spiel des Tages */
+.featPlay{display:flex;align-items:center;gap:14px;width:100%;margin:12px 0 4px;padding:14px 16px;text-align:left;border-radius:var(--card-radius,20px);background:linear-gradient(135deg,#ffe9a8,#ffd1e6);border:2px solid #191a17;box-shadow:0 3px #191a17;color:#191a17}
+.featPlay>span:nth-child(2){display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.featPlay small{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#9c2462}
+.featPlay b{font-size:19px;font-weight:800}
+.featPlay>span:nth-child(2)>span{font-size:13px;color:#4a4a44}
+.featPlay svg{flex:none;stroke:#191a17}
+.featPlay .tileIco{flex:none}
+.xp2{display:inline-block;font-style:normal;font-size:11px;font-weight:800;margin-left:6px;padding:2px 6px;border-radius:8px;background:#ffd24d;color:#3a2a00;vertical-align:middle}
+.playTile.featured{outline:2px solid #ffd24d;outline-offset:-2px}
+.xp2{align-self:flex-start;width:fit-content;margin:2px 0}
+.featPlay .tileIco{background:#fff;border-radius:12px}
