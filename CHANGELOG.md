@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.32** – Miami: Art-Deco-Fächer und feiner Doppelrahmen in der Startkarte, Überschriften mit Deco-Doppellinie und Rahmen, kleiner Flamingo neben dem Logo.
 - **5.31** – Miami: Sunset mit Palmen und Sonne entfernt, die Option dazu ist weg.
 - **5.30** – Original 3 ersetzt den alten Miami-Look und heißt jetzt Miami. Miami Vibes, Synth-Sound, Flamingo und Palmen-Option bleiben. Wer Original 3 gewählt hatte, landet automatisch bei Miami.
 - **5.29** – Neuer Look Original 3 im Rosa des App-Icons: rosa Startkarte, Beerenton für Schrift und Knöpfe, zartes Rosa für Flächen, Hard Pass, Charts und Sprungleiste angepasst, eigener Night-Modus.
