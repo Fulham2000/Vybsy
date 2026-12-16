@@ -11,6 +11,14 @@ Prüfung auf mögliche Marken-, Urheber- und Persönlichkeitsrechtsverletzungen.
 - „Vybsy Wrapped“ → „Vybsy Recap“.
 - Lizenzhinweis für Capacitor (MIT) unter „Über Vybsy“, Lizenztext unter `/Capacitor-LICENSE.txt`.
 
+## Illustrationen
+
+Alle Maskottchen und Bilder (Royal Raccoon, Lord Pug, Butler Bot, Bot & Pug, Swag Santa, Human/Cozy/Green Error, Keep It Real, Bar Banter, London Vlogger, Lowkey Selfie, Hunde, Weihnachtsschlitten) wurden nach eigener Angabe mit Google Gemini erstellt (Angabe vom 16.12.2026). Google beansprucht an erzeugten Bildern keine Rechte; die Nutzung in der App ist erlaubt. Hinweise:
+
+- Fremde Logos, Wappen oder bekannte Figuren in KI-Bildern bleiben geschützt. Das einzige gefundene (Wappen auf der Vlogger-Jacke) ist entfernt. Neue Bilder vor dem Einbau darauf prüfen.
+- Rein KI-erzeugte Bilder sind in der EU meist nicht urheberrechtlich geschützt. Andere dürften sie also übernehmen. Schutz für die Marke Vybsy entsteht über eine Markenanmeldung, nicht über die Bilder.
+- Gemini-Bilder tragen ein unsichtbares SynthID-Wasserzeichen. Das ist unproblematisch.
+
 ## Bewusst belassen
 
 - Beispielsätze, die Marken oder Personen nur erwähnen (TikTok, Instagram, Facebook, Netflix, Beyoncé, „before GTA 6“, „It's giving Vice City“): normale Bezugnahme im Sprachgebrauch, keine Kennzeichnung der App.
@@ -19,10 +27,9 @@ Prüfung auf mögliche Marken-, Urheber- und Persönlichkeitsrechtsverletzungen.
 
 ## Noch offen – braucht Angaben von dir
 
-1. **Herkunft der Illustrationen** (Royal Raccoon, Lord Pug, Butler Bot, Bot & Pug, Swag Santa, Human/Cozy/Green Error, Keep It Real, Bar Banter, London Vlogger, Lowkey Selfie, Hunde, Weihnachtsschlitten). Wenn du sie selbst mit einer KI erzeugt hast: in Ordnung (Nutzungsbedingungen des Dienstes beachten). Wenn sie aus dem Internet oder von einer anderen Person stammen: Erlaubnis einholen oder ersetzen.
-2. **Impressum.** In `dist/app.js` gibt es dafür `const about={contact:'',imprint:''}`. Einzutragen: Name, Anschrift, E-Mail (in Österreich nach § 5 ECG / § 25 MedienG, in Deutschland nach § 5 DDG).
-3. **Datenschutzerklärung als eigene Seite.** Apple verlangt im App Store eine Datenschutz-URL. Entwurf unten; vor der Veröffentlichung Verantwortlichen eintragen.
-4. **Markenrecherche „Vybsy“** bei EUIPO (euipo.europa.eu, eSearch plus) und beim Österreichischen Patentamt (see.ip), Klassen 9 und 41.
+1. **Impressum.** In `dist/app.js` gibt es dafür `const about={contact:'',imprint:''}`. Einzutragen: Name, Anschrift, E-Mail (in Österreich nach § 5 ECG / § 25 MedienG, in Deutschland nach § 5 DDG).
+2. **Datenschutzerklärung als eigene Seite.** Apple verlangt im App Store eine Datenschutz-URL. Entwurf unten; vor der Veröffentlichung Verantwortlichen eintragen.
+3. **Markenrecherche „Vybsy“** bei EUIPO (euipo.europa.eu, eSearch plus) und beim Österreichischen Patentamt (see.ip), Klassen 9 und 41.
 
 ## Entwurf Datenschutzerklärung
 
