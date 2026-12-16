@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'1.8',date:'15.12.2026'}
+const appVersion={n:'1.9',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
@@ -222,9 +222,10 @@ function topicSections(){
  for(const id of state.learned)counts[bank[id].t]++
  return homeSections.map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
- <div class="grid spots-${ids.length}">${ids.map(i=>topicTile(i,counts)).join('')}</div></section>${k===2?ticker(1):''}`).join('')+
+ <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<3||ids.length<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>3?`<button class="tile moreTile" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><b>+${ids.length-3}</b>mehr anzeigen</span><span class="moreClose">Weniger anzeigen</span></button>`:''}</div></section>${k===2?ticker(1):''}`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
 }
+function toggleSpot(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.closest('.spotGroup').classList.toggle('open',open);if(!open)b.closest('.spotGroup').scrollIntoView({block:'nearest'})}
 function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
 function show(p){
  clearTimeout(rushTimer)
@@ -492,7 +493,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }

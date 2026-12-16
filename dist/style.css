@@ -942,3 +942,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .power.top .pwrIco .chartTrophy{width:22px;height:22px}
 #app .chartsV .brainIntro>.chartTrophy{width:44px;height:44px}
 #app .lootRoom .brainIntro .lootCounts{margin-top:36px} #app .lootRoom .brainIntro:has(p) .lootCounts{margin-top:16px}
+
+/* v1.9 Startseite: ab der 4. Kategorie ausklappen */
+.spotGroup:not(.open) .tile.extra{display:none}
+.moreTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-weight:650;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--lime) 30%,var(--card));border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);min-height:100%}
+.grid .moreTile{display:flex}.moreTile .moreOpen{display:flex;flex-direction:column;align-items:center;gap:4px}
+.moreTile b{display:block;font-size:30px;line-height:1;letter-spacing:-.04em}
+.moreTile .moreClose{display:none}
+.spotGroup.open .moreTile{grid-column:1/-1;order:99;min-height:44px;flex-direction:row}
+.spotGroup.open .moreTile .moreOpen{display:none}
+.spotGroup.open .moreTile .moreClose{display:inline}
+.night .grid .moreTile{background:color-mix(in srgb,var(--ink) 14%,var(--card));color:#f3edff;border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
+.night .moreTile b{color:var(--ink)}
+.grid .moreTile span{color:inherit;opacity:1}

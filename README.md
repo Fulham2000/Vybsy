@@ -1,4 +1,4 @@
-# Vybsy · Version 1.8 · Quality Edition
+# Vybsy · Version 1.9
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 1.9
+
+- Startseite: In jedem Bereich sind die ersten drei Kategorien sichtbar, ab der vierten lässt sich der Rest mit „+N mehr anzeigen“ ausklappen.
 
 ## Version 1.8
 

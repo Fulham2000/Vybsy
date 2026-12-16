@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 11:05 – **1.9:** Startseite übersichtlicher. In jedem Bereich sind die ersten drei Kategorien sichtbar, ab der vierten gibt es eine Kachel „+N mehr anzeigen“ zum Ausklappen („Weniger anzeigen“ klappt wieder zu). In Hell, Night und am Tablet geprüft.
 - **Ab jetzt:** Weiterarbeit in Claude auf dem Stand von heute 09:06 Uhr. Jede Änderung wird gespeichert und hier eingetragen.
 - 09:06 Uhr (hochgeladen aus ChatGPT): 2.425 Karten, 30 Kategorien, Hard Pass, Charts, Loot und neue Designs. Die Versionsnummer in der App steht noch auf 1.8.
 
