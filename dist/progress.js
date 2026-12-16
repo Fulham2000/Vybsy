@@ -457,7 +457,7 @@ function loot(tab=lootTab){
  const head=`<section class="brainIntro"><small>Deine Sammlung</small><h1>Loot</h1>${mascotImage(mascots.find(m=>m[1]==='Rainy Day'))}
  ${state.dark?'<p>Behalten bis ans Lebensende. Backup empfohlen.</p>':''}
  <div class="lootCounts">${labels.map((name,i)=>`<span><strong>${totals[i]} / ${caps[i]}</strong>${name}</span>`).join('')}</div></section>`
- const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Tagesziele erreicht':'Nächster Daily Drop'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
+ const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Daily Quests geschafft':'Nächster Daily Drop'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
  const recent=Object.entries(p.badges).filter(([key])=>/^[thsg]/.test(key))
  for(const [i,n] of daily.entries()){
   const day=Object.keys(p.days).sort().reverse().find(d=>p.days[d].ok>=n)

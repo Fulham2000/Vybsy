@@ -1115,3 +1115,4 @@ svg.karma{overflow:hidden}
 [data-season="5"] #app .powerTiles .power.play .pwrIco{background:#0019a8;color:#fff}
 [data-season="5"] #app .powerTiles .power.top .pwrIco{background:#ffd329}
 .hero>.lookRide.tube{height:24px;bottom:-12px}
+.hero>img[src$="-error.webp"]{translate:0 12px}
