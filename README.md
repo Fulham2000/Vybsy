@@ -1,4 +1,4 @@
-# Vybsy · Version 3.8
+# Vybsy · Version 3.9
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.9
+
+- Drei neue Maskottchen aus der Illustration mit Roboter-Butler und Mops: **Butler Bot** (allein), **Lord Pug** (allein) und **Bot & Pug** (gemeinsam). Hintergrund freigestellt, als WebP (30–47 KB). Dateien `mascot-robot.webp`, `mascot-pug.webp`, `mascot-duo.webp`.
 
 ## Version 3.8
 
