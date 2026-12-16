@@ -1,4 +1,4 @@
-# Vybsy · Version 2.7
+# Vybsy · Version 2.8
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.8
+
+- Glitzer-Sterne um die Maskottchen Golden Hour und Dolce Vita entfernt.
 
 ## Version 2.7
 

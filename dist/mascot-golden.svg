@@ -38,5 +38,4 @@
 <circle cx="146" cy="90" r="2" fill="#fff"/>
 </g>
 <circle cx="105" cy="92" r="86" stroke-width="4"/>
-<path d="M22 22q0 14 12 14-12 0-12 14 0-14-12-14 12 0 12-14M188 136q0 12 11 12-11 0-11 12 0-12-11-12 11 0 11-12" fill="#ffd24d" stroke-width="2.5"/>
 </svg>

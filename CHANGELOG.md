@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 13:15 – **2.8:** Glitzer-Sterne um Golden Hour und Dolce Vita entfernt (Maskottchen-Dateien mit neuer Versionsnummer, damit das iPhone die neue Fassung lädt).
 - 13:05 – **2.7:** Feinschliff 1–3 bleiben, Hard Pass wieder als große lila Karte mit Joker-Hinweis.
 - 13:00 – **2.6:** Feinschliff 1, 2, 4, 8: kein lila Rahmen um Überschriften, NEW nur noch bei den 3 neuesten Kategorien, Playground und Charts als einheitliche weiße Kacheln mit farbigem Icon, Hard Pass als schlanker Knopf unter den Antworten. **Fehler behoben:** In 2.5 fehlte eine schließende Klammer im Stylesheet, dadurch waren die Maskottchen-Hintergründe (Golden Hour, Dolce Vita) ausgeschaltet. Klammer-Prüfung jetzt fester Teil der Kontrolle.
 - 12:45 – **2.5:** Charts-Sticker („▲ +N“, „▼ N“, „NEW ENTRY“) verworfen. Das Spotlight bleibt, Schalter heißt jetzt „Charts-Spotlight“.

@@ -1,4 +1,4 @@
-const version='vybsy-93',media='vybsy-audio-v1'
+const version='vybsy-94',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=83",
@@ -16,7 +16,7 @@ const core=[
  "/moods.js?v=47",
  "/playground.js?v=48",
  "/fx.js?v=5",
- "/app.js?v=86",
+ "/app.js?v=87",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -26,8 +26,8 @@ const core=[
  "/mascot-nocap.svg",
  "/mascot-slay.svg",
  "/mascot-gold.svg",
- "/mascot-golden.svg",
- "/mascot-dolce.svg",
+ "/mascot-golden.svg?v=2",
+ "/mascot-dolce.svg?v=2",
  "/crush-dogs.png?v=2",
  "/dog-outfits.png",
  "/magic-christmas.png",
