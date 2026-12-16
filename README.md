@@ -1,4 +1,4 @@
-# Vybsy · Version 4.0
+# Vybsy · Version 4.1
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 4.1
+
+- Neues Maskottchen **Swag Santa** (Weihnachtsmann in roter Puffer-Jacke, Sonnenbrille, Kette und Sneakern, mit Geschenkesack), freigestellt, `mascot-santa.webp`.
 
 ## Version 4.0
 

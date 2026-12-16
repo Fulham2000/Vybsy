@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 16:30 – **4.1:** Neues Maskottchen Swag Santa (aus der hochgeladenen Illustration freigestellt). Große Figuren (Swag Santa, Butler Bot, Lord Pug) werden größer dargestellt und sitzen unter der Sprechblase; im Christmas-Look werden diese Figuren nicht mehr durch das Weihnachtsmann-Gesicht ersetzt.
 - 16:25 – **4.0:** Neues Maskottchen Royal Raccoon (aus der hochgeladenen Illustration freigestellt).
 - 16:15 – **3.9:** Neue Maskottchen Butler Bot, Lord Pug und Bot & Pug (aus der hochgeladenen Illustration freigestellt). In allen Looks und in Night geprüft; Look-Accessoires wie Hut oder Mütze werden bei diesen Figuren nicht darübergelegt.
 - 16:00 – **3.8:** Easter gelöscht, neuer Look London mit Schwerpunkt U-Bahn (Tube): TfL-Blau, Roundel, Linienfarben, „MIND THE GAP“-Bahnsteigkante, Tube-Zug, Stationsschilder, Fliesen. Gefundener Fehler behoben: Die Hasen-Animation aus 3.0 hatte denselben Namen wie eine bestehende Sprung-Animation im Spiel und hat sie überschrieben.
