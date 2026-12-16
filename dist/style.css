@@ -1276,3 +1276,9 @@ svg.karma{overflow:hidden}
 .night #app .welcomeCard .obPick:not([aria-pressed=true]) strong{color:#17171c}
 /* 5.11 */
 #app .quiz .exampleReveal{display:block;min-height:36px;padding:4px 0;font-size:14px;text-align:left}
+/* 5.12 · Revenge Round */
+#app .toplink.revenge{background:#ffd9d4;color:#191a17;border:0;box-shadow:none;text-align:left;justify-content:flex-start}
+#app .toplink.revenge b{font-size:15px;white-space:nowrap}
+#app .toplink.revenge svg{stroke:#191a17}
+#app .toplink.revenge{border-radius:var(--card-radius,16px);padding:12px 14px}
+#app .homeStrip.quest .qNext{font-size:12px}

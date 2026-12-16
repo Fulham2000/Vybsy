@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.11',date:'16.12.2026'}
+const appVersion={n:'5.12',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -138,7 +138,7 @@ function homeStrip(){
  const max=Math.max(goal,n===-1?today:daily[i]),pos=v=>Math.min(100,v/max*100)
  const head=today>=goal?'<b>🎯 Daily Quest</b> geschafft ✓':'<b>🎯 Daily Quest</b> '+today+'/'+goal
  const tail=next?'Noch <b>'+(next[0]-today)+'</b> bis '+next[1]:'Alle Daily Drops abgeräumt 🎉'
- return `<button class="homeStrip quest" onclick="show(6)" aria-label="${today} richtig heute. ${tail.replace(/<[^>]+>/g,'')}"><span class="qHead">${head}</span><span class="qNext">${tail}</span><span class="qBar" aria-hidden="true"><i style="--pct:${pos(today)}%"></i><em style="--at:${pos(goal)}%" class="${today>=goal?'done':''}">🎯</em>${n===-1?'':`<em style="--at:${pos(daily[i])}%">🏆</em>`}</span></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
+ return `<button class="homeStrip quest" onclick="show(6)" aria-label="${today} richtig heute. ${tail.replace(/<[^>]+>/g,'')}"><span class="qHead">${head}</span><span class="qNext">${tail}</span><span class="qBar" aria-hidden="true"><i style="--pct:${pos(today)}%"></i><em style="--at:${pos(goal)}%" class="${today>=goal?'done':''}">🎯</em>${n===-1?'':`<em style="--at:${pos(daily[i])}%">🏆</em>`}</span></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')+((state.errors||[]).length>=3&&!state.game?`<button class="toplink revenge" onclick="start(errors)"><b>⚔️ Revenge Round</b> ${state.errors.length} wollen Revanche ${icon('arrow')}</button>`:'')
 }
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
@@ -268,7 +268,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false,healRow:{}}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -317,6 +317,7 @@ function loadState(){
   if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
   fresh.remindOn=saved.remindOn===true
   fresh.exampleFirst=saved.exampleFirst===true
+  if(saved.healRow&&typeof saved.healRow==='object')for(const [k,v] of Object.entries(saved.healRow))if(valid(+k)&&[1,2].includes(v)&&fresh.broken.includes(+k))fresh.healRow[k]=v
   if(Number.isInteger(saved.capBest?.score)&&saved.capBest.score>0&&saved.capBest.score<=20&&/^\d{4}-\d\d-\d\d$/.test(saved.capBest.day))fresh.capBest={score:saved.capBest.score,day:saved.capBest.day}
   if(typeof saved.chests?.day==='string'&&Number.isInteger(saved.chests.n)&&saved.chests.n>=0)fresh.chests={day:saved.chests.day,n:Math.min(5,saved.chests.n)}
   if(Number.isInteger(saved.seenLevel)&&saved.seenLevel>0&&saved.seenLevel<100)fresh.seenLevel=saved.seenLevel
@@ -398,7 +399,7 @@ function topicSections(){
  return homeSecs().map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
  <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>4?`<button class="tile moreTile moreBar" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>+${ids.length-4} Bonus-${ids.length-4===1?'Kategorie':'Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>`).join('')+
- `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
+ `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Revenge Round · ${state.errors.length} offen</span>${icon('arrow')}</button>`
 }
 function toggleSpot(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.closest('.spotGroup').classList.toggle('open',open);if(!open)b.closest('.spotGroup').scrollIntoView({block:'nearest'})}
 function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" data-tier="${topicTier(counts[i],decks[i].length)}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
@@ -553,11 +554,16 @@ function pick(i){
  stopSpeech();const ms=recordAnswer(g,id,ok)
  g.lost=ok?0:g.combo;g.pick=i;state.n++;countCard();state.errors??=[]
  g.marks=(g.marks||'')+(ok?'1':'0')
+ g.wasError=ok&&(state.errors||[]).includes(id)
+ state.healRow??={}
+ let healed=false
+ if(state.broken.includes(id)){if(ok&&(state.healRow[id]=(state.healRow[id]||0)+1)>=3){state.broken=state.broken.filter(x=>x!==id);delete state.healRow[id];healed=true}else if(!ok)delete state.healRow[id]}
  const tierT=bank[id].t,tierCount=()=>state.learned.filter(x=>bank[x].t===tierT).length,tierBefore=ok&&!state.learned.includes(id)&&decks[tierT]?topicTier(tierCount(),decks[tierT].length):-1
  if(ok){state.ok++;g.score++;g.combo++;g.gain=Math.round(10*comboMult(g.combo)*(g.mode&&typeof featuredGame==='function'&&g.mode===featuredGame(g.day||dayKey())?2:1));state.bonusXp=(state.bonusXp||0)+g.gain-10;g.xp=(g.xp||0)+g.gain;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
  const awarded=updateProgress(g,id,ok,ms)
+ if(healed)setTimeout(()=>notify('💗 Geheilt! „'+bank[id].a[0]+'“ verlässt den Heartbreak Club.'),awarded.length?2600:900)
  if(tierBefore>=0){const k=topicTier(tierCount(),decks[tierT].length);if(k>tierBefore)setTimeout(()=>notify(topicTiers[k-1][1]+' '+topicTiers[k-1][2]+' in '+topics[tierT]+'!'+(k===4?' Alle Karten geschafft.':'')),awarded.length?2600:700)}
  const goalHit=ok&&(state.progress.days[dayKey()]?.ok||0)===state.goal
  if(goalHit&&!awarded.length)setTimeout(()=>notify('Daily Quest geschafft: '+state.goal+' richtige Antworten heute!'),600)

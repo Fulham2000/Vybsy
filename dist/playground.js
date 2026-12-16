@@ -265,7 +265,7 @@ function checkSpell(form){
 function textFallback(){state.game.textOnly=true;stopSpeech();save();quiz()}
 function xpNote(g){
  const gain=g.gain||10,c=typeof comboMult==='function'?comboMult(g.combo):1,feat=gain>=Math.round(20*c)
- return 'Richtig! +'+gain+' XP'+(c>1?' · Combo ×'+String(c).replace('.',','):'')+(feat?' · 2× Spiel des Tages':'')
+ return (g.wasError?'Revenge! 👋 ':'Richtig! ')+'+'+gain+' XP'+(c>1?' · Combo ×'+String(c).replace('.',','):'')+(feat?' · 2× Spiel des Tages':'')
 }
 function exerciseFeedback(g,id,k){
  const [en,de]=bank[id].a

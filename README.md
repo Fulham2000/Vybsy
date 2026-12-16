@@ -1,4 +1,4 @@
-# Vybsy · Version 5.11
+# Vybsy · Version 5.12
 
 [App öffnen](https://vybsy.vercel.app)
 
