@@ -2,7 +2,7 @@
 const fxList=[
  ['eyeroll','Augenrollen','Nach einer Serie ab 3 und dann einem Fehler: „Seriously, mate?“'],
  ['speed','Speed-Lines','Richtig in unter 2 Sekunden: „Too fast, bruv!“'],
- ['idle','Ungeduldiges Maskottchen','Auf der Startseite nach 20 Sekunden ohne Tippen'],
+ ['idle','Ungeduldiges Maskottchen','Auf der Startseite nach 4 Sekunden ohne Eingabe'],
  ['pull','Gummi-Maskottchen','Startseite oben herunterziehen: dehnen und „Boing!“'],
  ['mwah','Mwah!','Beim Speichern einer Karte als Liebling'],
  ['goal','Jubel bei der Daily Quest','Konfetti und Dab, wenn die Daily Quest geschafft ist'],
@@ -43,18 +43,18 @@ const fxApi={
 }
 function fxPlay(k,...a){if(fxOn(k))try{fxApi[k](...a)}catch{}}
 
-// Startseite: ungeduldig nach 20 s ohne Eingabe
+// Startseite: ungeduldig nach 4 s ohne Eingabe
 let fxIdleTimer
 function fxIdleArm(fromShow){
  clearTimeout(fxIdleTimer)
  if(fromShow===true)document.querySelectorAll('.fxPop:not(.fxGoal):not(.fxSleep)').forEach(e=>e.remove())
  document.querySelector('.hero.impatient')?.classList.remove('impatient')
- if(page!==0||!fxOn('idle'))return
+ if(document.hidden||page!==0||!fxOn('idle'))return
  fxIdleTimer=setTimeout(()=>{
   const hero=document.querySelector('#app .hero');if(!hero||page!==0)return
   hero.classList.add('impatient')
   const b=hero.querySelector('.heroBubble');if(b&&!b.dataset.orig){b.dataset.orig=b.innerHTML;b.innerHTML='<b>Wir warten, mate&nbsp;…</b><small lang="de">Tick, tack. Eine Runde?</small>'}
- },20000)
+ },4000)
 }
 function fxIdleWake(){
  const hero=document.querySelector('#app .hero.impatient')
@@ -62,6 +62,7 @@ function fxIdleWake(){
  fxIdleArm()
 }
 for(const ev of ['pointerdown','keydown','scroll','touchstart'])addEventListener(ev,fxIdleWake,{passive:true})
+document.addEventListener("visibilitychange",fxIdleWake)
 
 // Startseite: oben herunterziehen dehnt das Maskottchen
 let fxPullY=null,fxPullD=0

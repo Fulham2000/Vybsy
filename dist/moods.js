@@ -19,7 +19,7 @@ function lookProp(s){
  return k?'<svg class="lookProp" aria-hidden="true" viewBox="0 0 210 184" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>':''
 }
 function lookRide(s){
- if(s===5)return '<div class="ldnRoundel" aria-hidden="true"><svg viewBox="0 0 44 28"><circle cx="22" cy="14" r="11" fill="none" stroke="#dc241f" stroke-width="5.5"/><rect x="1" y="10" width="42" height="8" fill="#ffffff"/><rect x="2" y="11" width="40" height="6" fill="#0019a8"/></svg><span class="lines">'+['#dc241f','#003688','#007d32','#ffd329','#9b0056','#0098d4'].map(c=>'<i style="background:'+c+'"></i>').join('')+'</span></div><span class="mindGap" aria-hidden="true"><i>'+'MIND THE GAP · '.repeat(12)+'</i></span><svg class="lookRide tube" aria-hidden="true" viewBox="0 0 240 40"><rect x="2" y="4" width="228" height="30" rx="10" fill="#f4f4f2" stroke="#191a17" stroke-width="2.5"/><rect x="2" y="24" width="228" height="10" rx="4" fill="#0019a8"/>'+[0,1,2,3].map(i=>'<rect x="'+(14+i*54)+'" y="8" width="16" height="20" rx="2" fill="#dc241f"/><rect x="'+(34+i*54)+'" y="10" width="18" height="10" rx="2" fill="#2a2f3a"/>').join('')+'<circle cx="222" cy="14" r="5" fill="none" stroke="#dc241f" stroke-width="2"/><rect x="215" y="12" width="14" height="4" fill="#0019a8"/></svg>'
+ if(s===5)return '<div class="ldnRoundel" aria-hidden="true"><svg viewBox="0 0 44 28"><circle cx="22" cy="14" r="11" fill="none" stroke="#fff" stroke-width="5"/><rect x="1" y="10" width="42" height="8" fill="#be1126"/><rect x="2" y="12" width="40" height="4" fill="#fff"/></svg></div><span class="mindGap" aria-hidden="true"><i>'+'MIND THE GAP · '.repeat(12)+'</i></span>'
  if(s===3)return '<div class="nyBullets" aria-hidden="true">'+[['A','#0039a6'],['4','#00933c'],['N','#fccc0a'],['7','#b933ad'],['L','#a7a9ac'],['1','#ee352e']].map(([t,c])=>'<i style="background:'+c+(c==='#fccc0a'?';color:#191a17':'')+'">'+t+'</i>').join('')+'</div><svg class="lookRide subway" aria-hidden="true" viewBox="0 0 260 40"><rect x="2" y="4" width="250" height="30" rx="8" fill="#c9ccd3" stroke="#191a17" stroke-width="2.5"/><path d="M2 26h250" stroke="#191a17" stroke-width="2"/>'+[0,1,2,3,4,5].map(i=>`<rect x="${16+i*38}" y="9" width="24" height="12" rx="3" fill="#2a2f3a"/>`).join('')+'<circle cx="236" cy="15" r="9" fill="#00933c"/><text x="236" y="19.5" text-anchor="middle" font-family="Arial" font-weight="700" font-size="12" fill="#fff">4</text></svg>'
  return ''
 }
@@ -89,3 +89,21 @@ function scenery(){
  sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?sleigh:'')
 }
 
+function londonBadge(guard){
+ const drawing=guard?`
+ <path fill="#ed2636" d="M5 45v-5q0-9 19-9t19 9v5Z"/>
+ <path fill="#fff" d="M11 33l6-2 17 14h-8Z"/>
+ <rect x="12" y="18" width="24" height="16" rx="8" fill="#ffca99"/>
+ <path fill="#24232c" d="M10 22Q6 16 10 12Q8 6 15 5Q17 0 24 3Q31 0 34 6Q40 6 38 13Q42 18 38 22Z"/>
+ <path stroke="#555260" stroke-width="3" d="M14 15l1-4m4-2 2-2m-1 10 1-3"/>
+ <path stroke-width="3" d="M19 26v1m10-1v1"/>
+ <path fill="none" stroke="#a56a11" d="M12 23q12 19 24 0"/>
+ <path stroke="#ffce55" d="M7 36h5m24 0h5"/>`:`
+ <path fill="#fff" d="M31 16h10q5 0 5 6v8q0 7-13 9v-6q8-1 8-5v-6h-9Z"/>
+ <path fill="#ffba23" d="M6 13h29v28q0 3-4 3H10q-4 0-4-3Z"/>
+ <path fill="#fff" d="M6 39h29v3q0 2-4 2H10q-4 0-4-2Z"/>
+ <path stroke="#cb6711" stroke-width="3" d="M21 21v13m7-13v13"/>
+ <path stroke="#fff6c2" stroke-width="3" d="M13 24v10"/>
+ <path fill="#fff" d="M6 16Q0 14 4 9q1-3 6-3 6-8 13-1 7-3 10 3 8 2 3 9H16q0 7-5 5-2-1-2-6Z"/>`
+ return `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#281e22" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${drawing}</g></svg>`
+}

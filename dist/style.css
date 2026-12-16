@@ -892,7 +892,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .chartsV .rank>div{min-width:0;overflow-wrap:anywhere}
 #app .lootRoom .chartPicker{grid-template-columns:repeat(4,minmax(0,1fr))}
 .lootRoom .brainIntro p{font-size:13px;margin:6px 0 14px;max-width:70%;color:inherit}
-#app .lootRoom .brainIntro>.crushDog{position:absolute;top:6px;right:4px;transform:none;width:min(30%,100px);height:94px;background:none;pointer-events:none}
+#app .lootRoom .brainIntro>img{object-fit:contain;position:absolute;top:6px;right:4px;transform:none;width:min(30%,100px);height:94px;background:none;pointer-events:none}
 .lootRoom .stickerRow{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
 .lootRoom .sticker{font-size:clamp(11px,3vw,14px);min-width:0}
 .lootRoom .sticker .pic{width:min(90%,54px);height:auto;aspect-ratio:1}
@@ -971,7 +971,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 @keyframes fxZz{0%{opacity:0;transform:translate(0,10px)}30%{opacity:1}100%{opacity:0;transform:translate(14px,-22px)}}
 .fxYawn{animation:fxYawn 1.4s ease-in-out both;transform-box:fill-box;transform-origin:center}
 @keyframes fxYawn{0%,100%{transform:scale(.6,.4)}50%{transform:scale(1.2,1.3)}}
-.hero.impatient>img{animation:fxImpatient 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.hero.impatient>img,.hero.impatient>.crushDog,.hero.impatient>.seasonFace{animation:fxImpatient 2.4s ease-in-out infinite;transform-origin:50% 90%}
 @keyframes fxImpatient{0%,100%{transform:rotate(0)}20%{transform:rotate(-6deg)}30%{transform:rotate(-6deg) translateY(2px)}45%{transform:rotate(5deg)}60%{transform:rotate(0) scale(1.03,.97)}}
 .hero.impatient .heroBubble{animation:fxTap .6s ease-in-out infinite alternate}
 @keyframes fxTap{to{transform:translateY(-3px) rotate(-2deg)}}
@@ -1082,37 +1082,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
 /* v3.3 Flamingo bleibt beim Hereinlaufen im Antwortbild */
 svg.karma{overflow:hidden}
 
-/* v3.8 London (5): Tube-Look – Roundel, TfL-Blau, Linienfarben, Mind the Gap */
-:root[data-season="5"]{--paper:#f2f0ea;--lime:#dc241f;--pop:#dfe5f6;--ink:#0019a8;--border:#dcd9cf}
-:root.night[data-season="5"]{--paper:#0b0f1f;--card:#151b33;--border:#283055;--ink:#8ea2ff;--lime:#dc241f;--pop:#1c2a5e}
-[data-season="5"]:not(.night) body{background:linear-gradient(#e2ddd0 1px,transparent 1px) 0 0/30px 15px,linear-gradient(90deg,#e2ddd0 1px,transparent 1px) 0 0/30px 15px,#f2f0ea}
-[data-season="5"] #app .hero{background:repeating-linear-gradient(90deg,#ffd329 0 100%) left bottom/100% 14px no-repeat,linear-gradient(170deg,#0019a8,#00127a)}
-.night[data-season="5"] #app .hero{background:repeating-linear-gradient(90deg,#ffd329 0 100%) left bottom/100% 14px no-repeat,linear-gradient(170deg,#000f6b,#00093f);box-shadow:0 0 0 1px #283055}
-[data-season="5"] #app .hero :is(h1,p,small){color:#fff}
-[data-season="5"] #app .hero h1{font-weight:700;letter-spacing:-.02em}
-[data-season="5"] #app .hero .cta{background:#dc241f;color:#fff}
-[data-season="5"] #app .hero>div:not(.ldnRoundel):not(.lookFace){padding-top:26px;padding-bottom:10px}
-.hero>.ldnRoundel{position:absolute;left:18px;top:16px;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px}
+/* London */
+:root[data-season="5"]{--paper:#fff;--lime:#ffe4e6;--pop:#ffedef;--ink:#b71225;--border:#ead6d9;--tube:#ce1428}
+:root.night[data-season="5"]{--paper:#191416;--card:#292124;--border:#53363b;--ink:#ff98a2;--tube:#ff7584}
+[data-season="5"] #app .hero{background:linear-gradient(#be1126 calc(100% - 17px),#fff 0);box-shadow:0 0 0 1px var(--border)}
+[data-season="5"] #app .hero :is(h1,p,small){color:white}
+[data-season="5"] #app .hero .cta{background:white;color:#ae1022}
+[data-season="5"] #app .hero>div:not(.ldnRoundel):not(.lookFace){padding-top:28px;padding-bottom:13px}
+.hero>.ldnRoundel{position:absolute;left:15px;top:11px;pointer-events:none}
 .ldnRoundel svg{width:44px;height:28px}
-.ldnRoundel .lines{display:flex;gap:3px}.ldnRoundel .lines i{width:12px;height:6px;border-radius:2px}
-.hero>.mindGap{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:14px!important;padding:0!important;margin:0!important;display:block!important;overflow:hidden;border-radius:0 0 var(--hero-radius,24px) var(--hero-radius,24px);pointer-events:none;z-index:1}
-.mindGap i{display:block;white-space:nowrap;font:800 10px/14px var(--body-font);font-style:normal;letter-spacing:.18em;color:#191a17;padding-left:14px}
-[data-season="5"] .spotGroup h2>span{display:inline-block;background:#0019a8;color:#fff;font-family:var(--body-font);font-weight:700;font-size:.62em;letter-spacing:.01em;padding:6px 14px 6px 34px;border-radius:4px;position:relative}
-[data-season="5"] .spotGroup h2>span::before{content:"";position:absolute;left:9px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:3.5px solid #dc241f;box-sizing:border-box;background:#fff}
-.night[data-season="5"] .spotGroup h2>span{box-shadow:0 0 0 1px #3a4580}
-[data-season="5"] .jumpBar button{background:#fff;color:#0019a8;border-color:#cfd5ea;font-weight:700}
-.night[data-season="5"] .jumpBar button{background:#151b33;color:#fff;border-color:#283055}
-[data-season="5"] .jumpBar button::before{content:"";display:inline-block;width:14px;height:6px;border-radius:2px;margin-right:7px;vertical-align:2px;background:var(--tube,#0019a8)}
-[data-season="5"] .jumpBar button:nth-child(6n+1){--tube:#dc241f}[data-season="5"] .jumpBar button:nth-child(6n+2){--tube:#003688}[data-season="5"] .jumpBar button:nth-child(6n+3){--tube:#007d32}
-[data-season="5"] .jumpBar button:nth-child(6n+4){--tube:#ffd329}[data-season="5"] .jumpBar button:nth-child(6n+5){--tube:#9b0056}[data-season="5"] .jumpBar button:nth-child(6n+6){--tube:#0098d4}
-[data-season="5"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--tube)}
-[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+1){--tube:#dc241f}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+2){--tube:#003688}
-[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+3){--tube:#007d32}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+4){--tube:#ffd329}
-[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+5){--tube:#9b0056}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+6){--tube:#0098d4}
-[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+7){--tube:#b36305}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+8){--tube:#6950a1}
-[data-season="5"] #app .grid .tile .tileScore i,[data-season="5"] .bar i{background:var(--tube,#0019a8)}
-[data-season="5"] #points{background:#0019a8;color:#fff;border-color:#0019a8}
-[data-season="5"] #app .powerTiles .power.play .pwrIco{background:#0019a8;color:#fff}
-[data-season="5"] #app .powerTiles .power.top .pwrIco{background:#ffd329}
-.hero>.lookRide.tube{height:24px;bottom:-12px}
+.hero>.mindGap{position:absolute;left:0;right:0;bottom:0;height:17px;overflow:hidden;border-radius:0 0 22px 22px;pointer-events:none}
+.mindGap i{display:block;white-space:nowrap;font:800 10px/17px var(--body-font);letter-spacing:.18em;color:#ae1022;padding-left:16px}
+[data-season="5"] .spotGroup h2>span{display:inline-block;background:#be1126;color:white;font:700 .62em var(--body-font);padding:7px 14px;border-radius:5px}
+[data-season="5"] .jumpBar button{background:var(--card);color:var(--ink);border-color:var(--border);font-weight:700}
+[data-season="5"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:white;box-shadow:0 0 0 3px var(--tube)}
+[data-season="5"] #points,[data-season="5"] .ticker{background:#be1126;color:white;border-color:#be1126}
+[data-season="5"] #app .powerTiles .power{background:var(--card);color:var(--ink);border:1.5px solid var(--tube)}
+[data-season="5"] #app .powerTiles .power .pwrIco{background:transparent}
+[data-season="5"] #app .powerTiles .power .pwrIco svg{width:32px;height:32px}
 .hero>img[src$="-error.webp"]{translate:0 12px}
+.ldnRoundel rect{stroke:none}
+[data-season="5"] #app .powerTiles .power .pwrTxt span{opacity:1;color:var(--text)}
+[data-season="5"] .hero .lookProp rect{stroke:none}
+@media(max-width:360px){[data-season="5"] #app .powerTiles .power .pwrIco svg{width:24px;height:24px}}
