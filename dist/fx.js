@@ -14,6 +14,7 @@ function fxOn(k){return state.fx?.[k]!==false&&!fxReduce.matches}
 function fxMascot(){return mascots[state.mascot||0]?.[0]||'face.svg'}
 function fxPop(cls,html,ms,at){
  document.querySelectorAll('.fxPop.'+cls.split(' ')[0]).forEach(e=>e.remove())
+ if(document.querySelector('.levelUp'))return
  const el=document.createElement('div');el.className='fxPop '+cls;el.setAttribute('aria-hidden','true');el.innerHTML=html
  if(at){const r=at.getBoundingClientRect();el.style.left=(r.left+r.width/2)+'px';el.style.top=(r.top+r.height/2)+'px'}
  document.body.append(el);setTimeout(()=>el.remove(),ms);return el

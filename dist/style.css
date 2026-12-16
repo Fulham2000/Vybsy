@@ -1442,3 +1442,17 @@ svg.karma{overflow:hidden}
 .usageBox p{font-size:14px;margin:6px 0 2px;line-height:1.4}
 .night .usageBox .uLabel{color:#c9b8ff}
 .night .uChip{background:rgba(255,255,255,.1)}
+/* 5.24 Design-Feinschliff */
+#app .toplink{background:var(--card,#fff);border:1px solid var(--rule,#e3e2da);border-radius:var(--card-radius,16px);padding:12px 14px;margin-top:10px;gap:10px}
+#app .toplink.revenge{background:#ffe9e5;border:1px solid #f6c6bd}
+.night #app .toplink.revenge{background:rgba(255,120,110,.12);border-color:rgba(255,140,130,.35);color:#ffd9d4}
+.night #app .toplink.revenge svg{stroke:#ffd9d4}
+.night #app .toplink.revenge b{color:#fff}
+.heartWord .hwHead{justify-content:flex-start;gap:10px}
+.heartWord .hwHead small{flex:1;min-width:0}
+.heartWord>h3{margin:10px 0 0}
+.heartWord .hwHead small{text-align:left}
+.night .brainStats:not(.lootRoom) .brainIntro{background:linear-gradient(125deg,color-mix(in srgb,var(--lime) 16%,var(--card)) 0%,var(--card) 55%,color-mix(in srgb,#8663ee 22%,var(--card)) 100%);border:1px solid var(--rule,#34343c)}
+.night .brainStats:not(.lootRoom) .brainIntro .meter{background:rgba(255,255,255,.14)}
+.night .brainStats:not(.lootRoom) .brainIntro .meter i{background:var(--lime)}
+.night #app .brainStats .metrics section:first-child{background:color-mix(in srgb,#8663ee 20%,var(--card));color:#fff;border-color:color-mix(in srgb,#8663ee 40%,var(--card))}

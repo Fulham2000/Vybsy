@@ -25,8 +25,8 @@ function heartRows(){
  const list=state[shelf].slice().reverse().filter(id=>[topics[bank[id].t],...bank[id].a].join(' ').toLowerCase().replaceAll('’',"'").includes(query))
  document.getElementById('heartRows').innerHTML=list.slice(0,visibleCount).map(id=>{
  const [en,de,ex]=bank[id].a
- return `<article class="box heartWord"><div class="row"><small>${topics[bank[id].t]}</small>${heart(id)}</div>
- <div class="row"><h3 lang="en">${en}</h3><button class="circle" aria-label="Anhören: ${en.replace(/"/g,'&quot;')}" onclick="speak(${id})">${icon('sound')}</button></div>
+ return `<article class="box heartWord"><div class="row hwHead"><button class="circle" aria-label="Anhören: ${en.replace(/"/g,'&quot;')}" onclick="speak(${id})">${icon('sound')}</button><small>${topics[bank[id].t]}</small>${heart(id)}</div>
+ <h3 lang="en">${en}</h3>
  ${hiddenAnswers?`<details><summary>Übersetzung zeigen</summary><p>${de}</p></details>`:`<p>${de}</p>`}
  <button class="example" onclick="speak(${id},2)">${icon('sound')}<span lang="en">${ex}</span></button></article>`
  }).join('')+(list.length>visibleCount?'<button class="cta full" onclick="visibleCount+=18;heartRows()">Mehr anzeigen</button>':'')+(!list.length?'<p>Kein Treffer in dieser Liste.</p>':'')

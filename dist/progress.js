@@ -19,6 +19,7 @@ const clues=['Quick Spin in unter 60 Sekunden beendet','Zwischen 3 und 4 Uhr tra
 const titles=['Tea Dealer','Human CAPTCHA','VAR Survivor','Couch Potato','Cringe Lord','Bodega Boss','Cassette King','Santa’s Worst Nightmare','Avocado Toast CEO','Certified Delulu','Aura Overlord','Red Flag Collector','Swipe Victim','Left on Read', 'Deadlift Legend','Meeting Survivor','Regret Collector','Roast Royalty','Budget Ghost','Eggspert']
 titles.push(...["Routine Royalty", "Certified Unc", "Slop Detective", "Quirk Collector", "Plot Survivor", "Monday Master", "Scene Stealer"])
 titles.push('Lord of the Dings','Grand Theft Gator','Pete the Pigeon')
+titles.push('Cafecito Kingpin','Kerfuffle Captain')
 const ranks=['Original','Gold','Holo']
 const icons=['☕','🍌','🧦','🧻','🍕','🧠','🌱','🛸','💀','🔥','🌶️','🎆','🎓','🚀','📸','👑','🕵️','👾','🚽','🦇','🍻','🧟','💔','❤️','🤡','🎭','🐌']
 const dailyLines=['Der Kaffee hat bestanden.','Schale ab. Hirn an.','Die zweite Socke bleibt vermisst.','Eine Rolle für die Ewigkeit.','Magna cum Salami.','Dein Gehirn verlangt eine Gehaltserhöhung.','Der Rasen vermisst dich.','Der CAPTCHA-Test wird wiederholt.','Du hast Englisch gelernt. Jetzt geh bitte raus.']
@@ -343,7 +344,7 @@ function summary(days,today){
  const p=state.progress
  return `<div class="metrics"><section><small>Trefferquote</small><b>${pct(state.ok,state.n)}</b>${state.ok} richtig · ${state.n-state.ok} Fehler</section><section><small>Tempo</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>Beste Serie</small><b>${state.best}</b>Treffer in Folge</section><section><small>Big Brain</small><b>${bank.filter(x=>tier(x.i,today)===4).length}</b>Langfristig gelernt</section></div>
  <section class="box"><h3>Aktivität</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':p.frozen?.includes(k)?'frozen':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
- ${stat('Tage in Folge',streakAlive(p,today)?p.run:0)}${stat('Streak-Freeze',(p.freezes?'🧊'.repeat(p.freezes):'–')+' · '+(p.freezes||0)+' / 2')}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
+ ${stat('Tage in Folge',streakAlive(p,today)?p.run:0)}${stat('Streak-Freeze',p.freezes?'🧊'.repeat(p.freezes)+' '+p.freezes+' / 2':'Keiner · ab 7 Tagen Serie')}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
  <div id="trend">${trendPanel(days,today)}</div>
  <details class="box"><summary>Kalendervergleich · alle Daten</summary>${calendarPeriods(days,today)}${stat('Vom Fehler zu Big Brain',bank.filter(x=>p.words[x.i]?.miss&&tier(x.i,today)===4).length)}</details>`
 }
@@ -374,6 +375,7 @@ phrases.push(...["Du optimierst sogar deine Pausen.", "Du kennst den Hit noch im
 phrases.push('Du weißt sogar, wie das Dings vom Dings auf Englisch heißt.')
 phrases.push('Du parkst sogar den Flamingo im Halteverbot.')
 phrases.push('Du bist der Grund, warum die letzte Bahn nicht auf die Band wartet.')
+phrases.push('Dein Cafecito ist stärker als jeder Hurrikan.','Bei dir geht alles kreuz und quer, aber mit Stil.')
  let total=0
  return `<section class="box dna"><small>Slang DNA · 7 Tage</small>${rows.length?art(rows[0].i)+'<h2>'+titles[rows[0].i]+'</h2><p>'+phrases[rows[0].i]+'</p>':'<h2>Dein Profil wartet</h2><p>Dein erster Treffer bringt deine DNA zum Leuchten.</p>'}</section>
  <section class="box"><h3>Dein Mix</h3><p>Anteil an ${s.ok} richtigen Antworten seit ${pretty(start)}. Das zeigt, was du trainierst.</p>${rows.map(({i,n})=>{const before=Math.round(total*100/s.ok);total+=n;return stat(topics[i],Math.round(total*100/s.ok)-before+' %')+meter(n*100/s.ok)}).join('')}</section>`
