@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.14',date:'16.12.2026'}
+const appVersion={n:'5.15',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -886,8 +886,10 @@ function charts(i=chartIndex,open=false){
  const rank=rows.findIndex(r=>r.value===value)+1
  return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span><div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
  }).join(''):'<p class="chartEmpty">Noch keine passenden Antworten.</p>'}
- <p class="hint">${rule}</p>${open&&show&&rows.length?'<i class="spotlight" aria-hidden="true"></i>':''}</section></div>`
+ <p class="hint">${rule}</p>${open&&show&&rows.length?'<i class="spotlight" aria-hidden="true"></i>':''}</section>
+ ${rows.length?`<button class="cta full chartPlay" onclick="chartPractice(${i})">${title==='My Nemesis'?'⚔️ Revanche gegen deine Erzfeinde':'Diese Liste üben'} ${icon('arrow')}</button>`:''}</div>`
 }
+function chartPractice(i){const ids=[...new Set(chartRows(i).map(r=>r.id))].filter(id=>bank[id]);if(!ids.length)return;state.game={mode:'classic',ids:shuffle(ids),topic:null,elapsed:0,name:chartDefs[i][0]==='My Nemesis'?'My Bad!':'Replay',j:0,combo:0,wrong:0,score:0};save();show(4)}
 
 initProgress()
 if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!==2){state.season=2;save()}history.replaceState(null,"",location.pathname+location.hash)}

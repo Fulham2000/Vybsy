@@ -1297,3 +1297,4 @@ svg.karma{overflow:hidden}
 .heroBubble.comeback{animation:vyWave 1.2s ease-in-out 2}
 @keyframes vyWave{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
 @media (prefers-reduced-motion:reduce){.heroBubble.comeback{animation:none}}
+#app .chartPlay{margin:14px 0 4px;width:100%;justify-content:center}
