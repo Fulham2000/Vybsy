@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 14:55 – **3.4:** Große Bilder als WebP: Hunde-Maskottchen 1,4 MB → 0,27 MB, Outfits 1,6 MB → 0,30 MB, Weihnachtsbild 1,3 MB → 0,29 MB, App-Icon groß 0,76 MB → 0,03 MB. Installation lädt sie nicht mehr vorab, sie kommen erst bei Bedarf und bleiben dann offline verfügbar.
 - 14:45 – Sicherungskopie von Version 3.3 als Zweig `archive/v3.3` auf GitHub angelegt. Der alte Zweig `archive/v1.7` soll weg; Löschen ist von Claude aus gesperrt und muss auf GitHub unter Branches erledigt werden.
 - 14:40 – **3.3:** Gesamttest: 5 automatische Tests, Syntax, Klammern, Offline-Dateiliste, alle 6 Looks in Hell/Night und 360/390/430 px, 38 Bildschirme und Spiele pro Durchlauf, Übernahme alter Spielstände (5 Fälle). Gefunden und behoben: Flamingo konnte beim Hereinlaufen kurz über das Antwortbild hinausragen; Halloween-Reste im Code entfernt. Sonst keine Fehler.
 - 14:20 – **3.2:** Bonus-Kachel dezenter (Variante B aus vier Vorschlägen): weiß mit rosa gestricheltem Rand, rosa Schrift; in Night dunkle Fläche.

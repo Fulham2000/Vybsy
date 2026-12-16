@@ -1,4 +1,5 @@
-const version='vybsy-99',media='vybsy-audio-v1'
+const images='vybsy-img-v1'
+const version='vybsy-100',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=88",
@@ -13,10 +14,10 @@ const core=[
  "/miamivibes.js?v=1",
  "/progress.js?v=52",
  "/heartbeat.js?v=39",
- "/moods.js?v=52",
+ "/moods.js?v=53",
  "/playground.js?v=48",
  "/fx.js?v=6",
- "/app.js?v=92",
+ "/app.js?v=93",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -26,9 +27,6 @@ const core=[
  "/mascot-nocap.svg",
  "/mascot-slay.svg",
  "/mascot-gold.svg",
- "/crush-dogs.png?v=2",
- "/dog-outfits.png",
- "/magic-christmas.png",
  "/miami.svg",
  "/fonts/inter.woff2",
  "/fonts/instrument-serif.woff2",
@@ -36,7 +34,6 @@ const core=[
  "/manifest.webmanifest",
  "/vybsy-v23.webmanifest",
  "/homescreen.html",
- "/crush-v23-1024.png",
  "/apple-touch-icon.png",
  "/apple-touch-icon-precomposed.png",
  "/crush-v23-180.png",
@@ -77,6 +74,15 @@ self.onfetch=e=>{
  if(req.method!=='GET'||url.origin!==location.origin||url.pathname==='/version.json')return
  if(tracks.includes(url.pathname)&&!req.headers.has('Range')){
   e.respondWith(caches.match(req).then(hit=>hit||fetch(req)))
+  return
+ }
+ // Große Bilder erst bei Bedarf laden und dann für offline merken
+ if(/\.(webp|png)$/.test(url.pathname)&&!core.includes(url.pathname+url.search)){
+  e.respondWith((async()=>{
+   const cache=await caches.open(images)
+   try{const res=await fetch(req);if(res.ok)cache.put(req,res.clone());return res}
+   catch{return await cache.match(req)||Response.error()}
+  })())
   return
  }
  e.respondWith(fetch(req,{cache:'no-cache'}).catch(async()=>await (await caches.open(version)).match(req.mode==='navigate'?'/':req)||Response.error()))

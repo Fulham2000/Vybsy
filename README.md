@@ -1,4 +1,4 @@
-# Vybsy · Version 3.3
+# Vybsy · Version 3.4
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.4
+
+- Hunde-Maskottchen, Weihnachtsbild und großes App-Icon als WebP (zusammen 4,9 MB → 0,9 MB). Sie werden nicht mehr bei der Installation geladen, sondern erst bei Bedarf und dann für offline gespeichert (eigener Bild-Speicher im Service Worker).
 
 ## Version 3.3
 
