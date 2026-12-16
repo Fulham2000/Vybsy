@@ -1229,3 +1229,19 @@ svg.karma{overflow:hidden}
 .playTile.featured{outline:2px solid #ffd24d;outline-offset:-2px}
 .xp2{align-self:flex-start;width:fit-content;margin:2px 0}
 .featPlay .tileIco{background:#fff;border-radius:12px}
+/* 5.7 · Einstieg */
+.welcomeCard.ob{width:min(360px,100%);gap:8px}
+.welcomeCard.ob h1{font-size:30px}
+.obDots{display:flex;gap:6px;margin-bottom:2px}
+.obDots i{width:22px;height:5px;border-radius:3px;background:#17171c33}
+.obDots i.on{background:#17171c}
+.obGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-bottom:8px}
+.obList{display:grid;gap:8px;width:100%;margin:4px 0 6px}
+.obPick{display:flex;align-items:center;gap:8px;min-height:48px;padding:8px 12px;border-radius:14px;border:2px solid #17171c;background:#fff;color:#17171c;font-size:14px;font-weight:600;text-align:left;transition:transform .12s}
+.obPick:active{transform:scale(.97)}
+.obPick b{font-size:20px;line-height:1}
+.obPick span{display:flex;flex-direction:column;font-size:12px;font-weight:400;color:#4a4a44}
+.obPick strong{font-size:16px;font-weight:700;color:#17171c}
+.obPick[aria-pressed=true]{background:#17171c;color:#e5ff7a}
+.obPick[aria-pressed=true] span,.obPick[aria-pressed=true] strong{color:#e5ff7a}
+.welcomeCard.ob .cta{width:100%;justify-content:center}

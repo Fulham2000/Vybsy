@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.6',date:'16.12.2026'}
+const appVersion={n:'5.7',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -142,7 +142,25 @@ function homeStrip(){
 }
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
-function welcomeScreen(){return `<div class="welcome" role="dialog" aria-modal="true" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">CRUSH?</span>${homeFace()}<h1>Verliebt oder zerquetscht?</h1><p>Willkommen bei Vybsy. Hier lernst du, warum eine wörtliche Übersetzung manchmal eine verdammt schlechte Idee ist.</p><p>Entdecke echten Slang, teste dein Wissen und sammle Erfolge.</p><p><strong>Von London bis dorthin, wo Google Translate aufgibt.</strong></p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s crush it! ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal kennenlernen</button></div></div>`}
+// Begrüßung mit kurzem Einstieg: Themen, Niveau, Tagesziel
+const onboardThemes=[['💘','Dating',[11,12,13,23]],['💼','Job & Alltag',[15,14,18,25]],['📺','Serien',[3]],['💂','London',[0,29]],['🗽','New York',[5]],['⚽','Fußball',[2]],['🎮','Gaming',[28]],['✨','Gen Z & Alpha',[9,10,4,21]],['🍻','Party',[16,17]],['🤖','KI & Internet',[1,22]]]
+let onboard={step:0,themes:[],level:1,goal:20}
+function welcomeStep(n){onboard.step=n;const d=document.querySelector('.welcome');if(d){d.outerHTML=welcomeScreen();document.querySelector('.welcome button')?.focus({preventScroll:true})}}
+function welcomeDone(){
+ const fav=[...new Set(onboard.themes.flatMap(i=>onboardThemes[i][2]))].filter(t=>t<mix&&decks[t]?.length)
+ if(fav.length)state.favTopics=fav
+ state.level=onboard.level;state.goal=onboard.goal;state.welcomed=true
+ const len=state.roundLen;state.roundLen=5;start(mix);state.roundLen=len;save()
+}
+function welcomeScreen(){
+ const st=onboard.step,dots=`<span class="obDots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</span>`
+ const wrap=(label,body)=>`<div class="welcome" role="dialog" aria-modal="true" aria-label="${label}"><div class="welcomeCard${st?' ob':''}">${body}</div></div>`
+ const pickBtn=(on,html,click)=>`<button class="obPick" aria-pressed="${on}" onclick="${click}">${html}</button>`
+ if(st===1)return wrap('Was willst du draufhaben?',`${dots}<h1>Was willst du draufhaben?</h1><p>Wähle, so viel du willst. Diese Themen kommen öfter dran.</p><div class="obGrid">${onboardThemes.map(([e,n],i)=>pickBtn(onboard.themes.includes(i),'<b>'+e+'</b>'+n,`onboard.themes=onboard.themes.includes(${i})?onboard.themes.filter(x=>x!==${i}):[...onboard.themes,${i}];this.setAttribute('aria-pressed',onboard.themes.includes(${i}))`)).join('')}</div><button class="cta" onclick="welcomeStep(2)">Weiter ${icon('arrow')}</button>`)
+ if(st===2)return wrap('Wie gut ist dein Englisch?',`${dots}<h1>Wie gut ist dein Englisch?</h1><div class="obList">${[['🐣','Geht so','Die falschen Antworten sind leicht zu erkennen.'],['😎','Ganz okay','Ein bisschen Nachdenken.'],['🔥','Ziemlich gut','Alle Antworten sehen fast gleich aus.']].map(([e,n,h],i)=>pickBtn(onboard.level===i,'<b>'+e+'</b><span><strong>'+n+'</strong>'+h+'</span>',`onboard.level=${i};welcomeStep(3)`)).join('')}</div><button class="textAction" onclick="welcomeStep(1)">Zurück</button>`)
+ if(st===3)return wrap('Wie viel Zeit hast du am Tag?',`${dots}<h1>Wie viel Zeit am Tag?</h1><p>Daraus wird deine Daily Quest.</p><div class="obList">${[['☕','2 Minuten',10],['🎧','5 Minuten',20],['🧠','15 Minuten',50]].map(([e,n,g])=>pickBtn(onboard.goal===g,'<b>'+e+'</b><span><strong>'+n+'</strong>'+g+' richtige Antworten</span>',`onboard.goal=${g};welcomeDone()`)).join('')}</div><button class="textAction" onclick="welcomeStep(2)">Zurück</button>`)
+ return wrap('Willkommen',`<span class="heroSticker big">CRUSH?</span>${homeFace()}<h1>Verliebt oder zerquetscht?</h1><p>Lern das Englisch, das dir in der Schule keiner beigebracht hat. Echter Slang, kleine Spiele, große Erfolge.</p><button class="cta" onclick="welcomeStep(1)">Let’s crush it! ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button>`)
+}
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
 function setChoice(key,v){state[key]=v;save();document.querySelectorAll('[data-choice="'+key+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`setChoice('${key}',${v})`))}
@@ -424,9 +442,9 @@ document.addEventListener('keydown',e=>{
  if(!dialog)return
  if(e.key==='Escape'){state.welcomed=true;save();show(0)}
  if(e.key==='Tab'){
-  const buttons=dialog.querySelectorAll('button')
+  const buttons=[...dialog.querySelectorAll('button')],i=buttons.indexOf(document.activeElement)
   e.preventDefault()
-  buttons[document.activeElement===buttons[0]?1:0].focus()
+  buttons[(i+(e.shiftKey?-1:1)+buttons.length)%buttons.length]?.focus()
  }
 })
 function start(t,mode='classic'){
