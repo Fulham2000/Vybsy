@@ -44,6 +44,20 @@ function showLevelUp(L){
  document.body.append(el);el.querySelector('button').focus({preventScroll:true})
  if(state.lootSound)try{jingle?.()}catch{}
 }
+// Was ist neu: einmal nach einem Update für bestehende Nutzer
+const newsItems=[['🔥','Combo-Bonus','Ab 5 Treffern in Folge gibt es mehr XP, bis ×3.'],['🎁','Belohnungskarte','Nach jeder Runde eine verdeckte Karte aufdecken.'],['⭐','Level & Medaillen','Slang-Titel von Tourist bis Final Boss, Bronze bis Krone pro Kategorie.'],['🧢','Cap or No Cap?','Neues Wischspiel im Playground, dazu Slang Swipe.'],['🧊','Streak-Freeze','Rettet deine Serie an einem freien Tag.']]
+function showNews(){
+ const seen=state.seenVersion,cur=appVersion.n
+ if(seen===cur)return
+ state.seenVersion=cur;save()
+ if(!state.welcomed||!state.n||seen&&seen.localeCompare('5.10','en',{numeric:true})>=0)return
+ try{
+  const el=document.createElement('div');el.className='levelUp newsSheet';el.setAttribute('role','dialog');el.setAttribute('aria-label','Was ist neu')
+  el.innerHTML=`<div class="levelUpCard"><small>Neu in Vybsy ${cur}</small><b>Fresh drop! ✨</b><ul>${newsItems.map(([e,t,d])=>`<li><span aria-hidden="true">${e}</span><div><strong>${t}</strong>${d}</div></li>`).join('')}</ul><button class="cta" onclick="this.closest('.newsSheet').remove()">Let’s go ${icon('arrow')}</button></div>`
+  el.addEventListener('click',e=>{if(e.target===el)el.remove()})
+  document.body.append(el);el.querySelector('button').focus({preventScroll:true})
+ }catch{}
+}
 // Tägliche Erinnerung (nur iPhone-App): höchstens eine pro Tag, für die nächsten 7 Tage geplant
 const remindHours=[8,12,18,20,22]
 const remindLines=[['Oi, mate! 👋','Zwei Minuten Slang? Dein Quick Spin wartet.'],['Vibe check ✨','Fünf Karten, dann bist du wieder up to date.'],['No cap 🧢','Heute schon was Neues gelernt? Jetzt geht’s fix.'],['Lowkey Zeit für Vybsy','Eine kurze Runde, dann ist die Daily Quest drin.'],['Cheers, mate! ☕','Kaffee in der einen Hand, Slang in der anderen?']]
@@ -84,7 +98,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.16',date:'16.12.2026'}
+const appVersion={n:'5.17',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -296,11 +310,11 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false,healRow:{}}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
-  if(!saved)return fresh
+  if(!saved){fresh.seenVersion=appVersion.n;return fresh}
   if(Number.isInteger(saved.passCount)&&saved.passCount>0&&saved.passCount<100){
    fresh.passCount=saved.passCount
    fresh.passUsed=saved.passUsed===true
@@ -345,6 +359,7 @@ function loadState(){
   if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
   fresh.remindOn=saved.remindOn===true
   fresh.exampleFirst=saved.exampleFirst===true
+  if(typeof saved.seenVersion==='string'&&/^\d+\.\d+$/.test(saved.seenVersion))fresh.seenVersion=saved.seenVersion
   if(saved.healRow&&typeof saved.healRow==='object')for(const [k,v] of Object.entries(saved.healRow))if(valid(+k)&&[1,2].includes(v)&&fresh.broken.includes(+k))fresh.healRow[k]=v
   if(Number.isInteger(saved.capBest?.score)&&saved.capBest.score>0&&saved.capBest.score<=20&&/^\d{4}-\d\d-\d\d$/.test(saved.capBest.day))fresh.capBest={score:saved.capBest.score,day:saved.capBest.day}
   if(typeof saved.chests?.day==='string'&&Number.isInteger(saved.chests.n)&&saved.chests.n>=0)fresh.chests={day:saved.chests.day,n:Math.min(5,saved.chests.n)}
@@ -897,6 +912,7 @@ applyTheme(state.theme)
 show(0)
 checkRelease()
 checkLevelUp()
+if(state.welcomed)showNews()
 scheduleReminder()
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleReminder()})
 if(!iphoneApp&&'serviceWorker' in navigator){

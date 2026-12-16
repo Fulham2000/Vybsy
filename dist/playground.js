@@ -75,7 +75,7 @@ function playground(){
  const pools=personalPools(),daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
  const tile=k=>`<button class="playTile${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></button>`
- const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
+ const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'★'.repeat(matchStars(b))+' Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
  const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame(),dueAny=['flash','rusty','close'].some(k=>pools[k].length)
  const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n.toLocaleString('de-DE')+(k==='fresh'?' neu':' fällig'):k==='fresh'?'Alles gesehen ✓':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
@@ -113,11 +113,12 @@ function matchPick(id,side,el){
   drawMatch()}
  else{m.miss++;el.classList.add('wrong');if(state.haptic)answerFeedback(false);setTimeout(drawMatch,450)}
 }
+const matchStars=sec=>sec<=20?3:sec<=35?2:1
 function finishMatch(){
  const m=match,sec=Math.round((Date.now()-m.t0)/100)/10+m.miss*3,rec=!state.matchBest||sec<state.matchBest
  if(rec){state.matchBest=sec;save()}
  app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>${rec?'New record!':'Nice one!'}</h1>
- <section class="box resultBox"><b>${sec.toLocaleString('de-DE',{maximumFractionDigits:1})} s</b><p>${m.miss?m.miss+' Fehler · je 3 Strafsekunden':'Ohne Fehler!'} · Rekord ${state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})} s</p></section>
+ <section class="box resultBox"><p class="stars" aria-label="${matchStars(sec)} von 3 Sternen">${'★'.repeat(matchStars(sec))}<span>${'★'.repeat(3-matchStars(sec))}</span></p><b>${sec.toLocaleString('de-DE',{maximumFractionDigits:1})} s</b><p>${matchStars(sec)<3?'3 Sterne unter 20 s · ':''}${m.miss?m.miss+' Fehler · je 3 Strafsekunden':'Ohne Fehler!'} · Rekord ${state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})} s</p></section>
  <div class="box playList">${m.ids.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>
  <button class="cta" onclick="matchUp()">Nochmal ${icon('arrow')}</button></div>`
 }

@@ -1320,3 +1320,12 @@ svg.karma{overflow:hidden}
 #rushTime.hurry{color:#e8584a;font-weight:800;animation:vyPulse 1s ease-in-out infinite}
 @keyframes vyPulse{50%{transform:scale(1.12)}}
 @media (prefers-reduced-motion:reduce){#rushTime.hurry{animation:none}}
+/* 5.17 · Match-Up-Sterne, Was ist neu */
+.resultBox .stars{font-size:34px;letter-spacing:4px;color:#f0b429;margin:0 0 4px;line-height:1}
+.resultBox .stars span{color:var(--rule,#e6e5df)}
+.newsSheet .levelUpCard{text-align:left;align-items:stretch}
+.newsSheet .levelUpCard small,.newsSheet .levelUpCard>b{text-align:center}
+.newsSheet ul{list-style:none;margin:10px 0 14px;padding:0;display:grid;gap:10px}
+.newsSheet li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35}
+.newsSheet li>span{font-size:22px;line-height:1}
+.newsSheet li strong{display:block;font-size:15px}

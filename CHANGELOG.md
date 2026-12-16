@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.17** – Match Up mit Sternen: ★★★ bis 20 s, ★★ bis 35 s, sonst ★ (Strafsekunden zählen mit), auch beim Rekord im Playground. „Fresh drop!“: Wer Vybsy schon vor 5.10 benutzt hat, sieht nach dem Update einmal eine kurze Karte mit den wichtigsten Neuerungen (Combo-Bonus, Belohnungskarte, Level & Medaillen, Wischspiele, Streak-Freeze). Neue Nutzer sehen sie nicht.
 - **5.16** – Talk Back als Chat: Die Nachricht erscheint nach kurzen Tipp-Punkten als Sprechblase links, die Antworten stehen als eigene Chat-Blasen rechts (grün/rot nach dem Antippen). Quick & Dirty: In den letzten 10 Sekunden pulsiert die Zeit rot.
 - **5.15** – Charts zum Üben: Unter jeder Rangliste startet „Diese Liste üben“ eine Runde mit genau diesen Karten; bei My Nemesis heißt der Knopf „⚔️ Revanche gegen deine Erzfeinde“.
 - **5.14** – Steigende Töne: Bei jedem Treffer in Folge klingt der Antwortton einen Halbton höher (bis eine Oktave), bei einem Fehler beginnt es wieder unten. Comeback: Wer drei oder mehr Tage nicht gespielt hat, wird mit „Missed you! 👋 – Da bist du ja wieder!“ und einer winkenden Sprechblase begrüßt.
