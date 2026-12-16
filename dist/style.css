@@ -1075,7 +1075,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night[data-season="0"][data-scene="dolce"] #app .hero{background:repeating-linear-gradient(0deg,#0000 0 22px,#ffffff10 22px 24px),linear-gradient(165deg,#2e2a24 0%,#3d342a 60%,#4a3d2c 100%)}
 .night[data-season="0"]:is([data-scene="golden"],[data-scene="dolce"]) #app .hero :is(h1,p,small){color:#fff}
 
-/* v2.6 Feinschliff: kein Fokusrahmen bei programmatischem Fokus, einheitliche Kacheln, schlanker Hard Pass */
+/* v2.6 Feinschliff: kein Fokusrahmen bei programmatischem Fokus, einheitliche Kacheln (Hard Pass in 2.7 zurück) */
 #app [tabindex="-1"]:focus,#app [tabindex="-1"]:focus-visible{outline:none}
 #app .powerTiles .power{background:var(--card);color:var(--text,#191a17);border:1px solid var(--rule,#e6e4df);box-shadow:none}
 #app .powerTiles .power b{color:inherit}
@@ -1084,10 +1084,3 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .powerTiles .power.top .pwrIco{background:var(--lime-accent,#e2fb7a);color:#191a17}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
-.quiz .hardPass{display:inline-flex!important;align-items:center;width:auto!important;margin:10px 0 0!important;padding:7px 12px!important;gap:7px!important;background:transparent!important;color:var(--text,#191a17)!important;border:1.5px dashed color-mix(in srgb,currentColor 35%,transparent)!important;border-radius:999px!important;box-shadow:none!important;font-size:13px;min-height:38px}
-.quiz .hardPass svg{width:16px!important;height:16px!important;transform:none!important;stroke:currentColor;stroke-width:2.6;fill:none}
-.quiz .hardPass strong{font-size:13.5px!important;letter-spacing:0!important;display:inline!important}
-.quiz .hardPass span{font-size:12.5px;opacity:.7}
-.quiz .hardPass b{margin-left:4px!important;background:transparent!important;color:inherit!important;padding:0!important;font-size:12.5px!important;opacity:.75}
-.quiz .hardPass:disabled{opacity:.5!important;border-style:dashed}
-.night .quiz .hardPass{color:#fff!important}
