@@ -1,4 +1,4 @@
-# Vybsy · Version 3.4
+# Vybsy · Version 3.5
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.5
+
+- Inhaltsprüfung aller 2.500 Karten (automatisch plus 186 Karten gelesen). Vier Übersetzungen verbessert, zwei Kartenpaare mit gleicher Bedeutung unterscheidbar gemacht (clobber/garms, telly/box).
 
 ## Version 3.4
 

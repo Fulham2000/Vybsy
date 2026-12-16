@@ -1,14 +1,14 @@
 const images='vybsy-img-v1'
-const version='vybsy-100',media='vybsy-audio-v1'
+const version='vybsy-101',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=88",
- "/phrases.js?v=39",
+ "/phrases.js?v=40",
  "/art.js?v=33",
  "/weather.js?v=25",
  "/jump.js?v=26",
  "/clips.js?v=15",
- "/objects.js?v=1",
+ "/objects.js?v=2",
  "/vice.js?v=1",
  "/indie.js?v=1",
  "/miamivibes.js?v=1",
@@ -17,7 +17,7 @@ const core=[
  "/moods.js?v=53",
  "/playground.js?v=48",
  "/fx.js?v=6",
- "/app.js?v=93",
+ "/app.js?v=94",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
