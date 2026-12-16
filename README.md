@@ -1,4 +1,4 @@
-# Vybsy · Version 5.0
+# Vybsy · Version 5.1
 
 [App öffnen](https://vybsy.vercel.app)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 5.1
+
+- Maskottchen **Biker Bot** entfernt (`mascot-biker-bot.webp` gelöscht). Wer ihn gewählt hatte, bekommt Classic; gespeicherte Auswahl von Keep It Real und Bar Banter bleibt erhalten. Das Whimsy-Kategoriesymbol ist eine eigene Zeichnung und bleibt.
 
 ## Version 5.0
 
