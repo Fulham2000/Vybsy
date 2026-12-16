@@ -459,7 +459,7 @@ function show(p){
   recordBest(g,g.j+Number(g.pick!==undefined));save()
  }
  pauseQuestion()
- clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
+ clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;if(document.body)document.body.dataset.sec=({1:'heart',2:'brain',3:'opt',6:'loot'})[p]||'home';weather();window.scrollTo(0,0)
  stopAutoNext()
  points.innerHTML=pointsLabel()
  nav.innerHTML=navItems.map(([label,route,symbol])=>{
@@ -735,7 +735,7 @@ function fxAll(on){state.fx={};for(const [k] of fxKeys()){state.fx[k]=on;const e
 function options(){
  const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery()">${title}</label>`
  const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
- return `<div class="settings"><h2>Optionen</h2>
+ return `<div class="settings"><small class="secKick">${icon('gear')}Einstellungen</small><h2>Optionen</h2>
  <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar? · Live-Vorschau</span></div>${art(0)}</div>
@@ -905,7 +905,7 @@ function charts(i=chartIndex,open=false){
  const show=typeof fxOn!=='function'||fxOn('charts')
  const max=unit==='%'?1:Math.max(...rows.map(r=>r.value))
  app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall chartsV">
- <section class="brainIntro"><small>Deine Ranglisten</small><h1>Charts</h1>${chartTrophy()}</section>
+ <section class="brainIntro"><small class="secKick">${icon('charts')}Deine Ranglisten</small><h1>Charts</h1>${chartTrophy()}</section>
  <div class="chartPicker">${chartDefs.map(([name,sub],k)=>`<button aria-pressed="${i===k}" title="${sub}" onclick="charts(${k})">${name}</button>`).join('')}</div>
  <section class="box ranks" aria-live="polite"><h3 lang="en">${title}</h3><p>${subtitle}</p>
  ${rows.length?rows.map(({id,value,n},j)=>{

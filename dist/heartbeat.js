@@ -10,6 +10,7 @@ function library(k=shelf,keep=false){
  shelf=k
  const ids=state[k],love=k==='fav'
  app.innerHTML=`<section class="heartbeat ${state.effects?'livebeat':''}">
+ <small class="secKick">${icon('heart')}Deine Listen</small>
  <div class="row"><h1>Heartbeat<span>.</span></h1><svg class="pulse" viewBox="0 0 96 40" aria-hidden="true"><path d="M2 23h21l7-9 8 21L50 4l9 23 7-10 5 6h22"/></svg></div>
  <div class="heartDeck">${['fav','broken'].map((list,i)=>`<button class="heartTab" aria-pressed="${list===k}" onclick="library('${list}')"><span class="count">${state[list].length}</span>${mascot(i)}<strong>${i?'Heartbreak Club':'Heart Eyes'}</strong><span>${i?'Zum Üben':'Deine Lieblinge'}</span></button>`).join('')}</div>
  ${ids.length?`<button class="cta full" onclick="start(${love?'favorites':'broken'})">Liste üben · ${ids.length} ${icon('arrow')}</button>

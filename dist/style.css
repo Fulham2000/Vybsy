@@ -1406,3 +1406,41 @@ svg.karma{overflow:hidden}
 .night[data-season="2"] .chartsV .chartPicker button[aria-pressed=true]{color:#2a0618;background:var(--pink)}
 [data-season="2"] .chartsV .chartPicker button[aria-pressed=true]{box-shadow:inset 0 -3px var(--pink)}
 .night[data-season="2"] #app .hardPass b{color:#4a0b2c}
+/* 5.35 Bereichsfarben: jeder Bereich hat eine Farbe für Navigation, Kopf und Umschalter (Saison-Looks behalten ihre eigenen Farben) */
+body{--sec:var(--lime);--sec-strong:var(--lime-accent,var(--lime));--sec-ink:var(--ink)}
+:root:is([data-season="0"],[data-season="3"]) body[data-sec=heart]{--sec:#ffdbe5;--sec-strong:#ff9bb8;--sec-ink:#a3123f}
+:root:is([data-season="0"],[data-season="3"]) body[data-sec=loot]{--sec:#ffeaa6;--sec-strong:#ffd45e;--sec-ink:#7a4b00}
+:root:is([data-season="0"],[data-season="3"]) body[data-sec=brain]{--sec:#e7dffd;--sec-strong:#bba6f6;--sec-ink:#4a2fb8}
+:root:is([data-season="0"],[data-season="3"]) body[data-sec=opt]{--sec:#dceaf7;--sec-strong:#9fc5eb;--sec-ink:#1b5687}
+:root.night:is([data-season="0"],[data-season="3"]) body[data-sec=heart]{--sec:#4a2131;--sec-ink:#ffb8cc}
+:root.night:is([data-season="0"],[data-season="3"]) body[data-sec=loot]{--sec:#42361a;--sec-ink:#ffd98a}
+:root.night:is([data-season="0"],[data-season="3"]) body[data-sec=brain]{--sec:#2f2852;--sec-ink:#cdbfff}
+:root.night:is([data-season="0"],[data-season="3"]) body[data-sec=opt]{--sec:#1d3247;--sec-ink:#b5d6f5}
+/* Kopfzeile: kleines Bereichs-Icon vor der Überschrift */
+.secKick{display:flex;align-items:center;gap:7px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;font-size:12px;color:inherit}
+.secKick svg{flex:none;width:22px;height:22px;padding:4px;border-radius:50%;box-sizing:border-box;background:var(--sec-strong);color:#191a17;stroke:currentColor;fill:none;stroke-width:2.2}
+.settings>.secKick,.heartbeat>.secKick{margin:10px 0 -2px;color:var(--muted)}
+.heartbeat>.secKick+.row h1{margin-top:4px}
+/* Navigation: aktiver Punkt in Bereichsfarbe */
+:root:is([data-season="0"],[data-season="3"]) body:not([data-sec=home]) nav .on svg{background:var(--sec)}
+:root.night:is([data-season="0"],[data-season="3"]) body:not([data-sec=home]) nav .on svg{background:var(--sec-strong)}
+:root:is([data-season="0"],[data-season="3"]) body:not([data-sec=home]) nav button.on{color:var(--sec-ink)}
+/* Seitenköpfe */
+:root:is([data-season="0"],[data-season="3"]) #app .lootRoom .brainIntro{background:color-mix(in srgb,var(--sec-strong) 72%,#fff);color:#2b2108}
+:root.night:is([data-season="0"],[data-season="3"]) #app .lootRoom .brainIntro{background:var(--sec-strong)}
+:root.night:is([data-season="0"],[data-season="3"]) #app .lootRoom .brainIntro :is(p,small,h1){color:#2b2108}
+:root:is([data-season="0"],[data-season="3"]) #app .brainStats:not(.lootRoom) .brainIntro{background:linear-gradient(120deg,var(--sec),color-mix(in srgb,var(--sec) 35%,var(--card)))}
+:root.night:is([data-season="0"],[data-season="3"]) #app .brainStats:not(.lootRoom) .brainIntro{background:linear-gradient(125deg,color-mix(in srgb,var(--sec-strong) 26%,var(--card)),var(--card))}
+:root:is([data-season="0"],[data-season="3"]) .heartbeat h1 span{color:var(--sec-ink)}
+:root:is([data-season="0"],[data-season="3"]) .heartbeat .pulse{stroke:var(--sec-ink)}
+:root.night:is([data-season="0"],[data-season="3"]) :is(.heartbeat h1 span,.heartbeat .pulse){color:var(--sec-strong);stroke:var(--sec-strong)}
+/* Umschalter: aktiv immer in Bereichsfarbe */
+:root:is([data-season="0"],[data-season="3"]) #app .brainStats .switcher [aria-pressed=true],
+:root:is([data-season="0"],[data-season="3"]) #app .chartsV .chartPicker button[aria-pressed=true]{background:var(--sec-strong);border-color:var(--sec-strong);color:#17171c;box-shadow:none}
+:root:is([data-season="0"],[data-season="3"]) #app .settings :is(.optionNav,.selectLine) button[aria-pressed=true]{background:var(--sec);color:var(--sec-ink)}
+:root:is([data-season="0"],[data-season="3"]) #app .heartTab{background:var(--sec)}
+:root:is([data-season="0"],[data-season="3"]) #app .heartTab:nth-child(2){background:color-mix(in srgb,var(--sec-strong) 28%,var(--card))}
+:root.night:is([data-season="0"],[data-season="3"]) #app .heartTab{background:var(--sec-strong)}
+:root.night:is([data-season="0"],[data-season="3"]) #app .heartTab :is(strong,span:not(.count)){color:#191a17}
+:root.night:is([data-season="0"],[data-season="3"]) #app .heartTab:nth-child(2){background:color-mix(in srgb,var(--sec-strong) 55%,#fff)}
+:root:not([data-season="2"]) .heartbeat h1{font:normal 34px/1.1 var(--display-font);letter-spacing:-.8px;margin:4px 0 17px}
