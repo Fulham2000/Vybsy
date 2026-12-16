@@ -1431,3 +1431,14 @@ svg.karma{overflow:hidden}
 .ghostBar.record small{opacity:1;color:#c2185b}
 @media (prefers-reduced-motion:reduce){.ghostTrack .you,.ghostTrack .ghost{transition:none}}
 .night .ghostTrack{background:var(--border)}.night .ghostTrack .goal{background:#fff}.night .ghostBar.record small{color:#ff9ccc}
+/* 5.23 Wann sagt man das? */
+.usageBox{margin-top:10px;border-top:1px solid var(--rule,#e6e6df);padding-top:8px}
+.usageBox>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;min-height:40px;cursor:pointer}
+.usageBox>summary::-webkit-details-marker{display:none}
+.usageBox .uLabel{font-size:12px;font-weight:700;color:#6a4fd8;text-decoration:underline dotted;text-underline-offset:3px;margin-right:2px}
+.usageBox .uChips{display:flex;flex-wrap:wrap;gap:5px}
+.uChip{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:20px;background:var(--surface-tint,#f1f1ec);white-space:nowrap}
+.uChip i{font-style:normal}
+.usageBox p{font-size:14px;margin:6px 0 2px;line-height:1.4}
+.night .usageBox .uLabel{color:#c9b8ff}
+.night .uChip{background:rgba(255,255,255,.1)}

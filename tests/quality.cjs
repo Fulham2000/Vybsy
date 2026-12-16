@@ -5,7 +5,7 @@ const data=new Map(),localStorage={getItem:k=>data.get(k)||null,setItem:(k,v)=>d
 let reloaded=0,confirmed=0
 const confirm=()=>{confirmed++;return true},location={reload(){reloaded++}}
 const read=f=>fs.readFileSync(f+'.js','utf8'),a=read('app')
-eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','progress','moods','playground','heartbeat'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
+eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','usage','progress','moods','playground','heartbeat'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
 function jump(){} function weather(){}
 speak=()=>{};state.lootSound=state.chime=state.effects=false
 assert.equal(new Set(bank.map(x=>x.a[0])).size,2575)

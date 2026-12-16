@@ -2,7 +2,7 @@ process.chdir(require("node:path").resolve(__dirname, "../dist"))
 const fs=require('fs'),assert=require('assert'),app={},document={addEventListener(){}},window={addEventListener(){}};let season=3;const localStorage={getItem:()=>JSON.stringify({season,night:true,fav:[100]})};
 const read=f=>fs.readFileSync(f+'.js','utf8')
 let a=read('app')
-eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','progress','moods','playground'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
+eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','usage','progress','moods','playground'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
 const ids=homeSections.flatMap(s=>s[2])
 assert.deepStrictEqual(ids.concat(topics.indexOf('Miami Vibes')).sort((a,b)=>a-b),topics.map((_,i)=>i))
 assert.equal(bank.length,2575)
