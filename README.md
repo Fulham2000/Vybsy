@@ -1,4 +1,4 @@
-# Vybsy · Version 3.6
+# Vybsy · Version 3.7
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.7
+
+- Typografie geprüft und vereinheitlicht: Grundschrift überall Inter (alte Arial- und Systemschrift-Angaben ersetzt), Überschriften Instrument Serif, im NY-Look bewusst Helvetica. Schriftstärken auf 400/500/600/700/800/900 reduziert (vorher 10 verschiedene), halbe Pixelgrößen gerundet. Kleinste Textgröße 11 px.
 
 ## Version 3.6
 
