@@ -99,7 +99,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.30',date:'16.12.2026'}
+const appVersion={n:'5.31',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene'],['mascot-punk-hang.webp','Hang Loose',undefined,'scene'],['mascot-punk-swing.webp','Mood Swing',undefined,'scene'],['mascot-punk-tile.webp','Pink Tile',undefined,'scene'],['mascot-robo-hang.webp','Hang Bot',undefined,'scene'],['mascot-robo-swing.webp','Swing Bot',undefined,'scene'],['mascot-robo-tile.webp','Pink Bot',undefined,'scene']]
@@ -331,7 +331,7 @@ function loadState(){
   fresh.theme=Number.isInteger(saved.theme)&&saved.theme>=0&&saved.theme<8?saved.theme:0
   fresh.display=saved.night?1:0
   for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
-  fresh.miamiArt=saved.miamiArt===true
+  fresh.miamiArt=false // 5.31: Palmen und Sonne entfernt
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
   const oldLook=saved.lookV===3&&saved.season===5?0:saved.lookV!==3&&saved.lookV!==4&&Number.isInteger(saved.season)&&saved.season>2?({3:0,4:3,5:0})[saved.season]??0:saved.season
@@ -702,13 +702,12 @@ function styleChoice(key,i){
  applyTheme(state.theme);save()
  if(key==='display'&&state.night&&!wasNight)fxRun('sleep')
  document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
- document.getElementById('miamiLook').hidden=state.season!==2
  document.getElementById('colors').hidden=!!state.season
  document.getElementById('paletteName').textContent=state.season?seasons[state.season]:themes[state.theme]
 }
 function resetLook(){
  for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,0)
- state.miamiArt=false;document.getElementById('miamiArt').checked=false;document.documentElement.dataset.miamiArt='false'
+ state.miamiArt=false;document.documentElement.dataset.miamiArt='false'
  state.skyMotion=true;document.getElementById('skyMotion').checked=true;scenery();save()
 }
 function optionTab(i){
@@ -741,7 +740,6 @@ function options(){
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar? · Live-Vorschau</span></div>${art(0)}</div>
  <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Darstellung</p>${group('display','Darstellung',['Hell','Night','System'])}
  <p class="lookLabel">Motiv</p>${group('season','Motiv',seasons)}
- <div id="miamiLook" ${state.season===2?'':'hidden'}>${toggle('miamiArt','Palmen und Sonne anzeigen',state.miamiArt)}</div>
  <div id="colors" ${state.season?'hidden':''}><p class="lookLabel">Farbe</p><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
  <section class="box lookSec"><h3>Maskottchen</h3><p class="lookHint">Zum Blättern wischen · Antippen zeigt alle Varianten</p>${mascotGrid(1)}${toggle('lookProps','Outfit passend zum Motiv (Brille, Mütze, Hut)',state.lookProps!==false)}</section>
  <section class="box lookSec"><h3>Lernkarten</h3><p class="lookLabel">Schrift</p>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
