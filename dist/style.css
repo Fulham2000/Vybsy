@@ -557,7 +557,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .night .playTile,.night .sceneCard,.night .mCard{background:var(--card)}
 /* v1.3: Startseite */
 #points{display:inline-flex;align-items:center;gap:8px}
-#points .flame{background:#d9480f;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+#points .flame{background:#c2410c;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
 #app .hero{position:relative;overflow:visible}
 .heroSticker{position:absolute;top:-10px;right:14px;z-index:2;transform:rotate(7deg);background:#c8102e;color:#fff;font-weight:900;font-size:13px;letter-spacing:.04em;padding:5px 10px;border:2.5px solid #191a17;border-radius:9px;box-shadow:3px 3px 0 #191a17;white-space:nowrap}
 .heroSticker.big{position:static;display:inline-block;font-size:18px;margin-bottom:6px;transform:rotate(-5deg)}
@@ -1035,7 +1035,7 @@ svg.karma{overflow:hidden}
 .hero>.ldnRoundel{position:absolute;left:15px;top:11px;pointer-events:none}
 .ldnRoundel svg{width:44px;height:28px}
 .hero>.mindGap{position:absolute;left:0;right:0;bottom:0;height:17px;overflow:hidden;border-radius:0 0 22px 22px;pointer-events:none}
-.mindGap i{display:block;white-space:nowrap;font:800 10px/17px var(--body-font);letter-spacing:.18em;color:#ae1022;padding-left:16px}
+.mindGap i{display:block;white-space:nowrap;font:800 11px/17px var(--body-font);letter-spacing:.16em;color:#ae1022;padding-left:16px}
 [data-season="5"] .spotGroup h2>span{display:inline-block;background:#be1126;color:white;font:700 .62em var(--body-font);padding:7px 14px;border-radius:5px}
 [data-season="5"] .jumpBar button{background:var(--card);color:var(--ink);border-color:var(--border);font-weight:700}
 [data-season="5"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:white;box-shadow:0 0 0 3px var(--tube)}
@@ -1367,7 +1367,7 @@ svg.karma{overflow:hidden}
 .wrapTap:focus:not(:focus-visible){outline:none}
 /* 5.20 Look-Reiter aufgeräumt */
 .settings .lookPreview{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:5;box-shadow:0 6px 18px rgba(0,0,0,.12)}
-.settings .lookSec .lookLabel{margin:16px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;opacity:.7}
+.settings .lookSec .lookLabel{margin:16px 0 8px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .settings .lookSec h3+.lookLabel{margin-top:4px}
 .settings .lookSec .mascotChooser+label{margin-top:12px}
 .fxMore{margin-top:4px;border-top:1px solid var(--line,#e6e6df)}
@@ -1375,15 +1375,14 @@ svg.karma{overflow:hidden}
 .fxMore>summary::-webkit-details-marker{display:none}
 .fxMore>summary::after{content:'›';font-size:22px;line-height:1;transition:transform .2s;margin-left:4px}
 .fxMore[open]>summary::after{transform:rotate(90deg)}
-.fxMore>summary small{margin-left:auto;font-size:12px;opacity:.7;text-transform:none;letter-spacing:0}
+.fxMore>summary small{margin-left:auto;font-size:12px;color:var(--muted);text-transform:none;letter-spacing:0}
 .fxMore .fxAll{font-weight:700}
 @media (prefers-reduced-motion:reduce){.fxMore>summary::after{transition:none}}
 .mascotRow>.mascotPick{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;margin:10px -20px 0;padding:4px 20px 8px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .mascotRow>.mascotPick::-webkit-scrollbar{display:none}
 .mascotRow>.mascotPick>button{flex:0 0 96px;scroll-snap-align:start}
-.settings .lookSec .lookHint{font-size:12px;opacity:.7;margin:2px 0 0}
+.settings .lookSec .lookHint{font-size:12px;color:var(--muted);margin:-4px 0 0}
 .settings .lookSec .lookHint+label{margin-top:10px}
-.settings .lookSec .lookHint{margin:-4px 0 0}
 .settings .lookSec .mascotRow+label{margin-top:10px}
 @media (max-height:700px){.settings .lookPreview{padding:10px 16px}.settings .lookPreview strong{font-size:18px}.settings .lookPreview .pic{width:42px;height:42px}}
 .settings .optionPane :is(.box,.mascotPanel,.fxMore){scroll-margin-top:120px}
@@ -1439,14 +1438,19 @@ svg.karma{overflow:hidden}
 [data-season="5"] .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{bottom:26px}
 /* 5.30 Look „Miami“ (früher Original 3): Rosa aus dem App-Icon (#ff70b5), Beere als Akzent */
 :root[data-season="2"]{--paper:#fff7fb;--card:#fff;--lime:#ffd3e8;--pop:#ffe5f1;--ink:#b0186e;--border:#f4d6e5;--muted:#6b5862;--text:#2a1b23;--pink:#ff70b5}
-:root.night[data-season="2"]{--paper:#170e13;--card:#25161f;--lime:#ff70b5;--pop:#3a2030;--ink:#ff9fcf;--border:#46283a;--muted:#c4a9b8;--text:#fbeef5}
+:root.night[data-season="2"]{--paper:#170e13;--card:#25161f;--lime:#ff70b5;--pop:#ffc2df;--ink:#ff9fcf;--border:#46283a;--muted:#c4a9b8;--text:#fbeef5}
 [data-season="2"] #app .hero{background:radial-gradient(#ffffff38 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#ff86c1 0%,#ff70b5 55%,#f45ea8 100%);box-shadow:0 10px 28px -14px #c2186b88}
 .night[data-season="2"] #app .hero{background:radial-gradient(#ffffff22 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#e05a9e 0%,#c94a8c 60%,#a83a76 100%)}
-[data-season="2"] #app .hero>div :is(h1,p,small){color:#fff}
+[data-season="2"] #app .hero>div :is(h1,p,small){color:#4a0b2c}
+.night[data-season="2"] #app .hero>div :is(h1,p,small){color:#fff}
 [data-season="2"] #app .hero .cta{background:#fff;color:#b0186e;box-shadow:0 3px 0 #9c145f40}
-[data-season="2"] #points,[data-season="2"] .ticker{background:var(--pink);color:#fff;border-color:var(--pink)}
-.night[data-season="2"] #points,.night[data-season="2"] .ticker{background:#c94a8c;border-color:#c94a8c}
+[data-season="2"] #points,[data-season="2"] .ticker{background:var(--pink);color:#4a0b2c;border-color:var(--pink)}
+[data-season="2"] .ticker .tw{color:#4a0b2c}
+.night[data-season="2"] #points,.night[data-season="2"] .ticker{background:#a83a76;border-color:#a83a76;color:#fff}
+.night[data-season="2"] .ticker .tw{color:#fff}
 [data-season="2"] .spotGroup h2>span{display:inline-block;background:var(--pink);color:#fff;font:700 .62em var(--body-font);padding:7px 14px;border-radius:999px}
+[data-season="2"] .spotGroup h2>span{color:#4a0b2c}
+.night[data-season="2"] .spotGroup h2>span{background:#a83a76;color:#fff}
 [data-season="2"] .jumpBar button{background:var(--card);color:var(--ink);border-color:var(--border);font-weight:700}
 [data-season="2"] #app .grid .tile[data-topic] .pic{border-radius:16px;background:var(--pop)}
 [data-season="2"] #app .powerTiles .power{background:var(--card);color:var(--ink);border:1.5px solid #ffb3d6}
@@ -1457,7 +1461,7 @@ svg.karma{overflow:hidden}
 [data-season="2"] #app .hardPass{border-color:#e9a8c8}
 [data-season="2"] #app .hardPass b{background:var(--pop);color:var(--ink)}
 [data-season="2"] #app .usageBox>summary span{color:var(--ink)}
-.night[data-season="2"] #app .jumpBar button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.night[data-season="2"] #app .jumpBar button.on{background:var(--pink);color:#2a0618;border-color:var(--pink)}
 .night[data-season="2"] #app .jumpBar button{background:var(--card);border-color:var(--border)}
 /* 5.32 Miami: Art-Deco und kleiner Flamingo */
 [data-season="2"] #app .hero{outline:1.5px solid #ffffff73;outline-offset:-9px}
@@ -1467,3 +1471,7 @@ svg.karma{overflow:hidden}
 [data-season="2"] .spotGroup h2:before{height:5px;background:linear-gradient(var(--pink),var(--pink)) top/100% 1.5px no-repeat,linear-gradient(var(--pink),var(--pink)) bottom/100% 1.5px no-repeat;opacity:.55}
 [data-season="2"] .spotGroup h2>span{border-radius:6px;box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3.5px #ffffffcc}
 [data-season="2"] header .logo span:after{content:"";display:inline-block;width:20px;height:27px;margin-left:3px;background:url(miami-flamingo.svg) center/contain no-repeat;vertical-align:-2px}
+/* 5.34 Prüfbericht: Miami Loot-Auswahl in Pink statt Lila */
+.night[data-season="2"] .chartsV .chartPicker button[aria-pressed=true]{color:#2a0618;background:var(--pink)}
+[data-season="2"] .chartsV .chartPicker button[aria-pressed=true]{box-shadow:inset 0 -3px var(--pink)}
+.night[data-season="2"] #app .hardPass b{color:#4a0b2c}
