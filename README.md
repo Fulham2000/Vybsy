@@ -1,4 +1,4 @@
-# Vybsy · Version 5.8
+# Vybsy · Version 5.10
 
 [App öffnen](https://vybsy.vercel.app)
 
@@ -37,12 +37,23 @@ node tests/offline.cjs
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
 
-## Version 5.0
+## Versionen 5.2–5.10
 
+Einzelheiten stehen in `CHANGELOG.md`.
+
+- Erinnerung, Streak-Freeze, Level mit Slang-Titeln, Stufen pro Kategorie, Belohnungskarte, Spiel des Tages, Einstieg für neue Nutzer, Wischspiele Cap or No Cap? und Slang Swipe.
 - Quiz: Antwort-Animation, Fortschritt pro Frage, Serienzähler mit Combo-Bonus (×1,5/×2/×3 XP), Option „Automatisch weiter“, schlanker Hard-Pass-Knopf.
 - Rundenende mit Slang-Note, Ergebnis-Raster zum Teilen und „Noch eine Runde“.
 - Startseite: gemeinsamer Balken für Daily Quest und Daily Drop, Bonus-Kategorien als schmale Leiste, nur noch ein Laufband.
 - Neues Speicherfeld `bonusXp` (Combo-Bonus) und `autoNext`; ältere Lernstände werden unverändert übernommen.
+
+## Version 5.1
+
+- Maskottchen **Biker Bot** entfernt (`mascot-biker-bot.webp` gelöscht). Wer ihn gewählt hatte, bekommt Classic; gespeicherte Auswahl von Keep It Real und Bar Banter bleibt erhalten. Das Whimsy-Kategoriesymbol ist eine eigene Zeichnung und bleibt.
+
+## Version 5.0
+
+- Gesamtprüfung auf iPhone SE, 13 und Pro Max in allen 6 Looks, Hell und Night, mit automatischem Kontrast-Check. Behoben: unlesbare Texte im Night-Modus (Begrüßung, Loot-Kopf, Slang DNA, ausgewählte Knöpfe in Original + und Winter), Bindestriche mit Lücken durch globale Tabellenziffern, Begrüßung unter der Navigationsleiste auf kleinen iPhones, zu kleine Tippflächen in der Wörterliste, schwacher Kontrast der Streak-Flamme.
 
 ## Version 4.9
 
