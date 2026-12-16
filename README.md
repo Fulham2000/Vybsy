@@ -1,4 +1,4 @@
-# Vybsy · Version 4.2
+# Vybsy · Version 4.3
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -37,9 +37,9 @@ node tests/offline.cjs
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
 
-## Version 4.2
+## Version 4.3
 
-- Zwei gezeichnete Maskottchen im App-Stil, abstrahiert nach der London-Vloggerin: **Vlog Queen** (verkehrte Kappe, Wellen, Creole, AirPod, Vlog-Kamera mit Fell-Mikro) und **Lowkey Lit** (Zwinkern, College-Jacke mit SLANG- und LIT-Patch, Goldkette, Peace-Zeichen). Beide mit Sternen. Dateien `mascot-vlog.svg`, `mascot-lit.svg`.
+- Maskottchen Vlog Queen und Lowkey Lit (gezeichnet) wieder entfernt. Stattdessen zwei Maskottchen direkt aus der London-Illustration, freigestellt und mit Sternen: **London Vlogger** (ganze Figur mit Vlog-Kamera und Peace-Zeichen) und **Lowkey Selfie** (Brustbild). Dateien `mascot-vlogger.webp`, `mascot-lowkey.webp`.
 
 ## Version 4.1
 
