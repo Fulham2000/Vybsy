@@ -943,15 +943,22 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .chartsV .brainIntro>.chartTrophy{width:44px;height:44px}
 #app .lootRoom .brainIntro .lootCounts{margin-top:36px} #app .lootRoom .brainIntro:has(p) .lootCounts{margin-top:16px}
 
-/* v1.9 Startseite: ab der 4. Kategorie ausklappen */
+/* v1.9/2.0 Startseite: ab der 4. Kategorie ausklappen – „Sneaky, sneaky“ */
 .spotGroup:not(.open) .tile.extra{display:none}
-.moreTile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;font-weight:650;font-size:14px;color:var(--ink);background:color-mix(in srgb,var(--lime) 30%,var(--card));border:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);min-height:100%}
-.grid .moreTile{display:flex}.moreTile .moreOpen{display:flex;flex-direction:column;align-items:center;gap:4px}
-.moreTile b{display:block;font-size:30px;line-height:1;letter-spacing:-.04em}
+.grid .moreTile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:0;min-height:100%;padding:12px 12px 64px;background:#ffd6e0;border:2px dashed #c2417d;color:#191a17}
+.moreTile .moreOpen{display:flex;flex-direction:column;gap:3px}
+.moreTile small{font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#9c2462}
+.grid .moreTile b{display:block;font-size:19px;font-weight:800;line-height:1.12;letter-spacing:-.03em;color:#191a17;opacity:1}
+.moreTile .moreOpen>span{font-size:12.5px;color:#6e2a4c}
+.moreTile .peekFace{position:absolute;left:50%;bottom:-30px;width:84px;height:auto;margin-left:-42px;animation:peekUp 3.4s ease-in-out infinite;pointer-events:none}
+@keyframes peekUp{0%,100%{transform:translateY(26px)}22%,78%{transform:translateY(0) rotate(0)}40%{transform:rotate(-7deg)}60%{transform:rotate(6deg)}}
+.moreTile:active .peekFace{transform:translateY(-6px)}
 .moreTile .moreClose{display:none}
-.spotGroup.open .moreTile{grid-column:1/-1;order:99;min-height:44px;flex-direction:row}
-.spotGroup.open .moreTile .moreOpen{display:none}
-.spotGroup.open .moreTile .moreClose{display:inline}
-.night .grid .moreTile{background:color-mix(in srgb,var(--ink) 14%,var(--card));color:#f3edff;border-color:color-mix(in srgb,var(--ink) 55%,transparent)}
-.night .moreTile b{color:var(--ink)}
-.grid .moreTile span{color:inherit;opacity:1}
+.spotGroup.open .moreTile{grid-column:1/-1;order:99;min-height:44px;padding:10px;align-items:center;justify-content:center;flex-direction:row}
+.spotGroup.open .moreTile .moreOpen,.spotGroup.open .moreTile .peekFace{display:none}
+.spotGroup.open .moreTile .moreClose{display:inline;font-weight:650;font-size:14px;color:#9c2462}
+.night .grid .moreTile{background:color-mix(in srgb,#ff7ab8 16%,var(--card));border-color:#ff8fc4;color:#fff}
+.night .moreTile small,.night .spotGroup.open .moreTile .moreClose{color:#ffa3cf}
+.night .moreTile .moreOpen>span{color:#f3d6e5}
+.night .grid .moreTile b{color:#fff}
+@media (prefers-reduced-motion:reduce){.moreTile .peekFace{animation:none}}

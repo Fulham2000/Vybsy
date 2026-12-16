@@ -1,4 +1,4 @@
-# Vybsy · Version 1.9
+# Vybsy · Version 2.0
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.0
+
+- Bonus-Kachel „Sneaky, sneaky – N Bonus-Kategorien – Lass mich raus!“: Das gewählte Maskottchen lugt von unten herein. Zuklappen mit „Okay, versteck dich wieder“.
 
 ## Version 1.9
 
