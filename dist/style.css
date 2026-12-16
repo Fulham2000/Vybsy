@@ -1080,3 +1080,11 @@ button:disabled{opacity:.6;cursor:not-allowed}
 [data-season="3"] #app .grid .tile .tileScore i,[data-season="3"] .bar i{background:var(--mta,#0039a6)}
 [data-season="3"] #points{background:#121212;color:#fff;border-color:#121212}
 .hero>.lookRide.subway{height:26px;bottom:-13px}
+
+/* v3.2 Bonus-Kachel dezenter (Variante B: weiß mit rosa Rand) */
+.grid .moreTile{background:var(--card,#fff);border:1.5px dashed #e7a3c2}
+.moreTile small{color:#b0487a}
+.moreTile .moreOpen>span{color:#b0487a}
+.spotGroup.open .moreTile .moreClose{color:#b0487a}
+.night .grid .moreTile{background:var(--card);border-color:#ff8fc488}
+.night .moreTile small,.night .moreTile .moreOpen>span,.night .spotGroup.open .moreTile .moreClose{color:#ffa3cf}

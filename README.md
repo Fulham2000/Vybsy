@@ -1,4 +1,4 @@
-# Vybsy · Version 3.1
+# Vybsy · Version 3.2
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.2
+
+- Bonus-Kachel „Sneaky, sneaky“ dezenter: weiße Fläche wie die anderen Kacheln, nur gestrichelter Rand und Schrift in Rosa (Variante B).
 
 ## Version 3.1
 
