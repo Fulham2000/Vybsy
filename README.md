@@ -1,4 +1,4 @@
-# Vybsy · Version 2.0
+# Vybsy · Version 2.1
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.1
+
+- Freche Animationen (je einzeln abschaltbar unter Optionen → Look → Freche Animationen): Augenrollen nach verlorener Serie, Speed-Lines bei Antworten unter 2 s, ungeduldiges Maskottchen nach 20 s, Gummi-Maskottchen beim Herunterziehen, Mwah! bei Favoriten, Konfetti und Dab beim Tagesziel, Schlafmaske beim Night-Modus. Neue Datei `fx.js`.
 
 ## Version 2.0
 

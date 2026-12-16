@@ -1,11 +1,12 @@
 // App-Infos
-const appVersion={n:'2.0',date:'16.12.2026'}
+const appVersion={n:'2.1',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
 function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
+const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
 const newTopics=[29,28,27,20,21,22,23,24,25,26]
@@ -116,7 +117,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -155,6 +156,7 @@ function loadState(){
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
+  if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
    if(!Number.isInteger(g.skipped)||g.skipped<0||g.skipped>g.j-g.score+Number(g.pick!==undefined))g.skipped=0
@@ -254,6 +256,7 @@ function show(p){
  if(p===3)app.innerHTML=options()
  if(p===5)charts()
  if(p===7)playground()
+ if(typeof fxIdleArm==='function')fxIdleArm()
  if(p===4)quiz()
  if(app.querySelector){
   const dialog=app.querySelector('.welcome')
@@ -298,6 +301,7 @@ function favorite(id,k='fav'){
  save()
  if(page===4)document.querySelector('.hearts').outerHTML=heart(id)
  else library(shelf,true)
+ if(!was&&k==='fav')fxRun('mwah',page===4?document.querySelector('.hearts button'):null)
  if(awarded.length)celebrateLoot(awarded);else notify(was?'Entfernt':k==='fav'?'In Heart Eyes gespeichert':'Im Heartbreak Club gespeichert')
 }
 function entry(id,full){
@@ -364,12 +368,16 @@ function pick(i){
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
  const awarded=updateProgress(g,id,ok,ms)
- if(ok&&!awarded.length&&(state.progress.days[dayKey()]?.ok||0)===state.goal)setTimeout(()=>notify('Tagesziel geschafft: '+state.goal+' richtige Antworten heute!'),600)
+ const goalHit=ok&&(state.progress.days[dayKey()]?.ok||0)===state.goal
+ if(goalHit&&!awarded.length)setTimeout(()=>notify('Tagesziel geschafft: '+state.goal+' richtige Antworten heute!'),600)
+ if(goalHit)setTimeout(()=>fxRun('goal'),450)
  state.progress.words[id].slow=ok&&ms>8000
  if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
  if(state.haptic&&navigator.vibrate)try{navigator.vibrate(ok?14:[18,35,18])}catch{}
  if(!(ok&&state.chime&&g.combo%10===0)&&!(awarded.length&&state.lootSound))playAnswer(ok)
  save();celebrateLoot(awarded);points.textContent='✦ '+state.ok*10+' XP';quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
+ if(!ok&&g.lost>=3)fxRun('eyeroll')
+ else if(ok&&ms>0&&ms<2000&&!goalHit)fxRun('speed')
 }
 function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;if(g.topic!=null)g.mode=state.trainingMode;save();quiz();window.scrollTo(0,0)}
 
@@ -427,8 +435,10 @@ function applyTheme(i){
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--paper').trim()
 }
 function styleChoice(key,i){
+ const wasNight=state.night
  state[key]=i
  applyTheme(state.theme);save()
+ if(key==='display'&&state.night&&!wasNight)fxRun('sleep')
  document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  document.getElementById('miamiLook').hidden=state.season!==2
  document.getElementById('colors').hidden=!!state.season
@@ -460,6 +470,7 @@ function options(){
  <section class="box"><h3>Erscheinungsbild</h3>${group('display','Darstellung',['Hell','Night','System'])}
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
+ <section class="box fxBox"><h3>Freche Animationen</h3>${(typeof fxList!=='undefined'?fxList:[]).map(([k,t,d])=>`<label><input id="fx_${k}" type="checkbox" ${state.fx?.[k]!==false?'checked':''} onchange="state.fx={...state.fx,${k}:this.checked};save()"><span>${t}<small>${d}</small></span></label>`).join('')}<p>Wenn am Gerät „Bewegung reduzieren“ aktiv ist, bleiben alle Animationen aus.</p></section>
  <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
  <div id="miamiLook" ${state.season===2?'':'hidden'}>${toggle('miamiArt','Palmen und Sonne anzeigen',state.miamiArt)}</div>
  ${toggle('skyMotion','Hintergrund-Animation (Sterne, Schnee, Miami)',state.skyMotion)}
@@ -493,7 +504,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }
