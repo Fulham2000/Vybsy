@@ -32,6 +32,9 @@ function checkLevelUp(){
  const L=levelOf()
  if(!state.seenLevel||L<=state.seenLevel){if(!state.seenLevel){state.seenLevel=L;save()}return}
  state.seenLevel=L;save();stopAutoNext()
+ try{showLevelUp(L)}catch{}
+}
+function showLevelUp(L){
  const [,title,meaning]=rankOf(L),newTitle=rankOf(L-1)[1]!==title
  document.querySelector('.levelUp')?.remove()
  const el=document.createElement('div');el.className='levelUp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Level '+L)
