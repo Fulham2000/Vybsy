@@ -44,9 +44,9 @@ function fxPlay(k,...a){if(fxOn(k))try{fxApi[k](...a)}catch{}}
 
 // Startseite: ungeduldig nach 20 s ohne Eingabe
 let fxIdleTimer
-function fxIdleArm(){
+function fxIdleArm(fromShow){
  clearTimeout(fxIdleTimer)
- document.querySelectorAll('.fxPop:not(.fxGoal):not(.fxSleep)').forEach(e=>e.remove())
+ if(fromShow===true)document.querySelectorAll('.fxPop:not(.fxGoal):not(.fxSleep)').forEach(e=>e.remove())
  document.querySelector('.hero.impatient')?.classList.remove('impatient')
  if(page!==0||!fxOn('idle'))return
  fxIdleTimer=setTimeout(()=>{

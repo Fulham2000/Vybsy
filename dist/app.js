@@ -256,7 +256,7 @@ function show(p){
  if(p===3)app.innerHTML=options()
  if(p===5)charts()
  if(p===7)playground()
- if(typeof fxIdleArm==='function')fxIdleArm()
+ if(typeof fxIdleArm==='function')fxIdleArm(true)
  if(p===4)quiz()
  if(app.querySelector){
   const dialog=app.querySelector('.welcome')
