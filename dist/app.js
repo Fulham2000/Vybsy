@@ -98,7 +98,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.17',date:'16.12.2026'}
+const appVersion={n:'5.18',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -310,7 +310,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,boss:null,capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -362,6 +362,7 @@ function loadState(){
   if(typeof saved.seenVersion==='string'&&/^\d+\.\d+$/.test(saved.seenVersion))fresh.seenVersion=saved.seenVersion
   if(saved.healRow&&typeof saved.healRow==='object')for(const [k,v] of Object.entries(saved.healRow))if(valid(+k)&&[1,2].includes(v)&&fresh.broken.includes(+k))fresh.healRow[k]=v
   if(Number.isInteger(saved.capBest?.score)&&saved.capBest.score>0&&saved.capBest.score<=20&&/^\d{4}-\d\d-\d\d$/.test(saved.capBest.day))fresh.capBest={score:saved.capBest.score,day:saved.capBest.day}
+  if(/^\d{4}-\d\d-\d\d$/.test(saved.boss?.week||'')){const b=saved.boss,n=v=>Number.isInteger(v)&&v>=0?v:0;fresh.boss={week:b.week,won:b.won===true,tries:n(b.tries),best:Math.min(20,n(b.best)),wins:n(b.wins)}}
   if(typeof saved.chests?.day==='string'&&Number.isInteger(saved.chests.n)&&saved.chests.n>=0)fresh.chests={day:saved.chests.day,n:Math.min(5,saved.chests.n)}
   if(Number.isInteger(saved.seenLevel)&&saved.seenLevel>0&&saved.seenLevel<100)fresh.seenLevel=saved.seenLevel
   if(remindHours.includes(saved.remindAt))fresh.remindAt=saved.remindAt

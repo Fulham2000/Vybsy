@@ -85,7 +85,7 @@ function playground(){
  ${dueAny?`<h2>Für dich</h2><div class="box playList">${['flash','rusty','close','fresh'].sort((a,b)=>!!pools[b].length-!!pools[a].length).map(row).join('')}</div>`:''}
  <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','recall'].map(tile).join('')}</div>
  <div class="playGrid">${tile('swipe')}${tile('scene')}</div>
- <h2>Challenges</h2><div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
+ <h2>Challenges</h2>${bossCard()}<div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
  ${dueAny?'':`<h2>Für dich</h2><div class="box playList">${['fresh','flash','rusty','close'].map(row).join('')}</div>`}
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
@@ -446,4 +446,89 @@ function finishSwipe(){
  <div class="endLinks"><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
  if(cap&&s.score===n&&typeof fxRun==='function')setTimeout(()=>fxRun('goal','Flawless!'),250)
  if(typeof checkLevelUp==='function')checkLevelUp()
+}
+
+// Boss Fight: einmal pro Woche ein Boss mit 20 Lebenspunkten, du hast 3 Herzen
+const bosses=[
+ ['🫖','Lady Tea','Queen des Smalltalks','Oh dear, is that all?','Bloody hell, that hurt!'],
+ ['🧢','Big Cap','Lügt, sobald er den Mund aufmacht','Cap! Total cap!','No cap, that stung.'],
+ ['🤳','Influenza','3 Millionen Follower, null Plan','Unfollowed. Next!','Ugh, you’re giving main character.'],
+ ['💼','Mr. Synergy','Hat noch nie ein Meeting verpasst','Let’s take that offline.','That’s… actually a win-win.'],
+ ['🛹','Rad Rick','Seit 1987 auf dem Board','Bogus, dude!','Whoa, gnarly hit!'],
+ ['👻','Ghostie','Antwortet nie zurück','Left on read.','Okay, I felt that one.'],
+ ['🦖','The Unc','Kennt jeden Slang von 2009','Back in my day…','Fine, you’re fluent.']]
+const bossHp=20,bossHearts=3
+function weekKey(day=dayKey()){const d=new Date(day+'T12:00:00');return shift(day,-((d.getDay()+6)%7))}
+function weekBoss(w=weekKey()){return bosses[Math.round(new Date(w+'T12:00:00')/6048e5)%bosses.length]}
+function bossState(){const w=weekKey();if(state.boss?.week!==w)state.boss={week:w,won:false,tries:0,best:0,wins:state.boss?.wins||0};return state.boss}
+function bossPool(){
+ const p=state.progress.words,hard=Object.keys(p).map(Number).filter(id=>bank[id]&&p[id].miss>0).sort((a,b)=>p[b].miss-p[a].miss)
+ const ids=[...new Set([...hard,...state.errors,...state.broken].filter(id=>bank[id]))].slice(0,15)
+ for(const id of shuffle(allCards)){if(ids.length>=30)break;if(!ids.includes(id))ids.push(id)}
+ return shuffle(ids).filter(id=>bank[id].a[0].length<=70)
+}
+function bossOptions(id){
+ const t=bank[id].t,de=bank[id].a[1],seen=new Set([de]),opts=[id]
+ for(const x of shuffle(decks[t].concat(shuffle(allCards).slice(0,30)))){if(opts.length===4)break;const d=bank[x].a[1];if(!seen.has(d)){seen.add(d);opts.push(x)}}
+ return shuffle(opts)
+}
+let boss=null
+function bossFight(){
+ show(8)
+ const b=bossState(),ids=bossPool()
+ b.tries++;save()
+ boss={ids,j:0,hp:bossHp,hearts:bossHearts,combo:0,hits:0,dmg:0,busy:false,who:weekBoss(),opts:bossOptions(ids[0]),line:''}
+ drawBoss()
+}
+function drawBoss(){
+ const f=boss,[face,name,sub]=f.who
+ if(f.hp<=0||f.hearts<=0||f.j>=f.ids.length)return finishBoss()
+ const id=f.ids[f.j]
+ app.innerHTML=`<div class="playground bossFight"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
+ <section class="bossArena"><span class="bossFace" id="bossFace" aria-hidden="true">${face}</span><div class="bossInfo"><small>Boss der Woche</small><b lang="en">${name}</b><span>${sub}</span>
+ <span class="bossHp" role="img" aria-label="Boss ${f.hp} von ${bossHp} Lebenspunkten"><i style="--hp:${f.hp/bossHp*100}%"></i></span><span class="bossHpText">${f.hp} / ${bossHp} HP</span></div>
+ ${f.line?`<p class="bossTaunt" lang="en">„${f.line}“</p>`:''}</section>
+ <div class="bossHead"><span aria-label="${f.hearts} von ${bossHearts} Herzen">${'❤️'.repeat(f.hearts)}<span class="lost">${'🖤'.repeat(bossHearts-f.hearts)}</span></span><span>${f.combo>=3?'🔥 '+f.combo+' · Krit ×2':'Frage '+(f.j+1)}</span></div>
+ <section class="box bossQ"><b lang="en">${bank[id].a[0]}</b></section>
+ <div class="bossOpts">${f.opts.map(x=>`<button class="box choice" onclick="bossHit(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
+ <p class="swResult" role="status" id="bossRes"></p></div>`
+}
+function bossHit(x,el){
+ const f=boss
+ if(!f||f.busy||page!==8)return
+ f.busy=true
+ const id=f.ids[f.j],ok=x===id,[,, ,miss,hit]=f.who
+ document.querySelectorAll('.bossOpts button').forEach(b=>{b.disabled=true;if(b===el)b.classList.add(ok?'yes':'no','tapHit')})
+ if(!ok)[...document.querySelectorAll('.bossOpts button')].find(b=>b.textContent===bank[id].a[1])?.classList.add('yes','reveal')
+ if(ok){f.combo++;const d=f.combo>=3?2:1;f.hp=Math.max(0,f.hp-d);f.hits++;f.dmg+=d;state.bonusXp=(state.bonusXp||0)+5;f.line=hit}
+ else{f.combo=0;f.hearts--;f.line=miss;if(!state.errors.includes(id))state.errors.push(id)}
+ const face=document.getElementById('bossFace')
+ face?.classList.add(ok?'hurt':'laugh')
+ const res=document.getElementById('bossRes')
+ if(res)res.innerHTML=ok?(f.combo>=3?'Kritischer Treffer! −2 HP':'Treffer! −1 HP'):`Autsch, ein Herz weg · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`
+ try{answerFeedback(ok);playAnswer(ok,ok?f.combo-1:0)}catch{}
+ save();points.innerHTML=pointsLabel()
+ setTimeout(()=>{if(boss!==f||page!==8)return;f.j++;f.busy=false;if(f.j<f.ids.length)f.opts=bossOptions(f.ids[f.j]);drawBoss()},ok?650:1700)
+}
+function finishBoss(){
+ const f=boss,b=bossState(),win=f.hp<=0,[face,name]=f.who,first=win&&!b.won
+ b.best=Math.max(b.best,f.dmg)
+ if(first){b.won=true;b.wins=(b.wins||0)+1;state.bonusXp=(state.bonusXp||0)+150}
+ save();points.innerHTML=pointsLabel()
+ lastShare=`Vybsy · Boss Fight\n${face} ${name}: ${win?'besiegt! 🏆':'noch nicht geschafft'}\n${'❤️'.repeat(f.hearts)}${'🖤'.repeat(bossHearts-f.hearts)} · ${f.hits} Treffer\nhttps://vybsy.vercel.app`
+ app.innerHTML=`<div class="playground bossFight"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
+ <section class="box roundEnd"><small>Boss Fight · ${name}</small><p class="bossBig" aria-hidden="true">${win?'🏆':face}</p>
+ <p class="grade" lang="en">${win?'Boss defeated!':f.hearts<=0?'K.O.':'Boss escaped'}</p>
+ <p class="gradeLine">${win?(first?'Du hast den Boss dieser Woche besiegt. +150 XP Bonus!':'Schon wieder besiegt. Der Bonus gibt’s einmal pro Woche.'):'Noch '+f.hp+' HP übrig. Neuer Versuch, neues Glück.'}</p>
+ <p class="xpLine">+${f.hits*5+(first?150:0)} XP · ${f.hits} Treffer${f.hearts>0&&win?' · '+f.hearts+' ❤️ übrig':''}</p>
+ <p>Bosse besiegt: <b>${b.wins||0}</b> · Nächster Boss ab Montag</p>
+ <button class="cta full againBtn" onclick="bossFight()">${win?'Nochmal kämpfen':'Revanche'} ${icon('arrow')}</button>
+ <div class="endLinks"><button class="textAction" onclick="shareRound()">Ergebnis teilen</button><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
+ if(typeof checkLevelUp==='function')checkLevelUp()
+ if(first&&typeof fxRun==='function'&&!document.querySelector('.levelUp'))setTimeout(()=>fxRun('goal','Boss down!'),250)
+}
+function bossCard(){
+ const b=state.boss?.week===weekKey()?state.boss:{won:false,tries:0,best:0},[face,name,sub]=weekBoss()
+ const left=7-((new Date().getDay()+6)%7)
+ return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg: +150 XP'}</span></span>${icon('arrow')}</button>`
 }

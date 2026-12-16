@@ -1329,3 +1329,34 @@ svg.karma{overflow:hidden}
 .newsSheet li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.35}
 .newsSheet li>span{font-size:22px;line-height:1}
 .newsSheet li strong{display:block;font-size:15px}
+/* 5.18 Boss Fight */
+.bossCard{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;margin-bottom:12px;border-radius:22px;background:linear-gradient(135deg,#2a1b4d,#5b2a7a);color:#fff;border:2px solid #191a17;box-shadow:0 4px #191a17}
+.bossCard>span:nth-child(2){flex:1;display:grid;gap:2px}
+.bossCard small{color:#ffd76a}
+.bossCard b{font-size:20px;letter-spacing:-.4px}
+.bossCard span span{font-size:13px;color:#e4d9ff}
+.bossCard.won{background:linear-gradient(135deg,#1f4d35,#2f7a52)}
+.bossCard .bossFace{font-size:40px;line-height:1}
+.bossCard:active{transform:translateY(2px);box-shadow:0 2px #191a17}
+.bossArena{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center;padding:16px;border-radius:22px;background:linear-gradient(135deg,#2a1b4d,#5b2a7a);color:#fff;margin:6px 0 12px}
+.bossArena .bossFace{font-size:58px;line-height:1;display:inline-block}
+.bossInfo{display:grid;gap:3px;min-width:0}
+.bossInfo small{color:#ffd76a}
+.bossInfo b{font-size:20px}
+.bossInfo>span{font-size:13px;color:#e4d9ff}
+.bossHp{display:block;height:12px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden;margin-top:4px}
+.bossHp i{display:block;height:100%;width:var(--hp);background:linear-gradient(90deg,#ff5d5d,#ffb347);border-radius:8px;transition:width .4s ease}
+.bossInfo .bossHpText{font-size:11px;font-weight:700;color:#fff}
+.bossTaunt{grid-column:1/-1;color:#fff;font-style:italic;font-size:14px;background:rgba(255,255,255,.12);border-radius:14px;padding:8px 12px}
+.bossHead{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700;margin:4px 2px 10px}
+.bossHead .lost{opacity:.45}
+.bossQ{text-align:center;padding:24px 18px;margin-bottom:12px}
+.bossQ b{font-size:23px;letter-spacing:-.4px;line-height:1.25}
+.bossOpts{display:grid;gap:10px}
+.bossOpts .choice{width:100%;min-height:52px;font-size:15px}
+.bossFace.hurt{animation:vyShake .42s ease}
+.bossFace.laugh{animation:vyPop .45s cubic-bezier(.3,1.6,.5,1)}
+.bossBig{font-size:64px;line-height:1.1;text-align:center;margin:6px 0}
+@media (prefers-reduced-motion:reduce){.bossFace.hurt,.bossFace.laugh{animation:none}.bossHp i{transition:none}}
+.bossOpts .choice.tapHit.yes{animation:vyPop .38s cubic-bezier(.3,1.6,.5,1)}
+.bossOpts .choice.tapHit.no{animation:vyShake .42s ease}
