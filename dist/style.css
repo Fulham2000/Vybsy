@@ -108,7 +108,6 @@ nav{gap:0;display:grid;grid-template-columns:15fr 23fr 15fr 27fr 20fr}nav button
 .tile[data-topic="18"] .pic{background:#ffd9e2}
 .tile[data-topic="19"] .pic{background:#bcf5dc}
 .tile[data-topic="20"] .pic{background:#fff0b5}
-
 /* Type, spacing and safe areas */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 body{--gutter:15px;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
@@ -157,16 +156,8 @@ nav button.on{font-weight:700;color:#191a17}
  nav button{font-size:11px}
  .quiz>.row{gap:4px;font-size:15px}
 }
-
 /* Seasons change the accents independently of the light level. */
-:root[data-season="1"]{--paper:#f1f8f2;--lime:#bce6cf;--pop:#f6d9db;--ink:#b42442}
-.seasons,.soundChoices,.previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}
-.seasons button,.soundChoices button{border:2px solid transparent;border-radius:15px;min-height:44px;background:#eeeee9;font-weight:600;font-size:14px}
-.seasons button{padding:10px 0;color:#191a17;letter-spacing:-.03em}
-.seasons svg{display:block;width:45px;height:45px;margin:0 auto 6px;stroke-width:2.6;overflow:visible}
-.seasons button:nth-child(2){background:#b4f1d2}
-
-.seasons button[aria-pressed=true],.soundChoices button[aria-pressed=true]{border-color:#171817;box-shadow:0 3px #171817}
+:root[data-season="1"]{--paper:#f1f8f2;--lime:#bce6cf;--pop:#f6d9db;--ink:#b42442}.soundChoices,.previews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:14px}.soundChoices button{border:2px solid transparent;border-radius:15px;min-height:44px;background:#eeeee9;font-weight:600;font-size:14px}.soundChoices button[aria-pressed=true]{border-color:#171817;box-shadow:0 3px #171817}
 .soundChoices{display:flex;flex-wrap:wrap}
 .soundChoices button{flex:1 0 auto;padding:7px 12px;color:#191a17}
 .soundChoices button[aria-pressed=true]{background:var(--lime)}
@@ -179,21 +170,17 @@ nav button.on{font-weight:700;color:#191a17}
 .seasonFace i{position:absolute;font-size:24px;top:3%;right:0}
 .seasonFace i:last-child{left:0;top:60%;right:auto}
 [data-season="1"] .hero{background-image:radial-gradient(#ffffff70 1.5px,transparent 2px);background-size:27px 27px}
-
-@media(max-width:375px){.seasons button{font-size:12px}.seasons{gap:4px}}
 :root.night{color-scheme:dark;--paper:#15151b;--ink:#c4aaff;--card:#23232d;--border:#40404e}
 :root.night[data-season="1"]{--paper:#0e201c;--card:#19332d;--border:#345149;--ink:#ffb4bc}
-
 .night body,.night nav button.on{color:#faf9f7}
-.night :is(.tile,.box,#points,.quiz .box:first-of-type,.dayloot,.metrics section:not(:first-child),.statusgrid button:not([aria-pressed=true]),.award,.blankHeart,.heartTools label,.tabs button:not([aria-pressed=true]),select){background:var(--card);border-color:var(--border);color:#faf9f7}
+.night :is(.tile,.box,#points,.quiz .box:first-of-type,.dayloot,.metrics section:not(:first-child),.statusgrid button:not([aria-pressed=true]),.award,.blankHeart,.heartTools label,select){background:var(--card);border-color:var(--border);color:#faf9f7}
 .night :is(p,.hint,.tile .hint,.tile .tileScore,.tileScore b,.example,.usage,.dayloot small,.fact span,.award span:last-child,.counter,nav button){color:#d0ceda}
-.night :is(.hero,.hero p,.chartHead,.pic,.palettes button,.sample,.toplink,.heartTab,.circle,.heartTools button,.calendar .active,.rank strong,.sticker,.pin,.dna,.dna p,.metrics section:first-child,.statusgrid button[aria-pressed=true],.on svg){color:#191a17}
+.night :is(.hero,.hero p,.pic,.sample,.toplink,.heartTab,.circle,.heartTools button,.calendar .active,.rank strong,.sticker,.pin,.dna,.dna p,.metrics section:first-child,.statusgrid button[aria-pressed=true],.on svg){color:#191a17}
 .night .statusgrid button:not([aria-pressed=true]) b,.night .quiz .result,.night #jump .joke,.night .heartTools input{color:#fff}
 .night .heartTools input::placeholder{color:#cac9d1}
 .night .missed{color:#ffabb2}
 .night .switcher,.night .calendar span:not(.active),.night .bar,.night .meter{background:var(--border)}
-.night .switcher [aria-pressed=true],.night .cta{background:var(--lime);color:#191a17}
-.night .seasons [aria-pressed=true],.night .soundChoices [aria-pressed=true],.night .heartTab[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
+.night .switcher [aria-pressed=true],.night .cta{background:var(--lime);color:#191a17}.night .soundChoices [aria-pressed=true],.night .heartTab[aria-pressed=true]{outline:2px solid white;outline-offset:1px}
 .night nav,.night .heartWord .example{border-color:var(--border)}
 .night .empty .pic{color:var(--ink)}
 .night .tile>svg:nth-child(2){color:#ccc}
@@ -204,7 +191,6 @@ nav button.on{font-weight:700;color:#191a17}
 .night .sample svg{color:#191a17}
 .night .heartTools input{caret-color:white}
 .night .hero .seasonFace{color:#191a17}
-
 .karma.oops .grin,.karma .bolt{opacity:0}
 .karma .blink{transform-origin:170px 98px}
 .karma .skater{transform-origin:170px 155px}
@@ -229,17 +215,8 @@ nav button.on{font-weight:700;color:#191a17}
 @keyframes jolt{25%{transform:rotate(-6deg)}60%{transform:rotate(5deg)}}
 @keyframes blinkTwice{0%,33%,55%,100%{transform:scaleY(1)}15%,72%{transform:scaleY(.04)}}
 @keyframes smoulder{from{opacity:0;transform:translateY(14px)}to{opacity:1}}
-
-
-.seasons{grid-template-columns:repeat(2,minmax(0,1fr))}
-
-
-
-
 #skyline{pointer-events:none;position:fixed;inset:0;overflow:hidden;z-index:0;color:var(--ink);user-select:none}
 #skyline i{position:absolute;font-style:normal;opacity:.5}
-
-
 body>main{position:relative;z-index:1}
 #skyline .magicSleigh{position:absolute;top:env(safe-area-inset-top,0px);left:calc(50% - 27px);width:54px;height:36px}
 body:has(.magicSleigh)>header{position:relative;margin-top:36px}
@@ -249,11 +226,9 @@ body:has(.magicSleigh)>header{position:relative;margin-top:36px}
 @keyframes glint{50%{opacity:.08;transform:scale(.6)}}
 @media(prefers-reduced-motion:no-preference){
 #skyline.animate .magicSleigh{left:100%;animation:glideSleigh 15s linear -3s infinite}
-
 #skyline[data-kind="snow"].animate i{animation:snowDrift linear infinite}
 #skyline.animate i{animation:glint ease-in-out infinite}
 }
-
 /* Charts */
 #app .toplink{color:inherit;background:transparent;border-radius:0;padding:13px 3px;gap:10px}
 #app .toplink{border-block:1px solid var(--border,#deddd6);font-size:13px}
@@ -269,7 +244,6 @@ body:has(.magicSleigh)>header{position:relative;margin-top:36px}
 #app .rank:first-of-type strong{color:var(--ink);opacity:1}
 .ranks .rank .bar{height:3px;margin:7px 0 1px}
 .ranks .empty .pic{width:44px;height:44px;transform:none}
-
 /* Shared type, surfaces and spacing */
 :root{--card:#fff;--border:color-mix(in srgb,var(--ink) 6%,#e8e9e5);--muted:#595c56;--text:#20231f}
 :root.night{--muted:#c5c6cf;--text:#f4f4f7}
@@ -281,7 +255,7 @@ h1,.hero h1,.heartbeat h1,.quiz .box h1{font-weight:600;letter-spacing:-.038em;l
 h2{font-size:clamp(20px,3vw,23px);font-weight:600;letter-spacing:-.03em;line-height:1.25;margin:26px 0 12px}
 h3,.heartWord h3,.heartTab strong,.metrics b,.statusgrid b,.dayloot strong,.dayloot b,summary{font-weight:600;letter-spacing:-.018em}
 h3{font-size:18px}
-small,.counter,.tileScore b,nav button,nav button.on,.switcher button,.calendar,.heartTab .count,.cta,.previews button,.soundChoices button,.seasons button,.heartTools button{font-weight:600}
+small,.counter,.tileScore b,nav button,nav button.on,.switcher button,.calendar,.heartTab .count,.cta,.previews button,.soundChoices button,.heartTools button{font-weight:600}
 small{letter-spacing:.065em}
 .hero{border-radius:var(--hero-radius)}
 .hero .cta,.cta{font-weight:600;letter-spacing:-.01em;line-height:1.25}
@@ -309,10 +283,8 @@ small{letter-spacing:.065em}
 .night #app .quiz .choice.no{background:#482a32;color:#ffd9d4;border-color:#99565c}
 nav{border-color:var(--border)}
 nav svg,.circle svg,.back svg{stroke-width:1.7}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.seasons button[aria-pressed=true],.soundChoices button[aria-pressed=true],.heartTab[aria-pressed=true]{box-shadow:none;border:1.5px solid currentColor}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}.soundChoices button[aria-pressed=true],.heartTab[aria-pressed=true]{box-shadow:none;border:1.5px solid currentColor}
 @media(max-width:370px){.grid{gap:7px}.grid .tile{padding:10px}.grid .tile>.hint{font-size:12px}.grid .tile strong{font-size:15px}}
-
 /* Accent follows the selected palette, including dark surfaces. */
 :root{--wash:color-mix(in srgb,var(--ink) 6%,var(--card));--accent-fill:color-mix(in srgb,var(--ink) 12%,var(--card))}
 :root.night[data-theme="1"][data-season="0"]{--ink:#ffb7d4;--card:#30252e;--paper:#1e171d;--border:#503e4b}
@@ -338,12 +310,9 @@ nav svg,.circle svg,.back svg{stroke-width:1.7}
 .settings input[type=checkbox]:checked::before{transform:translateX(18px)}
 .night .settings input[type=checkbox]:checked::before{background:var(--paper)}
 .settings select{background:var(--wash);border:1px solid var(--border);color:var(--text);font-size:16px;min-height:44px;max-width:70%}
-.settings .seasons{gap:10px;margin:12px 0 6px}
-.settings .seasons svg{height:39px;width:39px;color:#26252a}
-#app .settings :is(.seasons,.palettes,.soundChoices) button,#app .settings .sample{position:relative;color:var(--text);background:var(--wash);border:1px solid transparent;box-shadow:none;outline-offset:3px;font:500 14px/1.25 var(--body-font);min-height:44px;border-radius:13px}
-#app .settings :is(.seasons,.palettes,.soundChoices) button[aria-pressed=true]{color:var(--ink);background:var(--accent-fill);border-color:var(--ink);font-weight:600}
+#app .settings :is(.soundChoices) button,#app .settings .sample{position:relative;color:var(--text);background:var(--wash);border:1px solid transparent;box-shadow:none;outline-offset:3px;font:500 14px/1.25 var(--body-font);min-height:44px;border-radius:13px}
+#app .settings :is(.soundChoices) button[aria-pressed=true]{color:var(--ink);background:var(--accent-fill);border-color:var(--ink);font-weight:600}
 #app .settings button[aria-pressed=true]:not(:focus-visible){outline:none}
-#app .settings .seasons button[aria-pressed=true]::after{content:"✓";position:absolute;right:10px;top:7px}
 #app .settings .sample{display:flex;align-items:center;justify-content:center;gap:7px;color:var(--ink);padding:10px 12px;margin-top:8px}
 .settings .sample svg{width:18px;height:18px}
 .settings .soundChoices button{padding:7px 10px}
@@ -352,7 +321,6 @@ nav svg,.circle svg,.back svg{stroke-width:1.7}
 #app .settings>.cta{display:block;background:transparent;color:#a9323a;margin:15px auto;min-height:44px;font-size:14px}
 .night #app .settings>.cta{color:#ffb4b1}
 @media(forced-colors:active){.settings input[type=checkbox]{appearance:auto}.settings input[type=checkbox]::before{display:none}}
-
 /* Home collections */
 .spotGroup h2{display:flex;align-items:baseline;flex-wrap:wrap;row-gap:2px;margin:29px 1px 12px;font:normal 23px/1.16 var(--display-font);text-wrap:initial}
 .spotGroup h2 small{margin-left:auto;text-transform:none;color:var(--muted);letter-spacing:.01em}
@@ -365,7 +333,6 @@ nav svg,.circle svg,.back svg{stroke-width:1.7}
 @media(min-width:730px){.spotGroup .spots-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:569px){.spots-3 .tile:last-child{grid-column:1/-1}}
 @media(max-width:360px){.spotGroup h2{font-size:20px;gap:5px}.spotGroup h2 small{font-size:11px}}
-
 /* Personalisation */
 [data-theme="4"]{--lime:#c8e5d5;--paper:#f4f8f4;--pop:#dfebe2;--ink:#276349}
 [data-theme="5"]{--lime:#e2d6f6;--paper:#f9f6fc;--pop:#f2dfee;--ink:#72468c}
@@ -424,9 +391,6 @@ nav svg,.circle svg,.back svg{stroke-width:1.7}
 [data-shape="1"] :is(.grid .tile,.lookPreview,.quiz .box,.hero,.heartWord,.award,.dayloot){border-radius:7px}
 [data-shape="2"] :is(.grid .tile,.lookPreview,.quiz .box,.hero,.heartWord,.award,.dayloot){border-radius:25px}
 @media(max-width:370px){.settings .box{padding:14px 12px}.selectLine button{font-size:13px}.swatches{gap:4px}}
-
-
-
 /* Quiet surfaces and two-tone topic illustrations */
 :root{--surface-tint:color-mix(in srgb,var(--ink) 5%,var(--card));--rule:color-mix(in srgb,var(--text) 12%,transparent)}
 #app .grid .tile[data-topic]{background:var(--card);border:1px solid var(--rule)}
@@ -562,13 +526,11 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .heroSticker{position:absolute;top:-10px;right:14px;z-index:2;transform:rotate(7deg);background:#c8102e;color:#fff;font-weight:900;font-size:13px;letter-spacing:.04em;padding:5px 10px;border:2.5px solid #191a17;border-radius:9px;box-shadow:3px 3px 0 #191a17;white-space:nowrap}
 .heroSticker.big{position:static;display:inline-block;font-size:18px;margin-bottom:6px;transform:rotate(-5deg)}
 .homeStrip{position:relative;display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 0;padding:12px 16px 15px;border-radius:16px;background:var(--card);border:1px solid var(--rule);font-size:13px;color:var(--muted);text-align:left;overflow:hidden}
-.homeStrip b{color:var(--text,#191a17);font-weight:600;margin-right:2px}.homeStrip .sep{width:1px;align-self:stretch;background:var(--rule)}
+.homeStrip b{color:var(--text,#191a17);font-weight:600;margin-right:2px}
 .homeStrip i{position:absolute;left:0;bottom:0;height:3px;width:var(--pct);background:var(--ink);border-radius:0 3px 3px 0}
 .powerTiles{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 4px}
 .power{position:relative;overflow:hidden}
 .power small{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
-
-
 .power.play{background:#17171c;color:#fff}.power.play b{color:#e5ff7a}
 #app .power.top{background:var(--lime-accent);color:#17171c;border:1.5px solid var(--lime-accent)}
 .pwrIco{position:absolute;right:12px;bottom:10px;font-style:normal;font-size:30px;transform:rotate(-8deg)}
@@ -625,9 +587,7 @@ html,body{overflow-x:clip}
 .power.play b{color:#fff}
 .night .jumpBar{background:color-mix(in srgb,#141318 90%,transparent)}
 .night .jumpBar button{background:#24232b;border-color:#3a3a46;color:#fff}
-
 /* v1.5 Miami: Logo-Rosa, Sonnenuntergang, Palmen, Neon */
-
 /* Vybsy 1.6 */
 #app .power.play{background:color-mix(in srgb,var(--pop) 65%,white);color:#203639;border:1.5px solid #20363933}
 #app .power.play b{color:inherit}
@@ -660,7 +620,6 @@ html,body{overflow-x:clip}
 .brainStats .calendar .now{box-shadow:inset 0 0 0 2px var(--ink)}
 @media(min-width:640px){.brainStats .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){#app .power{gap:6px;padding:9px}#app .pwrTxt b{font-size:14px}#app .power .pwrIco{width:28px;height:30px}}
-
 /* Vybsy 1.7 */
 .tSticker.goal{background:#baf3ce;color:#124632}
 .tSticker.crush{background:#ffbfde;color:#66204d}
@@ -707,7 +666,6 @@ html,body{overflow-x:clip}
 #app .hall .rank .bar{background:var(--wash);height:5px;border-radius:5px}
 #app .hall .rank b{font-weight:600}
 @media(max-width:365px){.lootRoom .badges{grid-template-columns:repeat(2,minmax(0,1fr))}.trendRow{font-size:12px}.hall .brainIntro>b{font-size:12px;right:10px}}
-
 /* Shared visual scale */
 :root {
  --display-font:"Instrument Serif",Georgia,serif;
@@ -727,13 +685,12 @@ nav{padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inse
 #app :is(.box,.award,.metrics section,.power,.homeStrip){border-radius:var(--card-radius);box-shadow:none}
 #app :is(.box,.award,.metrics section){border-width:1px;border-color:var(--rule)}
 #app .box p{line-height:1.52}
-#app :is(.cta,.choice,.sample,.rangePick button,.switcher button,.fineTabs button,.textAction,.optionNav button){min-height:44px}
+#app :is(.cta,.choice,.sample,.rangePick button,.switcher button,.textAction,.optionNav button){min-height:44px}
 #app :is(.cta,.choice,.sample){border-radius:var(--button-radius)}
 #app .box .row small,.brainIntro small{font-size:var(--label)}
 #app .homeStrip{gap:var(--s3);line-height:1.45}
 #app .homeStrip i{height:4px;background:var(--positive)}
 #app .power.play .pwrIco{background:color-mix(in srgb,currentColor 10%,transparent)}
-
 #app .quiz .choice{line-height:1.4;overflow-wrap:anywhere}
 :root[data-size="0"] #app .quiz .choice{font-size:16px;font-weight:500}
 :root[data-size="0"] #app .quiz .box h1{font-size:clamp(23px,6.6vw,26px);line-height:1.2}
@@ -822,8 +779,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  .welcomeCard{padding:14px}.welcomeCard>img,.welcomeCard>svg{max-height:54px}
  #app{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
 }
-
-
 .trainingModes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:7px;margin:12px 0}
 #app .trainingModes button{background:var(--wash);color:var(--text);border-radius:var(--button-radius);min-height:44px;font-size:13px;font-weight:600;padding:8px 4px}
 #app .trainingModes button[aria-pressed=true]{background:var(--pop);color:#163d3c}
@@ -833,7 +788,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .modeSwitch select{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
 .modeSwitch:focus-within{outline:2px solid var(--focus);outline-offset:2px}
 .quiz .counter{white-space:nowrap;flex-shrink:0}
-
 #app .toplink .bestLabel{padding:5px 8px;border-radius:8px;background:var(--lime-accent);color:#17171c}
 #app .power.top .pwrTxt b{white-space:nowrap}
 #app .power.top .pwrTxt span{white-space:normal;text-overflow:clip}
@@ -845,15 +799,13 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .optionPane summary{cursor:pointer;font-weight:600;padding:8px 0}
 @media(max-width:420px){.optionNav button{padding-inline:1px;font-size:13px}.mascotPick button{font-size:12px;padding-inline:2px}}
 .hero:has(>.crushDog){min-height:clamp(204px,48vw,268px)}
-
 @media(prefers-reduced-motion:reduce){#skyline.animate .magicSleigh{animation:none;left:calc(50% - 27px)}}
 .quiz .hardPass{display:flex;align-items:center;text-align:left;width:100%;margin:16px 0 8px;padding:12px 14px;gap:12px;color:#201c29;background:#d7c6ff;border:2px solid #201c29;border-radius:16px;box-shadow:0 3px #201c29}
 .quiz .hardPass svg{width:42px;height:36px;flex:none;transform:rotate(-10deg);stroke:currentColor;stroke-width:2.4;stroke-linejoin:round}
 .hardPass strong{display:block;font-size:18px;letter-spacing:-.4px}
-.hardPass span span,.passInfo{font-size:12px;line-height:1.45}
+.hardPass span span{font-size:12px;line-height:1.45}
 .hardPass b{margin-left:auto;background:#201c29;color:white;border-radius:20px;white-space:nowrap;padding:6px 10px;font-size:13px}
 .quiz .hardPass:disabled{background:#e8e8e4;color:#545459;border-style:dashed;box-shadow:none;opacity:1;cursor:default}
-.passInfo{text-align:center;color:var(--muted);margin-bottom:20px}
 .chartsV .brainIntro>svg{position:absolute;right:18px;top:50%;transform:translateY(-50%);width:80px;height:58px}
 .chartsV .chartPicker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:12px 0}
 .chartsV .chartPicker button{background:var(--card);border:1px solid var(--border);border-radius:13px;font:600 clamp(12px,3.35vw,15px)/1.25 var(--body-font);min-height:44px;padding:7px 3px;color:var(--text);overflow-wrap:anywhere}
@@ -885,7 +837,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .power.top .pwrIco .chartTrophy{width:22px;height:22px}
 #app .chartsV .brainIntro>.chartTrophy{width:44px;height:44px}
 #app .lootRoom .brainIntro .lootCounts{margin-top:36px} #app .lootRoom .brainIntro:has(p) .lootCounts{margin-top:16px}
-
 /* v1.9/2.0 Startseite: ab der 4. Kategorie ausklappen – „Sneaky, sneaky“ */
 .spotGroup:not(.open) .tile.extra{display:none}
 .grid .moreTile{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:0;min-height:100%;padding:12px 12px 64px;background:#ffd6e0;border:2px dashed #c2417d;color:#191a17}
@@ -905,7 +856,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night .moreTile .moreOpen>span{color:#f3d6e5}
 .night .grid .moreTile b{color:#fff}
 @media (prefers-reduced-motion:reduce){.moreTile .peekFace{animation:none}}
-
 /* v2.1 Freche Animationen */
 .fxBox label{align-items:flex-start}
 .fxBox label span{display:flex;flex-direction:column;gap:2px}
@@ -952,7 +902,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 @keyframes fxBoing{0%{transform:scale(1.12,.82)}40%{transform:scale(.92,1.1)}70%{transform:scale(1.04,.97)}100%{transform:none}}
 .fxBoingTxt b{position:absolute;transform:translate(-50%,-50%) rotate(-8deg);font-size:22px;background:#ffd24d;color:#191a17;border:2px solid #191a17;border-radius:12px;padding:2px 10px;animation:fxPopUp .9s both}
 @media (prefers-reduced-motion:reduce){.fxPop{display:none}}
-
 /* v2.2 Looks: NYC Subway (3) – Lo-Fi und London in 2.3 entfernt + Miami-Extras */
 .hero>.lookFace{position:absolute;right:2%;width:41%;pointer-events:none;z-index:1}
 .hero .lookFace>img{position:relative;display:block;width:100%;right:auto;max-height:none}
@@ -980,7 +929,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:365px){
  [data-size="2"] .spotGroup .grid{grid-template-columns:minmax(0,1fr)}
 }
-
 /* v2.3 Charts: Spotlight (Sticker in 2.5 entfernt) */
 #app .ranks{position:relative;overflow:hidden}
 .ranks>.spotlight{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--sx,20%) var(--sy,30%),#fff4b866 0 46px,#19181a00 47px 70px,#19181a38 120px);animation:sweep 2.4s cubic-bezier(.4,0,.2,1) both}
@@ -1001,7 +949,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .powerTiles .power.top .pwrIco{background:var(--lime-accent,#e2fb7a);color:#191a17}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
-
 /* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
 :root:is([data-season="3"],[data-season="4"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
 :root.night:is([data-season="3"],[data-season="4"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
@@ -1012,8 +959,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 [data-season="4"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
 .night:is([data-season="3"],[data-season="4"]) #app .hero>div :is(h1,p,small){color:#fff}
 :is([data-season="3"],[data-season="4"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
-
-
 /* v3.2 Bonus-Kachel dezenter (Variante B: weiß mit rosa Rand) */
 .grid .moreTile{background:var(--card,#fff);border:1.5px dashed #e7a3c2}
 .moreTile small{color:#b0487a}
@@ -1021,10 +966,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .spotGroup.open .moreTile .moreClose{color:#b0487a}
 .night .grid .moreTile{background:var(--card);border-color:#ff8fc488}
 .night .moreTile small,.night .moreTile .moreOpen>span,.night .spotGroup.open .moreTile .moreClose{color:#ffa3cf}
-
 /* v3.3 Flamingo bleibt beim Hereinlaufen im Antwortbild */
 svg.karma{overflow:hidden}
-
 /* London */
 :root[data-season="5"]{--paper:#fff;--lime:#ffe4e6;--pop:#ffedef;--ink:#b71225;--border:#ead6d9;--tube:#ce1428}
 :root.night[data-season="5"]{--paper:#191416;--card:#292124;--border:#53363b;--ink:#ff98a2;--tube:#ff7584}
@@ -1058,13 +1001,11 @@ svg.karma{overflow:hidden}
 .mascotActions{margin-top:14px}
 .mascotActions button{flex:1;min-height:44px;place-content:center}
 .mascotActions button.cta{background:var(--text);color:var(--card);margin:0}
-
 /* iPhone: keep keyboard focus at the current zoom and controls easy to tap. */
 @media (pointer:coarse){
  input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:max(16px,1em)}
  .welcomeCard button,nav button,button.back,.optionPane button.sample{min-height:44px}
 }
-
 /* Safari before color-mix support */
 @supports not (color:color-mix(in srgb,black,white)){
  :root{--border:#dedfda;--rule:#dedfda}
@@ -1072,14 +1013,12 @@ svg.karma{overflow:hidden}
 }
 .spotGroup>h2{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 .hero>img:is([src$="keep-it-real.webp"],[src$="bar-banter.webp"]){translate:0 14px}
-
 /* 5.0: Lesbarkeit im Night-Modus und Begrüßung auf kleinen iPhones */
 .welcome{z-index:100}
 .night #app .welcomeCard :is(p,strong,small){color:#17171c}
 .night #app .hall .brainIntro p{color:#263322}
 .night .hall .lootCounts>span{background:#ffffffb8;color:#263322}
 .night #app .dna p{color:#d0ceda}
-
 /* 5.0 · Antwort-Feedback */
 #app .quiz .choice{margin:6px 0;transition:transform .12s ease,background-color .18s,border-color .18s}
 #app .quiz .choice:active:enabled{transform:scale(.97)}

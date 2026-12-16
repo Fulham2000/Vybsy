@@ -1,4 +1,4 @@
-const images='vybsy-img-v1'
+const images='vybsy-img-v2'
 const version='vybsy-172',media='vybsy-audio-v1'
 const core=[
  "/",
@@ -87,8 +87,8 @@ self.oninstall=e=>e.waitUntil((async()=>{
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  await self.clients.claim()
- for(const k of await caches.keys())if(/^vybsy-\d+$/.test(k)&&k!==version)await caches.delete(k)
- await retryMedia().catch(()=>{})
+ for(const k of await caches.keys())if(/^vybsy-\d+$/.test(k)&&k!==version||/^vybsy-img-/.test(k)&&k!==images)await caches.delete(k)
+ // Audio lädt die Seite nach dem Start an (retry-media), damit die Aktivierung nicht auf 25 MB wartet
 })())
 self.onmessage=e=>{if(e.data==='retry-media')e.waitUntil(retryMedia().catch(()=>{}))}
 self.onfetch=e=>{
@@ -107,5 +107,17 @@ self.onfetch=e=>{
   })())
   return
  }
- e.respondWith(fetch(req,{cache:'no-cache'}).catch(async()=>await (await caches.open(version)).match(req.mode==='navigate'?'/':req)||Response.error()))
+ // Versionierte Dateien (?v=) ändern sich innerhalb einer SW-Version nie: direkt aus dem Cache
+ if(url.searchParams.has('v')){
+  e.respondWith(caches.open(version).then(c=>c.match(req)).then(hit=>hit||fetch(req)))
+  return
+ }
+ // Sonst Netz zuerst, nach 3 s ohne Antwort die gespeicherte Fassung
+ e.respondWith((async()=>{
+  const cache=await caches.open(version),key=req.mode==='navigate'?'/':req
+  const net=fetch(req,{cache:'no-cache'})
+  const late=new Promise(r=>setTimeout(r,3000)).then(()=>cache.match(key)).then(hit=>hit||net)
+  try{return await Promise.race([net,late])}
+  catch{return await cache.match(key)||Response.error()}
+ })())
 }

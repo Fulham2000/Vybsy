@@ -16,6 +16,8 @@ const run=(fn,props={})=>new Promise((resolve,reject)=>fn({...props,waitUntil:p=
  for(const [,f] of fs.readFileSync('index.html','utf8').matchAll(/(?:src|href)="([^"/]+\?v=\d+)"/g))assert(saved.has('/'+f),f)
  assert(saved.has('/'));assert(!saved.has('/audio/0.mp3'))
  await run(self.onactivate)
+ assert(!saved.has('/audio/0.mp3'),'Aktivierung wartet nicht auf Audio')
+ await run(self.onmessage,{data:'retry-media'})
  assert(saved.has('/audio/0.mp3'));assert(!saved.has('/audio/3.mp3'))
  fail=false
  await run(self.onmessage,{data:'retry-media'})

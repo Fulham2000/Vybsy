@@ -222,10 +222,6 @@ function review(ids=dueIds()){
  state.game={ids:ids.slice(0,20),name:'Replay',j:0,score:0,combo:0,wrong:0,elapsed:0}
  save();show(4)
 }
-function homeRewards(){
- const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
- return `<button class="dayloot" onclick="show(6)"><span class="pin">${charm(i)}</span><span><small>${n<0?'Alles abgeräumt':'Trophy of the Day'}</small><b>${prizes[i]}</b><span class="meter"><i style="width:${Math.min(100,today/daily[i]*100)}%"></i></span></span><strong>${today}/${daily[i]}</strong></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
-}
 function badgeMeta(k){
  const i=+k.slice(1)
  if(k[0]==='g')return ['Ghost · '+titles[i],topics[i]+' · 10 Karten je zweimal richtig',ghostArt(i,true)]

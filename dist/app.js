@@ -312,7 +312,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,boss:null,wrapSeen:'',capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,boss:null,wrapSeen:'',capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -331,7 +331,6 @@ function loadState(){
   fresh.theme=Number.isInteger(saved.theme)&&saved.theme>=0&&saved.theme<8?saved.theme:0
   fresh.display=saved.night?1:0
   for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
-  fresh.miamiArt=false // 5.31: Palmen und Sonne entfernt
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
   const oldLook=saved.lookV===3&&saved.season===5?0:saved.lookV!==3&&saved.lookV!==4&&Number.isInteger(saved.season)&&saved.season>2?({3:0,4:3,5:0})[saved.season]??0:saved.season
@@ -510,7 +509,7 @@ function start(t,mode='classic'){
   const first=favPick.concat(shuffle(spin.slice(0,mix).filter(d=>d.length)).slice(0,len).map(deck=>shuffle(deck)[0]).filter(id=>!favPick.includes(id))).slice(0,len)
   ids=first.concat(shuffle(spin.flat().filter(id=>!first.includes(id))).slice(0,len-first.length))
  }
- if(!ids?.length)return notify('Keine offenen Fehler')
+ if(!ids?.length)return notify(t===favorites?'Noch keine Lieblinge gespeichert':t===broken?'Heartbreak Club ist leer':'Keine offenen Fehler')
  state.game={mode,ids:shuffle(ids),topic:t>=0&&t<mix?t:null,elapsed:0,name:t===-1?'Survival':topics[t]||['Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'][t-mix],j:0,combo:0,wrong:0,score:0}
  save();show(4)
 }
@@ -691,7 +690,7 @@ function applyTheme(i){
  state.night=state.display===2?!!autoNight?.matches:state.display===1
  const root=document.documentElement,hr=new Date().getHours()
  root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
- Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
+ Object.assign(root.dataset,{theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
  scenery()
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--paper').trim()
@@ -707,7 +706,6 @@ function styleChoice(key,i){
 }
 function resetLook(){
  for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,0)
- state.miamiArt=false;document.documentElement.dataset.miamiArt='false'
  state.skyMotion=true;document.getElementById('skyMotion').checked=true;scenery();save()
 }
 function optionTab(i){
@@ -732,10 +730,10 @@ const fxCountText=()=>fxOnCount()+' von '+fxKeys().length+' an'
 function fxSync(){const c=document.getElementById('fxCount');if(c)c.textContent=fxCountText();const a=document.getElementById('fxAll');if(a)a.checked=fxOnCount()===fxKeys().length}
 function fxAll(on){state.fx={};for(const [k] of fxKeys()){state.fx[k]=on;const el=document.getElementById('fx_'+k);if(el)el.checked=on}save();fxSync()}
 function options(){
- const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery();if(this.id==='miamiArt')document.documentElement.dataset.miamiArt=this.checked">${title}</label>`
+ const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery()">${title}</label>`
  const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
  return `<div class="settings"><h2>Optionen</h2>
- <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App','Weiter'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
+ <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar? · Live-Vorschau</span></div>${art(0)}</div>
  <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Darstellung</p>${group('display','Darstellung',['Hell','Night','System'])}
@@ -783,7 +781,7 @@ function options(){
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a><br>iPhone-App: Capacitor (MIT-Lizenz) · <a href="/Capacitor-LICENSE.txt">Lizenz</a></p></section>
  <details class="box"><summary>Was ist neu?</summary><p><b>5.29–5.32</b><br>Miami im neuen Look: Rosa aus dem App-Icon, Art-Deco-Fächer und Doppellinien, kleiner Flamingo neben dem Logo, auch im Night-Modus.</p><p><b>5.28</b><br>Drei Roboter-Maskottchen: Hang Bot, Swing Bot und Pink Bot.</p><p><b>5.27</b><br>Drei neue Maskottchen: Hang Loose, Mood Swing und Pink Tile.</p><p><b>5.26</b><br>Eigenes London-Symbol mit Doppeldeckerbus, Kategorien heißen jetzt Vice Vibes, Swipe Talk und Match Buzz, Monatsrückblick heißt Vybsy Recap.</p><p><b>5.25</b><br>Einheitliche Aufklapp-Pfeile, ruhigere Links unter „Über Vybsy“.</p><p><b>5.24</b><br>Design-Feinschliff: ruhigere Startseite, Heartbeat-Karten aufgeräumt, Brain Check im Night-Modus edler, keine Animationen mehr über der Level-up-Karte.</p><p><b>5.22–5.23</b><br>Rekord-Geist in Quick &amp; Dirty und Sudden Death. „Wann sagt man das?“ auf jeder Lernkarte: Region, Tonfall, wie aktuell, Situation.</p><p><b>5.18–5.21</b><br>Boss Fight: jede Woche ein neuer Boss im Playground, 3 Herzen, +150 XP für den Sieg. Vybsy Recap: dein Monat als Story im Brain Check, mit Lerntyp und Erzfeind, zum Teilen. Look-Reiter aufgeräumt: Live-Vorschau bleibt oben stehen, Maskottchen als Wischleiste, alle Karten-Einstellungen sichtbar, Animationen gesammelt mit „Alle an“. Alle 2575 Übersetzungen geprüft, neun verbessert.</p><p><b>5.11–5.17</b><br>Beispielsatz erst nach der Antwort, Revenge Round für offene Fehler, Heartbreak Club heilt nach drei Treffern, Laufband-Wörter zum Antippen, steigende Töne bei Serien, Ranglisten direkt üben, Talk Back im Chat-Stil, Sterne bei Match Up.</p><p><b>5.2–5.10</b><br>Combo-Bonus und Antwort-Animation im Quiz, neues Rundenende mit Belohnungskarte, Level mit Slang-Titeln, Medaillen pro Kategorie, Streak-Freeze, tägliche Erinnerung in der iPhone-App, Spiel des Tages und die Wischspiele Cap or No Cap? und Slang Swipe.</p><p><b>5.1</b><br>Maskottchen Biker Bot entfernt. Wer ihn gewählt hatte, bekommt wieder Classic.</p><p><b>5.0</b><br>Night-Modus überall lesbar: Begrüßung, Loot, Slang DNA sowie ausgewählte Knöpfe in Original + und Winter. Bindestriche ohne Lücken („copy-paste“ statt „copy - paste“). Begrüßung liegt auf kleinen iPhones über der Navigationsleiste. Wörterliste leichter antippbar, Streak-Flamme kontrastreicher.</p><p><b>4.9</b><br>In der iPhone-App öffnen „Als Datei sichern“ und „Als Bild speichern“ das Teilen-Menü. So landet die Sicherung in Dateien, iCloud Drive oder einer Nachricht.</p><p><b>4.8</b><br>Neue Kategorie Whimsy mit 75 schrägen, verspielten Sprüchen. Neue Maskottchen Biker Bot, Keep It Real und Bar Banter. Vice Vibes als normale Kachel.</p><p><b>4.7</b><br>Original + ersetzt NY mit Winterfarben ohne Schnee und „Back on Track“. Maskottchen lassen sich vor der Auswahl vergrößern und durchblättern. Bei Christmas entfällt der kleine Santa neben der laufenden Runde.</p><p><b>4.6</b><br>London in Rot und Weiß, Royal Raccoon bei Loot und ausklappbare Maskottchen. Nach vier Sekunden Pause wackelt die Figur auf der Startseite.</p><p><b>4.5</b><br>Daily Quest und Trophäe zeigen den Namen vor dem Zähler.</p><p><b>4.4</b><br>Human Error, Cozy Error und by AI zeigen das Duo mit Lederjacke, fliederfarbenem oder grünem Sweater.</p><p><b>4.3</b><br>Zwei neue Maskottchen aus der London-Illustration: London Vlogger und Lowkey Selfie, mit Sternen.</p><p><b>4.1</b><br>Neues Maskottchen: Swag Santa in Puffer-Jacke und Sneakern.</p><p><b>4.0</b><br>Neues Maskottchen: Royal Raccoon mit Krönchen, Monokel und Tee.</p><p><b>3.9</b><br>Drei neue Maskottchen: Butler Bot, Lord Pug und beide zusammen als Bot &amp; Pug.</p><p><b>3.8</b><br>Neuer Look London in Blau und Rot mit Doppeldeckerbus. Easter entfernt.</p><p><b>3.7</b><br>Schriften vereinheitlicht: überall Inter und Instrument Serif, klare Schriftstärken, keine halben Pixelgrößen.</p><p><b>3.6</b><br>Gesprächs-Beispiele natürlicher: Jede Antwort steht jetzt hinter der passenden Frage.</p><p><b>3.5</b><br>Sechs Karten sprachlich verbessert.</p><p><b>3.4</b><br>Schneller: große Bilder als WebP und erst bei Bedarf geladen.</p><p><b>3.3</b><br>Gesamttest: Flamingo bleibt im Antwortbild, Code-Reste entfernt.</p><p><b>3.2</b><br>Bonus-Kachel dezenter: weiß mit rosa Rand.</p><p><b>3.1</b><br>NY im U-Bahn-Look: schwarze Stationsschilder, weiße Fliesen, Linienfarben. Halloween entfernt.</p><p><b>3.0</b><br>Neue Looks Winter mit Schneefall und Easter mit Hasenohren und hoppelndem Häschen.</p><p><b>2.9</b><br>Aufgeräumt und schneller: alte Dateien entfernt, Design-Code entschlackt, Miami-Vibes-Karten im Quick Spin nur im Miami-Look, Anhören-Knöpfe mit Satz für die Vorlesefunktion. Neu: spürbares Tippen wie bei der iPhone-Tastatur.</p><p><b>2.7</b><br>Hard Pass wieder als große Karte.</p><p><b>2.6</b><br>Feinschliff: kein Rahmen um Überschriften, NEW nur noch bei den 3 neuesten Kategorien, einheitliche Kacheln für Playground und Charts.</p><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Daily-Quest-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
- <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
+ </div>`
 }
 let audio,voice,source,lastTrack
 function stopSpeech(){
@@ -924,7 +922,7 @@ checkRelease()
 checkLevelUp()
 if(state.welcomed)showNews()
 scheduleReminder()
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleReminder()})
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){scheduleReminder();applyTheme(state.theme)}})
 if(!iphoneApp&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{
   const el=document.getElementById('offline')
@@ -933,6 +931,8 @@ if(!iphoneApp&&'serviceWorker' in navigator){
  })
  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='media-ready')statusCheck()})
  window.addEventListener('online',()=>{navigator.serviceWorker.controller?.postMessage('retry-media');checkRelease()})
+ // Audio für offline erst nach dem Start laden, damit Bilder und Seite Vorrang haben
+ addEventListener('load',()=>setTimeout(()=>navigator.serviceWorker.ready.then(r=>r.active?.postMessage('retry-media')),3000),{once:true})
 }
 
 
