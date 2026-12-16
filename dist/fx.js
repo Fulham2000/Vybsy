@@ -84,6 +84,7 @@ addEventListener('touchend',()=>{
 let hapticLabel=null
 function tapFeel(){
  if(state.tapFeel===false)return
+ if(iphoneApp){globalThis.Capacitor.Plugins?.Haptics?.impact({style:"LIGHT"}).catch(()=>{});return}
  try{
   if(navigator.vibrate&&!/iP(hone|ad|od)/.test(navigator.userAgent)){navigator.vibrate(8);return}
   if(!hapticLabel){

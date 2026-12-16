@@ -79,11 +79,11 @@ const sleigh=winterSprite('magicSleigh','890 0 1152 770','M890 502H970V0H2042V77
 function scenery(){
  let sky=document.getElementById('skyline')
  if(!sky){sky=document.createElement('div');sky.id='skyline';sky.setAttribute('aria-hidden','true');document.body.prepend(sky)}
- const winter=state.season===1||state.season===4,miami=state.season===2,rain=false
+ const winter=state.season===1||state.season===4,miami=state.season===2
  sky.innerHTML=''
- sky.dataset.kind=winter?'snow':rain?'rain':miami?'neon':'stars'
- if(!winter&&!miami&&!rain&&!state.night)return
- const decor=winter?['❄','❅','•','❆','•','❄']:rain?['╱','│','╱']:miami?['✦','◆','✧','✦','●','✧']:['✦','⋆','✧']
+ sky.dataset.kind=winter?'snow':miami?'neon':'stars'
+ if(!winter&&!miami&&!state.night)return
+ const decor=winter?['❄','❅','•','❆','•','❄']:miami?['✦','◆','✧','✦','●','✧']:['✦','⋆','✧']
  const bits=Array.from({length:winter?54:miami?16:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
  sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?sleigh:'')

@@ -1,0 +1,1 @@
+{"name":"vybsy","private":true,"scripts":{"ios:sync":"cap sync ios","ios:open":"cap open ios"},"dependencies":{"@capacitor/core":"^8.7.1","@capacitor/haptics":"^8.0.2","@capacitor/ios":"^8.7.1"},"devDependencies":{"@capacitor/cli":"^8.7.1"}}

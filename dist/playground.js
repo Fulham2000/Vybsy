@@ -99,10 +99,10 @@ function matchPick(id,side,el){
  const m=match
  if(side==='en'){m.sel=id;document.querySelectorAll('.mCard[data-side=en]').forEach(b=>b.classList.toggle('sel',b===el));return}
  if(m.sel==null)return notify('Zuerst links den englischen Ausdruck wählen')
- if(id===m.sel){m.done.push(id);m.sel=null;if(state.haptic&&navigator.vibrate)try{navigator.vibrate(14)}catch{}
+ if(id===m.sel){m.done.push(id);m.sel=null;if(state.haptic)answerFeedback(true)
   if(m.done.length===6)return finishMatch()
   drawMatch()}
- else{m.miss++;el.classList.add('wrong');if(state.haptic&&navigator.vibrate)try{navigator.vibrate([18,35,18])}catch{};setTimeout(drawMatch,450)}
+ else{m.miss++;el.classList.add('wrong');if(state.haptic)answerFeedback(false);setTimeout(drawMatch,450)}
 }
 function finishMatch(){
  const m=match,sec=Math.round((Date.now()-m.t0)/100)/10+m.miss*3,rec=!state.matchBest||sec<state.matchBest

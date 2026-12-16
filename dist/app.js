@@ -1,3 +1,12 @@
+const iphoneApp=globalThis.Capacitor?.getPlatform?.()==='ios'
+function answerFeedback(ok){
+ if(!state.haptic)return
+ if(iphoneApp){
+  globalThis.Capacitor.Plugins?.Haptics?.notification({type:ok?'SUCCESS':'ERROR'}).catch(()=>{})
+  return
+ }
+ try{navigator.vibrate?.(ok?14:[18,35,18])}catch{}
+}
 // App-Infos
 const appVersion={n:'4.7',date:'16.12.2026'}
 const about={contact:'',imprint:''}
@@ -409,7 +418,7 @@ function pick(i){
  if(goalHit)setTimeout(()=>fxRun('goal'),450)
  state.progress.words[id].slow=ok&&ms>8000
  if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
- if(state.haptic&&navigator.vibrate)try{navigator.vibrate(ok?14:[18,35,18])}catch{}
+ answerFeedback(ok)
  if(!(ok&&state.chime&&g.combo%10===0)&&!(awarded.length&&state.lootSound))playAnswer(ok)
  save();celebrateLoot(awarded);points.textContent='✦ '+state.ok*10+' XP';quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
  if(!ok&&g.lost>=3)fxRun('eyeroll')
@@ -420,11 +429,13 @@ function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadli
 async function statusCheck(){
  const el=document.getElementById('offline')
  if(!el)return
+ if(iphoneApp){el.textContent='Quiz und Audiopakete sind auf deinem iPhone installiert.';return}
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-83')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-83')
+  const current=names.find(name=>/^vybsy-\d+$/.test(name))
+  if(!reg?.active||!current){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open(current)
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')
@@ -433,6 +444,7 @@ async function statusCheck(){
  }catch{el.textContent='Offline-Speicher nicht verfügbar.'}
 }
 async function checkRelease(manual=false){
+ if(iphoneApp)return
  const el=document.getElementById('releaseStatus')
  const note=document.getElementById('releaseNote')
  try{
@@ -467,7 +479,6 @@ function applyTheme(i){
  root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
  Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
- document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim())
  scenery()
  document.querySelector('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--paper').trim()
 }
@@ -535,9 +546,9 @@ function options(){
  <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
  <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
  <button class="sample" onclick="speak(0,2)">${icon('sound')} Stimme testen</button><p>Für alle Karten empfiehlt sich eine englische Systemstimme. Für die ersten 1.000 Karten ist zusätzlich eine US-Stimme gespeichert.</p></section>
- <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('tapFeel','Spürbares Tippen (wie die iPhone-Tastatur)',state.tapFeel!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Spürbares Tippen braucht iOS 18 oder Android und eingeschaltete System-Haptik. Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
+ <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('tapFeel','Spürbares Tippen (wie die iPhone-Tastatur)',state.tapFeel!==false)}${iphoneApp?toggle('haptic','Haptik bei Antworten',state.haptic):''}<p>${iphoneApp?'Für spürbares Feedback muss die Systemhaptik aktiviert sein.':'Spürbares Tippen in Safari benötigt iOS 18 oder neuer und aktivierte Systemhaptik. Antwortfeedback gibt es in der iPhone-App.'} Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
  <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
- <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Offline-Status prüfen</button><button class="sample" onclick="checkRelease(true)">Nach Updates suchen</button><p id="releaseStatus" role="status"></p></section>
+ <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3>${iphoneApp?'<p>Version '+appVersion.n+' · Quiz und Audiopakete sind offline verfügbar.</p><p>Dein Lernstand aus Safari lässt sich über eine Sicherung übertragen.</p>':`<p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Offline-Status prüfen</button><button class="sample" onclick="checkRelease(true)">Nach Updates suchen</button><p id="releaseStatus" role="status"></p>`}</section>
  <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section>
  <section class="box"><h3>Backup</h3><p>Speichere die Datei an einem sicheren Ort. Zum Übertragen auf dem anderen Gerät „Datei laden“ wählen. Vor jedem Import bleibt der letzte Stand hier als lokale Kopie erhalten.</p>
  <div class="backupRow"><button class="sample" onclick="exportBackup()">Als Datei sichern</button><button class="sample" onclick="copyBackup()">Code kopieren</button></div>
@@ -685,7 +696,7 @@ if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!=
 applyTheme(state.theme)
 show(0)
 checkRelease()
-if('serviceWorker' in navigator){
+if(!iphoneApp&&'serviceWorker' in navigator){
  navigator.serviceWorker.register('/sw.js',{updateViaCache:'none'}).catch(()=>{
   const el=document.getElementById('offline')
   if(el)el.textContent='Offline-Installation fehlgeschlagen.'
@@ -696,3 +707,19 @@ if('serviceWorker' in navigator){
 }
 
 
+
+// Use the same back action as the visible button, including game cleanup.
+if(iphoneApp){
+ let edge=null
+ document.addEventListener('touchstart',e=>{
+  const t=e.touches[0],back=app.querySelector('button.back')
+  edge=e.touches.length===1&&t.clientX<24&&back?.getClientRects().length&&!e.target.closest('input,textarea,select,button,a,[role=dialog]')
+   ?{x:t.clientX,y:t.clientY,back}:null
+ },{passive:true})
+ document.addEventListener('touchcancel',()=>{edge=null})
+ document.addEventListener('touchend',e=>{
+  const from=edge,t=e.changedTouches[0]
+  edge=null
+  if(from&&from.back.isConnected&&t.clientX-from.x>80&&Math.abs(t.clientY-from.y)<48)from.back.click()
+ },{passive:true})
+}
