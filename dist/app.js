@@ -98,7 +98,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.21',date:'16.12.2026'}
+const appVersion={n:'5.22',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -585,7 +585,7 @@ function quiz(play=false){
  const done=g.pick!==undefined,k=g.textOnly?'classic':kind(g,id)
  if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
  const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
- app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="barRow">${roundBar(g,done)}${comboChip(g)}</div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':passButton(g)}</div>`
+ app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="barRow">${roundBar(g,done)}${comboChip(g)}</div>${typeof ghostBar==='function'?ghostBar(g):''}${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':passButton(g)}</div>`
  const focus=app.querySelector?.(done?'.full':'h1')
  if(focus){if(!done)focus.tabIndex=-1;focus.focus({preventScroll:true})}
  if(g.deadline){tickRush();if(!state.game)return}

@@ -287,6 +287,7 @@ function tickRush(){
  if(left<=0)return finishPlay(g)
  const timerEl=document.getElementById('rushTime')
  if(timerEl){timerEl.textContent=left+' s · '+g.score+' richtig';timerEl.classList.toggle('hurry',left<=10)}
+ ghostTick(g)
  rushTimer=setTimeout(tickRush,250)
 }
 function roundGrade(g,n){
@@ -531,4 +532,26 @@ function bossCard(){
  const b=state.boss?.week===weekKey()?state.boss:{won:false,tries:0,best:0},[face,name,sub]=weekBoss()
  const left=7-((new Date().getDay()+6)%7)
  return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg: +150 XP'}</span></span>${icon('arrow')}</button>`
+}
+
+// Rekord-Geist: dein bisheriger Rekord läuft in Quick & Dirty und Sudden Death als Schatten mit
+function ghostBest(g){const k=bestKey(g);if(k!=='rush'&&k!=='death')return 0;return state.pbs[k]?.score||0}
+function ghostPos(g){const b=ghostBest(g);if(!b)return 0;if(!g.deadline)return b;const t=Math.min(1,Math.max(0,1-(g.deadline-Date.now())/60000));return b*t}
+function ghostBar(g){
+ const b=ghostBest(g);if(!b)return ''
+ const max=Math.max(b,g.score)*1.1||1,ahead=g.score>ghostPos(g),rec=g.score>b
+ return `<div class="ghostBar${rec?' record':ahead?' ahead':''}" id="ghostBar" role="img" aria-label="Du ${g.score}, Rekord ${b}"><span class="ghostTrack"><i class="you" style="--w:${g.score/max*100}%"></i><em class="ghost" style="--at:${ghostPos(g)/max*100}%" aria-hidden="true">👻</em><b class="goal" style="--at:${b/max*100}%" aria-hidden="true"></b></span><small id="ghostText">${ghostText(g)}</small></div>`
+}
+function ghostText(g){
+ const b=ghostBest(g),p=ghostPos(g),d=Math.round(g.score-p)
+ if(g.score>b)return '🏆 Neuer Rekord! +'+(g.score-b)
+ if(!g.deadline)return b-g.score===0?'Gleichstand mit deinem Rekord!':'Noch '+(b-g.score)+' bis zum Rekord ('+b+')'
+ return d>0?'Vor deinem Geist · +'+d:d<0?'Hinter deinem Geist · '+d:'Kopf an Kopf mit deinem Geist'
+}
+function ghostTick(g){
+ const el=document.getElementById('ghostBar');if(!el)return
+ const b=ghostBest(g),max=Math.max(b,g.score)*1.1||1
+ el.querySelector('.ghost')?.style.setProperty('--at',ghostPos(g)/max*100+'%')
+ const t=document.getElementById('ghostText');if(t)t.textContent=ghostText(g)
+ el.classList.toggle('ahead',g.score>ghostPos(g));el.classList.toggle('record',g.score>b)
 }

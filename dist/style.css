@@ -1419,3 +1419,15 @@ svg.karma{overflow:hidden}
 .settings .lookSec .mascotRow+label{margin-top:10px}
 @media (max-height:700px){.settings .lookPreview{padding:10px 16px}.settings .lookPreview strong{font-size:18px}.settings .lookPreview .pic{width:42px;height:42px}}
 .settings .optionPane :is(.box,.mascotPanel,.fxMore){scroll-margin-top:120px}
+/* 5.22 Rekord-Geist */
+.ghostBar{display:grid;gap:4px;margin:2px 0 10px}
+.ghostTrack{position:relative;display:block;height:10px;border-radius:6px;background:var(--rule,#e6e6df);overflow:visible}
+.ghostTrack .you{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:6px;background:#8663ee;transition:width .3s ease}
+.ghostTrack .ghost{position:absolute;top:50%;left:var(--at);transform:translate(-50%,-50%);font-style:normal;font-size:18px;line-height:1;transition:left .25s linear;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25));opacity:.85}
+.ghostTrack .goal{position:absolute;top:-3px;bottom:-3px;left:var(--at);width:2px;background:#191a17;opacity:.5}
+.ghostBar small{font-size:12px;font-weight:700;text-transform:none;letter-spacing:0;opacity:.75}
+.ghostBar.ahead .you{background:#3fae6a}
+.ghostBar.record .you{background:linear-gradient(90deg,#ffb347,#ff5fa2)}
+.ghostBar.record small{opacity:1;color:#c2185b}
+@media (prefers-reduced-motion:reduce){.ghostTrack .you,.ghostTrack .ghost{transition:none}}
+.night .ghostTrack{background:var(--border)}.night .ghostTrack .goal{background:#fff}.night .ghostBar.record small{color:#ff9ccc}
