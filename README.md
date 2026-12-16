@@ -1,4 +1,4 @@
-# Vybsy · Version 4.9
+# Vybsy · Version 5.0
 
 [App öffnen](https://vybsy.vercel.app)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 5.0
+
+- Gesamtprüfung auf iPhone SE, 13 und Pro Max in allen 6 Looks, Hell und Night, mit automatischem Kontrast-Check. Behoben: unlesbare Texte im Night-Modus (Begrüßung, Loot-Kopf, Slang DNA, ausgewählte Knöpfe in Original + und Winter), Bindestriche mit Lücken durch globale Tabellenziffern, Begrüßung unter der Navigationsleiste auf kleinen iPhones, zu kleine Tippflächen in der Wörterliste, schwacher Kontrast der Streak-Flamme.
 
 ## Version 4.9
 

@@ -60,7 +60,7 @@ nav{gap:0;display:grid;grid-template-columns:15fr 23fr 15fr 27fr 20fr}nav button
 .fact{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:13px 0}.fact b{font-size:14px;text-align:right;flex-shrink:0;max-width:62%}.fact span{font-size:15px}
 .calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;font-size:13px;font-weight:bold;text-align:center;margin:14px 0}
 .calendar span{background:#f0f0eb;border-radius:10px;padding:9px 0}.calendar .active{background:var(--lime)}.calendar .now{box-shadow:inset 0 0 0 2px}
-.statusgrid b{display:block;color:#161615;margin:6px 0;font-size:16px}.worddetail{border-top:1px solid #ddd;padding:12px 0}.worddetail:first-of-type{margin-top:15px}
+.statusgrid b{display:block;color:#161615;margin:6px 0;font-size:16px}.worddetail{border-top:1px solid #ddd;padding:4px 0}.worddetail>summary{padding:11px 0}.worddetail:first-of-type{margin-top:15px}
 .dna{text-align:center;background:var(--pop)}.dna .pic{width:94px;height:94px;display:block;margin:20px auto;background:var(--lime);padding:10px;transform:rotate(7deg)}.dna h2{margin-top:14px}.dna p{color:#20211c}
 .album{grid-template-columns:1fr}.album .box{margin:0;padding:16px}.album h3{margin:5px 0 16px}
 .stickerRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sticker{display:grid;place-items:center;gap:5px;padding:14px 0;border-radius:15px;background:#f3f2ed;font-size:14px}.sticker .pic{background:#fff9;transform:rotate(-7deg);width:56px;height:56px}
@@ -112,7 +112,7 @@ nav{gap:0;display:grid;grid-template-columns:15fr 23fr 15fr 27fr 20fr}nav button
 /* Type, spacing and safe areas */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-bottom:calc(94px + env(safe-area-inset-bottom))}
 body{--gutter:15px;padding-left:max(var(--gutter),env(safe-area-inset-left));padding-right:max(var(--gutter),env(safe-area-inset-right))}
-body,button,input,select{font-variant-numeric:tabular-nums}
+#points,.counter,.count,.tileScore,.lootCounts strong,.metrics b,.calendar,.ranks .rank,.quiz>.row{font-variant-numeric:tabular-nums}
 .logo{font-family:var(--body-font)}
 #points{min-height:44px;line-height:1.2}
 h1,h2,.tile strong,.heartTab strong{font-weight:700;text-wrap:balance}
@@ -557,7 +557,7 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .night .playTile,.night .sceneCard,.night .mCard{background:var(--card)}
 /* v1.3: Startseite */
 #points{display:inline-flex;align-items:center;gap:8px}
-#points .flame{background:#ff7a3d;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
+#points .flame{background:#d9480f;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:700}
 #app .hero{position:relative;overflow:visible}
 .heroSticker{position:absolute;top:-10px;right:14px;z-index:2;transform:rotate(7deg);background:#c8102e;color:#fff;font-weight:900;font-size:13px;letter-spacing:.04em;padding:5px 10px;border:2.5px solid #191a17;border-radius:9px;box-shadow:3px 3px 0 #191a17;white-space:nowrap}
 .heroSticker.big{position:static;display:inline-block;font-size:18px;margin-bottom:6px;transform:rotate(-5deg)}
@@ -657,7 +657,7 @@ html,body{overflow-x:clip}
 .tSticker.easy{background:#aff3e7;color:#154848}
 .tSticker.hard{background:#ffc9dc;color:#67204b}
 .tSticker.retro{background:#e2d6ff;color:#472677}
-.brainStats{font-variant-numeric:tabular-nums;color:var(--text)}
+.brainStats{color:var(--text)}
 .brainIntro{padding:18px 19px;border-radius:var(--hero-radius);background:linear-gradient(120deg,color-mix(in srgb,var(--lime) 36%,var(--card)),color-mix(in srgb,var(--pop) 30%,var(--card)))}
 .brainIntro small,.brainStats .metrics small{font-size:11px;font-weight:600;letter-spacing:.065em;text-transform:uppercase}
 .brainIntro h1,.brainStats .box h3{font-family:var(--display-font);letter-spacing:-.02em;font-weight:400}
@@ -1036,7 +1036,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 /* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
 :root:is([data-season="3"],[data-season="4"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
-:root.night:is([data-season="3"],[data-season="4"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
+:root.night:is([data-season="3"],[data-season="4"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
 [data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
 [data-season="3"] #app .hero{background:linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
 .night[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
@@ -1104,3 +1104,10 @@ svg.karma{overflow:hidden}
 }
 .spotGroup>h2{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 .hero>img:is([src$="biker-bot.webp"],[src$="keep-it-real.webp"],[src$="bar-banter.webp"]){translate:0 14px}
+
+/* 5.0: Lesbarkeit im Night-Modus und Begrüßung auf kleinen iPhones */
+.welcome{z-index:100}
+.night #app .welcomeCard :is(p,strong,small){color:#17171c}
+.night #app .hall .brainIntro p{color:#263322}
+.night .hall .lootCounts>span{background:#ffffffb8;color:#263322}
+.night #app .dna p{color:#d0ceda}
