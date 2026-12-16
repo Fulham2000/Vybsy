@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 16:25 – **4.0:** Neues Maskottchen Royal Raccoon (aus der hochgeladenen Illustration freigestellt).
 - 16:15 – **3.9:** Neue Maskottchen Butler Bot, Lord Pug und Bot & Pug (aus der hochgeladenen Illustration freigestellt). In allen Looks und in Night geprüft; Look-Accessoires wie Hut oder Mütze werden bei diesen Figuren nicht darübergelegt.
 - 16:00 – **3.8:** Easter gelöscht, neuer Look London mit Schwerpunkt U-Bahn (Tube): TfL-Blau, Roundel, Linienfarben, „MIND THE GAP“-Bahnsteigkante, Tube-Zug, Stationsschilder, Fliesen. Gefundener Fehler behoben: Die Hasen-Animation aus 3.0 hatte denselben Namen wie eine bestehende Sprung-Animation im Spiel und hat sie überschrieben.
 - 15:40 – **3.7:** Schriften geprüft auf allen Bildschirmen (rund 8.900 Textstellen). Schriftarten: nur Inter und Instrument Serif (NY: Helvetica). Behoben: 7 alte Arial-/Systemschrift-Angaben auf Inter umgestellt, 10 halbe Pixelgrößen gerundet, Schriftstärken 450/550/650/750 auf 400/600/600/700 vereinheitlicht (26 Stellen). Kleinste Schrift 11 px, keine Texte darunter.
