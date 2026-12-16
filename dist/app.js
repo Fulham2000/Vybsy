@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'2.5',date:'16.12.2026'}
+const appVersion={n:'2.6',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2],['mascot-golden.svg','Golden Hour',undefined,'scene'],['mascot-dolce.svg','Dolce Vita',undefined,'scene']]
@@ -10,7 +10,7 @@ const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You g
 const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
-const newTopics=[30,29,28,27,20,21,22,23,24,25,26]
+const newTopics=[30,29,28],oldNewTopics=[27,20,21,22,23,24,25,26]
 function tileSticker(i,counts){
  if(newTopics.includes(i)&&!counts[i])return '<em class="tSticker new">NEW</em>'
  const max=Math.max(...counts)
@@ -323,11 +323,10 @@ function countCard(skipped=false){
 }
 function passButton(g){
  const used=state.passUsed,left=100-state.passCount
- const hint=used?'Neuer Joker nach '+left+(left===1?' Frage':' Fragen'):'Überspringen · Serie bleibt · 0 XP'
+ const hint=used?'wieder in '+left+(left===1?' Frage':' Fragen'):'überspringen · Serie bleibt'
  return `<button type="button" class="hardPass" onclick="hardPass(${g.j})" ${used?'disabled':''}>
- <svg aria-hidden="true" viewBox="0 0 50 42"><path fill="${used?'#ddd':'#eaff86'}" d="M3 5H47V15Q37 21 47 27V37H3V27Q13 21 3 15Z"/><path fill="none" stroke-width="3.5" d="M17 14L25 21L17 28M26 14L34 21L26 28"/></svg>
- <span><strong lang="en">Hard Pass!</strong><span>${hint}</span></span><b>${used?0:1} / 1</b>
- </button><div class="passInfo">1 Joker pro 100 Fragen · Frage ${state.passCount+1} von 100</div>`
+ <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l6 6-6 6M13 6l6 6-6 6"/></svg><strong lang="en">Hard Pass</strong><span>${hint}</span><b>${used?0:1}/1</b>
+ </button>`
 }
 function hardPass(index){
  const g=state.game
@@ -511,7 +510,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.6</b><br>Feinschliff: kein Rahmen um Überschriften, NEW nur noch bei den 3 neuesten Kategorien, einheitliche Kacheln für Playground und Charts, schlanker Hard-Pass-Knopf.</p><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }

@@ -1,4 +1,4 @@
-# Vybsy · Version 2.5
+# Vybsy · Version 2.6
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,11 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.6
+
+- Feinschliff: kein Fokusrahmen um Überschriften beim Seitenwechsel (Tastatur-Fokus bleibt), NEW-Sticker nur bei den 3 neuesten Kategorien, Playground- und Charts-Kachel in einheitlicher Fläche mit farbigem Icon, Hard Pass als schlanker Textknopf.
+- Fehlerbehebung: In 2.5 fehlte eine Klammer im Stylesheet, dadurch waren die Hintergründe von Golden Hour und Dolce Vita aus.
 
 ## Version 2.5
 
