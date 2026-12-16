@@ -1,10 +1,9 @@
 // App-Infos
-const appVersion={n:'2.8',date:'16.12.2026'}
+const appVersion={n:'2.9',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
-const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2],['mascot-golden.svg?v=2','Golden Hour',undefined,'scene'],['mascot-dolce.svg?v=2','Dolce Vita',undefined,'scene']]
-function sceneMark(){const m=mascots[state.mascot]?.[0]||'';document.documentElement.dataset.scene=m.includes('golden')?'golden':m.includes('dolce')?'dolce':''}
-function pickMascot(i){state.mascot=i;save();sceneMark();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
+const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
+function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
 const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
@@ -118,7 +117,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={lookV:3,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={tapFeel:true,lookV:3,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -160,6 +159,7 @@ function loadState(){
   fresh.dark=saved.dark!==false
   if(saved.chartSeen&&typeof saved.chartSeen==='object')for(const [k,v] of Object.entries(saved.chartSeen))if(/^\d{1,2}$/.test(k)&&Array.isArray(v)&&v.length<=30&&v.every(valid))fresh.chartSeen[k]=v
   fresh.lookProps=saved.lookProps!==false
+  fresh.tapFeel=saved.tapFeel!==false
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
@@ -287,9 +287,10 @@ function start(t,mode='classic'){
  let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
  if(t===mix){
   const len=state.roundLen||10,fav=(state.favTopics||[]).filter(t=>decks[t]?.length)
+  const miamiT=topics.indexOf('Miami Vibes'),spin=decks.map((d,k)=>k===miamiT&&state.season!==2?[]:d)
   const favPick=fav.length?shuffle(fav.flatMap(t=>decks[t])).slice(0,Math.round(len*.6)):[]
-  const first=favPick.concat(shuffle(decks.slice(0,mix)).slice(0,len).map(deck=>shuffle(deck)[0]).filter(id=>!favPick.includes(id))).slice(0,len)
-  ids=first.concat(shuffle(decks.flat().filter(id=>!first.includes(id))).slice(0,len-first.length))
+  const first=favPick.concat(shuffle(spin.slice(0,mix).filter(d=>d.length)).slice(0,len).map(deck=>shuffle(deck)[0]).filter(id=>!favPick.includes(id))).slice(0,len)
+  ids=first.concat(shuffle(spin.flat().filter(id=>!first.includes(id))).slice(0,len-first.length))
  }
  if(!ids?.length)return notify('Keine offenen Fehler')
  state.game={mode,ids:shuffle(ids),topic:t>=0&&t<mix?t:null,elapsed:0,name:t===-1?'Survival':topics[t]||['Quick Spin','My Bad!','Heart Eyes','Heartbreak Club'][t-mix],j:0,combo:0,wrong:0,score:0}
@@ -433,7 +434,6 @@ function applyTheme(i){
  state.theme=i
  state.night=state.display===2?!!autoNight?.matches:state.display===1
  const root=document.documentElement,hr=new Date().getHours()
- sceneMark()
  root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
  Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
@@ -499,7 +499,7 @@ function options(){
  <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
  <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
  <button class="sample" onclick="speak(0,2)">${icon('sound')} Stimme testen</button><p>Für alle Karten empfiehlt sich eine englische Systemstimme. Für die ersten 1.000 Karten ist zusätzlich eine US-Stimme gespeichert.</p></section>
- <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
+ <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('tapFeel','Spürbares Tippen (wie die iPhone-Tastatur)',state.tapFeel!==false)}${toggle('haptic','Vibration bei Antworten',state.haptic)}<p>Spürbares Tippen braucht iOS 18 oder Android und eingeschaltete System-Haptik. Vibration benötigt ein unterstütztes Gerät. Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
  <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
  <div class="optionPane" hidden><section class="box"><h3>Vybsy auf dem iPhone</h3><p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Offline-Status prüfen</button><button class="sample" onclick="checkRelease(true)">Nach Updates suchen</button><p id="releaseStatus" role="status"></p></section>
  <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section>
@@ -511,7 +511,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.8</b><br>Golden Hour und Dolce Vita ohne Glitzer-Sterne.</p><p><b>2.7</b><br>Hard Pass wieder als große Karte.</p><p><b>2.6</b><br>Feinschliff: kein Rahmen um Überschriften, NEW nur noch bei den 3 neuesten Kategorien, einheitliche Kacheln für Playground und Charts.</p><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.9</b><br>Aufgeräumt und schneller: alte Dateien entfernt, Design-Code entschlackt, Miami-Vibes-Karten im Quick Spin nur im Miami-Look, Anhören-Knöpfe mit Satz für die Vorlesefunktion. Neu: spürbares Tippen wie bei der iPhone-Tastatur.</p><p><b>2.7</b><br>Hard Pass wieder als große Karte.</p><p><b>2.6</b><br>Feinschliff: kein Rahmen um Überschriften, NEW nur noch bei den 3 neuesten Kategorien, einheitliche Kacheln für Playground und Charts.</p><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }

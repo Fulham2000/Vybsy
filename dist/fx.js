@@ -78,3 +78,23 @@ addEventListener('touchend',()=>{
  else if(img)img.style.transform=''
  fxPullY=null
 },{passive:true})
+
+// v2.9 Tipp-Gefühl wie bei der iPhone-Tastatur. iPhone (iOS 18+): ein unsichtbarer Schalter löst den System-Haptik-Tick aus. Android: kurze Vibration.
+let hapticLabel=null
+function tapFeel(){
+ if(state.tapFeel===false)return
+ try{
+  if(navigator.vibrate&&!/iP(hone|ad|od)/.test(navigator.userAgent)){navigator.vibrate(8);return}
+  if(!hapticLabel){
+   hapticLabel=document.createElement('label');hapticLabel.id='hapticSwitch';hapticLabel.setAttribute('aria-hidden','true')
+   hapticLabel.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none'
+   hapticLabel.innerHTML='<input type="checkbox" switch tabindex="-1">'
+   document.body.append(hapticLabel)
+  }
+  hapticLabel.click()
+ }catch{}
+}
+document.addEventListener('click',e=>{
+ if(e.target.closest?.('#hapticSwitch'))return
+ if(e.target.closest?.('button,a[href],label,summary,select,input,[role=button]'))tapFeel()
+},true)

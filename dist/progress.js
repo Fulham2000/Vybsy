@@ -352,7 +352,7 @@ function collection(today){
  return `<section class="box"><h3>Replay · ${due.length} fällig</h3><p>Wiederholen nach 1, 3, 7, 14 und 30 Tagen. Ein Fehler setzt den Abstand auf einen Tag zurück.</p>${due.length?'<button class="cta" onclick="review()">Bis zu 20 üben</button>':''}</section>
  <div class="statusgrid">${groups.map((a,k)=>`<button aria-pressed="${selectedLevel===k}" onclick="selectedLevel=${k};brain(1)"><small>${['🥚','🫠','🩹','💪','👑','🧟'][k]} ${a.length}</small><b>${levels[k]}</b>${levelInfo[k]}</button>`).join('')}</div>
  <section class="box"><div class="row"><h3>${levels[selectedLevel]}</h3>${ids.length?`<button class="sample" onclick="review(shuffle(bank.filter(x=>tier(x.i)===selectedLevel).map(x=>x.i)))">Üben</button>`:''}</div>
- ${ids.map(id=>`<details class="worddetail"><summary>${bank[id].a[0]}</summary><p>${bank[id].a[1]}</p>${state.progress.words[id]?stat('Fällig',pretty(state.progress.words[id].due)):''}<button class="sample" onclick="speak(${id})">Anhören</button></details>`).join('')||emptyNote('Noch kein Eintrag.')}</section>`
+ ${ids.map(id=>`<details class="worddetail"><summary>${bank[id].a[0]}</summary><p>${bank[id].a[1]}</p>${state.progress.words[id]?stat('Fällig',pretty(state.progress.words[id].due)):''}<button class="sample" aria-label="Anhören: ${bank[id].a[0].replace(/"/g,'&quot;')}" onclick="speak(${id})">Anhören</button></details>`).join('')||emptyNote('Noch kein Eintrag.')}</section>`
 }
 function profile(days,today){
  const start=shift(today,-6)

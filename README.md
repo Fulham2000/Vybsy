@@ -1,4 +1,4 @@
-# Vybsy · Version 2.8
+# Vybsy · Version 2.9
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,14 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.9
+
+- Aufgeräumt: 30 alte Icons und Manifeste gelöscht (rund 6 MB), Design-Code von ungenutzten und doppelten Regeln befreit (geprüft mit 176 Bildschirmfotos vorher/nachher, keine sichtbare Änderung).
+- Maskottchen Golden Hour und Dolce Vita entfernt.
+- Miami-Vibes-Karten kommen im Quick Spin nur noch im Miami-Look vor (außer die Kategorie ist als Lieblingskategorie gewählt).
+- Barrierefreiheit: Anhören-Knöpfe im Brain Check und in Heartbeat nennen ihren Satz für die Vorlesefunktion.
+- Spürbares Tippen wie bei der iPhone-Tastatur (iOS 18 und Android), abschaltbar unter Optionen → Lernen → Spiel.
 
 ## Version 2.8
 
