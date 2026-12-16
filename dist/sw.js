@@ -1,8 +1,8 @@
 const images='vybsy-img-v1'
-const version='vybsy-166',media='vybsy-audio-v1'
+const version='vybsy-167',media='vybsy-audio-v1'
 const core=[
  "/",
- "/style.css?v=132",
+ "/style.css?v=133",
  "/phrases.js?v=43",
  "/art.js?v=33",
  "/weather.js?v=25",
@@ -19,7 +19,7 @@ const core=[
  "/moods.js?v=62",
  "/playground.js?v=62",
  "/fx.js?v=12",
- "/app.js?v=153",
+ "/app.js?v=154",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -34,6 +34,9 @@ const core=[
  "/mascot-punk-hang.webp",
  "/mascot-punk-swing.webp",
  "/mascot-punk-tile.webp",
+ "/mascot-robo-hang.webp",
+ "/mascot-robo-swing.webp",
+ "/mascot-robo-tile.webp",
  "/mascot-lowkey.webp",
  "/mascot-human-error.webp",
  "/mascot-cozy-error.webp",

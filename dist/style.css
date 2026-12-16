@@ -1464,8 +1464,8 @@ svg.karma{overflow:hidden}
 @media (prefers-reduced-motion:reduce){#app details>summary::after{transition:none}}
 #app .settings .credits a{color:var(--ink);text-decoration:none;font-weight:600}
 /* 5.27 Punk-Maskottchen hängen von der Oberkante der Startkarte */
-.hero>img:is([src$="punk-hang.webp"],[src$="punk-swing.webp"]){top:0;translate:none}
-.hero>img[src*="mascot-punk-"]{width:44%;max-height:none}
-.hero:has(>img[src*="mascot-punk-"]) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
-.hero:has(>img[src*="mascot-punk-"]) .heroBubble:after{bottom:auto;top:-11px;left:auto;right:30px;transform:rotate(-145deg) skewX(10deg)}
-[data-season="5"] .hero:has(>img[src*="mascot-punk-"]) .heroBubble{bottom:26px}
+.hero>img:is([src$="-hang.webp"],[src$="-swing.webp"]){top:0;translate:none}
+.hero>img:is([src*="mascot-punk-"],[src*="mascot-robo-"]){width:44%;max-height:none}
+.hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
+.hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble:after{bottom:auto;top:-11px;left:auto;right:30px;transform:rotate(-145deg) skewX(10deg)}
+[data-season="5"] .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{bottom:26px}

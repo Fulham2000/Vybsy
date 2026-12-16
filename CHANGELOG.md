@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.28** – Drei Roboter-Maskottchen aus der rosa Kachel: Hang Bot, Swing Bot und Pink Bot, mit Sternen.
 - **5.27** – Neues App-Icon: rosa Kachel mit kopfüber hängender Punkerin (Web, Home-Bildschirm und iPhone-App). Drei neue Maskottchen mit Sternen: Hang Loose, Mood Swing und Pink Tile. Sie hängen von der Oberkante der Startkarte, die Sprechblase rutscht nach unten.
 - **5.26** – Rechtliches: eigenes London-Symbol statt TfL-Roundel und „Mind the Gap“, Wappen von der Vlogger-Jacke entfernt, Kategorien Vice Vibes, Swipe Talk und Match Buzz, Vybsy Recap statt Wrapped, Capacitor-Lizenz. Details in docs/Rechtliches.md.
 - **5.25** – Design: einheitliche Aufklapp-Pfeile überall, Lizenz-Links in Akzentfarbe.
