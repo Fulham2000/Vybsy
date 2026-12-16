@@ -1,9 +1,10 @@
 // App-Infos
-const appVersion={n:'2.3',date:'16.12.2026'}
+const appVersion={n:'2.4',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
-const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
-function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
+const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2],['mascot-golden.svg','Golden Hour',undefined,'scene'],['mascot-dolce.svg','Dolce Vita',undefined,'scene']]
+function sceneMark(){const m=mascots[state.mascot]?.[0]||'';document.documentElement.dataset.scene=m.includes('golden')?'golden':m.includes('dolce')?'dolce':''}
+function pickMascot(i){state.mascot=i;save();sceneMark();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
 const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
@@ -432,6 +433,7 @@ function applyTheme(i){
  state.theme=i
  state.night=state.display===2?!!autoNight?.matches:state.display===1
  const root=document.documentElement,hr=new Date().getHours()
+ sceneMark()
  root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
  Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
@@ -509,7 +511,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.3</b><br>Charts mit Spotlight und Auf- und Absteigern. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight und Auf- und Absteigern. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }

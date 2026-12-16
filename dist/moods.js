@@ -4,7 +4,7 @@ function seasonArt(i){
 }
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
- if(state.season>=2)return (own[2]===undefined&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
+ if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
  if(state.season!==1 || own[2]!==undefined)return mascotImage(own)
  return '<div class="seasonFace" aria-hidden="true">'+seasonArt(state.season)+'<i>✦</i><i>✧</i></div>'
 }

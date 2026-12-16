@@ -1071,3 +1071,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .moveTag.up{background:#c9f27a;color:#191a17}.moveTag.down{background:#ffd6e0;color:#8a1538}.moveTag.new{background:#ffd24d;color:#191a17;transform:rotate(-3deg)}
 @keyframes tagPop{0%{opacity:0;transform:scale(.2) rotate(-20deg)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.ranks>.spotlight{display:none}.moveTag{animation:none}}
+
+/* v2.4 Maskottchen-Szenen: Hintergrund passend zum Foto-Maskottchen (nur im Look Original) */
+[data-season="0"][data-scene="golden"] #app .hero{background:radial-gradient(circle at 86% 18%,#fff6c8 0 12%,transparent 13%),linear-gradient(160deg,#ffe27a 0%,#ffc35c 45%,#ff9b52 100%)}
+.night[data-season="0"][data-scene="golden"] #app .hero{background:radial-gradient(circle at 86% 18%,#ffd27a55 0 12%,transparent 13%),linear-gradient(160deg,#3a2a1c 0%,#5c3a1e 55%,#7a3f1c 100%)}
+[data-season="0"][data-scene="dolce"] #app .hero{background:repeating-linear-gradient(0deg,#0000 0 22px,#a88b6333 22px 24px),linear-gradient(165deg,#efe0c2 0%,#e2c99c 60%,#d6b884 100%)}
+.night[data-season="0"][data-scene="dolce"] #app .hero{background:repeating-linear-gradient(0deg,#0000 0 22px,#ffffff10 22px 24px),linear-gradient(165deg,#2e2a24 0%,#3d342a 60%,#4a3d2c 100%)}
+.night[data-season="0"]:is([data-scene="golden"],[data-scene="dolce"]) #app .hero :is(h1,p,small){color:#fff}

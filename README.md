@@ -1,4 +1,4 @@
-# Vybsy · Version 2.3
+# Vybsy · Version 2.4
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.4
+
+- Zwei neue Maskottchen nach Fotos, jeweils mit eigener Szene: **Golden Hour** (Herbstgarten, schwarzer Rollkragen, Button „Baby on board!“) und **Dolce Vita** (Steinmauer, Sonnenbrille, Peace-Zeichen, schwarzer Hund). Im Look Original passt sich der Hintergrund der Startkarte an (Herbst-Gold bzw. warmer Stein). Dateien `mascot-golden.svg`, `mascot-dolce.svg`.
 
 ## Version 2.3
 
