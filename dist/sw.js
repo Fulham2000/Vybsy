@@ -2,7 +2,7 @@ const images='vybsy-img-v1'
 const version='vybsy-166',media='vybsy-audio-v1'
 const core=[
  "/",
- "/style.css?v=131",
+ "/style.css?v=132",
  "/phrases.js?v=43",
  "/art.js?v=33",
  "/weather.js?v=25",
