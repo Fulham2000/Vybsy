@@ -249,7 +249,7 @@ function exerciseBody(g,id,k){
  const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0],'en')
  if(k==='listen')return box('Say What?','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
  if(k==='flip')return box('Wie heißt das auf Englisch?',de)+english()
- if(k==='talk')return box('Wie antwortest du?',bank[id-1].a[0],'<button class="textAction" onclick="speak('+(id-1)+')">Frage anhören</button>')+english()
+ if(k==='talk')return `<section class="box chatBox"><div class="row"><small>Wie antwortest du?</small>${heart(id)}</div><div class="chatLine"><span class="chatAvatar" aria-hidden="true">💬</span><div class="bubble them" lang="en"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><h1 class="msg">${bank[id-1].a[0]}</h1></div></div><button class="textAction" onclick="speak(${id-1})">Nachricht anhören</button></section><div class="replies">`+g.opts.map(i=>`<button class="box choice reply" lang="en" onclick="pick(${i})">${bank[i].a[0]}</button>`).join('')+'</div>'
  if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase(),'en')
  if(k==='fake')return box('Spot the Fake','Welches Paar ist falsch?')+choices(i=>bank[i].a[0]+'<span class="pairDe">'+bank[i===id?g.decoy:i].a[1]+'</span>')
  if(k==='spell')return box('Ergänze die Buchstaben',target(id,true).text,'<p>'+de+'</p>')+`<form class="spellForm" onsubmit="checkSpell(this);return false"><input name="letters" aria-label="Fehlende Buchstaben" placeholder="Fehlende Buchstaben" required maxlength="70" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="cta full">Prüfen</button></form>`
@@ -285,7 +285,7 @@ function tickRush(){
  const left=Math.ceil((g.deadline-Date.now())/1000)
  if(left<=0)return finishPlay(g)
  const timerEl=document.getElementById('rushTime')
- if(timerEl)timerEl.textContent=left+' s · '+g.score+' richtig'
+ if(timerEl){timerEl.textContent=left+' s · '+g.score+' richtig';timerEl.classList.toggle('hurry',left<=10)}
  rushTimer=setTimeout(tickRush,250)
 }
 function roundGrade(g,n){

@@ -1298,3 +1298,25 @@ svg.karma{overflow:hidden}
 @keyframes vyWave{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
 @media (prefers-reduced-motion:reduce){.heroBubble.comeback{animation:none}}
 #app .chartPlay{margin:14px 0 4px;width:100%;justify-content:center}
+/* 5.16 · Talk Back als Chat */
+.chatBox .chatLine{display:flex;align-items:flex-end;gap:8px;margin:12px 0 6px}
+.chatAvatar{flex:none;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--rule,#e6e5df);font-size:16px}
+.bubble.them{position:relative;max-width:85%;padding:10px 14px;border-radius:20px 20px 20px 6px;background:#e9e9ee;color:#191a17;font-size:18px;font-weight:600;line-height:1.35}
+.night .bubble.them{background:#2e2d36;color:#fff}
+.bubble .typing{position:absolute;left:14px;top:50%;translate:0 -50%;display:inline-flex;gap:4px;animation:vyOut .15s ease .75s both}
+.bubble .typing i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;animation:vyDot .9s ease-in-out infinite}
+.bubble .typing i:nth-child(2){animation-delay:.15s}.bubble .typing i:nth-child(3){animation-delay:.3s}
+#app .quiz .bubble .msg{display:block;margin:0;font-size:18px;font-weight:600;line-height:1.35;letter-spacing:0;animation:vyIn .25s ease .75s both}
+@keyframes vyDot{0%,100%{transform:translateY(0);opacity:.35}50%{transform:translateY(-3px);opacity:.9}}
+@keyframes vyOut{to{opacity:0;visibility:hidden}}
+@keyframes vyIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.replies{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#app .quiz .choice.reply{width:auto;max-width:88%;text-align:left;border-radius:20px 20px 6px 20px;background:#e8e0ff;border-color:#cbbcf5}
+.night #app .quiz .choice.reply{background:#3a3253;border-color:#5b4d85;color:#fff}
+#app .quiz .choice.reply.yes{background:#e2f5e9;border-color:#99d3af;color:#13482d}
+#app .quiz .choice.reply.no{background:#ffebe8;border-color:#edb4ab;color:#8f2f28}
+@media (prefers-reduced-motion:reduce){.bubble .typing{display:none}#app .quiz .bubble .msg{animation:none}}
+#app .quiz .chatBox .bubble h1.msg{font-size:20px;line-height:1.3;letter-spacing:-.2px}
+#rushTime.hurry{color:#e8584a;font-weight:800;animation:vyPulse 1s ease-in-out infinite}
+@keyframes vyPulse{50%{transform:scale(1.12)}}
+@media (prefers-reduced-motion:reduce){#rushTime.hurry{animation:none}}
