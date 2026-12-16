@@ -151,7 +151,7 @@ Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernah
 
 ## Version 1.8
 
-[Miami öffnen](https://vybsy.fulham1969.chatgpt.site/?look=miami)
+[Miami öffnen](https://vybsy.vercel.app/?look=miami)
 
 - Unter Optionen → App kann der aktuelle Stand als Datei gesichert werden. Ein geprüfter Import legt vor dem Austausch eine lokale Wiederherstellungskopie an. Löschen der Browserdaten entfernt auch diese Kopie.
 - Persönliche Empfehlungen setzen je Thema oder Tageszeit mindestens zehn Antworten voraus. Ab 80 Prozent zählt ein Thema als Stärke.
