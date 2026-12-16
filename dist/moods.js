@@ -47,7 +47,8 @@ function selectSound(i){
  document.getElementById('listen').innerHTML=listening()
 }
 let playingNotes=[]
-async function playAnswer(ok){
+async function playAnswer(ok,step=0){
+ const up=2**(Math.max(0,Math.min(12,step))/12)
  const pack=sounds[state.sound-1]
  if(!pack)return
  try{
@@ -59,8 +60,8 @@ async function playAnswer(ok){
   for(const [from,to,d] of pack[ok?3:4]){
    const osc=audio.createOscillator(),gain=audio.createGain()
    osc.type=pack[2]
-   osc.frequency.setValueAtTime(from,t)
-   osc.frequency.exponentialRampToValueAtTime(to,t+d)
+   osc.frequency.setValueAtTime(from*up,t)
+   osc.frequency.exponentialRampToValueAtTime(to*up,t+d)
    gain.gain.setValueAtTime(0,t)
    gain.gain.linearRampToValueAtTime(osc.type==='square'?.035:.105,t+.01)
    gain.gain.exponentialRampToValueAtTime(.0001,t+d)

@@ -1293,3 +1293,7 @@ svg.karma{overflow:hidden}
 #app .jumpBar button.on{background:var(--ink,#191a17);color:var(--card,#fff);border-color:var(--ink,#191a17)}
 .night #app .jumpBar button.on{background:#e5ff7a;color:#17171c;border-color:#e5ff7a}
 @media (prefers-reduced-motion:reduce){.wordPop{animation:none}}
+/* 5.14 · Comeback */
+.heroBubble.comeback{animation:vyWave 1.2s ease-in-out 2}
+@keyframes vyWave{0%,100%{rotate:0deg}25%{rotate:-4deg}75%{rotate:4deg}}
+@media (prefers-reduced-motion:reduce){.heroBubble.comeback{animation:none}}
