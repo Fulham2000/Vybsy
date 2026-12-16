@@ -1469,3 +1469,25 @@ svg.karma{overflow:hidden}
 .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
 .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble:after{bottom:auto;top:-11px;left:auto;right:30px;transform:rotate(-145deg) skewX(10deg)}
 [data-season="5"] .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{bottom:26px}
+/* 5.29 Look „Original 3“: Rosa aus dem App-Icon (#ff70b5), Beere als Akzent */
+:root[data-season="6"]{--paper:#fff7fb;--card:#fff;--lime:#ffd3e8;--pop:#ffe5f1;--ink:#b0186e;--border:#f4d6e5;--muted:#6b5862;--text:#2a1b23;--pink:#ff70b5}
+:root.night[data-season="6"]{--paper:#170e13;--card:#25161f;--lime:#ff70b5;--pop:#3a2030;--ink:#ff9fcf;--border:#46283a;--muted:#c4a9b8;--text:#fbeef5}
+[data-season="6"] #app .hero{background:radial-gradient(#ffffff38 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#ff86c1 0%,#ff70b5 55%,#f45ea8 100%);box-shadow:0 10px 28px -14px #c2186b88}
+.night[data-season="6"] #app .hero{background:radial-gradient(#ffffff22 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#e05a9e 0%,#c94a8c 60%,#a83a76 100%)}
+[data-season="6"] #app .hero>div :is(h1,p,small){color:#fff}
+[data-season="6"] #app .hero .cta{background:#fff;color:#b0186e;box-shadow:0 3px 0 #9c145f40}
+[data-season="6"] #points,[data-season="6"] .ticker{background:var(--pink);color:#fff;border-color:var(--pink)}
+.night[data-season="6"] #points,.night[data-season="6"] .ticker{background:#c94a8c;border-color:#c94a8c}
+[data-season="6"] .spotGroup h2>span{display:inline-block;background:var(--pink);color:#fff;font:700 .62em var(--body-font);padding:7px 14px;border-radius:999px}
+[data-season="6"] .jumpBar button{background:var(--card);color:var(--ink);border-color:var(--border);font-weight:700}
+[data-season="6"] #app .grid .tile[data-topic] .pic{border-radius:16px;background:var(--pop)}
+[data-season="6"] #app .powerTiles .power{background:var(--card);color:var(--ink);border:1.5px solid #ffb3d6}
+.night[data-season="6"] #app .powerTiles .power{border-color:#6a3553}
+[data-season="6"] #app .powerTiles .power:not(.play) .pwrIco{background:var(--pink);color:#fff}
+[data-season="6"] #app .powerTiles .power:not(.play) .pwrIco svg{color:#fff}
+[data-season="6"] #app .hardPass svg path[fill="#eaff86"]{fill:var(--pink)}
+[data-season="6"] #app .hardPass{border-color:#e9a8c8}
+[data-season="6"] #app .hardPass b{background:var(--pop);color:var(--ink)}
+[data-season="6"] #app .usageBox>summary span{color:var(--ink)}
+.night[data-season="6"] #app .jumpBar button.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.night[data-season="6"] #app .jumpBar button{background:var(--card);border-color:var(--border)}
