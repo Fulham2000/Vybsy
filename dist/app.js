@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.3',date:'16.12.2026'}
+const appVersion={n:'5.4',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -351,10 +351,14 @@ document.addEventListener('visibilitychange',()=>{
 function save(){try{localStorage.setItem(key,JSON.stringify(state));storageWarning('');return true}catch{storageWarning('Speichern fehlgeschlagen. Jetzt unter Optionen → App als Datei sichern.');return false}}
 function notify(s){msg.hidden=false;msg.textContent=s;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,1800)}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const topicTiers=[[.25,'🥉','Bronze'],[.5,'🥈','Silber'],[.75,'🥇','Gold'],[1,'👑','Krone']]
+function topicTier(n,total){let k=0;for(const [f] of topicTiers)if(n>=Math.ceil(f*total))k++;return k}
 function tileProgress(i,count){
  if(i===mix)return '<span>'+state.errors.length+' zum Üben</span>'
  const n=count??state.learned.filter(id=>bank[id].t===i).length,total=decks[i].length
- return '<span class="tileScore"><b>'+n+' / '+total+'</b> richtig<i aria-hidden="true" style="--pct:'+100*n/total+'%"></i></span>'
+ const k=topicTier(n,total),next=topicTiers[k],left=next?Math.ceil(next[0]*total)-n:0
+ const label=n&&next&&left<=5?'Noch '+left+' bis '+next[1]:'richtig'
+ return '<span class="tileScore"><b>'+n+' / '+total+'</b> <span aria-label="'+(label==='richtig'?'richtig':'Noch '+left+' bis '+next[2])+'">'+label+'</span><i aria-hidden="true" style="--pct:'+100*n/total+'%"></i>'+(k?'<em class="medal" aria-label="'+topicTiers[k-1][2]+'">'+topicTiers[k-1][1]+'</em>':'')+'</span>'
 }
 const homeSections=[
  ["What’s Poppin’?", "Zeitgeist 2026", [31,20,28,23]],
@@ -374,7 +378,7 @@ function topicSections(){
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
 }
 function toggleSpot(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.closest('.spotGroup').classList.toggle('open',open);if(!open)b.closest('.spotGroup').scrollIntoView({block:'nearest'})}
-function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
+function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" data-tier="${topicTier(counts[i],decks[i].length)}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
 function show(p){
  clearTimeout(rushTimer)
  if(state.game?.deadline<=Date.now()&&p!==4){
@@ -525,10 +529,12 @@ function pick(i){
  stopSpeech();const ms=recordAnswer(g,id,ok)
  g.lost=ok?0:g.combo;g.pick=i;state.n++;countCard();state.errors??=[]
  g.marks=(g.marks||'')+(ok?'1':'0')
+ const tierT=bank[id].t,tierCount=()=>state.learned.filter(x=>bank[x].t===tierT).length,tierBefore=ok&&!state.learned.includes(id)&&decks[tierT]?topicTier(tierCount(),decks[tierT].length):-1
  if(ok){state.ok++;g.score++;g.combo++;g.gain=Math.round(10*comboMult(g.combo));state.bonusXp=(state.bonusXp||0)+g.gain-10;g.xp=(g.xp||0)+g.gain;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
  const awarded=updateProgress(g,id,ok,ms)
+ if(tierBefore>=0){const k=topicTier(tierCount(),decks[tierT].length);if(k>tierBefore)setTimeout(()=>notify(topicTiers[k-1][1]+' '+topicTiers[k-1][2]+' in '+topics[tierT]+'!'+(k===4?' Alle Karten geschafft.':'')),awarded.length?2600:700)}
  const goalHit=ok&&(state.progress.days[dayKey()]?.ok||0)===state.goal
  if(goalHit&&!awarded.length)setTimeout(()=>notify('Daily Quest geschafft: '+state.goal+' richtige Antworten heute!'),600)
  if(goalHit)setTimeout(()=>fxRun('goal'),450)

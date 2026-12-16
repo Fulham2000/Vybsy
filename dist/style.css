@@ -1199,3 +1199,7 @@ svg.karma{overflow:hidden}
 .levelUpCard{position:relative}
 .levelUp .levelUpCard .cta{background:#191a17!important;color:#fff!important;border:0!important;box-shadow:none!important;min-height:48px;display:flex;align-items:center;gap:8px}
 .levelUp .levelUpCard .cta svg{stroke:#fff}
+/* 5.4 · Stufen pro Kategorie */
+.tileScore .medal{font-style:normal;font-size:14px;line-height:1;margin-left:2px}
+#app .grid .tile[data-tier="4"]{border-color:#e0b43a;box-shadow:0 0 0 2px #f6d77a inset,0 4px 14px rgba(224,180,58,.25)}
+.night #app .grid .tile[data-tier="4"]{border-color:#e0b43a}
