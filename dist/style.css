@@ -1104,3 +1104,68 @@ svg.karma{overflow:hidden}
 }
 .spotGroup>h2{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
 .hero>img:is([src$="biker-bot.webp"],[src$="keep-it-real.webp"],[src$="bar-banter.webp"]){translate:0 14px}
+
+/* 5.0 · Antwort-Feedback */
+#app .quiz .choice{margin:6px 0;transition:transform .12s ease,background-color .18s,border-color .18s}
+#app .quiz .choice:active:enabled{transform:scale(.97)}
+#app .quiz.locked :is(.choice,.hardPass){pointer-events:none}
+#app .quiz .choice.tapHit.yes{animation:vyPop .38s cubic-bezier(.3,1.6,.5,1)}
+#app .quiz .choice.tapHit.no{animation:vyShake .42s ease}
+#app .quiz .choice.reveal{animation:vyGlow .7s ease-out}
+@keyframes vyPop{0%{transform:scale(.95)}55%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes vyShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(2px)}}
+@keyframes vyGlow{0%{box-shadow:0 0 0 0 rgba(63,181,107,.55)}100%{box-shadow:0 0 0 12px rgba(63,181,107,0)}}
+/* Fortschritt pro Frage und Serie */
+.quiz .barRow{display:flex;align-items:center;gap:8px;min-height:28px;margin:4px 0 6px}
+.quiz .barRow .bar{flex:1;margin:0}
+.quiz .bar.seg{display:flex;gap:3px;background:none;height:8px}
+.quiz .bar.seg i{flex:1;height:100%;border-radius:4px;background:var(--rule,#e6e5df);transition:background-color .3s}
+#app .quiz .bar.seg i.hit{background:#3fb56b}
+#app .quiz .bar.seg i.miss{background:#e8584a}
+#app .quiz .bar.seg i.skip{background:#b9a6ef}
+#app .quiz .bar.seg i.now{background:var(--ink,#191a17);opacity:.3}
+.comboChip{flex:none;font-size:13px;font-weight:700;line-height:1.4;padding:3px 9px;border-radius:20px;background:var(--card,#fff);border:1px solid var(--rule,#e6e5df);color:var(--text,#20231f);white-space:nowrap;animation:vyPop .35s cubic-bezier(.3,1.6,.5,1)}
+.comboChip.hot{background:#ffe9a8;border-color:#f0b429;color:#5b3a00}
+.comboChip.x2{background:#ffc58a;border-color:#ef7d22;color:#4a2300}
+.comboChip.x3{background:#e8584a;border-color:#b8321f;color:#fff}
+/* Automatisch weiter */
+.quiz .full{position:relative;overflow:hidden}
+.quiz .full.autoGo::after{content:'';position:absolute;left:0;bottom:0;height:4px;width:100%;background:#c9f27a;transform-origin:left;animation:vyFill var(--auto,1.2s) linear forwards}
+@keyframes vyFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+/* Hard Pass als schlanker Knopf */
+#app .quiz .hardPass{margin:14px 0 22px;padding:6px 12px;gap:10px;min-height:44px;background:transparent;border:1.5px dashed #9b84e0;box-shadow:none;border-radius:14px;color:var(--text,#20231f)}
+#app .quiz .hardPass svg{width:28px;height:24px}
+#app .quiz .hardPass strong{display:block;font-size:15px;line-height:1.25}
+#app .quiz .hardPass span span{display:block;font-size:12px;line-height:1.3;color:var(--muted,#595c56)}
+#app .quiz .hardPass b{font-size:12px;padding:4px 9px;background:#d7c6ff;color:#201c29}
+#app .quiz .hardPass:disabled{background:transparent;border-color:var(--rule,#e6e5df);color:var(--muted,#595c56)}
+#app .quiz .hardPass:disabled b{background:var(--rule,#e6e5df);color:var(--muted,#595c56)}
+/* Rundenende */
+#app .roundEnd{text-align:center;padding-top:18px}
+.roundEnd .grade{font-family:"Instrument Serif",Georgia,serif;font-size:52px;line-height:1;margin:8px 0 4px;letter-spacing:-.5px;animation:vyPop .55s cubic-bezier(.3,1.6,.5,1)}
+.roundEnd .gradeLine{color:var(--muted,#595c56);margin:0 0 10px}
+#app .roundEnd h1{font-size:22px;margin:4px 0}
+.roundEnd .markGrid{font-size:20px;letter-spacing:1px;line-height:1.35;margin:10px auto;max-width:300px;overflow-wrap:anywhere}
+.roundEnd .xpLine{margin:6px 0}
+.roundEnd .comboBonus{font-size:12px;color:var(--muted,#595c56)}
+.roundEnd .nearBest{font-weight:700;color:#c2417d}
+.night .roundEnd .nearBest{color:#ffa3cf}
+#app .roundEnd .againBtn{margin:16px 0 8px;width:100%;justify-content:center}
+#app .roundEnd .choice{text-align:center}
+.roundEnd .endLinks{display:flex;justify-content:center;flex-wrap:wrap;gap:0 16px;margin-top:6px}
+/* Startseite: ein Balken für Daily Quest und Daily Drop */
+#app .homeStrip.quest{display:grid;grid-template-columns:auto 1fr;align-items:baseline;gap:4px 10px;padding:12px 14px}
+.homeStrip.quest .qNext{text-align:right;min-width:0}
+.homeStrip.quest .qNext b{color:var(--text,#20231f)}
+.homeStrip.quest .qBar{grid-column:1/-1;position:relative;height:8px;border-radius:4px;background:var(--rule,#e6e5df);margin:8px 6px 2px}
+#app .homeStrip.quest .qBar i{position:absolute;left:0;top:0;bottom:0;height:100%;width:var(--pct);background:var(--positive,#13776f);border-radius:4px;transition:width .5s ease}
+.homeStrip.quest .qBar em{position:absolute;left:var(--at);top:50%;transform:translate(-50%,-50%);font-style:normal;font-size:14px;line-height:1;filter:grayscale(1);opacity:.6}
+.homeStrip.quest .qBar em.done{filter:none;opacity:1}
+/* Bonus-Kategorien als schmale Leiste */
+.grid .moreTile.moreBar{grid-column:1/-1;flex-direction:row;align-items:center;min-height:64px;padding:10px 14px 10px 86px}
+.moreTile.moreBar .moreOpen{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:0 8px}
+.moreTile.moreBar small{width:100%}
+.grid .moreTile.moreBar b{font-size:18px}
+.moreTile.moreBar .peekFace{left:14px;margin-left:0;width:62px;bottom:-24px}
+.spotGroup.open .moreTile.moreBar{min-height:44px;padding:10px}
+@media (prefers-reduced-motion:reduce){#app .quiz .choice,.comboChip,.roundEnd .grade{animation:none!important;transition:none}}

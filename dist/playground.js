@@ -262,7 +262,7 @@ function exerciseFeedback(g,id,k){
  if(k==='spell')answer=target(id,true).missing+' · '+de
  if(k==='talk')answer=bank[id-1].a[1]+' — '+de
  if(k==='fake'||k==='flip')answer=en+' → '+de
- return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?'Richtig! +10 XP · ':'Lösung · ')+answer+'</p>'
+ return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?'Richtig! +'+(g.gain||10)+' XP'+((g.gain||10)>10?' · Combo ×'+String((g.gain||10)/10).replace('.',','):'')+' · ':'Lösung · ')+answer+'</p>'
 }
 let rushTimer
 function tickRush(){
@@ -275,15 +275,55 @@ function tickRush(){
  if(timerEl)timerEl.textContent=left+' s · '+g.score+' richtig'
  rushTimer=setTimeout(tickRush,250)
 }
+function roundGrade(g,n){
+ const timed=g.deadline||['death','survival'].includes(bestKey(g))||g.name==='Survival'
+ if(timed)return g.score>=30?['Unhinged','Völlig losgelöst.']:g.score>=15?['On Fire','Läuft bei dir.']:g.score>=5?['Warmed Up','Da geht noch mehr.']:['Speedrun Fail','Nächstes Mal schneller.']
+ const r=n?g.score/n:0
+ return r===1?['Flawless','Fehlerfrei. Respekt.']:r>=.8?['Solid','Stark gespielt.']:r>=.5?['Mid','Geht so. Noch eine?']:['Down Bad','Da geht noch was.']
+}
+function againAction(g){
+ const k=bestKey(g)
+ if(k==='daily'||k==='bonus')return ['start(mix)','Quick Spin starten']
+ if(g.topic!=null&&decks[g.topic])return ['chooseCategory('+g.topic+')','Noch eine Runde']
+ if(g.mode&&g.mode!=='classic'&&games[g.mode])return ["launch('"+g.mode+"')",'Noch eine Runde']
+ const by={'Survival':'start(-1)','Quick Spin':'start(mix)','Heart Eyes':'start(favorites)','Heartbreak Club':'start(broken)','Replay':'review()'}
+ if(g.name==='My Bad!'&&state.errors.length)return ['start(errors)','Noch eine Runde']
+ return [by[g.name]||'start(mix)',by[g.name]?'Noch eine Runde':'Quick Spin starten']
+}
+let lastShare=''
+function shareRound(){
+ const text=lastShare
+ if(!text)return
+ const Share=globalThis.Capacitor?.Plugins?.Share
+ const copy=()=>(navigator.clipboard?.writeText(text)||Promise.reject()).then(()=>notify('Ergebnis kopiert'),()=>notify('Teilen ist hier nicht möglich'))
+ if(iphoneApp&&Share)return Share.share({text}).catch(e=>{if(!/cancel/i.test(String(e?.message||e)))copy()})
+ if(navigator.share)return navigator.share({text}).catch(e=>{if(e?.name!=='AbortError')copy()})
+ copy()
+}
 function finishPlay(g){
- clearTimeout(rushTimer);stopSpeech();started=0
+ clearTimeout(rushTimer);stopSpeech();started=0;if(typeof stopAutoNext==='function')stopAutoNext()
  const n=Math.min(g.ids.length,g.j+Number(g.pick!==undefined))-(g.skipped||0),key=bestKey(g)
+ const pb=state.pbs[key]&&{...state.pbs[key]}
  const best=recordBest(g,n)
  state.game=null;save();window.scrollTo(0,0)
- app.innerHTML=`<section class="box"><small>${g.name}</small><h1>${n?g.score+' / '+n+' richtig':'Runde beendet'}</h1>${g.skipped?'<p>Hard Pass! · '+g.skipped+' übersprungen</p>':''}<p>+${g.score*10} XP${best?' <span class="personalBest">★ Persönlicher Rekord</span>':'' }</p>
- ${g.score<n&&state.errors.length?'<button class="box choice" onclick="start(errors)">Offene Fehler üben</button>':''}
+ const timed=g.deadline||['death','survival'].includes(key)
+ const [grade,line]=roundGrade(g,n),[again,againLabel]=againAction(g)
+ const marks=(g.marks||'').slice(0,20)
+ const grid=marks&&!timed?[...marks].map(c=>c==='1'?'🟩':c==='0'?'🟥':'⬜').join(''):''
+ const xp=g.xp??g.score*10
+ lastShare=n?`Vybsy · ${g.name}\n${grid?grid+'\n':''}${g.score}${timed?' richtig':' / '+n} · ${grade}\nhttps://vybsy.vercel.app`:''
+ const near=!best&&timed&&pb&&pb.score>g.score&&pb.score-g.score<=3?`<p class="nearBest">Nur ${pb.score-g.score} bis zu deinem Rekord (${pb.score})!</p>`:''
+ app.innerHTML=`<section class="box roundEnd"><small>${g.name}</small>
+ <p class="grade" lang="en">${n?grade:'Runde beendet'}</p>${n?`<p class="gradeLine">${line}</p>`:''}
+ <h1>${n?g.score+(timed?' richtig':' / '+n+' richtig'):''}</h1>
+ ${grid?`<p class="markGrid" role="img" aria-label="${g.score} richtig, ${n-g.score} falsch">${grid}</p>`:''}
+ <p class="xpLine">+${xp} XP${xp>g.score*10?' <span class="comboBonus">inkl. Combo-Bonus</span>':''}${best?' <span class="personalBest">★ Persönlicher Rekord</span>':''}</p>${near}
+ ${g.skipped?'<p>Hard Pass · '+g.skipped+' übersprungen</p>':''}
+ <button class="cta full againBtn" onclick="${again}">${againLabel} ${icon('arrow')}</button>
+ ${g.score<n&&state.errors.length?'<button class="box choice" onclick="start(errors)">Fehler üben · Revenge Round</button>':''}
  ${key!=='bonus'?'<button class="box choice" onclick="launch(\'bonus\')">One More Thing · Bonusfrage</button>':''}
- <button class="cta" onclick="show(0)">Zur Startseite</button> <button class="textAction" onclick="show(7)">Playground</button></section>`
+ <div class="endLinks">${lastShare?'<button class="textAction" onclick="shareRound()">Ergebnis teilen</button>':''}<button class="textAction" onclick="show(0)">Zur Startseite</button><button class="textAction" onclick="show(7)">Playground</button></div></section>`
+ if(typeof fxRun==='function'&&n&&g.score===n&&!timed)setTimeout(()=>fxRun('goal','Flawless!'),250)
 }
 
 function recordBest(g,n){

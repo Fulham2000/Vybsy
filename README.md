@@ -1,4 +1,4 @@
-# Vybsy · Version 4.9
+# Vybsy · Version 5.0
 
 [App öffnen](https://vybsy.vercel.app)
 
@@ -36,6 +36,13 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 5.0
+
+- Quiz: Antwort-Animation, Fortschritt pro Frage, Serienzähler mit Combo-Bonus (×1,5/×2/×3 XP), Option „Automatisch weiter“, schlanker Hard-Pass-Knopf.
+- Rundenende mit Slang-Note, Ergebnis-Raster zum Teilen und „Noch eine Runde“.
+- Startseite: gemeinsamer Balken für Daily Quest und Daily Drop, Bonus-Kategorien als schmale Leiste, nur noch ein Laufband.
+- Neues Speicherfeld `bonusXp` (Combo-Bonus) und `autoNext`; ältere Lernstände werden unverändert übernommen.
 
 ## Version 4.9
 

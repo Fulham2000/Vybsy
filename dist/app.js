@@ -7,8 +7,22 @@ function answerFeedback(ok){
  }
  try{navigator.vibrate?.(ok?14:[18,35,18])}catch{}
 }
+// XP: 10 pro Treffer, ab 5 in Folge ×1,5, ab 10 ×2, ab 20 ×3
+function comboMult(c){return c>=20?3:c>=10?2:c>=5?1.5:1}
+function xpTotal(){return state.ok*10+(state.bonusXp||0)}
+function pointsLabel(){const d=streakDays();return '✦ '+xpTotal().toLocaleString('de-DE')+' XP'+(d?'<span class="flame">🔥 '+d+'</span>':'')}
+let autoTimer
+function stopAutoNext(){clearTimeout(autoTimer);autoTimer=0;document.querySelector('.autoGo')?.classList.remove('autoGo')}
+function armAutoNext(g,ok){
+ stopAutoNext()
+ if(!ok||!state.autoNext||g.deadline)return
+ const btn=document.querySelector('.quiz .full');if(!btn)return
+ btn.style.setProperty('--auto',state.autoNext+'ms');btn.classList.add('autoGo')
+ autoTimer=setTimeout(()=>{autoTimer=0;if(state.game===g&&page===4&&g.pick!==undefined)advance()},state.autoNext)
+}
+document.addEventListener('pointerdown',e=>{if(autoTimer&&!e.target.closest?.('.quiz .full'))stopAutoNext()},true)
 // App-Infos
-const appVersion={n:'4.9',date:'16.12.2026'}
+const appVersion={n:'5.0',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -57,8 +71,12 @@ function tileSticker(i,counts){
  return tag&&counts[i]<decks[i].length?'<em class="tSticker '+tag.toLowerCase()+'">'+tag+'</em>':''
 }
 function homeStrip(){
- const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date)
- return `<button class="homeStrip" onclick="show(6)"><span><b>🎯 Daily Quest</b> ${Math.min(today,state.goal)}/${state.goal}</span><span class="sep"></span><span><b>🏆 ${prizes[i]}</b> ${today}/${daily[i]}</span><i style="--pct:${Math.min(100,today/state.goal*100)}%"></i></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
+ const date=dayKey(),today=state.progress.days[date]?.ok||0,n=daily.findIndex(v=>v>today),i=n===-1?8:n,due=dueIds(date),goal=state.goal
+ const next=[[goal,'🎯 Daily Quest'],...(n===-1?[]:[[daily[i],'🏆 '+prizes[i]]])].filter(t=>t[0]>today).sort((x,y)=>x[0]-y[0])[0]
+ const max=Math.max(goal,n===-1?today:daily[i]),pos=v=>Math.min(100,v/max*100)
+ const head=today>=goal?'<b>🎯 Daily Quest</b> geschafft ✓':'<b>🎯 Daily Quest</b> '+today+'/'+goal
+ const tail=next?'Noch <b>'+(next[0]-today)+'</b> bis '+next[1]:'Alle Daily Drops abgeräumt 🎉'
+ return `<button class="homeStrip quest" onclick="show(6)" aria-label="${today} richtig heute. ${tail.replace(/<[^>]+>/g,'')}"><span class="qHead">${head}</span><span class="qNext">${tail}</span><span class="qBar" aria-hidden="true"><i style="--pct:${pos(today)}%"></i><em style="--at:${pos(goal)}%" class="${today>=goal?'done':''}">🎯</em>${n===-1?'':`<em style="--at:${pos(daily[i])}%">🏆</em>`}</span></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')
 }
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
@@ -170,7 +188,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -213,9 +231,14 @@ function loadState(){
   if(saved.chartSeen&&typeof saved.chartSeen==='object')for(const [k,v] of Object.entries(saved.chartSeen))if(/^\d{1,2}$/.test(k)&&Array.isArray(v)&&v.length<=30&&v.every(valid))fresh.chartSeen[k]=v
   fresh.lookProps=saved.lookProps!==false
   fresh.tapFeel=saved.tapFeel!==false
+  if(Number.isSafeInteger(saved.bonusXp)&&saved.bonusXp>0)fresh.bonusXp=saved.bonusXp
+  if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
+   if(typeof g.marks!=='string'||!/^[01-]*$/.test(g.marks)||g.marks.length>g.ids.length)delete g.marks
+   if(!Number.isSafeInteger(g.xp)||g.xp<0)delete g.xp
+   if(!Number.isInteger(g.gain)||g.gain<0)delete g.gain
    if(!Number.isInteger(g.skipped)||g.skipped<0||g.skipped>g.j-g.score+Number(g.pick!==undefined))g.skipped=0
    const id=g.ids[g.j]
    if(g.mode!=='rush')delete g.deadline
@@ -282,7 +305,7 @@ function topicSections(){
  for(const id of state.learned)counts[bank[id].t]++
  return homeSecs().map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
- <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<3||ids.length<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>3?`<button class="tile moreTile" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>${ids.length-3} Bonus-${ids.length-3===1?'Kategorie':'Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>${k===2?ticker(1):''}`).join('')+
+ <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>4?`<button class="tile moreTile moreBar" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>+${ids.length-4} Bonus-${ids.length-4===1?'Kategorie':'Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
 }
 function toggleSpot(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.closest('.spotGroup').classList.toggle('open',open);if(!open)b.closest('.spotGroup').scrollIntoView({block:'nearest'})}
@@ -295,7 +318,8 @@ function show(p){
  }
  pauseQuestion()
  clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
- points.innerHTML='✦ '+state.ok*10+' XP'+(streakDays()?'<span class="flame">🔥 '+streakDays()+'</span>':'')
+ stopAutoNext()
+ points.innerHTML=pointsLabel()
  nav.innerHTML=navItems.map(([label,route,symbol])=>{
   const active=route===([5,7,8].includes(p)?0:p)
   return `<button ${active?'class="on" aria-current="page"':''} onclick="show(${route})">${icon(symbol)}${label}</button>`
@@ -377,11 +401,11 @@ function countCard(skipped=false){
 }
 function passButton(g){
  const used=state.passUsed,left=100-state.passCount
- const hint=used?'Neuer Joker nach '+left+(left===1?' Frage':' Fragen'):'Überspringen · Serie bleibt · 0 XP'
- return `<button type="button" class="hardPass" onclick="hardPass(${g.j})" ${used?'disabled':''}>
+ const hint=used?'Neuer Joker in '+left+(left===1?' Frage':' Fragen'):'Überspringen · Serie bleibt'
+ return `<button type="button" class="hardPass" onclick="hardPass(${g.j})" ${used?'disabled':''} aria-label="Hard Pass. ${hint}">
  <svg aria-hidden="true" viewBox="0 0 50 42"><path fill="${used?'#ddd':'#eaff86'}" d="M3 5H47V15Q37 21 47 27V37H3V27Q13 21 3 15Z"/><path fill="none" stroke-width="3.5" d="M17 14L25 21L17 28M26 14L34 21L26 28"/></svg>
- <span><strong lang="en">Hard Pass!</strong><span>${hint}</span></span><b>${used?0:1} / 1</b>
- </button><div class="passInfo">1 Joker pro 100 Fragen · Frage ${state.passCount+1} von 100</div>`
+ <span><strong lang="en">Hard Pass</strong><span>${hint}</span></span><b>${used?'0 Joker':'1 Joker'}</b>
+ </button>`
 }
 function hardPass(index){
  const g=state.game
@@ -392,6 +416,7 @@ function hardPass(index){
  started=0
  delete g.activeMs
  countCard(true)
+ g.marks=(g.marks||'')+'-'
  g.skipped=(g.skipped||0)+1
  g.j++
  delete g.opts
@@ -400,7 +425,18 @@ function hardPass(index){
  if(g.topic!=null)g.mode=state.trainingMode
  if(g.j===g.ids.length)finishPlay(g)
  else{save();quiz();window.scrollTo(0,0)}
- notify('Hard Pass! '+g.combo+' in Serie · +0 XP'+(state.passUsed?'':' · Neuer Joker bereit'))
+ notify('Hard Pass! Serie bleibt bei '+g.combo)
+}
+function roundBar(g,done){
+ const n=g.ids.length
+ if(g.deadline||n>20)return `<div class="bar"><i style="width:${100*(g.j+Number(done))/n}%"></i></div>`
+ const m=g.marks||''
+ return `<div class="bar seg" role="img" aria-label="Frage ${g.j+1} von ${n}">${g.ids.map((_,k)=>`<i class="${m[k]==='1'?'hit':m[k]==='0'?'miss':m[k]==='-'?'skip':k===g.j?'now':''}"></i>`).join('')}</div>`
+}
+function comboChip(g){
+ if(g.combo<2)return ''
+ const x=comboMult(g.combo)
+ return `<span class="comboChip${x>1?' hot':''}${x>=2?' x2':''}${x>=3?' x3':''}" aria-label="${g.combo} in Folge${x>1?', '+String(x).replace('.',',')+'-fache XP':''}">🔥 ${g.combo}${x>1?' · ×'+String(x).replace('.',','):''}</span>`
 }
 function quiz(play=false){
  let g=state.game,id=g.ids[g.j]
@@ -408,7 +444,7 @@ function quiz(play=false){
  const done=g.pick!==undefined,k=g.textOnly?'classic':kind(g,id)
  if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
  const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
- app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':passButton(g)}</div>`
+ app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="barRow">${roundBar(g,done)}${comboChip(g)}</div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':passButton(g)}</div>`
  const focus=app.querySelector?.(done?'.full':'h1')
  if(focus){if(!done)focus.tabIndex=-1;focus.focus({preventScroll:true})}
  if(g.deadline){tickRush();if(!state.game)return}
@@ -423,7 +459,8 @@ function pick(i){
  g.known=state.learned.includes(id)||state.errors.includes(id)
  stopSpeech();const ms=recordAnswer(g,id,ok)
  g.lost=ok?0:g.combo;g.pick=i;state.n++;countCard();state.errors??=[]
- if(ok){state.ok++;g.score++;g.combo++;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
+ g.marks=(g.marks||'')+(ok?'1':'0')
+ if(ok){state.ok++;g.score++;g.combo++;g.gain=Math.round(10*comboMult(g.combo));state.bonusXp=(state.bonusXp||0)+g.gain-10;g.xp=(g.xp||0)+g.gain;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
  const awarded=updateProgress(g,id,ok,ms)
@@ -434,11 +471,23 @@ function pick(i){
  if(g.j+1===g.ids.length)recordBest(g,g.ids.length)
  answerFeedback(ok)
  if(!(ok&&state.chime&&g.combo%10===0)&&!(awarded.length&&state.lootSound))playAnswer(ok)
- save();celebrateLoot(awarded);points.textContent='✦ '+state.ok*10+' XP';quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
- if(!ok&&g.lost>=3)fxRun('eyeroll')
- else if(ok&&ms>0&&ms<2000&&!goalHit)fxRun('speed')
+ save();celebrateLoot(awarded);points.innerHTML=pointsLabel()
+ const after=()=>{
+  if(state.game!==g||page!==4)return
+  quiz(true);weather(ok&&g.combo%10===0);document.querySelector('.full')?.scrollIntoView({block:'nearest'})
+  if(!ok&&g.lost>=3)fxRun('eyeroll')
+  else if(ok&&ms>0&&ms<2000&&!goalHit)fxRun('speed')
+  armAutoNext(g,ok)
+ }
+ const tapped=g.opts&&(g.textOnly||kind(g,id)!=='recall')&&app.querySelector?.('.quiz .choice[onclick="pick('+i+')"]')
+ if(tapped&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  app.querySelector('.quiz')?.classList.add('locked')
+  tapped.classList.add(ok?'yes':'no','tapHit')
+  if(!ok)app.querySelector('.quiz .choice[onclick="pick('+id+')"]')?.classList.add('yes','reveal')
+  setTimeout(after,ok?380:700)
+ }else after()
 }
-function advance(){let g=state.game;if(!g||g.pick===undefined)return;if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;if(g.topic!=null)g.mode=state.trainingMode;save();quiz();window.scrollTo(0,0)}
+function advance(){let g=state.game;if(!g||g.pick===undefined)return;stopAutoNext();if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g);weather();g.j++;delete g.pick;delete g.opts;delete g.decoy;delete g.textOnly;if(g.topic!=null)g.mode=state.trainingMode;save();quiz();window.scrollTo(0,0)}
 
 async function statusCheck(){
  const el=document.getElementById('offline')
@@ -552,6 +601,7 @@ function options(){
  <section class="box"><h3>Training</h3>
  <h3>Daily Quest</h3>${choice('goal','Daily Quest',[10,20,50,100],n=>n+' richtig')}
  <h3>Quick Spin</h3>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}
+ <h3>Automatisch weiter</h3>${choice('autoNext','Nach richtiger Antwort automatisch weiter',[0,1200,2000],n=>n?String(n/1000).replace('.',',')+' s':'Aus')}<p>Nach einer richtigen Antwort geht es von selbst zur nächsten Frage. Antippen hält an.</p>
  <h3>Schwierigkeit</h3>${choice('level','Schwierigkeit',[0,1,2],n=>['Entspannt','Normal','Hardcore'][n])}
  <p>Entspannt mischt die falschen Antworten zufällig. Bei Hardcore sehen alle Antworten fast gleich aus.</p>
  <h3>Lieblingskategorien</h3><div class="favTopics" role="group" aria-label="Lieblingskategorien">${topics.map((n,t)=>`<button aria-pressed="${state.favTopics.includes(t)}" onclick="toggleFavTopic(${t},this)">${n}</button>`).join('')}</div>

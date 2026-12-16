@@ -32,9 +32,9 @@ const fxApi={
   const hearts=Array.from({length:6},(_,i)=>`<i style="--x:${(i-2.5)*16}px;--d:${i*60}ms">❤</i>`).join('')
   fxPop('fxMwah',`${hearts}<b lang="en">Mwah!</b>`,1400,btn)
  },
- goal(){
+ goal(label='Daily Quest: smashed!'){
   const bits=Array.from({length:36},(_,i)=>`<i style="left:${(i*29)%100}%;--d:${(i%9)*70}ms;--r:${(i*47)%360}deg;background:${['#ff5fae','#ffd24d','#5ec8ff','#b5a2ff','#c9f27a'][i%5]}"></i>`).join('')
-  fxPop('fxGoal',`<div class="fxConfetti">${bits}</div><div class="fxDab"><svg class="fxArms" viewBox="0 0 160 140"><path d="M96 92L150 34" stroke="#201e25" stroke-width="11" stroke-linecap="round"/><path d="M96 92L150 34" stroke="#ffafdb" stroke-width="5" stroke-linecap="round"/><path d="M62 96L22 70L58 50" stroke="#201e25" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 96L22 70L58 50" stroke="#ffafdb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><img src="${fxMascot()}" alt=""></div><b>Daily Quest: smashed!</b>`,2800)
+  fxPop('fxGoal',`<div class="fxConfetti">${bits}</div><div class="fxDab"><svg class="fxArms" viewBox="0 0 160 140"><path d="M96 92L150 34" stroke="#201e25" stroke-width="11" stroke-linecap="round"/><path d="M96 92L150 34" stroke="#ffafdb" stroke-width="5" stroke-linecap="round"/><path d="M62 96L22 70L58 50" stroke="#201e25" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M62 96L22 70L58 50" stroke="#ffafdb" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><img src="${fxMascot()}" alt=""></div><b>${label}</b>`,2800)
  },
  sleep(){
   const eyes='<rect x="24" y="56" width="72" height="20" rx="10" fill="#7d5bd6" stroke="#201e25" stroke-width="3"/><path d="M36 66q8 5 16 0M68 66q8 5 16 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M18 62l-8-6M102 62l8-6" stroke="#201e25" stroke-width="3"/>'
