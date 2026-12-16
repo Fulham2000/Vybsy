@@ -254,7 +254,7 @@ body:has(.magicSleigh)>header{position:relative;margin-top:36px}
 @media(prefers-reduced-motion:no-preference){
 #skyline.animate .magicSleigh{left:100%;animation:glideSleigh 15s linear -3s infinite}
 
-[data-season="1"] #skyline.animate i{animation:snowDrift linear infinite}
+#skyline[data-kind="snow"].animate i{animation:snowDrift linear infinite}
 #skyline.animate i{animation:glint ease-in-out infinite}
 }
 
@@ -594,8 +594,8 @@ body,button,input,textarea,select{font-family:var(--body-font);font-feature-sett
 .welcomeCard .cta{background:#17171c;color:#fff}
 .welcomeCard .textAction{color:#17171c;text-decoration:underline}
 /* v1.3: Schneefall nur weiß */
-[data-season="1"] #skyline i{color:#fff;opacity:.95;text-shadow:0 0 3px #7fa89a88}
-[data-season="1"] #skyline i{text-shadow:0 0 1px #4f7d70,0 0 4px #4f7d7099;transform-origin:center}
+#skyline[data-kind="snow"] i{color:#fff;opacity:.95;text-shadow:0 0 3px #7fa89a88}
+#skyline[data-kind="snow"] i{text-shadow:0 0 1px #4f7d70,0 0 4px #4f7d7099;transform-origin:center}
 /* v1.3: Sprechblase statt Sticker, Maskottchen-Auswahl */
 .heroBubble{position:absolute;top:-8px;right:14px;z-index:2;display:grid;gap:1px;padding:6px 10px 7px;background:#fff;color:#191a17;border:2.5px solid #191a17;border-radius:16px;box-shadow:3px 3px 0 #191a17;transform:rotate(3deg);max-width:150px;text-align:left}
 .heroBubble b{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
@@ -1046,3 +1046,32 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #app .powerTiles .power.top .pwrIco{background:var(--lime-accent,#e2fb7a);color:#191a17}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
+
+/* v3.0 Looks: Winter (4), Easter (5), Halloween (6) */
+:root[data-season="4"]{--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
+:root.night[data-season="4"]{--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
+[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
+.night[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
+[data-season="4"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
+:root[data-season="5"]{--paper:#fffaf0;--lime:#fde9a8;--pop:#d8f0ff;--ink:#c2417d;--border:#f1e6cf}
+:root.night[data-season="5"]{--paper:#1d1a24;--card:#2a2533;--border:#433b52;--ink:#ffb3d4;--lime:#fde9a8;--pop:#2d4256}
+[data-season="5"] #app .hero{background:radial-gradient(ellipse 80% 30% at 50% 115%,#a7dd8f 0 60%,transparent 61%),radial-gradient(circle at 12% 22%,#ffd6e8 0 9px,transparent 10px),radial-gradient(circle at 60% 14%,#c9ecff 0 7px,transparent 8px),radial-gradient(circle at 40% 30%,#fff1a8 0 6px,transparent 7px),linear-gradient(170deg,#fff3c4 0%,#ffe1ee 55%,#dff3ff 100%)}
+.night[data-season="5"] #app .hero{background:radial-gradient(ellipse 80% 30% at 50% 115%,#2f4a2a 0 60%,transparent 61%),linear-gradient(170deg,#2b2440 0%,#3a2d4e 60%,#2d3b54 100%)}
+#skyline[data-kind="easter"] i{opacity:.55}
+#skyline[data-kind="easter"] i:nth-child(3n){color:#ff9cc8}#skyline[data-kind="easter"] i:nth-child(3n+1){color:#8fd0ff}#skyline[data-kind="easter"] i:nth-child(3n+2){color:#ffd24d}
+#skyline[data-kind="easter"].animate i{animation:snowDrift linear infinite}
+:root[data-season="6"]{--paper:#f6f1ea;--lime:#ffb562;--pop:#d9c8f2;--ink:#7a2fb8;--border:#e8dccd}
+:root.night[data-season="6"]{--paper:#140f1c;--card:#211a2d;--border:#3a2f4d;--ink:#ff9a3c;--lime:#ffb562;--pop:#3a2556}
+[data-season="6"] #app .hero{background:radial-gradient(circle at 84% 20%,#fff4c4 0 26px,transparent 27px),linear-gradient(170deg,#ffb562 0%,#ff8a3d 55%,#b85bd6 100%)}
+.night[data-season="6"] #app .hero{background:radial-gradient(circle at 84% 20%,#fff1b0 0 24px,#fff1b022 25px 40px,transparent 41px),linear-gradient(170deg,#2a1840 0%,#3d1f55 60%,#5a2a3a 100%)}
+#skyline[data-kind="spooky"] i{color:#ff9a3c;opacity:.6}
+#skyline[data-kind="spooky"] i:nth-child(2n){color:#b07be8}
+.night:is([data-season="4"],[data-season="5"],[data-season="6"]) #app .hero :is(h1,p,small){color:#fff}
+[data-season="6"]:not(.night) #app .hero :is(h1,p,small){color:#2a1236}
+[data-season="6"] #app .hero .cta{background:#2a1236;color:#ffb562}
+[data-season="5"]:not(.night) #app .hero .cta{background:#c2417d;color:#fff}
+[data-season="4"]:not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
+.hero>.lookRide.bunny{height:28px;bottom:-16px;animation:hop 9s linear infinite}
+@keyframes hop{0%{left:-15%;transform:translateY(0);opacity:0}5%{opacity:1}10%,30%,50%,70%,90%{transform:translateY(-14px)}20%,40%,60%,80%{transform:translateY(0)}95%{opacity:1}100%{left:100%;opacity:0;transform:translateY(0)}}
+.hero>.lookRide.ghost{height:30px;bottom:auto;top:-12px;z-index:0;animation:float 12s ease-in-out infinite;opacity:.9}
+@keyframes float{0%{left:-15%;transform:translateY(0) rotate(-6deg);opacity:0}8%{opacity:.85}25%{transform:translateY(-12px) rotate(6deg)}50%{transform:translateY(8px) rotate(-6deg)}75%{transform:translateY(-10px) rotate(4deg)}92%{opacity:.9}100%{left:100%;transform:none;opacity:0}}
