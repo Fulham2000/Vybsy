@@ -75,7 +75,7 @@ topicHints.push('Slang für Gegenstände')
  ["lid", "Helm", "Always wear a lid on your bike."],
  ["beanie", "Strickmütze", "That beanie looks warm."],
  ["snapback", "Kappe mit Druckverschluss", "His snapback is on backwards."],
- ["trucker hat", "Kappe mit Netzteil", "She collects vintage trucker hats."],
+ ["trucker hat", "Kappe mit Netzrücken", "She collects vintage trucker hats."],
  ["threads", "Klamotten", "Nice threads, mate!"],
  ["garms", "Klamotten (UK, Jugendsprache)", "Where do you buy your garms?"],
  ["duds", "Klamotten (US)", "Put on your best duds."],

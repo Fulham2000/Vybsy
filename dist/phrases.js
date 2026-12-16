@@ -21,7 +21,7 @@ I hit the limit.|Mein Kontingent ist aufgebraucht.|I hit the limit after ten ima
 That’s AI slop.|Das ist liebloser KI-Müll.|Another fake video? That’s AI slop.
 I’m vibe coding.|Ich programmiere per KI nach Gefühl.|I’m vibe coding a little game tonight.
 What a screamer!|Was für ein Traumtor!|Straight into the top corner. What a screamer!
-We got battered.|Wir wurden abgeschossen.|We got battered five nil.
+We got battered.|Wir haben eine Klatsche bekommen.|We got battered five nil.
 He bottled it.|Er hat die Nerven verloren.|He bottled it at the penalty spot.
 That’s a sitter.|Den muss man machen.|An open goal from two metres? That’s a sitter.
 We nicked it.|Wir haben den Sieg noch ergattert.|We nicked it in stoppage time.
@@ -624,7 +624,7 @@ bank.push({i:bank.length,t:9,a:["a close-up selfie", "ein Selbstporträt aus nä
 bank.push({i:bank.length,t:9,a:["a parasocial bond", "eine einseitige Bindung an einen Medienstar", "Fans can form a parasocial bond."]})
 bank.push({i:bank.length,t:10,a:["a speedrun", "ein Durchspielen auf Zeit", "Watch my speedrun."]})
 bank.push({i:bank.length,t:10,a:["a boss fight", "ein Kampf gegen einen Endgegner", "This boss fight is tough."]})
-bank.push({i:bank.length,t:10,a:["a loot drop", "neu erschienene Beute im Spiel", "Look at that loot drop."]})
+bank.push({i:bank.length,t:10,a:["a loot drop", "fallengelassene Beute im Spiel", "Look at that loot drop."]})
 bank.push({i:bank.length,t:10,a:["a skin", "ein kosmetischer Spielfiguren-Look", "I unlocked a new skin."]})
 bank.push({i:bank.length,t:10,a:["a noob", "ein blutiger Anfänger", "I’m still a noob."]})
 bank.push({i:bank.length,t:10,a:["a sweat", "jemand, der übertrieben ehrgeizig spielt", "That player is such a sweat."]})
@@ -777,10 +777,10 @@ pull a sickie|krankfeiern|Did he pull a sickie again?
 workaholic|Arbeitstier|Even our workaholic left early.
 burned out|ausgebrannt|I’m burned out by Tuesday.
 swamped|mit Arbeit überhäuft|I’m swamped right now.
-snowed under|bis über beide Ohren beschäftigt|We’re snowed under with orders.
+snowed under|mit Arbeit eingedeckt|We’re snowed under with orders.
 on my plate|auf meiner Aufgabenliste|I have enough on my plate.
 bandwidth|freie Kapazität|Do you have the bandwidth?
-hard stop|fester Endtermin|I have a hard stop at five.
+hard stop|festes Ende, ich muss pünktlich los|I have a hard stop at five.
 back-to-back|direkt hintereinander|My meetings are back-to-back.
 crunch time|heiße Endphase|It’s crunch time, team.
 fire drill|hektische Notfallaktion|Every Friday brings a fire drill.
@@ -865,7 +865,7 @@ backhanded compliment|vergiftetes Kompliment|Nice backhanded compliment, thanks.
 throw shade|versteckt lästern|Why throw shade at me?
 side-eye|skeptischer Seitenblick|Even my dog gave me side-eye.
 eye roll|Augenrollen|I saw that eye roll.
-salty|angepisst|Still salty about losing?
+salty|angefressen|Still salty about losing?
 petty|kleinlich|That’s impressively petty.
 savage comeback|gnadenloser Konter|What a savage comeback!
 brutal honesty|schonungslose Ehrlichkeit|You asked for brutal honesty.
@@ -879,7 +879,7 @@ as if|als ob|As if I’d miss that!
 big deal|na und|You beat a toddler. Big deal.
 who asked|wer hat gefragt|Cool story, but who asked?
 good for you|schön für dich|Another medal? Good for you.
-bless your heart|ach du liebe Seele|You tried, bless your heart.
+bless your heart|ach, du Herzchen|You tried, bless your heart.
 in your dreams|träum weiter|Dating my sister? In your dreams.
 keep dreaming|träum ruhig weiter|A free upgrade? Keep dreaming.
 hard pass|ganz klares Nein|Karaoke with my ex? Hard pass.
@@ -2093,7 +2093,7 @@ topicHints.push(...["Selbstoptimierung & Wellness-Wahn", "Slang, bei dem du dich
 [["Who's the real MVP?", "Wer ist hier wirklich der Held?"], ["The guy who brought snacks.", "Der Typ, der Snacks mitgebracht hat."], ["He came in clutch.", "Er hat uns im richtigen Moment gerettet."], ["Give him his flowers.", "Gebt ihm die verdiente Anerkennung."], ["Facts, he earned it.", "Absolut, er hat es verdient."]],
 [["You heading downtown?", "Fährst du Richtung Süden in Manhattan?"], ["I'm going uptown instead.", "Ich fahre stattdessen Richtung Norden."], ["Catch the express.", "Nimm den Schnellzug."], ["Does it stop here?", "Hält der hier?"], ["Only on weekdays.", "Nur an Werktagen."]],
 [["Want a slice?", "Willst du ein Stück Pizza?"], ["Make it a plain slice.", "Für mich ein Stück Käsepizza."], ["Fold it like this.", "Klapp es so zusammen."], ["The cheese is dripping.", "Der Käse tropft herunter."], ["Grab a couple of napkins.", "Nimm ein paar Servietten."]],
-[["Where's the crew at?", "Wo steckt die Clique?"], ["Down by the courts.", "Unten bei den Sportplätzen."], ["Are they playing pickup?", "Spielen sie spontan Basketball?"], ["They're one player short.", "Ihnen fehlt ein Spieler."], ["Tell them I'm on my way.", "Sag ihnen, ich bin unterwegs."]],
+[["Where's the crew at?", "Wo steckt die Clique?"], ["Down by the courts.", "Unten bei den Basketballplätzen."], ["Are they playing pickup?", "Spielen sie spontan Basketball?"], ["They're one player short.", "Ihnen fehlt ein Spieler."], ["Tell them I'm on my way.", "Sag ihnen, ich bin unterwegs."]],
 [["Is this cab free?", "Ist dieses Taxi frei?"], ["The light's on.", "Das Licht ist an."], ["Flag it down.", "Wink es heran."], ["What's the cross street?", "Wie heißt die Querstraße?"], ["Drop me at the corner.", "Lass mich an der Ecke raus."]],
 [["You good, bro?", "Alles okay bei dir, Kumpel?"], ["I'm just beat.", "Ich bin einfach erledigt."], ["It's been a long day.", "Es war ein langer Tag."], ["Let's chill on the stoop.", "Entspannen wir uns auf der Eingangstreppe."], ["I'll bring the speaker.", "Ich bringe die Musikbox mit."]],
 [["Did you tape the show?", "Hast du die Sendung aufgenommen?"], ["The tape ran out.", "Das Band war zu Ende."], ["Right before the finale?", "Direkt vor dem Finale?"], ["We missed the last scene.", "Uns fehlt die letzte Szene."], ["Let's catch the rerun.", "Schauen wir die Wiederholung."]],

@@ -60,7 +60,7 @@ drawings.splice(topics.length-1,0,`<g stroke-width="2.1" stroke-linejoin="round"
  ["Neon nights", "Partynächte unter Neonlicht", "Ocean Drive is all neon nights."],
  ["It's giving Miami.", "Das hat richtig Miami-Vibes.", "Pink shirt, white loafers, it's giving Miami."],
  ["Gator", "Alligator", "Don't feed the gator, Florida Man."],
- ["Iguana rain", "Iguanas fallen bei Kälte von Bäumen", "It's so brick we're getting iguana rain."],
+ ["Iguana rain", "Leguane fallen bei Kälte von den Bäumen", "It's so brick we're getting iguana rain."],
  ["Rain for ten minutes", "Kurzer, heftiger Tropenregen", "Don't cancel, it'll rain for ten minutes."],
  ["Traffic on 95", "Stau auf der I-95 (immer)", "Sorry I'm late, traffic on 95."],
  ["Mojito o’clock", "Zeit für den ersten Drink", "It's five somewhere, mojito o’clock."],
