@@ -870,8 +870,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:420px){.optionNav button{padding-inline:1px;font-size:12px}.mascotPick button{font-size:12px;padding-inline:2px}}
 .hero:has(>.crushDog){min-height:clamp(204px,48vw,268px)}
 
-.hero small:has(.leaningSanta){position:relative;white-space:nowrap}
-.hero small>.leaningSanta{position:absolute;left:calc(100% - .45em);bottom:-.35em;width:2em;height:2.62em;pointer-events:none}
 @media(prefers-reduced-motion:reduce){#skyline.animate .magicSleigh{animation:none;left:calc(50% - 27px)}}
 [data-season="2"] #app .power.top{--lime-accent:#ff85bc}
 .quiz .hardPass{display:flex;align-items:center;text-align:left;width:100%;margin:16px 0 8px;padding:12px 14px;gap:12px;color:#201c29;background:#d7c6ff;border:2px solid #201c29;border-radius:16px;box-shadow:0 3px #201c29}
@@ -991,24 +989,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .hero>.lookRide.bus{height:34px;bottom:-14px;animation-duration:16s}
 @keyframes ride{0%{left:-40%;opacity:0}6%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
 .lookRide.bus{transform:scaleX(-1)}
-#skyline[data-kind="city"] i{color:#fccc0a;opacity:.5}
 /* NYC Subway */
-:root[data-season="3"]{--paper:#f3f2ec;--lime:#fccc0a;--pop:#d6e2f7;--ink:#0039a6;--border:#dcdad2}
-:root.night[data-season="3"]{--paper:#101216;--card:#1b1e25;--border:#323743;--ink:#fccc0a;--lime:#fccc0a;--pop:#1d3566}
-[data-season="3"] #app .hero{background:linear-gradient(#fff,#fff) left 0 top 12px/100% 2px no-repeat,linear-gradient(170deg,#121212,#1d1d1f)}
-.night[data-season="3"] #app .hero{background:linear-gradient(#fff,#fff) left 0 top 12px/100% 2px no-repeat,linear-gradient(170deg,#0b0b0c,#18181b);box-shadow:0 0 0 1px #2c2c30}
-[data-season="3"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--mta)}
-[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+1){--mta:#ee352e}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+2){--mta:#00933c}
-[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+3){--mta:#0039a6}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+4){--mta:#ff6319}
-[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+5){--mta:#fccc0a}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+6){--mta:#b933ad}
-[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+7){--mta:#6cbe45}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+8){--mta:#a7a9ac}
-[data-season="3"] .jumpBar button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--mta,#0039a6)}
-[data-season="3"] .jumpBar button:nth-child(6n+1){--mta:#ee352e}[data-season="3"] .jumpBar button:nth-child(6n+2){--mta:#00933c}[data-season="3"] .jumpBar button:nth-child(6n+3){--mta:#0039a6}
-[data-season="3"] .jumpBar button:nth-child(6n+4){--mta:#ff6319}[data-season="3"] .jumpBar button:nth-child(6n+5){--mta:#b933ad}[data-season="3"] .jumpBar button:nth-child(6n+6){--mta:#6cbe45}
-/* Night-Heldentext für die neuen Looks */
-[data-season="3"] #app .hero :is(h1,p,small){color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
-[data-season="3"] #app .hero h1{font-weight:700;letter-spacing:-.02em}
-[data-season="3"] #app .hero .cta{background:#fccc0a;color:#191a17}
 /* Miami: Neon-Logo, Farben nach Tageszeit, Flamingo */
 [data-season="2"] header .logo{animation:neonOn 1.6s steps(1) 1}
 .night[data-season="2"] header .logo{color:#fff;text-shadow:0 0 6px #ff4fa3,0 0 16px #ff4fa3,0 0 28px #ff4fa388}
@@ -1048,28 +1029,16 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
 
 /* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
-:root[data-season="4"]{--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
-:root.night[data-season="4"]{--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
+:root:is([data-season="3"],[data-season="4"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
+:root.night:is([data-season="3"],[data-season="4"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
 [data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
+[data-season="3"] #app .hero{background:linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
 .night[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
+.night[data-season="3"] #app .hero{background:linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
 [data-season="4"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
-.night[data-season="4"] #app .hero :is(h1,p,small){color:#fff}
-[data-season="4"]:not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
+.night:is([data-season="3"],[data-season="4"]) #app .hero :is(h1,p,small){color:#fff}
+:is([data-season="3"],[data-season="4"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
 
-/* v3.1 NY: U-Bahn-Look – schwarze Stationsschilder, weiße Fliesen, Linienfarben */
-[data-season="3"]:not(.night) body{background:linear-gradient(#e4e2da 1px,transparent 1px) 0 0/36px 18px,linear-gradient(90deg,#e4e2da 1px,transparent 1px) 0 0/36px 18px,#f3f2ec}
-[data-season="3"] .spotGroup h2>span{display:inline-block;background:#121212;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:.72em;letter-spacing:-.01em;padding:5px 12px 6px;border-radius:4px;box-shadow:inset 0 2px 0 #121212,inset 0 4px 0 #fff}
-.night[data-season="3"] .spotGroup h2>span{background:#000;box-shadow:inset 0 2px 0 #000,inset 0 4px 0 #fff,0 0 0 1px #333}
-[data-season="3"] .jumpBar button{background:#121212;color:#fff;border-color:#121212;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
-[data-season="3"] .jumpBar button::before{width:14px;height:14px;box-shadow:0 0 0 2px #121212}
-.hero>.nyBullets{position:absolute;left:20px;top:20px;display:flex;gap:4px;z-index:2;pointer-events:none}
-.nyBullets i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal}
-[data-season="3"] #app .hero>div:not(.nyBullets):not(.lookFace){padding-top:22px}
-[data-season="3"] #app .powerTiles .power.play .pwrIco{background:#0039a6;color:#fff}
-[data-season="3"] #app .powerTiles .power.top .pwrIco{background:#fccc0a}
-[data-season="3"] #app .grid .tile .tileScore i,[data-season="3"] .bar i{background:var(--mta,#0039a6)}
-[data-season="3"] #points{background:#121212;color:#fff;border-color:#121212}
-.hero>.lookRide.subway{height:26px;bottom:-13px}
 
 /* v3.2 Bonus-Kachel dezenter (Variante B: weiß mit rosa Rand) */
 .grid .moreTile{background:var(--card,#fff);border:1.5px dashed #e7a3c2}
@@ -1105,3 +1074,13 @@ svg.karma{overflow:hidden}
 [data-season="5"] #app .powerTiles .power .pwrTxt span{opacity:1;color:var(--text)}
 [data-season="5"] .hero .lookProp rect{stroke:none}
 @media(max-width:360px){[data-season="5"] #app .powerTiles .power .pwrIco svg{width:24px;height:24px}}
+.mascotPick>[data-family]{position:relative}
+.mascotPick>[data-family] small{position:absolute;top:3px;right:3px;background:var(--card);color:var(--ink);border-radius:12px;padding:2px 5px}
+.mascotPick>[aria-expanded=true]{outline:2px dashed var(--ink);outline-offset:-5px}
+.mascotPanel{grid-column:1/-1;border:1px solid var(--rule);border-radius:18px;padding:10px;text-align:center;scroll-margin-block:14px 105px}
+.mascotViewer,.mascotActions{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mascotViewer>img,.mascotViewer>.crushDog{width:min(55%,170px);height:150px;object-fit:contain}
+.mascotViewer button{width:44px;height:44px;font-size:26px;place-content:center}
+.mascotActions{margin-top:14px}
+.mascotActions button{flex:1;min-height:44px;place-content:center}
+.mascotActions button.cta{background:var(--text);color:var(--card);margin:0}

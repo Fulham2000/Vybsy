@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **4.7** – Original + ersetzt NY mit Winterfarben ohne Schnee und „Back on Track“. Maskottchen mit Großansicht und Variantenwahl. Christmas ohne angelehnten Santa.
 - **4.6** – London in Rot und Weiß mit Gardist und Bierglas ohne fahrende U-Bahn. Royal Raccoon bei Loot. Maskottchen mit ausklappbaren Varianten und Wackeln nach vier Sekunden.
 - **4.5** – Daily Quest und Trophäe zeigen den Namen vor dem Zähler in derselben Schrift.
 - **4.4** – Human Error, Cozy Error und by AI als transparente Duos für die Startseite. Tagesziel heißt jetzt Daily Quest.
