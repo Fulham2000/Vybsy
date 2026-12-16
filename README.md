@@ -1,4 +1,4 @@
-# Vybsy · Version 4.7
+# Vybsy · Version 4.8
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 4.8
+
+- iPhone-App: „Als Datei sichern“ (Backup) und „Als Bild speichern“ (Vybsy Unfiltered) öffnen das Teilen-Menü von iOS, weil die App keine Downloads kennt. Die Datei wird dafür kurz im Cache abgelegt (Plugins `@capacitor/filesystem` und `@capacitor/share`). In Safari bleibt der Download wie bisher.
 
 ## Version 4.3
 

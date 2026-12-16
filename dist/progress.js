@@ -405,7 +405,7 @@ function exportRecap(){
   ctx.fillStyle='#555';ctx.font='34px Arial';ctx.fillText(label,95,348+i*139)
   ctx.fillStyle='#191a17';ctx.font='bold 54px Arial';ctx.fillText(String(v),95,412+i*139,885)
  })
- const a=document.createElement('a');a.download='Vybsy-'+periodKey+'.png';a.href=canvas.toDataURL();a.click()
+ saveFile('Vybsy-'+periodKey+'.png',canvas.toDataURL('image/png').split(',')[1],'image/png',true).then(ok=>ok&&notify('Bild gespeichert'),()=>notify('Bild nicht möglich'))
 }
 function badgeGrid(prefix,items){
  const p=state.progress,days=Object.keys(p.days).sort().reverse()
