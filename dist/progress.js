@@ -1,6 +1,9 @@
 // Local calendar days, including across daylight-saving changes.
 const dayKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
 function shift(day,n){const d=new Date(day+'T12:00:00'); d.setDate(d.getDate()+n);return dayKey(d)}
+// Streak-Freeze: verpasste Tage zwischen letztem aktivem Tag und heute (ohne heute), höchstens 9
+function missedDays(last,day){if(!last||last>=day)return 0;let n=0;while(n<9&&shift(last,n+1)<day)n++;return n}
+function streakAlive(p,day=dayKey()){const m=missedDays(p.last,day);return !!p.last&&m<=(p.freezes||0)}
 const pretty=d=>d?.split('-').reverse().join('.')||'–'
 const pct=(a,n)=>n?Math.round(a*100/n)+' %':'–'
 const secs=(ms,n=1)=>n?(ms/n/1000).toLocaleString('de-DE',{maximumFractionDigits:2})+' s':'–'
@@ -85,7 +88,7 @@ function secretShelf(){
  }).join('')
 }
 function readProgress(raw){
- const p={words:{},days:{},badges:{},last:'',run:0,top:0,over:[],perfect:[],perfect75:[],fast:[],fastBySize:{5:[],10:[],20:[]}}
+ const p={words:{},days:{},badges:{},last:'',run:0,top:0,freezes:0,frozen:[],over:[],perfect:[],perfect75:[],fast:[],fastBySize:{5:[],10:[],20:[]}}
  if(raw&&typeof raw==='object'){
   for(const name of ['words','days','badges'])if(raw[name]&&typeof raw[name]==='object'){
    for(const [k,v] of Object.entries(raw[name])){
@@ -114,6 +117,8 @@ function readProgress(raw){
   if(typeof raw.latest?.key==='string'&&/^[dsthg]\d+$/.test(raw.latest.key)&&/^\d{4}-\d{2}-\d{2}$/.test(raw.latest.date))p.latest={key:raw.latest.key,date:raw.latest.date}
   if(p.days[raw.last])p.last=raw.last
   p.run=Number(raw.run)||0;p.top=Number(raw.top)||0
+  if([0,1,2].includes(raw.freezes))p.freezes=raw.freezes
+  if(Array.isArray(raw.frozen))p.frozen=raw.frozen.filter(d=>typeof d==='string'&&/^\d{4}-\d\d-\d\d$/.test(d)).slice(-30)
  }
  return p
 }
@@ -182,7 +187,13 @@ function updateProgress(g,id,ok,ms,now=new Date()){
  }
  if(p.last!==date){
   if(p.last&&shift(p.last,30)<=date)milestone('s3',date,won)
-  p.run=p.last===shift(date,-1)?p.run+1:1;p.top=Math.max(p.run,p.top);p.last=date
+  const missed=missedDays(p.last,date)
+  if(p.last&&missed>0&&missed<=(p.freezes||0)){
+   p.freezes-=missed;for(let k=1;k<=missed;k++)p.frozen.push(shift(p.last,k));p.frozen=p.frozen.slice(-30)
+   p.run++;setTimeout(()=>typeof notify==='function'&&notify('🧊 Streak-Freeze eingesetzt. Deine Serie lebt: '+p.run+' Tage!'),900)
+  }else p.run=p.last===shift(date,-1)?p.run+1:1
+  if(p.run%7===0&&(p.freezes||0)<2){p.freezes=(p.freezes||0)+1;setTimeout(()=>typeof notify==='function'&&notify('🧊 Streak-Freeze verdient! Er rettet deine Serie an einem freien Tag.'),1400)}
+  p.top=Math.max(p.run,p.top);p.last=date
  }
  const push=(list,value,dir)=>{list.push({id,date,value});list.sort((a,b)=>dir*(a.value-b.value));list.splice(9)}
  if(g.lost)push(p.over,g.lost,-1)
@@ -331,8 +342,8 @@ function summary(days,today){
  const dateBest=Object.entries(days).sort((a,b)=>b[1].ok-a[1].ok)[0]
  const p=state.progress
  return `<div class="metrics"><section><small>Trefferquote</small><b>${pct(state.ok,state.n)}</b>${state.ok} richtig · ${state.n-state.ok} Fehler</section><section><small>Tempo</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>Beste Serie</small><b>${state.best}</b>Treffer in Folge</section><section><small>Big Brain</small><b>${bank.filter(x=>tier(x.i,today)===4).length}</b>Langfristig gelernt</section></div>
- <section class="box"><h3>Aktivität</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
- ${stat('Tage in Folge',p.last>=shift(today,-1)?p.run:0)}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
+ <section class="box"><h3>Aktivität</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':p.frozen?.includes(k)?'frozen':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
+ ${stat('Tage in Folge',streakAlive(p,today)?p.run:0)}${stat('Streak-Freeze',(p.freezes?'🧊'.repeat(p.freezes):'–')+' · '+(p.freezes||0)+' / 2')}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
  <div id="trend">${trendPanel(days,today)}</div>
  <details class="box"><summary>Kalendervergleich · alle Daten</summary>${calendarPeriods(days,today)}${stat('Vom Fehler zu Big Brain',bank.filter(x=>p.words[x.i]?.miss&&tier(x.i,today)===4).length)}</details>`
 }

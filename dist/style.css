@@ -1169,3 +1169,6 @@ svg.karma{overflow:hidden}
 .moreTile.moreBar .peekFace{left:14px;margin-left:0;width:62px;bottom:-24px}
 .spotGroup.open .moreTile.moreBar{min-height:44px;padding:10px}
 @media (prefers-reduced-motion:reduce){#app .quiz .choice,.comboChip,.roundEnd .grade{animation:none!important;transition:none}}
+/* 5.2 · Streak-Freeze */
+.flame .freeze{font-style:normal;margin-left:2px}
+#app .calendar .frozen{background:#cfe8ff;color:#123a5c}

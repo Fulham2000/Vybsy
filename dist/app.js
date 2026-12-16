@@ -10,7 +10,7 @@ function answerFeedback(ok){
 // XP: 10 pro Treffer, ab 5 in Folge ×1,5, ab 10 ×2, ab 20 ×3
 function comboMult(c){return c>=20?3:c>=10?2:c>=5?1.5:1}
 function xpTotal(){return state.ok*10+(state.bonusXp||0)}
-function pointsLabel(){const d=streakDays();return '✦ '+xpTotal().toLocaleString('de-DE')+' XP'+(d?'<span class="flame">🔥 '+d+'</span>':'')}
+function pointsLabel(){const d=streakDays();const f=state.progress.freezes||0;return '✦ '+xpTotal().toLocaleString('de-DE')+' XP'+(d?'<span class="flame">🔥 '+d+(f?' <i class="freeze" aria-label="'+f+' Streak-Freeze">🧊</i>':'')+'</span>':'')}
 let autoTimer
 function stopAutoNext(){clearTimeout(autoTimer);autoTimer=0;document.querySelector('.autoGo')?.classList.remove('autoGo')}
 function armAutoNext(g,ok){
@@ -61,7 +61,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.1',date:'16.12.2026'}
+const appVersion={n:'5.2',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -100,7 +100,7 @@ function pickMascot(i){
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
 const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
-function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
+function streakDays(){const p=state.progress;return streakAlive(p)?p.run:0}
 const newTopics=[31,30,29]
 function tileSticker(i,counts){
  if(newTopics.includes(i)&&!counts[i])return '<em class="tSticker new">NEW</em>'
