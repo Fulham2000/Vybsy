@@ -1,4 +1,4 @@
-const topics=['Alright, mate?','Bot Banter','Get In!','Binge Mode','No Cap','Yo, What’s Good?','Totally Rad!','Ho Ho Nope!','Adulting 101','It’s Giving','Aura Points','Flirt Mode','Tinder Talk','Bumble Buzz']
+const topics=['Alright, mate?','Bot Banter','Get In!','Binge Mode','No Cap','Yo, What’s Good?','Totally Rad!','Ho Ho Nope!','Adulting 101','It’s Giving','Aura Points','Flirt Mode','Swipe Talk','Match Buzz']
 const topicHints=['London','KI im Alltag','Fußball','Streaming','Modewörter','Bronx · New York','Die 80er','Weihnachten · Bad Santa','Gen Y · Millennials','Gen Z','Gen Alpha','Dating & Flirten','Profile & Matches','Chats & Eisbrecher']
 const bank=`Fancy a cuppa?|Lust auf einen Tee?|Fancy a cuppa before we head out?
 I’m knackered.|Ich bin total platt.|I’m knackered after that shift.

@@ -18,7 +18,7 @@ const secrets=['Bathroom Scholar','Vampire','Last Orders','Back From The Dead','
 const clues=['Quick Spin in unter 60 Sekunden beendet','Zwischen 3 und 4 Uhr trainiert','Samstag ab 23 Uhr trainiert','Nach mindestens 30 Tagen zurück','50 Ausdrücke im Heartbreak Club','50 Ausdrücke in Heart Eyes','Dasselbe Wort fünfmal verfehlt','Danach dreimal in Folge richtig','Über eine Minute für eine Antwort']
 const titles=['Tea Dealer','Human CAPTCHA','VAR Survivor','Couch Potato','Cringe Lord','Bodega Boss','Cassette King','Santa’s Worst Nightmare','Avocado Toast CEO','Certified Delulu','Aura Overlord','Red Flag Collector','Swipe Victim','Left on Read', 'Deadlift Legend','Meeting Survivor','Regret Collector','Roast Royalty','Budget Ghost','Eggspert']
 titles.push(...["Routine Royalty", "Certified Unc", "Slop Detective", "Quirk Collector", "Plot Survivor", "Monday Master", "Scene Stealer"])
-titles.push('Lord of the Dings','Grand Theft Gator','Pete the Pigeon')
+titles.push('Lord of the Dings','Gator Getaway','Pete the Pigeon')
 titles.push('Cafecito Kingpin','Kerfuffle Captain')
 const ranks=['Original','Gold','Holo']
 const icons=['☕','🍌','🧦','🧻','🍕','🧠','🌱','🛸','💀','🔥','🌶️','🎆','🎓','🚀','📸','👑','🕵️','👾','🚽','🦇','🍻','🧟','💔','❤️','🤡','🎭','🐌']
@@ -525,7 +525,7 @@ function wrapData(month){
 function wrapSlides(w){
  const lv=w.rate>=90?['Big Brain','Fast fehlerfrei.']:w.rate>=75?['Solid','Mehr richtig als falsch, und zwar deutlich.']:w.rate>=55?['Getting There','Jeder Fehler ist ein Lehrer.']:['Chaos Mode','Mutig geraten ist halb gelernt.']
  const s=[
-  ['🎁',`Dein ${w.name}`,'Vybsy Wrapped','Tippe rechts für weiter.'],
+  ['🎁',`Dein ${w.name}`,'Vybsy Recap','Tippe rechts für weiter.'],
   ['💬',w.n.toLocaleString('de-DE'),'Antworten gegeben',`${w.ok.toLocaleString('de-DE')} davon richtig · ${w.distinct.toLocaleString('de-DE')} verschiedene Ausdrücke`],
   ['🎯',w.rate+' %','Trefferquote',lv[0]+' · '+lv[1]],
   ['✅',w.active+' / '+w.inMonth,'Tage aktiv',w.maxRun>1?`Bis zu ${w.maxRun} Tage am Stück geübt`:'Jeder Tag zählt. Nächsten Monat mehr?'],
@@ -538,14 +538,14 @@ function wrapSlides(w){
  return s
 }
 let wrap=null
-function wrapShareText(w){return `Mein Vybsy Wrapped · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
+function wrapShareText(w){return `Mein Vybsy Recap · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
 function openWrapped(month=dayKey().slice(0,7)){
  const w=wrapData(month)
  if(!w)return notify('Für diesen Monat gibt es noch keine Antworten')
  if(month<dayKey().slice(0,7)){state.wrapSeen=month;save()}
  document.querySelector('.wrapped')?.remove()
  wrap={w,slides:wrapSlides(w),i:0}
- const el=document.createElement('div');el.className='wrapped';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vybsy Wrapped '+w.name)
+ const el=document.createElement('div');el.className='wrapped';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vybsy Recap '+w.name)
  document.body.appendChild(el);drawWrapped()
  document.addEventListener('keydown',wrapKeys)
 }
@@ -559,7 +559,7 @@ function drawWrapped(){
  el.innerHTML=`<div class="wrapCard s${i%5}" data-last="${!!last}" tabindex="-1"><div class="wrapBars" aria-hidden="true">${slides.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('')}</div>
  <button class="wrapClose" onclick="closeWrapped()" aria-label="Schließen">✕</button>
  <div class="wrapBody" aria-live="polite"><span class="wrapIco" aria-hidden="true">${ico}</span><small>${label}</small><b class="wrapBig"${/^[A-Za-z]/.test(big)&&!last?' lang="en"':''}>${big}</b>${sub?`<p>${sub}</p>`:''}${sum}</div>
- ${last?`<div class="wrapActions"><button class="cta full" onclick="shareWrapped()">Wrapped teilen ${icon('arrow')}</button><button class="textAction" onclick="closeWrapped()">Fertig</button></div>`:`<button class="wrapTap prev" onclick="wrapStep(-1)" aria-label="Zurück"></button><button class="wrapTap next" onclick="wrapStep(1)" aria-label="Weiter"></button>`}</div>`
+ ${last?`<div class="wrapActions"><button class="cta full" onclick="shareWrapped()">Recap teilen ${icon('arrow')}</button><button class="textAction" onclick="closeWrapped()">Fertig</button></div>`:`<button class="wrapTap prev" onclick="wrapStep(-1)" aria-label="Zurück"></button><button class="wrapTap next" onclick="wrapStep(1)" aria-label="Weiter"></button>`}</div>`
  el.querySelector('.wrapCard')?.focus({preventScroll:true})
 }
 function shareWrapped(){if(!wrap)return;lastShare=wrapShareText(wrap.w);if(typeof shareRound==='function')shareRound()}
@@ -569,10 +569,10 @@ function wrapReady(day=dayKey()){
  const prev=shift(day.slice(0,7)+'-01',-1).slice(0,7)
  return state.wrapSeen!==prev&&wrapData(prev)?prev:''
 }
-function wrapButton(){const m=wrapReady();if(!m)return '';return `<button class="toplink wrapLink" onclick="openWrapped('${m}')"><b>🎁 Dein ${monthNames[Number(m.slice(5))-1]}-Wrapped</b> ist da ${icon('arrow')}</button>`}
+function wrapButton(){const m=wrapReady();if(!m)return '';return `<button class="toplink wrapLink" onclick="openWrapped('${m}')"><b>🎁 Dein ${monthNames[Number(m.slice(5))-1]}-Recap</b> ist da ${icon('arrow')}</button>`}
 function wrapEntry(){
  const now=dayKey().slice(0,7),prev=shift(now+'-01',-1).slice(0,7),cur=wrapData(now),old=Number(dayKey().slice(8))<=7?wrapData(prev):null
  if(!cur&&!old)return ''
- const b=(m,w,t)=>`<button class="wrapEntry" onclick="openWrapped('${m}')"><span aria-hidden="true">🎁</span><span><small>Vybsy Wrapped</small><b>${t}</b><span>${w.n.toLocaleString('de-DE')} Antworten · ${w.active} Tage aktiv</span></span>${icon('arrow')}</button>`
+ const b=(m,w,t)=>`<button class="wrapEntry" onclick="openWrapped('${m}')"><span aria-hidden="true">🎁</span><span><small>Vybsy Recap</small><b>${t}</b><span>${w.n.toLocaleString('de-DE')} Antworten · ${w.active} Tage aktiv</span></span>${icon('arrow')}</button>`
  return (cur?b(now,cur,'Dein '+cur.name+' bisher'):'')+(old?b(prev,old,'Dein '+old.name):'')
 }

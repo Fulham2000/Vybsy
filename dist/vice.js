@@ -1,4 +1,4 @@
-topics.push('GTA 6 · Vice Vibes')
+topics.push('Vice Vibes')
 topicHints.push('Gaming & Street Slang')
 ;[["We got this before GTA 6.", "Das kam noch vor GTA 6.", "We got flying taxis before GTA 6."],
  ["I'm so hyped.", "Ich bin total gehypt.", "I'm so hyped for Vice City."],

@@ -1076,7 +1076,7 @@ svg.karma{overflow:hidden}
 [data-season="5"] #app .powerTiles .power .pwrIco{background:transparent}
 [data-season="5"] #app .powerTiles .power .pwrIco svg{width:32px;height:32px}
 .hero>img[src$="-error.webp"]{translate:0 12px}
-.ldnRoundel rect{stroke:none}
+.ldnRoundel rect+rect{stroke:none}
 [data-season="5"] #app .powerTiles .power .pwrTxt span{opacity:1;color:var(--text)}
 [data-season="5"] .hero .lookProp rect{stroke:none}
 @media(max-width:360px){[data-season="5"] #app .powerTiles .power .pwrIco svg{width:24px;height:24px}}
