@@ -290,6 +290,26 @@ function againAction(g){
  if(g.name==='My Bad!'&&state.errors.length)return ['start(errors)','Noch eine Runde']
  return [by[g.name]||'start(mix)',by[g.name]?'Noch eine Runde':'Quick Spin starten']
 }
+// Belohnungskarte nach der Runde: ab 5 beantworteten Fragen, höchstens 5 pro Tag, sofort gutgeschrieben
+function rollChest(g,n){
+ const key=bestKey(g),today=dayKey()
+ if(n<5||key==='bonus')return null
+ if(state.chests?.day!==today)state.chests={day:today,n:0}
+ if(state.chests.n>=5)return null
+ state.chests.n++
+ const r=Math.random(),p=state.progress
+ let prize
+ if(r<.08&&(p.freezes||0)<2){p.freezes=(p.freezes||0)+1;prize=['🧊','Streak-Freeze','Rettet deine Serie an einem freien Tag.']}
+ else if(r<.18&&state.passUsed){state.passUsed=false;prize=['🎟️','Extra-Joker','Dein Hard Pass ist wieder bereit.']}
+ else{const xp=r<.25?50:r<.45?30:r<.7?20:10;state.bonusXp=(state.bonusXp||0)+xp;prize=['✦','+'+xp+' XP',xp>=50?'Jackpot!':xp>=30?'Nice one.':'Jedes XP zählt.']}
+ save();return prize
+}
+function openChest(b){
+ if(b.classList.contains('open'))return
+ b.classList.add('open');b.setAttribute('aria-pressed','true')
+ try{answerFeedback(true)}catch{}
+ points.innerHTML=pointsLabel();checkLevelUp()
+}
 let lastShare=''
 function shareRound(){
  const text=lastShare
@@ -310,7 +330,7 @@ function finishPlay(g){
  const [grade,line]=roundGrade(g,n),[again,againLabel]=againAction(g)
  const marks=(g.marks||'').slice(0,20)
  const grid=marks&&!timed?[...marks].map(c=>c==='1'?'🟩':c==='0'?'🟥':'⬜').join(''):''
- const xp=g.xp??g.score*10
+ const xp=g.xp??g.score*10,chest=rollChest(g,n)
  lastShare=n?`Vybsy · ${g.name}\n${grid?grid+'\n':''}${g.score}${timed?' richtig':' / '+n} · ${grade}\nhttps://vybsy.vercel.app`:''
  const near=!best&&timed&&pb&&pb.score>g.score&&pb.score-g.score<=3?`<p class="nearBest">Nur ${pb.score-g.score} bis zu deinem Rekord (${pb.score})!</p>`:''
  app.innerHTML=`<section class="box roundEnd"><small>${g.name}</small>
@@ -319,6 +339,7 @@ function finishPlay(g){
  ${grid?`<p class="markGrid" role="img" aria-label="${g.score} richtig, ${n-g.score} falsch">${grid}</p>`:''}
  <p class="xpLine">+${xp} XP${xp>g.score*10?' <span class="comboBonus">inkl. Combo-Bonus</span>':''}${best?' <span class="personalBest">★ Persönlicher Rekord</span>':''}</p>${near}
  ${g.skipped?'<p>Hard Pass · '+g.skipped+' übersprungen</p>':''}
+ ${chest?`<button class="chest" onclick="openChest(this)" aria-label="Belohnung aufdecken"><span class="chestBack"><b>🎁</b><span>Tippe für deine Belohnung</span></span><span class="chestFront" role="status"><b>${chest[0]}</b><strong>${chest[1]}</strong><span>${chest[2]}</span></span></button>`:''}
  <button class="cta full againBtn" onclick="${again}">${againLabel} ${icon('arrow')}</button>
  ${g.score<n&&state.errors.length?'<button class="box choice" onclick="start(errors)">Fehler üben · Revenge Round</button>':''}
  ${key!=='bonus'?'<button class="box choice" onclick="launch(\'bonus\')">One More Thing · Bonusfrage</button>':''}
