@@ -7,7 +7,7 @@ const fxList=[
  ['mwah','Mwah!','Beim Speichern einer Karte als Liebling'],
  ['goal','Jubel beim Tagesziel','Konfetti und Dab, wenn das Tagesziel geschafft ist'],
  ['sleep','Schlafmaske','Beim Wechsel in den Night-Modus'],
- ['charts','Charts-Show','Spotlight auf Platz 1 und Sticker für Auf- und Absteiger']
+ ['charts','Charts-Spotlight','Scheinwerfer schwenkt beim Öffnen auf Platz 1']
 ]
 const fxReduce=matchMedia('(prefers-reduced-motion: reduce)')
 function fxOn(k){return state.fx?.[k]!==false&&!fxReduce.matches}

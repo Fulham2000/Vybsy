@@ -1057,7 +1057,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .selectLine[data-setting="season"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
 .selectLine[data-setting="season"] button{white-space:nowrap;min-height:40px;font-size:13.5px}
 
-/* v2.3 Charts: Spotlight + Auf- und Absteiger */
+/* v2.3 Charts: Spotlight (Sticker in 2.5 entfernt) */
 #app .ranks{position:relative;overflow:hidden}
 .ranks>.spotlight{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at var(--sx,20%) var(--sy,30%),#fff4b866 0 46px,#19181a00 47px 70px,#19181a38 120px);animation:sweep 2.4s cubic-bezier(.4,0,.2,1) both}
 .night .ranks>.spotlight{background:radial-gradient(circle at var(--sx,20%) var(--sy,30%),#fff3b040 0 46px,#00000000 47px 70px,#00000066 120px)}
@@ -1067,11 +1067,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .ranks .rank[data-place="1"]{position:relative}
 .ranks:has(.spotlight) .rank[data-place="1"] strong{animation:glintOne .9s 1.6s ease-out both}
 @keyframes glintOne{0%{transform:scale(1)}40%{transform:scale(1.35) rotate(-8deg);filter:drop-shadow(0 0 8px #ffd24d)}100%{transform:none}}
-.moveTag{display:inline-block;margin-left:7px;font-style:normal;font-size:10.5px;font-weight:800;letter-spacing:.04em;padding:2px 6px;border-radius:6px;vertical-align:2px;border:1.5px solid #191a17;animation:tagPop .5s var(--d,0ms) cubic-bezier(.3,1.6,.5,1) both}
-.moveTag.up{background:#c9f27a;color:#191a17}.moveTag.down{background:#ffd6e0;color:#8a1538}.moveTag.new{background:#ffd24d;color:#191a17;transform:rotate(-3deg)}
-@keyframes tagPop{0%{opacity:0;transform:scale(.2) rotate(-20deg)}100%{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ranks>.spotlight{display:none}.moveTag{animation:none}}
-
+@media (prefers-reduced-motion:reduce){.ranks>.spotlight{display:none}
 /* v2.4 Maskottchen-Szenen: Hintergrund passend zum Foto-Maskottchen (nur im Look Original) */
 [data-season="0"][data-scene="golden"] #app .hero{background:radial-gradient(circle at 86% 18%,#fff6c8 0 12%,transparent 13%),linear-gradient(160deg,#ffe27a 0%,#ffc35c 45%,#ff9b52 100%)}
 .night[data-season="0"][data-scene="golden"] #app .hero{background:radial-gradient(circle at 86% 18%,#ffd27a55 0 12%,transparent 13%),linear-gradient(160deg,#3a2a1c 0%,#5c3a1e 55%,#7a3f1c 100%)}

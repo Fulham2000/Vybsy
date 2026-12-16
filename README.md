@@ -1,4 +1,4 @@
-# Vybsy · Version 2.4
+# Vybsy · Version 2.5
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.5
+
+- Charts: Auf- und Absteiger-Sticker entfernt, das Spotlight bleibt (Schalter „Charts-Spotlight“).
 
 ## Version 2.4
 

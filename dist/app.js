@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'2.4',date:'16.12.2026'}
+const appVersion={n:'2.5',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2],['mascot-golden.svg','Golden Hour',undefined,'scene'],['mascot-dolce.svg','Dolce Vita',undefined,'scene']]
@@ -511,7 +511,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight und Auf- und Absteigern. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.5</b><br>Charts ohne Auf- und Absteiger-Sticker, nur noch mit Spotlight.</p><p><b>2.4</b><br>Zwei neue Maskottchen mit eigenem Hintergrund: Golden Hour und Dolce Vita.</p><p><b>2.3</b><br>Charts mit Spotlight. Lo-Fi Chill und London Calling entfernt.</p><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }
@@ -631,8 +631,7 @@ function chartValue(v,unit){
 function charts(i=chartIndex,open=false){
  chartIndex=i
  const [title,subtitle,rule,,unit]=chartDefs[i],rows=chartRows(i)
- const show=typeof fxOn!=='function'||fxOn('charts'),prev=state.chartSeen?.[i],seen=new Set()
- const move=(id,j)=>{if(!show||!prev)return '';const was=prev.indexOf(id);if(was<0)return '<em class="moveTag new" style="--d:'+(j*90+300)+'ms">NEW ENTRY</em>';if(was>j)return '<em class="moveTag up" style="--d:'+(j*90+300)+'ms">▲ +'+(was-j)+'</em>';if(was<j)return '<em class="moveTag down" style="--d:'+(j*90+300)+'ms">▼ '+(j-was)+'</em>';return ''}
+ const show=typeof fxOn!=='function'||fxOn('charts')
  const max=unit==='%'?1:Math.max(...rows.map(r=>r.value))
  app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall chartsV">
  <section class="brainIntro"><small>Deine Ranglisten</small><h1>Charts</h1>${chartTrophy()}</section>
@@ -640,10 +639,9 @@ function charts(i=chartIndex,open=false){
  <section class="box ranks" aria-live="polite"><h3 lang="en">${title}</h3><p>${subtitle}</p>
  ${rows.length?rows.map(({id,value,n},j)=>{
  const rank=rows.findIndex(r=>r.value===value)+1
- return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span>${move(id,j)}<div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
+ return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span><div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
  }).join(''):'<p class="chartEmpty">Noch keine passenden Antworten.</p>'}
  <p class="hint">${rule}</p>${open&&show&&rows.length?'<i class="spotlight" aria-hidden="true"></i>':''}</section></div>`
- state.chartSeen={...state.chartSeen,[i]:rows.slice(0,30).map(r=>r.id)};save()
 }
 
 initProgress()
