@@ -1088,3 +1088,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .spotGroup.open .moreTile .moreClose{color:#b0487a}
 .night .grid .moreTile{background:var(--card);border-color:#ff8fc488}
 .night .moreTile small,.night .moreTile .moreOpen>span,.night .spotGroup.open .moreTile .moreClose{color:#ffa3cf}
+
+/* v3.3 Flamingo bleibt beim Hereinlaufen im Antwortbild */
+svg.karma{overflow:hidden}

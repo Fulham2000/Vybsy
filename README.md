@@ -1,4 +1,4 @@
-# Vybsy · Version 3.2
+# Vybsy · Version 3.3
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.3
+
+- Gesamttest in allen 6 Looks, Hell und Night, 3 Breiten, alle Bildschirme und Spiele, alte Spielstände: keine Fehler. Flamingo bleibt beim Hereinlaufen im Antwortbild; Code-Reste von Halloween entfernt.
 
 ## Version 3.2
 

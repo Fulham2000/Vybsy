@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 14:40 – **3.3:** Gesamttest: 5 automatische Tests, Syntax, Klammern, Offline-Dateiliste, alle 6 Looks in Hell/Night und 360/390/430 px, 38 Bildschirme und Spiele pro Durchlauf, Übernahme alter Spielstände (5 Fälle). Gefunden und behoben: Flamingo konnte beim Hereinlaufen kurz über das Antwortbild hinausragen; Halloween-Reste im Code entfernt. Sonst keine Fehler.
 - 14:20 – **3.2:** Bonus-Kachel dezenter (Variante B aus vier Vorschlägen): weiß mit rosa gestricheltem Rand, rosa Schrift; in Night dunkle Fläche.
 - 14:10 – **3.1:** Halloween gelöscht. NY mit mehr U-Bahn-Vibe: schwarze Stationsschilder (Startkarte, Bereichstitel, Sprungleiste), Linien-Bullets in Originalfarben, gelber MetroCard-Button, Fliesen-Hintergrund, Fortschrittsbalken in Linienfarben.
 - 13:55 – **3.0:** Neue Looks Winter (Schneefall, Mütze und Schal), Easter (Hasenohren, Eier, hoppelnder Hase, Blüten) und Halloween (eigene Idee: Hexenhut, Kürbis, schwebender Geist, Vollmond). „NYC Subway“ heißt jetzt „NY“. Schneefall-Code so umgebaut, dass Christmas und Winter ihn teilen.

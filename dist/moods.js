@@ -79,12 +79,12 @@ const leaningSanta=winterSprite('leaningSanta','790 268 174 228','M790 268H964V4
 function scenery(){
  let sky=document.getElementById('skyline')
  if(!sky){sky=document.createElement('div');sky.id='skyline';sky.setAttribute('aria-hidden','true');document.body.prepend(sky)}
- const winter=state.season===1||state.season===4,miami=state.season===2,rain=false,nyc=state.season===3,easter=state.season===5,spooky=false
+ const winter=state.season===1||state.season===4,miami=state.season===2,rain=false,nyc=state.season===3,easter=state.season===5
  sky.innerHTML=''
- sky.dataset.kind=winter?'snow':rain?'rain':miami?'neon':nyc?'city':easter?'easter':spooky?'spooky':'stars'
- if(!winter&&!miami&&!rain&&!nyc&&!easter&&!spooky&&!state.night)return
- const decor=winter?['❄','❅','•','❆','•','❄']:easter?['✿','❀','●','✿','◆']:spooky?['☾','✦','⋆','✦']:rain?['╱','│','╱']:miami?['✦','◆','✧','✦','●','✧']:nyc?['•','·','•']:['✦','⋆','✧']
- const bits=Array.from({length:winter?54:easter?22:spooky?18:miami?16:nyc?14:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
+ sky.dataset.kind=winter?'snow':rain?'rain':miami?'neon':nyc?'city':easter?'easter':'stars'
+ if(!winter&&!miami&&!rain&&!nyc&&!easter&&!state.night)return
+ const decor=winter?['❄','❅','•','❆','•','❄']:easter?['✿','❀','●','✿','◆']:rain?['╱','│','╱']:miami?['✦','◆','✧','✦','●','✧']:nyc?['•','·','•']:['✦','⋆','✧']
+ const bits=Array.from({length:winter?54:easter?22:miami?16:nyc?14:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
  sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?sleigh:'')
 }
