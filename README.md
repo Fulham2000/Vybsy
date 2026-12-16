@@ -1,6 +1,6 @@
 # Vybsy · Version 4.9
 
-[App öffnen](https://vybsy.fulham1969.chatgpt.site)
+[App öffnen](https://vybsy.vercel.app)
 
 Vybsy ist eine deutschsprachige Web-App zum Üben von englischer Umgangssprache. Sie enthält 2.425 Lernkarten in 30 Kategorien, den Playground, persönliche Wiederholungen und Statistiken.
 
