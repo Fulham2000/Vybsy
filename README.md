@@ -1,4 +1,4 @@
-# Vybsy · Version 3.5
+# Vybsy · Version 3.6
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,10 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.6
+
+- Alle 1.025 Gesprächs-Beispiele durchgesehen (175 Frage-Antwort-Paare, 135 Fünfer-Gespräche). Die Gespräche zeigen jetzt bei jeder Karte die Zeile davor und die Karte selbst, also Frage → Antwort. Eine Zeile umformuliert („What if your film was already out?“).
 
 ## Version 3.5
 

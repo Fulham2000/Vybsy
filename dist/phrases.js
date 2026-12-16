@@ -2172,7 +2172,7 @@ topicHints.push(...["Selbstoptimierung & Wellness-Wahn", "Slang, bei dem du dich
 [["What's your screen time target?", "Was ist dein Bildschirmzeitziel?"], ["Under an hour a day.", "Unter einer Stunde täglich."], ["How often do you check it?", "Wie oft kontrollierst du das?"], ["Every ten minutes or so.", "Ungefähr alle zehn Minuten."], ["Spot the irony.", "Merkst du die Ironie?"]],
 [["Why time your showers?", "Warum stoppst du deine Duschzeit?"], ["I'm shaving minutes off my routine.", "Ich spare bei meiner Routine Minuten ein."], ["What for?", "Wofür denn?"], ["More time to put my feet up.", "Mehr Zeit, um die Füße hochzulegen."], ["That's a goal I can get behind.", "Das ist ein Ziel, das ich unterstützen kann."]],
 [["Is that a paper ticket?", "Ist das eine Fahrkarte aus Papier?"], ["I like a hard copy.", "Ich habe gern einen Ausdruck."], ["It's on your phone too.", "Du hast sie auch auf dem Handy."], ["What if the battery dies?", "Was, wenn der Akku leer wird?"], ["Classic unc behaviour.", "Typisches Onkelverhalten."]],
-[["Do you remember video shops?", "Erinnerst du dich an Videotheken?"], ["We went every Friday.", "Wir gingen jeden Freitag hin."], ["What if a film was unavailable?", "Was, wenn ein Film nicht verfügbar war?"], ["We picked something else.", "Wir wählten etwas anderes."], ["Sounds oddly peaceful.", "Klingt seltsam friedlich."]],
+[["Do you remember video shops?", "Erinnerst du dich an Videotheken?"], ["We went every Friday.", "Wir gingen jeden Freitag hin."], ["What if your film was already out?", "Und wenn dein Film schon verliehen war?"], ["We picked something else.", "Wir wählten etwas anderes."], ["Sounds oddly peaceful.", "Klingt seltsam friedlich."]],
 [["Did you just say groovy?", "Hast du gerade groovy gesagt?"], ["It slipped out.", "Das ist mir rausgerutscht."], ["Nobody says that anymore.", "Das sagt niemand mehr."], ["I'm bringing it back.", "Ich bringe es wieder in Mode."], ["Good luck with that one.", "Na dann viel Glück damit."]],
 [["Why do you sign your texts?", "Warum unterschreibst du deine Nachrichten?"], ["So you know it's me.", "Damit du weißt, dass ich es bin."], ["Your name is right there.", "Dein Name steht doch da."], ["Old habits die hard.", "Alte Gewohnheiten wird man schwer los."], ["Love, Uncle Dave.", "Alles Liebe, Onkel Dave."]],
 [["Is that a museum piece?", "Ist das ein Museumsstück?"], ["It's my first mobile.", "Das ist mein erstes Handy."], ["Where's the touchscreen?", "Wo ist der Touchscreen?"], ["We used actual buttons.", "Wir benutzten echte Tasten."], ["You're officially ancient.", "Du bist offiziell steinalt."]],
@@ -2204,7 +2204,8 @@ topicHints.push(...["Selbstoptimierung & Wellness-Wahn", "Slang, bei dem du dich
 ].forEach((lines,group)=>{
  const t=Math.floor(group/5)
  lines.forEach(([en,de],j)=>{
-  const first=j===4?3:j
+  // Beispiel = die Zeile davor und die Karte selbst (Frage → Antwort); die erste Zeile zeigt ihre Antwort
+  const first=j===0?0:j-1
   const context=lines[first][0]+' — '+lines[first+1][0]
   bank.push({i:bank.length,t,a:[en,de,context]})
  })
