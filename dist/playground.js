@@ -50,6 +50,8 @@ function dailySet(){
 }
 // Playground-Icons (Strichgrafiken)
 const playIcons={
+ cap:'<path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M4 15h17l-2 2H4Z"/>',
+ swipe:'<rect x="7" y="4" width="10" height="15" rx="2"/><path d="M4 10l-2 2 2 2M20 10l2 2-2 2"/>',
  listen:'<path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
  flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
  talk:'<path d="M4 5h11v8H8l-4 3Z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
@@ -64,16 +66,17 @@ const playIcons={
  share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
-const tileColors={listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',recall:'#c8f2e4',scene:'#ffdcc8'}
+const tileColors={swipe:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',recall:'#c8f2e4',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','flip','talk','gap','spell','fake','recall']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
+const extraPlay={scene:['scenes()','Scenes','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Match Up','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen'],swipe:['slangSwipe()','Slang Swipe','Kenn ich oder nicht? Schnell sortieren']}
 function playground(){
  const pools=personalPools(),daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
- const tile=k=>`<button class="playTile${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${k==='scene'?'scenes()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${k==='scene'?'Scenes':games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${k==='scene'?'Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat':games[k][1]}</span></button>`
- const best=k=>{const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
- const arcade=k=>`<button class="arcade" onclick="${k==='match'?'matchUp()':`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${k==='match'?'Match Up':games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${k==='match'?'6 Paare zuordnen · gegen die Uhr':games[k][1]}</span></span><small>${best(k)}</small></button>`
+ const tile=k=>`<button class="playTile${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></button>`
+ const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
+ const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame(),dueAny=['flash','rusty','close'].some(k=>pools[k].length)
  const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n.toLocaleString('de-DE')+(k==='fresh'?' neu':' fällig'):k==='fresh'?'Alles gesehen ✓':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
@@ -81,8 +84,8 @@ function playground(){
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2× XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  ${dueAny?`<h2>Für dich</h2><div class="box playList">${['flash','rusty','close','fresh'].sort((a,b)=>!!pools[b].length-!!pools[a].length).map(row).join('')}</div>`:''}
  <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','recall'].map(tile).join('')}</div>
- <div class="playGrid single">${tile('scene')}</div>
- <h2>Challenges</h2><div class="arcadeList">${['match','rush','fake','death'].map(arcade).join('')}</div>
+ <div class="playGrid">${tile('swipe')}${tile('scene')}</div>
+ <h2>Challenges</h2><div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
  ${dueAny?'':`<h2>Für dich</h2><div class="box playList">${['fresh','flash','rusty','close'].map(row).join('')}</div>`}
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
@@ -365,4 +368,81 @@ function recordBest(g,n){
  if(best){state.pbs[key]={score:g.score,total:n,day:dayKey()};g.newBest=true}
  if(key==='daily'&&g.day===state.five?.day)state.five.score=Math.max(state.five.score||0,g.score)
  return g.newBest===true
+}
+
+// Wischspiele: Cap or No Cap? (echt oder falsch übersetzt) und Slang Swipe (kenn ich / kenn ich nicht)
+let swipeGame=null
+function fakeDe(id){const t=bank[id].t,pool=decks[t].filter(x=>x!==id&&bank[x].a[1]!==bank[id].a[1]);return pool.length?pool[Math.floor(Math.random()*pool.length)]:id}
+function capGame(){
+ show(8)
+ const ids=shuffle(allCards.filter(id=>bank[id].a[0].length<=60&&bank[id].a[1].length<=70)).slice(0,20)
+ swipeGame={kind:'cap',ids,j:0,score:0,combo:0,best:0,miss:[],de:ids.map(id=>Math.random()<.5?id:fakeDe(id))}
+ drawSwipe()
+}
+function slangSwipe(){
+ show(8)
+ const seen=new Set([...state.learned,...state.errors,...state.fav,...state.broken])
+ let ids=shuffle(allCards.filter(id=>!seen.has(id)))
+ if(ids.length<20)ids=shuffle(allCards)
+ swipeGame={kind:'sort',ids:ids.slice(0,20),j:0,known:0,unknown:0,added:[]}
+ drawSwipe()
+}
+function drawSwipe(){
+ const s=swipeGame,cap=s.kind==='cap',n=s.ids.length
+ if(s.j>=n)return finishSwipe()
+ const id=s.ids[s.j],[en]=bank[id].a
+ const [l,r]=cap?[['🧢','Cap'],['✅','No Cap']]:[['🤷','Kenn ich nicht'],['👍','Kenn ich']]
+ app.innerHTML=`<div class="playground swipeGame"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1 lang="en">${cap?'Cap or No Cap?':'Slang Swipe'}</h1>
+ <p>${cap?'Stimmt die Übersetzung? Nach rechts wischen: echt. Nach links: gelogen.':'Nach rechts: kenn ich. Nach links: kommt in den Heartbreak Club zum Üben.'}</p>
+ <div class="swHead"><span>${s.j+1} / ${n}</span><span>${cap?s.score+' richtig'+(s.combo>=3?' · 🔥 '+s.combo:''):'👍 '+s.known+' · 🤷 '+s.unknown}</span></div>
+ <div class="swStack"><div class="swCard" id="swCard"><em class="swTag left" aria-hidden="true">${l[0]} ${l[1]}</em><em class="swTag right" aria-hidden="true">${r[1]} ${r[0]}</em><b lang="en">${en}</b>${cap?`<span class="swDe">${bank[s.de[s.j]].a[1]}</span>`:'<span class="swHint">Kennst du das?</span>'}</div></div>
+ <div class="swButtons"><button class="swBtn no" onclick="swipeDecide(false)">${l[0]} ${l[1]}</button><button class="swBtn yes" onclick="swipeDecide(true)">${r[1]} ${r[0]}</button></div>
+ <p class="swResult" role="status" id="swResult"></p></div>`
+ dragCard(document.getElementById('swCard'))
+}
+function dragCard(el){
+ if(!el)return
+ let x0=null,dx=0
+ el.addEventListener('pointerdown',e=>{if(swipeGame?.busy)return;x0=e.clientX;dx=0;try{el.setPointerCapture(e.pointerId)}catch{};el.style.transition='none'})
+ el.addEventListener('pointermove',e=>{if(x0==null)return;dx=e.clientX-x0;el.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;el.style.setProperty('--l',Math.min(1,Math.max(0,-dx/90)));el.style.setProperty('--r',Math.min(1,Math.max(0,dx/90)))})
+ const end=()=>{if(x0==null)return;x0=null;el.style.transition='';if(Math.abs(dx)>90)swipeDecide(dx>0);else{el.style.transform='';el.style.setProperty('--l',0);el.style.setProperty('--r',0)}}
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)
+}
+function swipeDecide(yes){
+ const s=swipeGame
+ if(!s||s.busy||s.j>=s.ids.length||page!==8)return
+ s.busy=true
+ const el=document.getElementById('swCard'),res=document.getElementById('swResult'),id=s.ids[s.j],[en,de]=bank[id].a
+ let ok=true
+ if(s.kind==='cap'){
+  const real=s.de[s.j]===id;ok=yes===real
+  if(ok){s.score++;s.combo++;s.best=Math.max(s.best,s.combo);state.bonusXp=(state.bonusXp||0)+5}else{s.combo=0;s.miss.push(id)}
+  if(res)res.innerHTML=ok?(real?'No Cap! Stimmt. +5 XP':'Cap erkannt! +5 XP'):`Leider falsch · <b lang="en">${en}</b> = ${de}`
+  try{playAnswer(ok)}catch{}
+ }else{
+  if(yes)s.known++
+  else{s.unknown++;if(!state.broken.includes(id)&&!state.fav.includes(id)){state.broken.push(id);s.added.push(id)}}
+  if(res)res.innerHTML=`<b lang="en">${en}</b> = ${de}`
+ }
+ try{answerFeedback(ok)}catch{}
+ save();points.innerHTML=pointsLabel()
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(el){el.classList.add(ok?'okFlash':'badFlash');if(!still){el.style.transition='transform .35s ease-in';el.style.transform=`translateX(${yes?'':'-'}130vw) rotate(${yes?24:-24}deg)`}}
+ setTimeout(()=>{if(swipeGame!==s||page!==8)return;s.j++;s.busy=false;drawSwipe()},s.kind==='cap'?(ok?450:1600):1100)
+}
+function finishSwipe(){
+ const s=swipeGame,cap=s.kind==='cap',n=s.ids.length
+ let rec=false
+ if(cap&&s.score&&(!state.capBest||s.score>state.capBest.score)){state.capBest={score:s.score,day:dayKey()};rec=true;save()}
+ const [grade,line]=cap?(s.score===n?['Flawless','Kein Cap entgeht dir.']:s.score>=16?['Solid','Lügen-Detektor an.']:s.score>=11?['Mid','Halb erkannt, halb reingefallen.']:['Down Bad','Da hat dich jemand gecappt.']):['Sorted!',s.added.length?s.added.length+' neue Ausdrücke im Heartbreak Club.':'Du kanntest schon alles. Respekt.']
+ app.innerHTML=`<div class="playground swipeGame"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
+ <section class="box roundEnd"><small lang="en">${cap?'Cap or No Cap?':'Slang Swipe'}</small><p class="grade" lang="en">${grade}</p><p class="gradeLine">${line}</p>
+ <h1>${cap?s.score+' / '+n+' richtig':'👍 '+s.known+' · 🤷 '+s.unknown}</h1>
+ ${cap?`<p class="xpLine">+${s.score*5} XP${rec?' <span class="personalBest">★ Persönlicher Rekord</span>':' · Rekord '+(state.capBest?.score||0)+'/'+n}</p>`:''}
+ <button class="cta full againBtn" onclick="${cap?'capGame()':'slangSwipe()'}">Noch eine Runde ${icon('arrow')}</button>
+ ${!cap&&state.broken.length?'<button class="box choice" onclick="start(broken)">Heartbreak Club üben</button>':''}
+ ${cap&&s.miss.length?`<div class="playList">${s.miss.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>`:''}
+ <div class="endLinks"><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
+ if(cap&&s.score===n&&typeof fxRun==='function')setTimeout(()=>fxRun('goal','Flawless!'),250)
+ if(typeof checkLevelUp==='function')checkLevelUp()
 }
