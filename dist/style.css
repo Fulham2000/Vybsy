@@ -1102,3 +1102,5 @@ svg.karma{overflow:hidden}
  :root{--border:#dedfda;--rule:#dedfda}
  :root.night{--rule:#44444d}
 }
+.spotGroup>h2{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
+.hero>img:is([src$="biker-bot.webp"],[src$="keep-it-real.webp"],[src$="bar-banter.webp"]){translate:0 14px}
