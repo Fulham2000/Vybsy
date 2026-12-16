@@ -8,7 +8,14 @@ Neben dem Lesen des Codes liefen folgende Prüfungen:
 - Messung der Bildgrößen und Auswertung der Schriftgrößen
 - Die 5 Test-Suites
 
-**Noch wurde nichts geändert.** Alle Fixes unten sind Vorschläge.
+**Umgesetzt in 5.34**, mit diesen Abweichungen vom Vorschlag:
+- K2: Variante A (Beere auf Pink). Nachts bleibt die Schrift weiß, dafür wird das Pink dunkler (#a83a76).
+- W6: Nur „Mind the gap“ wurde auf 11 px angehoben. Der 9-px-Stern ist reine Verzierung und bleibt.
+- A1: Der Options-Reiter „Weiter“ enthielt nur die doppelte Maskottchen-Auswahl und ist entfallen.
+- A3: Die beiden Lizenztexte wurden zusammengeführt. Die genauere Copyright-Zeile aus den gelöschten Dateien steht jetzt in den verlinkten.
+- A4: Das App-Icon bleibt unverändert, weil verlustfrei nur 4 % zu holen sind.
+- A5: Der Bild-Cache heißt jetzt `vybsy-img-v2`, alte Bild-Caches werden gelöscht.
+- A6: Nur 47 Angaben entfernt, die durch denselben Selektor später ohnehin überschrieben werden. Der Screenshot-Vergleich (30 Ansichten) zeigt keinen sichtbaren Unterschied.
 
 ---
 

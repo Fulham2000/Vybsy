@@ -73,7 +73,7 @@ async function playAnswer(ok,step=0){
 
 // Two transparent sprites from the approved artwork. Keep the label as live text.
 function winterSprite(name,viewBox,outline){
- return `<svg class="${name}" aria-hidden="true" viewBox="${viewBox}" overflow="hidden"><defs><clipPath id="${name}Mask"><path d="${outline}"/></clipPath></defs><image clip-path="url(#${name}Mask)" href="magic-christmas.webp" width="2042" height="770"/></svg>`
+ return `<svg class="${name}" aria-hidden="true" viewBox="${viewBox}" overflow="hidden"><defs><clipPath id="${name}Mask"><path d="${outline}"/></clipPath></defs><image clip-path="url(#${name}Mask)" href="magic-christmas.webp" width="2042" height="770" preserveAspectRatio="none"/></svg>`
 }
 const sleigh=winterSprite('magicSleigh','890 0 1152 770','M890 502H970V0H2042V770H890Z')
 
