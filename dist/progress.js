@@ -388,6 +388,7 @@ function brain(tab=brainTab){
  <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
  ${meter(100*learned/bank.length)}</section>
  ${typeof levelCard==='function'?levelCard():''}
+ ${wrapEntry()}
  ${switcher(['Übersicht','Wörter','Slang DNA','Rückblick'],tab,'brain')}
  ${[()=>summary(d,today),()=>collection(today),()=>profile(d,today),()=>recap(d,today)][tab]()}</div>`
  if(retain)app.querySelector('.switcher [aria-pressed=true]')?.focus({preventScroll:true})
@@ -498,4 +499,78 @@ function initProgress(){
  if(Object.values(state.records.night||{}).some(n=>n>=10))milestone('s11',day,won)
  if(Object.values(state.progress.days).some(d=>d.ok>=31))milestone('s16',day,won)
  if(won.length)save()
+}
+
+// Vybsy Wrapped: Monatsrückblick als Story zum Durchtippen und Teilen
+const monthNames=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
+const wrapHours=[[0,5,'🦇','Vampire','Du lernst, wenn alle anderen schlafen.'],[5,11,'🌅','Early Bird','Slang zum Frühstück. Respekt.'],[11,15,'🥪','Lunch Break Legend','Mittagspause? Lernpause.'],[15,20,'🛋️','After-Work Scholar','Feierabend heißt bei dir: Vokabeln.'],[20,24,'🌙','Night Owl','Abends läuft bei dir Englisch statt Netflix.']]
+function wrapData(month){
+ const days=state.progress.days,keys=Object.keys(days).filter(k=>k.startsWith(month)&&days[k]?.n).sort()
+ if(!keys.length)return null
+ const tp=topics.map(()=>0),hrs=Array(24).fill(0),words={}
+ let n=0,ok=0,best=0,top=keys[0],run=0,maxRun=0,prev=''
+ for(const k of keys){const d=days[k];n+=d.n;ok+=d.ok;best=Math.max(best,d.best||0);if(d.ok>days[top].ok)top=k
+  run=prev&&shift(prev,1)===k?run+1:1;maxRun=Math.max(maxRun,run);prev=k
+  ;(d.topics||[]).forEach((a,i)=>{if(i<tp.length)tp[i]+=a[1]||0});(d.hours||[]).forEach((a,i)=>hrs[i]+=a[1]||0)
+  for(const [id,a] of Object.entries(d.words||{})){const w=words[id]??=[0,0];w[0]+=a[0];w[1]+=a[1]}}
+ const ti=tp.indexOf(Math.max(...tp)),hour=hrs.indexOf(Math.max(...hrs)),persona=wrapHours.find(h=>hour>=h[0]&&hour<h[1])
+ const ids=Object.keys(words).filter(id=>bank[id])
+ const nemesis=ids.filter(id=>words[id][1]>words[id][0]).sort((a,b)=>(words[b][1]-words[b][0])-(words[a][1]-words[a][0]))[0]
+ const fav=ids.filter(id=>id!==nemesis&&words[id][0]).sort((a,b)=>words[b][0]-words[a][0]||words[b][1]-words[a][1])[0]
+ const [y,m]=month.split('-').map(Number),inMonth=new Date(y,m,0).getDate()
+ return {month,name:monthNames[m-1],year:y,n,ok,rate:Math.round(ok*100/n),active:keys.length,inMonth,maxRun,best,top,topOk:days[top].ok,topic:tp[ti]?ti:-1,hour,persona,fav,nemesis,distinct:ids.length}
+}
+function wrapSlides(w){
+ const lv=w.rate>=90?['Big Brain','Fast fehlerfrei.']:w.rate>=75?['Solid','Mehr richtig als falsch, und zwar deutlich.']:w.rate>=55?['Getting There','Jeder Fehler ist ein Lehrer.']:['Chaos Mode','Mutig geraten ist halb gelernt.']
+ const s=[
+  ['🎁',`Dein ${w.name}`,'Vybsy Wrapped','Tippe rechts für weiter.'],
+  ['💬',w.n.toLocaleString('de-DE'),'Antworten gegeben',`${w.ok.toLocaleString('de-DE')} davon richtig · ${w.distinct.toLocaleString('de-DE')} verschiedene Ausdrücke`],
+  ['🎯',w.rate+' %','Trefferquote',lv[0]+' · '+lv[1]],
+  ['✅',w.active+' / '+w.inMonth,'Tage aktiv',w.maxRun>1?`Bis zu ${w.maxRun} Tage am Stück geübt`:'Jeder Tag zählt. Nächsten Monat mehr?'],
+  [w.persona[2],w.persona[3],'Dein Lerntyp',w.persona[4]+` Meiste Antworten um ${w.hour} Uhr.`]]
+ if(w.topic>=0)s.push(['🏷️',topics[w.topic],'Lieblingskategorie','Hier hast du am meisten geübt.'])
+ s.push(['🔥',String(w.best),'Beste Combo',`Treffer in Folge · Bester Tag: ${pretty(w.top)} mit ${w.topOk} richtigen Antworten`])
+ if(w.fav)s.push(['❤️',bank[w.fav].a[0],'Ausdruck des Monats',bank[w.fav].a[1]])
+ if(w.nemesis)s.push(['⚔️',bank[w.nemesis].a[0],'Dein Erzfeind',bank[w.nemesis].a[1]+' · Revanche im nächsten Monat?'])
+ s.push(['✨',w.persona[3],`${w.name} ${w.year}`,'',true])
+ return s
+}
+let wrap=null
+function wrapShareText(w){return `Mein Vybsy Wrapped · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
+function openWrapped(month=dayKey().slice(0,7)){
+ const w=wrapData(month)
+ if(!w)return notify('Für diesen Monat gibt es noch keine Antworten')
+ if(month<dayKey().slice(0,7)){state.wrapSeen=month;save()}
+ document.querySelector('.wrapped')?.remove()
+ wrap={w,slides:wrapSlides(w),i:0}
+ const el=document.createElement('div');el.className='wrapped';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vybsy Wrapped '+w.name)
+ document.body.appendChild(el);drawWrapped()
+ document.addEventListener('keydown',wrapKeys)
+}
+function wrapKeys(e){if(!wrap)return;if(e.key==='Escape')closeWrapped();else if(e.key==='ArrowRight')wrapStep(1);else if(e.key==='ArrowLeft')wrapStep(-1)}
+function closeWrapped(){wrap=null;document.querySelector('.wrapped')?.remove();document.removeEventListener('keydown',wrapKeys)}
+function wrapStep(d){if(!wrap)return;const i=wrap.i+d;if(i<0)return;if(i>=wrap.slides.length)return closeWrapped();wrap.i=i;drawWrapped()}
+function drawWrapped(){
+ const el=document.querySelector('.wrapped');if(!el||!wrap)return
+ const {w,slides,i}=wrap,[ico,big,label,sub,last]=slides[i]
+ const sum=last?`<ul class="wrapSum"><li><b>${w.n.toLocaleString('de-DE')}</b><span>Antworten</span></li><li><b>${w.rate} %</b><span>richtig</span></li><li><b>${w.active}</b><span>Tage aktiv</span></li><li><b>${w.best}</b><span>beste Combo</span></li></ul>`:''
+ el.innerHTML=`<div class="wrapCard s${i%5}" data-last="${!!last}" tabindex="-1"><div class="wrapBars" aria-hidden="true">${slides.map((_,k)=>`<i class="${k<i?'done':k===i?'now':''}"></i>`).join('')}</div>
+ <button class="wrapClose" onclick="closeWrapped()" aria-label="Schließen">✕</button>
+ <div class="wrapBody" aria-live="polite"><span class="wrapIco" aria-hidden="true">${ico}</span><small>${label}</small><b class="wrapBig"${/^[A-Za-z]/.test(big)&&!last?' lang="en"':''}>${big}</b>${sub?`<p>${sub}</p>`:''}${sum}</div>
+ ${last?`<div class="wrapActions"><button class="cta full" onclick="shareWrapped()">Wrapped teilen ${icon('arrow')}</button><button class="textAction" onclick="closeWrapped()">Fertig</button></div>`:`<button class="wrapTap prev" onclick="wrapStep(-1)" aria-label="Zurück"></button><button class="wrapTap next" onclick="wrapStep(1)" aria-label="Weiter"></button>`}</div>`
+ el.querySelector('.wrapCard')?.focus({preventScroll:true})
+}
+function shareWrapped(){if(!wrap)return;lastShare=wrapShareText(wrap.w);if(typeof shareRound==='function')shareRound()}
+// Hinweis auf der Startseite: in den ersten 7 Tagen eines Monats für den Vormonat
+function wrapReady(day=dayKey()){
+ if(Number(day.slice(8))>7)return ''
+ const prev=shift(day.slice(0,7)+'-01',-1).slice(0,7)
+ return state.wrapSeen!==prev&&wrapData(prev)?prev:''
+}
+function wrapButton(){const m=wrapReady();if(!m)return '';return `<button class="toplink wrapLink" onclick="openWrapped('${m}')"><b>🎁 Dein ${monthNames[Number(m.slice(5))-1]}-Wrapped</b> ist da ${icon('arrow')}</button>`}
+function wrapEntry(){
+ const now=dayKey().slice(0,7),prev=shift(now+'-01',-1).slice(0,7),cur=wrapData(now),old=Number(dayKey().slice(8))<=7?wrapData(prev):null
+ if(!cur&&!old)return ''
+ const b=(m,w,t)=>`<button class="wrapEntry" onclick="openWrapped('${m}')"><span aria-hidden="true">🎁</span><span><small>Vybsy Wrapped</small><b>${t}</b><span>${w.n.toLocaleString('de-DE')} Antworten · ${w.active} Tage aktiv</span></span>${icon('arrow')}</button>`
+ return (cur?b(now,cur,'Dein '+cur.name+' bisher'):'')+(old?b(prev,old,'Dein '+old.name):'')
 }
