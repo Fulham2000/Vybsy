@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.12',date:'16.12.2026'}
+const appVersion={n:'5.13',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -140,8 +140,36 @@ function homeStrip(){
  const tail=next?'Noch <b>'+(next[0]-today)+'</b> bis '+next[1]:'Alle Daily Drops abgeräumt 🎉'
  return `<button class="homeStrip quest" onclick="show(6)" aria-label="${today} richtig heute. ${tail.replace(/<[^>]+>/g,'')}"><span class="qHead">${head}</span><span class="qNext">${tail}</span><span class="qBar" aria-hidden="true"><i style="--pct:${pos(today)}%"></i><em style="--at:${pos(goal)}%" class="${today>=goal?'done':''}">🎯</em>${n===-1?'':`<em style="--at:${pos(daily[i])}%">🏆</em>`}</span></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')+((state.errors||[]).length>=3&&!state.game?`<button class="toplink revenge" onclick="start(errors)"><b>⚔️ Revenge Round</b> ${state.errors.length} wollen Revanche ${icon('arrow')}</button>`:'')
 }
+const tickerCache={}
+function tickerCard(word){
+ if(word in tickerCache)return tickerCache[word]
+ const norm=t=>t.toLowerCase().replace(/[’']/g,"'").replace(/[.!?,]/g,'').trim(),w=norm(word)
+ const fixed={cuppa:'a cuppa',proper:'that\'s a proper tune'}[w]
+ let hit=fixed?bank.find(x=>norm(x.a[0])===fixed):bank.find(x=>norm(x.a[0])===w)||bank.find(x=>norm(x.a[0]).startsWith(w+' ')&&x.a[0].length<=w.length+14)||bank.find(x=>new RegExp('\\b'+w.replace(/[^a-z' ]/g,'')+'\\b').test(norm(x.a[0]))&&x.a[0].length<=40)
+ return tickerCache[word]=hit?hit.i:null
+}
+function tickerTap(word){
+ const id=tickerCard(word);if(id==null)return
+ document.querySelector('.wordPop')?.remove()
+ const el=document.createElement('div');el.className='wordPop';el.setAttribute('role','status')
+ el.innerHTML=`<button class="circle" aria-label="Aussprache" onclick="event.stopPropagation();speak(${id})">${icon('sound')}</button><span><b lang="en">${bank[id].a[0]}</b>${bank[id].a[1]}</span><small>${topics[bank[id].t]||''}</small>`
+ el.addEventListener('click',()=>el.remove())
+ document.body.append(el);speak(id)
+ clearTimeout(tickerTap.t);tickerTap.t=setTimeout(()=>el.remove(),5000)
+}
+document.addEventListener('click',e=>{const t=e.target.closest?.('.ticker .tw');if(t)tickerTap(t.dataset.tw)})
+function jumpSpy(){
+ const bar=document.querySelector('.jumpBar');if(!bar)return
+ const btns=[...bar.querySelectorAll('button')],heads=[...document.querySelectorAll('.spotGroup h2[id^="spot-"]')]
+ let k=-1;const lim=innerHeight*.4
+ heads.forEach((h,i)=>{if(h.getBoundingClientRect().top<lim)k=i})
+ if(k===jumpSpy.k)return
+ jumpSpy.k=k;btns.forEach((b,i)=>b.classList.toggle('on',i===k))
+ const on=btns[k];if(on)bar.scrollTo({left:on.offsetLeft-bar.clientWidth/2+on.offsetWidth/2,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
+}
+window.addEventListener('scroll',()=>{if(page!==0||jumpSpy.raf)return;jumpSpy.raf=requestAnimationFrame(()=>{jumpSpy.raf=0;jumpSpy()})},{passive:true})
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
-function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
+function ticker(k){const w=tickerWords[k].map(x=>tickerCard(x)!=null?`<span class="tw" data-tw="${x}">${x}</span>`:`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
 // Begrüßung mit kurzem Einstieg: Themen, Niveau, Tagesziel
 const onboardThemes=[['💘','Dating',[11,12,13,23]],['💼','Job & Alltag',[15,14,18,25]],['📺','Serien',[3]],['💂','London',[0,29]],['🗽','New York',[5]],['⚽','Fußball',[2]],['🎮','Gaming',[28]],['✨','Gen Z & Alpha',[9,10,4,21]],['🍻','Party',[16,17]],['🤖','KI & Internet',[1,22]]]
 let onboard={step:0,themes:[],level:1,goal:20}
@@ -425,6 +453,7 @@ function show(p){
  ${ticker(0)}
  <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSecs().map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
  ${topicSections()}`
+ if(!p){jumpSpy.k=null;jumpSpy()}
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
  if(p===6)loot()
