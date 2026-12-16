@@ -84,7 +84,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.10',date:'16.12.2026'}
+const appVersion={n:'5.11',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -268,7 +268,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,capBest:null,exampleFirst:false}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -316,6 +316,7 @@ function loadState(){
   if(Number.isSafeInteger(saved.bonusXp)&&saved.bonusXp>0)fresh.bonusXp=saved.bonusXp
   if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
   fresh.remindOn=saved.remindOn===true
+  fresh.exampleFirst=saved.exampleFirst===true
   if(Number.isInteger(saved.capBest?.score)&&saved.capBest.score>0&&saved.capBest.score<=20&&/^\d{4}-\d\d-\d\d$/.test(saved.capBest.day))fresh.capBest={score:saved.capBest.score,day:saved.capBest.day}
   if(typeof saved.chests?.day==='string'&&Number.isInteger(saved.chests.n)&&saved.chests.n>=0)fresh.chests={day:saved.chests.day,n:Math.min(5,saved.chests.n)}
   if(Number.isInteger(saved.seenLevel)&&saved.seenLevel>0&&saved.seenLevel<100)fresh.seenLevel=saved.seenLevel
@@ -478,9 +479,10 @@ function favorite(id,k='fav'){
  if(!was&&k==='fav')fxRun('mwah',page===4?document.querySelector('.hearts button'):null)
  if(awarded.length)celebrateLoot(awarded);else notify(was?'Entfernt':k==='fav'?'In Heart Eyes gespeichert':'Im Heartbreak Club gespeichert')
 }
-function entry(id,full){
+function exampleButton(id){return `<button class="example" aria-label="Beispielsatz vorlesen" onclick="speak(${id},2)">${icon("sound")}<span lang="en">${bank[id].a[2]}</span></button>`}
+function entry(id,full,noExample=false){
  let [en,de,ex]=bank[id].a
- return `<section class="box"><div class="row"><button class="circle" aria-label="Aussprache" onclick="speak(${id})">${icon('sound')}</button>${state.game.name===topics[bank[id].t]?'':'<small>'+topics[bank[id].t]+'</small>'}${heart(id)}</div><h1 lang="en">${en}</h1>${full?'<b>'+de+'</b>':''}<button class="example" aria-label="Beispielsatz vorlesen" onclick="speak(${id},2)">${icon("sound")}<span lang="en">${ex}</span></button>${bank[id].t>=8&&bank[id].t<=10?'<small class="usage">'+topicHints[bank[id].t]+' · '+['Alltag & frühe soziale Medien','Chats & Popkultur','Gaming & Memes'][bank[id].t-8]+' · auch anderswo gebräuchlich</small>':bank[id].t===5?'<small class="usage">Bronx · Auch in anderen Teilen von NYC und den USA gebräuchlich</small>':bank[id].t===6?'<small class="usage">US-Englisch · In den 80ern populär, heute teils retro</small>':''}</section>`
+ return `<section class="box"><div class="row"><button class="circle" aria-label="Aussprache" onclick="speak(${id})">${icon('sound')}</button>${state.game.name===topics[bank[id].t]?'':'<small>'+topics[bank[id].t]+'</small>'}${heart(id)}</div><h1 lang="en">${en}</h1>${full?'<b>'+de+'</b>':''}${noExample?'<button class="textAction exampleReveal" onclick="this.outerHTML=exampleButton('+id+')">Beispielsatz zeigen</button>':exampleButton(id)}${bank[id].t>=8&&bank[id].t<=10?'<small class="usage">'+topicHints[bank[id].t]+' · '+['Alltag & frühe soziale Medien','Chats & Popkultur','Gaming & Memes'][bank[id].t-8]+' · auch anderswo gebräuchlich</small>':bank[id].t===5?'<small class="usage">Bronx · Auch in anderen Teilen von NYC und den USA gebräuchlich</small>':bank[id].t===6?'<small class="usage">US-Englisch · In den 80ern populär, heute teils retro</small>':''}</section>`
 }
 // One non-stackable pass per 100 resolved quiz cards across rounds.
 function countCard(skipped=false){
@@ -696,6 +698,7 @@ function options(){
  <section class="box"><h3>Training</h3>
  <h3>Daily Quest</h3>${choice('goal','Daily Quest',[10,20,50,100],n=>n+' richtig')}
  <h3>Quick Spin</h3>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}
+ ${toggle('exampleFirst','Beispielsatz schon vor der Antwort zeigen',state.exampleFirst)}<p>Sonst erscheint er erst nach der Antwort, weil er die Lösung oft verrät. Antippen von „Beispielsatz zeigen“ holt ihn trotzdem.</p>
  <h3>Automatisch weiter</h3>${choice('autoNext','Nach richtiger Antwort automatisch weiter',[0,1200,2000],n=>n?String(n/1000).replace('.',',')+' s':'Aus')}<p>Nach einer richtigen Antwort geht es von selbst zur nächsten Frage. Antippen hält an.</p>
  <h3>Schwierigkeit</h3>${choice('level','Schwierigkeit',[0,1,2],n=>['Entspannt','Normal','Hardcore'][n])}
  <p>Entspannt mischt die falschen Antworten zufällig. Bei Hardcore sehen alle Antworten fast gleich aus.</p>

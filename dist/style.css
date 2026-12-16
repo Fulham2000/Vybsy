@@ -1274,3 +1274,5 @@ svg.karma{overflow:hidden}
 .swipeGame{overflow-x:clip}
 .night #app .welcomeCard .obPick[aria-pressed=true] :is(strong,span){color:#e5ff7a}
 .night #app .welcomeCard .obPick:not([aria-pressed=true]) strong{color:#17171c}
+/* 5.11 */
+#app .quiz .exampleReveal{display:block;min-height:36px;padding:4px 0;font-size:14px;text-align:left}

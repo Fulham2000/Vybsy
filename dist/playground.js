@@ -254,7 +254,7 @@ function exerciseBody(g,id,k){
  if(k==='fake')return box('Spot the Fake','Welches Paar ist falsch?')+choices(i=>bank[i].a[0]+'<span class="pairDe">'+bank[i===id?g.decoy:i].a[1]+'</span>')
  if(k==='spell')return box('Ergänze die Buchstaben',target(id,true).text,'<p>'+de+'</p>')+`<form class="spellForm" onsubmit="checkSpell(this);return false"><input name="letters" aria-label="Fehlende Buchstaben" placeholder="Fehlende Buchstaben" required maxlength="70" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="cta full">Prüfen</button></form>`
  if(k==='recall')return box('Was bedeutet das?',en)+`<button class="cta full" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Aufdecken</button><div hidden><h3>${de}</h3><button class="box choice" onclick="pick(${id})">Gewusst</button><button class="box choice" onclick="pick(${g.opts.find(i=>i!==id)})">Noch üben</button></div>`
- return entry(id,false)+'<small>Was bedeutet das?</small>'+german()
+ return entry(id,false,!state.exampleFirst)+'<small>Was bedeutet das?</small>'+german()
 }
 function checkSpell(form){
  const g=state.game,id=g.ids[g.j]
