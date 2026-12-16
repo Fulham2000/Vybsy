@@ -1,5 +1,5 @@
 const images='vybsy-img-v1'
-const version='vybsy-165',media='vybsy-audio-v1'
+const version='vybsy-166',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=131",
@@ -19,7 +19,7 @@ const core=[
  "/moods.js?v=62",
  "/playground.js?v=62",
  "/fx.js?v=12",
- "/app.js?v=152",
+ "/app.js?v=153",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -31,6 +31,9 @@ const core=[
  "/mascot-slay.svg",
  "/mascot-gold.svg",
  "/mascot-vlogger.webp",
+ "/mascot-punk-hang.webp",
+ "/mascot-punk-swing.webp",
+ "/mascot-punk-tile.webp",
  "/mascot-lowkey.webp",
  "/mascot-human-error.webp",
  "/mascot-cozy-error.webp",
@@ -47,13 +50,13 @@ const core=[
  "/fonts/instrument-serif.woff2",
  "/fonts/instrument-serif-italic.woff2",
  "/manifest.webmanifest",
- "/vybsy-v24.webmanifest",
+ "/vybsy-v25.webmanifest",
  "/homescreen.html",
  "/apple-touch-icon.png",
  "/apple-touch-icon-precomposed.png",
- "/crush-v24-180.png",
- "/crush-v24-192.png",
- "/crush-v24-512.png"
+ "/punk-v25-180.png",
+ "/punk-v25-192.png",
+ "/punk-v25-512.png"
 ]
 const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading
