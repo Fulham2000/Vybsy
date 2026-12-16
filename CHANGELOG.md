@@ -1,0 +1,29 @@
+# Vybsy – Änderungsprotokoll
+
+Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
+Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
+
+## 16.12.2026
+- **Ab jetzt:** Weiterarbeit in Claude auf dem Stand von heute 09:06 Uhr. Jede Änderung wird gespeichert und hier eingetragen.
+- 09:06 Uhr (hochgeladen aus ChatGPT): 2.425 Karten, 30 Kategorien, Hard Pass, Charts, Loot und neue Designs. Die Versionsnummer in der App steht noch auf 1.8.
+
+## 15.12.2026
+- 22:24 – Charts: Deine Ranglisten auf Home, in Loot und im Bereichstitel
+- 22:22 – Best of: neuer Name und einheitliches NEW-Grün für die Bestenlisten
+- 22:19 – Bei falscher Antwort unter der Animation nur die Lösung zeigen
+- 22:16 – Playground beginnt mit Daily Five, Slang of the Day entfernt
+- 22:15 – Kategorien direkt starten, Trainingsmodus speichern und während der Runde wechseln
+- 22:08 – Kompakte Tageskarte in Mint, Miami-Grafik optional
+- 22:05 – 1.8: Sprechblase „You got this.“ / „Du packst das.“
+- 22:01 – 1.8 Quality Edition: sichere Backups, Offline-Updates, Lernstatistik, Loot, Ranglisten, mobile Ansicht
+- 21:52 – 1.7: veröffentlichter Stand mit Miami, Loot und Brain Check (Sicherung im Zweig `archive/v1.7`)
+- 21:10 – 1.5: Miami-Look; Fehler behoben (Schwarzer Humor als Standard, „Rekord 1 Tag“, Fresh Blood „neu“ statt „fällig“, Hinweis wenn Teilen nicht geht)
+- 20:58 – 1.4: kompakte Kacheln für Playground und Top 9, Maskottchen No Cap, Slay, Gold Tooth, Night-Fix der Kategorie-Leiste
+- 20:39 – 1.3: neue Startseite, Maskottchen-Auswahl, Sprechblase statt „BET.“-Sticker, weißer Schneefall, Design- und Qualitätskontrolle
+- 20:07 – 1.2: neuer Playground mit Kacheln, Arcade-Challenges, Match Up und Scenes
+- 20:03 – 1.1: Tagesziel, Rundenlänge, Schwierigkeit, Lieblingskategorien, Backup, Über Vybsy
+- 19:37 – Einheitliche Schriften Inter und Instrument Serif, lokal eingebunden
+- 19:35 – Begrüßung je nach Tageszeit
+- 19:32 – Alte Icons, Manifeste und frühere Vorschau entfernt
+- 19:30 – Schwerere Antwortoptionen, farbige Kategorie-Icons, Fortschrittsbalken auf Kacheln
+- 19:20 – Ausgangsstand aus ChatGPT: 2.025 Lernkarten, Audio, Playground, Tests
