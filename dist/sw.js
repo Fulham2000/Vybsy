@@ -1,8 +1,8 @@
 const images='vybsy-img-v1'
-const version='vybsy-130',media='vybsy-audio-v1'
+const version='vybsy-131',media='vybsy-audio-v1'
 const core=[
  "/",
- "/style.css?v=100",
+ "/style.css?v=101",
  "/phrases.js?v=41",
  "/art.js?v=33",
  "/weather.js?v=25",
@@ -12,12 +12,13 @@ const core=[
  "/vice.js?v=1",
  "/indie.js?v=1",
  "/miamivibes.js?v=1",
+ "/whimsy.js?v=1",
  "/progress.js?v=55",
  "/heartbeat.js?v=39",
  "/moods.js?v=60",
  "/playground.js?v=49",
  "/fx.js?v=10",
- "/app.js?v=118",
+ "/app.js?v=119",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -37,6 +38,9 @@ const core=[
  "/mascot-duo.webp",
  "/mascot-raccoon.webp",
  "/mascot-santa.webp?v=3",
+ "/mascot-biker-bot.webp",
+ "/mascot-keep-it-real.webp",
+ "/mascot-bar-banter.webp",
  "/miami.svg",
  "/fonts/inter.woff2",
  "/fonts/instrument-serif.woff2",
