@@ -1172,3 +1172,30 @@ svg.karma{overflow:hidden}
 /* 5.2 · Streak-Freeze */
 .flame .freeze{font-style:normal;margin-left:2px}
 #app .calendar .frozen{background:#cfe8ff;color:#123a5c}
+/* 5.3 · Level */
+.lvlBadge{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:12px;font-weight:800;line-height:1;color:var(--text,#20231f);background:radial-gradient(var(--card,#fff) 58%,transparent 60%),conic-gradient(#8663ee var(--p,0%),var(--rule,#e6e5df) 0);flex:none}
+#points{gap:6px;padding-left:8px}
+.lvlBadge.big{width:64px;height:64px;font-size:24px;background:radial-gradient(var(--card,#fff) 62%,transparent 64%),conic-gradient(#8663ee var(--p,0%),var(--rule,#e6e5df) 0)}
+#app .levelCard{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.levelCard>div{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.levelCard small{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted,#595c56)}
+.levelCard b{font-family:"Instrument Serif",Georgia,serif;font-size:28px;font-weight:400;line-height:1.05}
+.levelCard span{font-size:13px;color:var(--muted,#595c56)}
+.levelCard .lvlBar{display:block;height:6px;border-radius:4px;background:var(--rule,#e6e5df);margin:6px 0 2px;overflow:hidden}
+.levelCard .lvlBar i{display:block;height:100%;background:#8663ee;border-radius:4px}
+.levelUp{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);background:rgba(20,18,28,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);animation:vyFade .25s ease}
+.levelUpCard{width:min(340px,100%);text-align:center;background:#eaff86;color:#191a17;border:2px solid #191a17;border-radius:28px;box-shadow:0 6px #191a17;padding:26px 22px 20px;display:flex;flex-direction:column;align-items:center;gap:4px;animation:vyPop .55s cubic-bezier(.3,1.6,.5,1)}
+.levelUpCard small{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.levelUpCard .lvlNum{font-family:"Instrument Serif",Georgia,serif;font-size:96px;line-height:.95}
+.levelUpCard .lvlNew{margin:4px 0 0;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#191a17;color:#eaff86;border-radius:20px;padding:3px 10px}
+.levelUpCard b{font-size:26px;font-weight:800;letter-spacing:-.5px;margin-top:6px}
+.levelUpCard>span{font-size:15px;margin-bottom:14px}
+.levelUpCard .cta{width:100%;justify-content:center}
+@keyframes vyFade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.levelUp,.levelUpCard{animation:none}}
+.lvlConfetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.lvlConfetti i{position:absolute;top:-20px;width:8px;height:14px;border-radius:2px;transform:rotate(var(--r));animation:vyFall 2.6s cubic-bezier(.3,.6,.6,1) var(--d) forwards}
+@keyframes vyFall{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg))}}
+.levelUpCard{position:relative}
+.levelUp .levelUpCard .cta{background:#191a17!important;color:#fff!important;border:0!important;box-shadow:none!important;min-height:48px;display:flex;align-items:center;gap:8px}
+.levelUp .levelUpCard .cta svg{stroke:#fff}

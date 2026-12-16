@@ -387,6 +387,7 @@ function brain(tab=brainTab){
  <section class="brainIntro"><small>Deine Statistik</small><h1>Brain Check</h1>
  <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
  ${meter(100*learned/bank.length)}</section>
+ ${typeof levelCard==='function'?levelCard():''}
  ${switcher(['Übersicht','Wörter','Slang DNA','Rückblick'],tab,'brain')}
  ${[()=>summary(d,today),()=>collection(today),()=>profile(d,today),()=>recap(d,today)][tab]()}</div>`
  if(retain)app.querySelector('.switcher [aria-pressed=true]')?.focus({preventScroll:true})

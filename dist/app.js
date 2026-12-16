@@ -10,7 +10,7 @@ function answerFeedback(ok){
 // XP: 10 pro Treffer, ab 5 in Folge ×1,5, ab 10 ×2, ab 20 ×3
 function comboMult(c){return c>=20?3:c>=10?2:c>=5?1.5:1}
 function xpTotal(){return state.ok*10+(state.bonusXp||0)}
-function pointsLabel(){const d=streakDays();const f=state.progress.freezes||0;return '✦ '+xpTotal().toLocaleString('de-DE')+' XP'+(d?'<span class="flame">🔥 '+d+(f?' <i class="freeze" aria-label="'+f+' Streak-Freeze">🧊</i>':'')+'</span>':'')}
+function pointsLabel(){const d=streakDays();const f=state.progress.freezes||0,v=levelProgress();return '<span class="lvlBadge" style="--p:'+v.pct+'%" aria-label="Level '+v.L+'">'+v.L+'</span>'+xpTotal().toLocaleString('de-DE')+' XP'+(d?'<span class="flame">🔥 '+d+(f?' <i class="freeze" aria-label="'+f+' Streak-Freeze">🧊</i>':'')+'</span>':'')}
 let autoTimer
 function stopAutoNext(){clearTimeout(autoTimer);autoTimer=0;document.querySelector('.autoGo')?.classList.remove('autoGo')}
 function armAutoNext(g,ok){
@@ -21,6 +21,26 @@ function armAutoNext(g,ok){
  autoTimer=setTimeout(()=>{autoTimer=0;if(state.game===g&&page===4&&g.pick!==undefined)advance()},state.autoNext)
 }
 document.addEventListener('pointerdown',e=>{if(autoTimer&&!e.target.closest?.('.quiz .full'))stopAutoNext()},true)
+// Level: Schwelle für Level L = 25·(L−1)·(L+2) XP
+const rankTitles=[[1,'Tourist','Gerade gelandet'],[3,'Fresher','Erstsemester im Slang'],[5,'Local','Du gehörst dazu'],[8,'Regular','Stammgast im Pub'],[10,'Proper Geezer','Ein echter Kerl, innit'],[13,'Slang Scholar','Gelehrter der Gosse'],[16,'Certified Rizzler','Charme mit Zertifikat'],[20,'Main Character','Die Story dreht sich um dich'],[25,'Vibe Lord','Herrscher über alle Vibes'],[30,'Slang Sensei','Meister der Umgangssprache'],[40,'Built Different','Aus anderem Holz geschnitzt'],[50,'Final Boss','Niemand kommt an dir vorbei']]
+const levelAt=L=>25*(L-1)*(L+2)
+function levelOf(xp=xpTotal()){let L=1;while(L<99&&xp>=levelAt(L+1))L++;return L}
+function rankOf(L){let r=rankTitles[0];for(const t of rankTitles)if(L>=t[0])r=t;return r}
+function levelProgress(xp=xpTotal()){const L=levelOf(xp),a=levelAt(L),b=levelAt(L+1);return {L,pct:Math.round(100*(xp-a)/(b-a)),left:b-xp,title:rankOf(L)[1],meaning:rankOf(L)[2]}}
+function levelCard(){const v=levelProgress();return `<section class="box levelCard"><span class="lvlBadge big" style="--p:${v.pct}%">${v.L}</span><div><small>Level ${v.L}</small><b lang="en">${v.title}</b><span>${v.meaning}</span><span class="lvlBar"><i style="width:${v.pct}%"></i></span><span>Noch ${v.left.toLocaleString('de-DE')} XP bis Level ${v.L+1}${rankOf(v.L+1)[1]!==v.title?' · '+rankOf(v.L+1)[1]:''}</span></div></section>`}
+function checkLevelUp(){
+ const L=levelOf()
+ if(!state.seenLevel||L<=state.seenLevel){if(!state.seenLevel){state.seenLevel=L;save()}return}
+ state.seenLevel=L;save();stopAutoNext()
+ const [,title,meaning]=rankOf(L),newTitle=rankOf(L-1)[1]!==title
+ document.querySelector('.levelUp')?.remove()
+ const el=document.createElement('div');el.className='levelUp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Level '+L)
+ const bits=matchMedia('(prefers-reduced-motion: reduce)').matches?'':Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;--d:${(i%9)*90}ms;--r:${(i*47)%360}deg;background:${['#ff5fae','#ffd24d','#5ec8ff','#b5a2ff','#c9f27a'][i%5]}"></i>`).join('')
+ el.innerHTML=`<div class="lvlConfetti" aria-hidden="true">${bits}</div><div class="levelUpCard"><small>Level up!</small><span class="lvlNum">${L}</span>${newTitle?'<p class="lvlNew">Neuer Titel</p>':''}<b lang="en">${title}</b><span>${meaning}</span><button class="cta" onclick="this.closest('.levelUp').remove()">Let’s go ${icon('arrow')}</button></div>`
+ el.addEventListener('click',e=>{if(e.target===el)el.remove()})
+ document.body.append(el);el.querySelector('button').focus({preventScroll:true})
+ if(state.lootSound)try{jingle?.()}catch{}
+}
 // Tägliche Erinnerung (nur iPhone-App): höchstens eine pro Tag, für die nächsten 7 Tage geplant
 const remindHours=[8,12,18,20,22]
 const remindLines=[['Oi, mate! 👋','Zwei Minuten Slang? Dein Quick Spin wartet.'],['Vibe check ✨','Fünf Karten, dann bist du wieder up to date.'],['No cap 🧢','Heute schon was Neues gelernt? Jetzt geht’s fix.'],['Lowkey Zeit für Vybsy','Eine kurze Runde, dann ist die Daily Quest drin.'],['Cheers, mate! ☕','Kaffee in der einen Hand, Slang in der anderen?']]
@@ -61,7 +81,7 @@ function reminderBox(){
  <p>Höchstens eine Mitteilung am Tag. Ist die Daily Quest schon geschafft, kommt heute keine mehr.</p></section>`
 }
 // App-Infos
-const appVersion={n:'5.2',date:'16.12.2026'}
+const appVersion={n:'5.3',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-pug.webp?v=3','Lord Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['mascot-human-error.webp','Human Error',undefined,'scene'],['mascot-cozy-error.webp','Cozy Error',undefined,'scene'],['mascot-green-error.webp','by AI',undefined,'scene'],['mascot-biker-bot.webp','Biker Bot',undefined,'scene'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene']]
@@ -227,7 +247,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19}
+ const fresh={tapFeel:true,lookV:4,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -273,6 +293,7 @@ function loadState(){
   if(Number.isSafeInteger(saved.bonusXp)&&saved.bonusXp>0)fresh.bonusXp=saved.bonusXp
   if([0,1200,2000].includes(saved.autoNext))fresh.autoNext=saved.autoNext
   fresh.remindOn=saved.remindOn===true
+  if(Number.isInteger(saved.seenLevel)&&saved.seenLevel>0&&saved.seenLevel<100)fresh.seenLevel=saved.seenLevel
   if(remindHours.includes(saved.remindAt))fresh.remindAt=saved.remindAt
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
@@ -520,6 +541,7 @@ function pick(i){
   if(!ok&&g.lost>=3)fxRun('eyeroll')
   else if(ok&&ms>0&&ms<2000&&!goalHit)fxRun('speed')
   armAutoNext(g,ok)
+  if(ok)checkLevelUp()
  }
  const tapped=g.opts&&(g.textOnly||kind(g,id)!=='recall')&&app.querySelector?.('.quiz .choice[onclick="pick('+i+')"]')
  if(tapped&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
@@ -803,6 +825,7 @@ if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!=
 applyTheme(state.theme)
 show(0)
 checkRelease()
+checkLevelUp()
 scheduleReminder()
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')scheduleReminder()})
 if(!iphoneApp&&'serviceWorker' in navigator){
