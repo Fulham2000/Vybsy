@@ -16,6 +16,7 @@ function jump(ok,play){
  </g>
  <g class="halo"><ellipse cx="170" cy="37" rx="40" ry="9" stroke-width="7"/><ellipse cx="170" cy="37" rx="40" ry="9" stroke="#ffd639" stroke-width="3.5"/></g>
  <path class="sparkle" d="M233 50l4 14 12 4-12 4-4 14-4-14-12-4 12-4ZM116 103l3 9 8 3-8 3-3 9-3-9-8-3 8-3Z" fill="#ffda50"/>`
+ const flamingo=`<g class="flamingo"><g transform="translate(-26 0)"><path d="M318 166l2-34M326 166l-4-34" stroke="#ff4fa3" stroke-width="3"/><path d="M300 120q4-26 26-24q22 2 16 22q-8 16-28 12q-14-2-14-10Z" fill="#ff94cb"/><path d="M332 100q6-30-6-42q-6-6-14-2" stroke="#ff94cb" stroke-width="7" fill="none"/><circle cx="310" cy="55" r="8" fill="#ff94cb"/><path d="M303 56q-10 2-12 10l6-2" fill="#191a17" stroke="#191a17" stroke-width="2"/><circle cx="311" cy="53" r="1.6" fill="#191a17" stroke="none"/><path d="M314 108q8 4 16-2" stroke="#e0538f" stroke-width="2.5" fill="none"/></g></g>`
  const bolt=`
  <path class="bolt" d="M176 -4h38l-32 31h20l-49 57 13-38h-20Z" fill="#ffe053"/>
  <g class="smoke" stroke="#797383" stroke-width="3"><path d="M153 43q12-9 0-17t1-17M181 40q-10-6 0-14t-1-16M199 49q12-7 6-14"/></g>
@@ -34,6 +35,6 @@ function jump(ok,play){
  <g class="skater">
  <path d="M102 178Q104 144 135 140Q108 115 154 119H190Q230 116 205 140Q237 142 238 178Z" fill="#201e25"/>
  <path d="M129 132l41 19 41-19m-55 14v18m28-18v18" stroke="#ffafdb"/>
- <g class="grin">${face}</g>${ok?'':burnt}</g>${ok?angel:bolt}</svg>
+ <g class="grin">${face}</g>${ok?'':burnt}</g>${ok?angel:bolt}${ok&&state.season===2?flamingo:''}</svg>
  <p class="joke" lang="en">${ok?'Absolutely divine.':'Well, shit.'}</p>`
 }

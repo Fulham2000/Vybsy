@@ -1,5 +1,5 @@
 // App-Infos
-const appVersion={n:'2.1',date:'16.12.2026'}
+const appVersion={n:'2.2',date:'16.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
@@ -9,7 +9,7 @@ const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You g
 const fxRun=(k,...a)=>typeof fxPlay==='function'&&fxPlay(k,...a)
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
-const newTopics=[29,28,27,20,21,22,23,24,25,26]
+const newTopics=[30,29,28,27,20,21,22,23,24,25,26]
 function tileSticker(i,counts){
  if(newTopics.includes(i)&&!counts[i])return '<em class="tSticker new">NEW</em>'
  const max=Math.max(...counts)
@@ -117,7 +117,7 @@ const key='vybsy-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
@@ -156,6 +156,7 @@ function loadState(){
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
+  fresh.lookProps=saved.lookProps!==false
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
@@ -219,10 +220,11 @@ const homeSections=[
  ["Gen Check", "Gen Alpha bis Gen Z", [10,4,21,9]],
  ["Bot or Not?", "AI & Co.", [1,22,3]]
 ]
+function homeSecs(){const t=topics.indexOf('Miami Vibes');return state.season===2&&t>=0?[['Miami Vibes','Spanglish & 305 · nur im Miami-Look',[t]],...homeSections]:homeSections}
 function topicSections(){
  const counts=topics.map(()=>0)
  for(const id of state.learned)counts[bank[id].t]++
- return homeSections.map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
+ return homeSecs().map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
  <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<3||ids.length<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>3?`<button class="tile moreTile" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>${ids.length-3} Bonus-${ids.length-3===1?'Kategorie':'Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>${k===2?ticker(1):''}`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Fehlertraining · ${state.errors.length}</span>${icon('arrow')}</button>`
@@ -248,7 +250,7 @@ function show(p){
  ${homeStrip()}
  <div class="powerTiles"><button class="power play" onclick="show(7)"><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5Z"/></svg></i><span class="pwrTxt"><b>Playground</b><span>Mini-Games</span></span></button><button class="power top" onclick="show(5)"><i class="pwrIco" aria-hidden="true">${chartTrophy()}</i><span class="pwrTxt"><b lang="en">Charts</b><span>Deine Ranglisten</span></span></button></div>
  ${ticker(0)}
- <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
+ <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSecs().map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
  ${topicSections()}`
  if(p===1)library(state[shelf].length?shelf:state.fav.length?'fav':state.broken.length?'broken':'fav')
  if(p===2)brain()
@@ -427,7 +429,8 @@ autoNight?.addEventListener?.('change',()=>{if(state.display===2)applyTheme(stat
 function applyTheme(i){
  state.theme=i
  state.night=state.display===2?!!autoNight?.matches:state.display===1
- const root=document.documentElement
+ const root=document.documentElement,hr=new Date().getHours()
+ root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
  Object.assign(root.dataset,{miamiArt:state.miamiArt,theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
  root.classList.toggle('night',state.night)
  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',getComputedStyle(root).getPropertyValue('--paper').trim())
@@ -473,7 +476,7 @@ function options(){
  <section class="box fxBox"><h3>Freche Animationen</h3>${(typeof fxList!=='undefined'?fxList:[]).map(([k,t,d])=>`<label><input id="fx_${k}" type="checkbox" ${state.fx?.[k]!==false?'checked':''} onchange="state.fx={...state.fx,${k}:this.checked};save()"><span>${t}<small>${d}</small></span></label>`).join('')}<p>Wenn am Gerät „Bewegung reduzieren“ aktiv ist, bleiben alle Animationen aus.</p></section>
  <section class="box"><h3>Schrift auf Lernkarten</h3>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
  <div id="miamiLook" ${state.season===2?'':'hidden'}>${toggle('miamiArt','Palmen und Sonne anzeigen',state.miamiArt)}</div>
- ${toggle('skyMotion','Hintergrund-Animation (Sterne, Schnee, Miami)',state.skyMotion)}
+ ${toggle('skyMotion','Hintergrund-Animation (Sterne, Schnee, Regen, Neon)',state.skyMotion)}${toggle('lookProps','Maskottchen-Outfit im Look (Brille, Mütze, Hut)',state.lookProps!==false)}
  <details class="more"><summary>Mehr Einstellungen</summary><h3>Kartenabstand</h3>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
  <h3>Kartenecken</h3>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</details></section>
  <button class="restoreLook" onclick="resetLook()">Nur den Look zurücksetzen</button></div>
@@ -504,7 +507,7 @@ function options(){
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
- <details class="box"><summary>Was ist neu?</summary><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
+ <details class="box"><summary>Was ist neu?</summary><p><b>2.2</b><br>Neue Looks Lo-Fi Chill, NYC Subway und London Calling. Miami mit Neon-Logo, Outfit fürs Maskottchen, Synth-Sound, Flamingo, Farben nach Tageszeit und der Kategorie „Miami Vibes“.</p><p><b>2.1</b><br>Freche Animationen: Augenrollen, Speed-Lines, ungeduldiges und dehnbares Maskottchen, Mwah!, Tagesziel-Dab und Schlafmaske. Einzeln abschaltbar unter Optionen → Look.</p><p><b>2.0</b><br>„Sneaky, sneaky“: Das Maskottchen lugt aus der Bonus-Kachel und lässt die restlichen Kategorien raus.</p><p><b>1.9</b><br>Startseite übersichtlicher: Ab der vierten Kategorie lässt sich jeder Bereich ausklappen.</p><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
  <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
  <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }
@@ -555,8 +558,9 @@ async function jingle(){
   const now=audio.currentTime
   ;[523.25,659.25,783.99,1046.5,1318.51].forEach((frequency,i)=>{
    const tone=audio.createOscillator(),gain=audio.createGain(),t=now+i*.09
+   if(state.season===2){tone.type='sawtooth';frequency*=.75}
    tone.frequency.value=frequency;tone.connect(gain);gain.connect(audio.destination)
-   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.11,t+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+.48)
+   gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(state.season===2?.045:.11,t+.018);gain.gain.exponentialRampToValueAtTime(.0001,t+.48)
    tone.start(t);tone.stop(t+.5)
   })
  }catch{notify('Ton ist auf diesem Gerät nicht verfügbar')}

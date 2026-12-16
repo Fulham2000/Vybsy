@@ -1009,3 +1009,69 @@ button:disabled{opacity:.6;cursor:not-allowed}
 @keyframes fxBoing{0%{transform:scale(1.12,.82)}40%{transform:scale(.92,1.1)}70%{transform:scale(1.04,.97)}100%{transform:none}}
 .fxBoingTxt b{position:absolute;transform:translate(-50%,-50%) rotate(-8deg);font-size:22px;background:#ffd24d;color:#191a17;border:2px solid #191a17;border-radius:12px;padding:2px 10px;animation:fxPopUp .9s both}
 @media (prefers-reduced-motion:reduce){.fxPop{display:none}}
+
+/* v2.2 Looks: Lo-Fi Chill (3), NYC Subway (4), London Calling (5) + Miami-Extras */
+.hero>.lookFace{position:absolute;right:2%;width:41%;pointer-events:none;z-index:1}
+.hero .lookFace>img{position:relative;display:block;width:100%;right:auto;max-height:none}
+.lookFace .lookProp{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.lookProp .steam{animation:steam 2.4s ease-in-out infinite;transform-box:fill-box}
+@keyframes steam{0%,100%{opacity:.2;transform:translateY(3px)}50%{opacity:1;transform:translateY(-3px)}}
+.hero.impatient>.lookFace{animation:fxImpatient 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.hero>.lookFace.fxBoing{animation:fxBoing .7s cubic-bezier(.3,1.8,.5,1)}
+.hero>.lookRide{position:absolute;bottom:-11px;left:0;height:22px;width:auto;z-index:2;pointer-events:none;animation:ride 11s linear infinite}
+.hero>.lookRide.bus{height:34px;bottom:-14px;animation-duration:16s}
+@keyframes ride{0%{left:-40%;opacity:0}6%{opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+.lookRide.bus{transform:scaleX(-1)}
+@keyframes rainFall{from{top:-30px}to{top:105%}}
+#skyline[data-kind="rain"] i{color:#8193b8;opacity:.42;font-size:15px!important;font-weight:300}
+#skyline[data-kind="rain"].animate i{animation:rainFall 1.6s linear infinite!important}
+#skyline[data-kind="rain"].animate i:nth-child(3n){animation-duration:2.1s!important}
+#skyline[data-kind="rain"].animate i:nth-child(4n){animation-duration:1.3s!important}
+[data-season="5"] #skyline[data-kind="rain"].animate i{animation-duration:1s!important}
+#skyline[data-kind="city"] i{color:#fccc0a;opacity:.5}
+/* Lo-Fi Chill */
+:root[data-season="3"]{--paper:#f2eee8;--lime:#cdc3ea;--pop:#bcd8cc;--ink:#5e4f9e;--card:#fbf9f6;--border:#e3ddd3}
+:root.night[data-season="3"]{--paper:#1c1a24;--card:#272433;--border:#3d394f;--ink:#c3b5ff;--lime:#cdc3ea;--pop:#3f5a50}
+[data-season="3"] #app .hero{background:repeating-linear-gradient(105deg,#ffffff00 0 22px,#ffffff38 22px 23px,#ffffff00 23px 47px),linear-gradient(170deg,#cdc3ea 0%,#dccfe4 55%,#efd9cc 100%)}
+.night[data-season="3"] #app .hero{background:repeating-linear-gradient(105deg,#ffffff00 0 22px,#ffffff14 22px 23px,#ffffff00 23px 47px),radial-gradient(circle at 18% 120%,#ffb86b55,transparent 45%),linear-gradient(170deg,#2a2540 0%,#3a2d4d 60%,#4b3550 100%)}
+/* NYC Subway */
+:root[data-season="4"]{--paper:#f6f5f1;--lime:#fccc0a;--pop:#cfe0ff;--ink:#0039a6;--border:#e2e0d8}
+:root.night[data-season="4"]{--paper:#101216;--card:#1b1e25;--border:#323743;--ink:#fccc0a;--lime:#fccc0a;--pop:#1d3566}
+[data-season="4"] #app .hero{background:linear-gradient(0deg,transparent 0 0),repeating-linear-gradient(90deg,#191a17 0 10px,#fff 10px 20px) left bottom/100% 10px no-repeat,linear-gradient(170deg,#ffd84a,#fcc60a)}
+.night[data-season="4"] #app .hero{background:repeating-linear-gradient(90deg,#fccc0a 0 10px,#191a17 10px 20px) left bottom/100% 8px no-repeat,linear-gradient(170deg,#141a2b,#24304f)}
+[data-season="4"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--mta)}
+[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+1){--mta:#ee352e}[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+2){--mta:#00933c}
+[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+3){--mta:#0039a6}[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+4){--mta:#ff6319}
+[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+5){--mta:#fccc0a}[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+6){--mta:#b933ad}
+[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+7){--mta:#6cbe45}[data-season="4"] #app .grid .tile[data-topic]:nth-child(8n+8){--mta:#a7a9ac}
+[data-season="4"] .jumpBar button::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px;background:var(--mta,#0039a6)}
+[data-season="4"] .jumpBar button:nth-child(6n+1){--mta:#ee352e}[data-season="4"] .jumpBar button:nth-child(6n+2){--mta:#00933c}[data-season="4"] .jumpBar button:nth-child(6n+3){--mta:#0039a6}
+[data-season="4"] .jumpBar button:nth-child(6n+4){--mta:#ff6319}[data-season="4"] .jumpBar button:nth-child(6n+5){--mta:#b933ad}[data-season="4"] .jumpBar button:nth-child(6n+6){--mta:#6cbe45}
+/* London Calling */
+:root[data-season="5"]{--paper:#f3f1ee;--lime:#d6dfec;--pop:#d4dcf0;--ink:#c8102e;--border:#e2ded8}
+:root.night[data-season="5"]{--paper:#0f1424;--card:#1a2038;--border:#2e3758;--ink:#ff7a8a;--lime:#d6dfec;--pop:#24305a}
+[data-season="5"] #app .hero{background:repeating-linear-gradient(100deg,#ffffff00 0 16px,#ffffff55 16px 17px,#ffffff00 17px 33px),linear-gradient(175deg,#c9d3e3,#dfe5ee 60%,#eef0f3)}
+.night[data-season="5"] #app .hero{background:repeating-linear-gradient(100deg,#ffffff00 0 16px,#ffffff18 16px 17px,#ffffff00 17px 33px),linear-gradient(175deg,#1a2242,#2c3a66)}
+[data-season="5"] .spotGroup h2>span{color:#012169}
+.night[data-season="5"] .spotGroup h2>span{color:#e8ecf7}
+/* Night-Heldentext für die neuen Looks */
+.night:is([data-season="3"],[data-season="4"],[data-season="5"]) #app .hero :is(h1,p,small){color:#fff}
+.night[data-season="4"] #app .hero .cta{background:#fccc0a;color:#191a17}
+[data-season="4"]:not(.night) #app .hero .cta,[data-season="3"]:not(.night) #app .hero .cta{background:#191a17;color:#fff}
+[data-season="5"]:not(.night) #app .hero .cta{background:#c8102e;color:#fff}
+/* Miami: Neon-Logo, Farben nach Tageszeit, Flamingo */
+[data-season="2"] header .logo{animation:neonOn 1.6s steps(1) 1}
+.night[data-season="2"] header .logo{color:#fff;text-shadow:0 0 6px #ff4fa3,0 0 16px #ff4fa3,0 0 28px #ff4fa388}
+.night[data-season="2"] header .logo span{color:#5ee7df;text-shadow:0 0 8px #5ee7df}
+@keyframes neonOn{0%{opacity:.25}10%{opacity:1}18%{opacity:.35}26%{opacity:1}40%{opacity:.6}48%,100%{opacity:1}}
+[data-season="2"]:not(.night)[data-day-time="morning"] #app .hero{background:var(--miami-scene,none) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#bfe6ff 0%,#ffd6ec 60%,#fff1c9 100%)}
+[data-season="2"]:not(.night)[data-day-time="evening"] #app .hero{background:var(--miami-scene,none) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#ff6fa5 0%,#ff9a6b 55%,#ffd36b 100%)}
+[data-season="2"]:not(.night)[data-day-time="late"] #app .hero{background:var(--miami-scene,none) right -6px bottom -4px/66% auto no-repeat,linear-gradient(165deg,#3a1658 0%,#86278a 60%,#ff5f9e 100%)}
+[data-season="2"]:not(.night)[data-day-time="late"] #app .hero :is(h1,p,small){color:#fff}
+.karma .flamingo{transform-box:view-box}
+.karma.play .flamingo{animation:flamWalk 1.8s .3s cubic-bezier(.3,.8,.4,1) both}
+@keyframes flamWalk{0%{transform:translateX(90px)}30%{transform:translateX(50px) rotate(-3deg)}60%{transform:translateX(18px) rotate(3deg)}100%{transform:none}}
+.spots-1 .tile{grid-column:1/-1}
+@media (prefers-reduced-motion:reduce){.hero>.lookRide,[data-season="2"] header .logo,.lookProp .steam{animation:none}.hero>.lookRide{display:none}}
+.selectLine[data-setting="season"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.selectLine[data-setting="season"] button{white-space:nowrap;min-height:40px;font-size:13.5px}

@@ -68,11 +68,11 @@ addEventListener('touchstart',e=>{fxPullY=page===0&&scrollY<=0&&fxOn('pull')&&e.
 addEventListener('touchmove',e=>{
  if(fxPullY==null)return
  fxPullD=Math.max(0,Math.min(140,e.touches[0].clientY-fxPullY))
- const img=document.querySelector('#app .hero>img');if(img){img.classList.remove('fxBoing');img.style.transformOrigin='50% 0';img.style.transform=`scale(${1-fxPullD/700},${1+fxPullD/260})`}
+ const img=document.querySelector('#app .hero>img,#app .hero>.lookFace');if(img){img.classList.remove('fxBoing');img.style.transformOrigin='50% 0';img.style.transform=`scale(${1-fxPullD/700},${1+fxPullD/260})`}
 },{passive:true})
 addEventListener('touchend',()=>{
  if(fxPullY==null)return
- const img=document.querySelector('#app .hero>img')
+ const img=document.querySelector('#app .hero>img,#app .hero>.lookFace')
  if(img&&fxPullD>12){img.style.transform='';void img.offsetWidth;img.classList.add('fxBoing');if(fxPullD>60)fxPop('fxBoingTxt','<b lang="en">Boing!</b>',900,img)}
  else if(img)img.style.transform=''
  fxPullY=null

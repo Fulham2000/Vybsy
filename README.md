@@ -1,4 +1,4 @@
-# Vybsy · Version 2.1
+# Vybsy · Version 2.2
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,12 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 2.2
+
+- Neue Looks unter Optionen → Look → Motiv: **Lo-Fi Chill** (Lavendel, Regen am Fenster, Mütze und Tee), **NYC Subway** (Taxi-Gelb, U-Bahn-Linienfarben an Kategorien und Sprungleiste, durchfahrende U-Bahn, NY-Cap), **London Calling** (Regenhimmel, roter Doppeldecker, Melone und Monokel).
+- Miami: Neon-Logo, das beim Öffnen flackert; Sonnenbrille und Blumenkette fürs Maskottchen; Antwortton „Miami Synth“ und Synth-Jingle bei 10 in Folge; Flamingo bei richtigen Antworten; Farbverlauf nach Tageszeit (morgens, tagsüber, abends, spät); neue Kategorie „Miami Vibes“ (75 Karten Spanglish und 305-Slang), auf der Startseite nur im Miami-Look.
+- Schalter „Maskottchen-Outfit im Look“ zum Abschalten der Accessoires. Neue Datei `miamivibes.js`; 2.500 Karten, 31 Kategorien.
 
 ## Version 2.1
 
