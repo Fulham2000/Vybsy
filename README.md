@@ -1,4 +1,4 @@
-# Vybsy · Version 3.7
+# Vybsy · Version 3.8
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -36,6 +36,12 @@ node tests/offline.cjs
 ```
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
+
+## Version 3.8
+
+- Neuer Look **London** im Tube-Stil: Startkarte in TfL-Blau mit Roundel und Linienfarben (Central, Piccadilly, District, Circle, Metropolitan, Victoria), roter Button, gelbe Bahnsteigkante „MIND THE GAP“, durchfahrende Tube, Bereichstitel als blaue Stationsschilder mit Roundel, Sprungleiste mit Linienstreifen, Kacheln und Fortschrittsbalken in Linienfarben, Fliesen-Hintergrund, Melone und Mini-Roundel fürs Maskottchen.
+- Easter entfernt (wer es gewählt hatte, landet bei Original).
+- Fehler behoben: Seit 3.0 überschrieb die Hasen-Animation eine gleichnamige Sprung-Animation im Spiel.
 
 ## Version 3.7
 

@@ -1047,24 +1047,14 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
 
-/* v3.0 Looks: Winter (4), Easter (5) – Halloween in 3.1 entfernt */
+/* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
 :root[data-season="4"]{--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
 :root.night[data-season="4"]{--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
 [data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
 .night[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
 [data-season="4"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
-:root[data-season="5"]{--paper:#fffaf0;--lime:#fde9a8;--pop:#d8f0ff;--ink:#c2417d;--border:#f1e6cf}
-:root.night[data-season="5"]{--paper:#1d1a24;--card:#2a2533;--border:#433b52;--ink:#ffb3d4;--lime:#fde9a8;--pop:#2d4256}
-[data-season="5"] #app .hero{background:radial-gradient(ellipse 80% 30% at 50% 115%,#a7dd8f 0 60%,transparent 61%),radial-gradient(circle at 12% 22%,#ffd6e8 0 9px,transparent 10px),radial-gradient(circle at 60% 14%,#c9ecff 0 7px,transparent 8px),radial-gradient(circle at 40% 30%,#fff1a8 0 6px,transparent 7px),linear-gradient(170deg,#fff3c4 0%,#ffe1ee 55%,#dff3ff 100%)}
-.night[data-season="5"] #app .hero{background:radial-gradient(ellipse 80% 30% at 50% 115%,#2f4a2a 0 60%,transparent 61%),linear-gradient(170deg,#2b2440 0%,#3a2d4e 60%,#2d3b54 100%)}
-#skyline[data-kind="easter"] i{opacity:.55}
-#skyline[data-kind="easter"] i:nth-child(3n){color:#ff9cc8}#skyline[data-kind="easter"] i:nth-child(3n+1){color:#8fd0ff}#skyline[data-kind="easter"] i:nth-child(3n+2){color:#ffd24d}
-#skyline[data-kind="easter"].animate i{animation:snowDrift linear infinite}
-.night:is([data-season="4"],[data-season="5"]) #app .hero :is(h1,p,small){color:#fff}
-[data-season="5"]:not(.night) #app .hero .cta{background:#c2417d;color:#fff}
+.night[data-season="4"] #app .hero :is(h1,p,small){color:#fff}
 [data-season="4"]:not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
-.hero>.lookRide.bunny{height:28px;bottom:-16px;animation:hop 9s linear infinite}
-@keyframes hop{0%{left:-15%;transform:translateY(0);opacity:0}5%{opacity:1}10%,30%,50%,70%,90%{transform:translateY(-14px)}20%,40%,60%,80%{transform:translateY(0)}95%{opacity:1}100%{left:100%;opacity:0;transform:translateY(0)}}
 
 /* v3.1 NY: U-Bahn-Look – schwarze Stationsschilder, weiße Fliesen, Linienfarben */
 [data-season="3"]:not(.night) body{background:linear-gradient(#e4e2da 1px,transparent 1px) 0 0/36px 18px,linear-gradient(90deg,#e4e2da 1px,transparent 1px) 0 0/36px 18px,#f3f2ec}
@@ -1091,3 +1081,37 @@ button:disabled{opacity:.6;cursor:not-allowed}
 
 /* v3.3 Flamingo bleibt beim Hereinlaufen im Antwortbild */
 svg.karma{overflow:hidden}
+
+/* v3.8 London (5): Tube-Look – Roundel, TfL-Blau, Linienfarben, Mind the Gap */
+:root[data-season="5"]{--paper:#f2f0ea;--lime:#dc241f;--pop:#dfe5f6;--ink:#0019a8;--border:#dcd9cf}
+:root.night[data-season="5"]{--paper:#0b0f1f;--card:#151b33;--border:#283055;--ink:#8ea2ff;--lime:#dc241f;--pop:#1c2a5e}
+[data-season="5"]:not(.night) body{background:linear-gradient(#e2ddd0 1px,transparent 1px) 0 0/30px 15px,linear-gradient(90deg,#e2ddd0 1px,transparent 1px) 0 0/30px 15px,#f2f0ea}
+[data-season="5"] #app .hero{background:repeating-linear-gradient(90deg,#ffd329 0 100%) left bottom/100% 14px no-repeat,linear-gradient(170deg,#0019a8,#00127a)}
+.night[data-season="5"] #app .hero{background:repeating-linear-gradient(90deg,#ffd329 0 100%) left bottom/100% 14px no-repeat,linear-gradient(170deg,#000f6b,#00093f);box-shadow:0 0 0 1px #283055}
+[data-season="5"] #app .hero :is(h1,p,small){color:#fff}
+[data-season="5"] #app .hero h1{font-weight:700;letter-spacing:-.02em}
+[data-season="5"] #app .hero .cta{background:#dc241f;color:#fff}
+[data-season="5"] #app .hero>div:not(.ldnRoundel):not(.lookFace){padding-top:26px;padding-bottom:10px}
+.hero>.ldnRoundel{position:absolute;left:18px;top:16px;z-index:2;pointer-events:none;display:flex;align-items:center;gap:8px}
+.ldnRoundel svg{width:44px;height:28px}
+.ldnRoundel .lines{display:flex;gap:3px}.ldnRoundel .lines i{width:12px;height:6px;border-radius:2px}
+.hero>.mindGap{position:absolute!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;width:auto!important;height:14px!important;padding:0!important;margin:0!important;display:block!important;overflow:hidden;border-radius:0 0 var(--hero-radius,24px) var(--hero-radius,24px);pointer-events:none;z-index:1}
+.mindGap i{display:block;white-space:nowrap;font:800 10px/14px var(--body-font);font-style:normal;letter-spacing:.18em;color:#191a17;padding-left:14px}
+[data-season="5"] .spotGroup h2>span{display:inline-block;background:#0019a8;color:#fff;font-family:var(--body-font);font-weight:700;font-size:.62em;letter-spacing:.01em;padding:6px 14px 6px 34px;border-radius:4px;position:relative}
+[data-season="5"] .spotGroup h2>span::before{content:"";position:absolute;left:9px;top:50%;width:16px;height:16px;margin-top:-8px;border-radius:50%;border:3.5px solid #dc241f;box-sizing:border-box;background:#fff}
+.night[data-season="5"] .spotGroup h2>span{box-shadow:0 0 0 1px #3a4580}
+[data-season="5"] .jumpBar button{background:#fff;color:#0019a8;border-color:#cfd5ea;font-weight:700}
+.night[data-season="5"] .jumpBar button{background:#151b33;color:#fff;border-color:#283055}
+[data-season="5"] .jumpBar button::before{content:"";display:inline-block;width:14px;height:6px;border-radius:2px;margin-right:7px;vertical-align:2px;background:var(--tube,#0019a8)}
+[data-season="5"] .jumpBar button:nth-child(6n+1){--tube:#dc241f}[data-season="5"] .jumpBar button:nth-child(6n+2){--tube:#003688}[data-season="5"] .jumpBar button:nth-child(6n+3){--tube:#007d32}
+[data-season="5"] .jumpBar button:nth-child(6n+4){--tube:#ffd329}[data-season="5"] .jumpBar button:nth-child(6n+5){--tube:#9b0056}[data-season="5"] .jumpBar button:nth-child(6n+6){--tube:#0098d4}
+[data-season="5"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--tube)}
+[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+1){--tube:#dc241f}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+2){--tube:#003688}
+[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+3){--tube:#007d32}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+4){--tube:#ffd329}
+[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+5){--tube:#9b0056}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+6){--tube:#0098d4}
+[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+7){--tube:#b36305}[data-season="5"] #app .grid .tile[data-topic]:nth-child(8n+8){--tube:#6950a1}
+[data-season="5"] #app .grid .tile .tileScore i,[data-season="5"] .bar i{background:var(--tube,#0019a8)}
+[data-season="5"] #points{background:#0019a8;color:#fff;border-color:#0019a8}
+[data-season="5"] #app .powerTiles .power.play .pwrIco{background:#0019a8;color:#fff}
+[data-season="5"] #app .powerTiles .power.top .pwrIco{background:#ffd329}
+.hero>.lookRide.tube{height:24px;bottom:-12px}
