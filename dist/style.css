@@ -1456,3 +1456,10 @@ svg.karma{overflow:hidden}
 .night .brainStats:not(.lootRoom) .brainIntro .meter{background:rgba(255,255,255,.14)}
 .night .brainStats:not(.lootRoom) .brainIntro .meter i{background:var(--lime)}
 .night #app .brainStats .metrics section:first-child{background:color-mix(in srgb,#8663ee 20%,var(--card));color:#fff;border-color:color-mix(in srgb,#8663ee 40%,var(--card))}
+/* 5.25 Einheitliche Aufklapp-Pfeile */
+#app details:not(.secretCase,.fxMore,.usageBox)>summary{list-style:none;display:flex;align-items:center;gap:10px;min-height:44px}
+#app details:not(.secretCase,.fxMore,.usageBox)>summary::-webkit-details-marker{display:none}
+#app details:not(.secretCase,.fxMore,.usageBox)>summary::after{content:'';flex:none;margin-left:auto;width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);opacity:.55;transition:transform .2s}
+#app details:not(.secretCase,.fxMore,.usageBox)[open]>summary::after{transform:rotate(45deg)}
+@media (prefers-reduced-motion:reduce){#app details>summary::after{transition:none}}
+#app .settings .credits a{color:var(--ink);text-decoration:none;font-weight:600}

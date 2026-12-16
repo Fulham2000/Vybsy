@@ -1,8 +1,8 @@
 const images='vybsy-img-v1'
-const version='vybsy-163',media='vybsy-audio-v1'
+const version='vybsy-164',media='vybsy-audio-v1'
 const core=[
  "/",
- "/style.css?v=130",
+ "/style.css?v=131",
  "/phrases.js?v=42",
  "/art.js?v=33",
  "/weather.js?v=25",
