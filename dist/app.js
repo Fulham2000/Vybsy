@@ -2,13 +2,13 @@
 const appVersion={n:'1.8',date:'15.12.2026'}
 const about={contact:'',imprint:''}
 // Maskottchen-Auswahl
-const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth']]
-function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
+const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.png?v=2','Original',0],['crush-dogs.png?v=2','Mütze',1],['crush-dogs.png?v=2','Regenjacke',2],['dog-outfits.png','Christmas',0],['dog-outfits.png','Rainy Day',1],['dog-outfits.png','Sylvi ♥',2]]
+function pickMascot(i){state.mascot=i;save();document.querySelectorAll('.mascotPick button').forEach((b,j)=>b.setAttribute('aria-pressed',j%mascots.length===i));notify(mascots[i][1]+' ist jetzt dein Maskottchen')}
 // Startseite 1.3: Sticker, Streak, Leiste, Ticker, Willkommen
 const bubbleLines=[['Oi, mate!','Hey, Kumpel!'],['No cap.','Ohne Witz.'],['You got this.','Du packst das.'],['Lowkey hyped.','Heimlich voll gehypt.'],['Innit?','Oder etwa nicht?'],['Let’s go!','Los geht’s!'],['Fr fr.','Ganz ehrlich.'],['Vibe check!','Stimmungs-Check!'],['Cheers, mate!','Danke, Kumpel!'],['Big brain time.','Jetzt wird’s schlau.']]
 function heroBubble(){const [en,de]=bubbleLines[Math.floor(Date.parse(dayKey())/86400000)%bubbleLines.length];return `<span class="heroBubble" lang="en" title="${de}"><b>${en}</b><small lang="de">${de}</small></span>`}
 function streakDays(){const p=state.progress,t=dayKey();return p.last>=shift(t,-1)?p.run:0}
-const newTopics=[20,21,22,23,24,25,26]
+const newTopics=[29,28,27,20,21,22,23,24,25,26]
 function tileSticker(i,counts){
  if(newTopics.includes(i)&&!counts[i])return '<em class="tSticker new">NEW</em>'
  const max=Math.max(...counts)
@@ -22,7 +22,7 @@ function homeStrip(){
 }
 const tickerWords=[['no cap','vibes','innit','it’s giving','say less','slay','lowkey','rizz','periodt','fr fr'],['cheers, mate','knackered','skint','gutted','chuffed','bloody hell','sorted','proper','cuppa','gobsmacked']]
 function ticker(k){const w=tickerWords[k].map(x=>`<span>${x}</span>`).join('<i>✦</i>');return `<div class="ticker ${k?'alt':''}" aria-hidden="true"><div>${w}<i>✦</i>${w}<i>✦</i></div></div>`}
-function welcomeScreen(){return `<div class="welcome" role="dialog" aria-modal="true" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1 lang="en">Learn English like a local.</h1><p>Not like a textbook. 2.025 Ausdrücke aus London, New York und dem Internet. Starte mit einer kurzen Runde.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
+function welcomeScreen(){return `<div class="welcome" role="dialog" aria-modal="true" aria-label="Willkommen"><div class="welcomeCard"><span class="heroSticker big">OI, MATE!</span>${homeFace()}<h1 lang="en">Learn English like a local.</h1><p>Not like a textbook. 2.425 Ausdrücke aus London, New York und dem Internet. Starte mit einer kurzen Runde.</p><button class="cta" onclick="state.welcomed=true;save();start(mix)">Let’s go, mate ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button></div></div>`}
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
 function setChoice(key,v){state[key]=v;save();document.querySelectorAll('[data-choice="'+key+'"] button').forEach(b=>b.setAttribute('aria-pressed',b.getAttribute('onclick')===`setChoice('${key}',${v})`))}
@@ -49,7 +49,7 @@ function validBackup(d){
  const p=d.progress
  if(!obj(p)||!nat(p.run)||!nat(p.top)||p.run>p.top||p.last&&!date(p.last))return false
  if(!dict(p.words,(k,w)=>idx(k,bank.length)&&score(w)&&nat(w.lv)&&w.lv<=5&&nat(w.miss)&&nat(w.row)&&(!w.last||date(w.last))&&date(w.due)))return false
- if(!dict(p.badges,(k,v)=>/^[dsth]\d+$/.test(k)&&idx(k.slice(1),k[0]==='h'?topics.length*3:9)&&date(v)))return false
+ if(!dict(p.badges,(k,v)=>/^[dsthg]\d+$/.test(k)&&idx(k.slice(1),k[0]==='h'?topics.length*3:k[0]==='g'?topics.length:k[0]==='s'?secrets.length:9)&&date(v)))return false
  if(!dict(p.days,(k,v)=>date(k)&&score(v)&&nat(v.timed)&&nat(v.time)&&nat(v.best)&&v.timed<=v.n&&
    ['first','early','late','recall'].every(f=>pair(v[f]))&&Array.isArray(v.hours)&&v.hours.length===24&&v.hours.every(pair)&&
    Array.isArray(v.topics)&&v.topics.length<=topics.length&&v.topics.every(pair)&&dict(v.words,(key,a)=>idx(key,bank.length)&&pair(a))))return false
@@ -112,14 +112,19 @@ function importCode(){const t=document.getElementById('backupCode');if(t.hidden|
 function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
 const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
-const key='vybsy-v1',state=loadState(),labels=['Home','Heartbeat','Loot','Brain Check','Optionen']
+const key='vybsy-v1',state=loadState()
+const navItems=[['Home',0,'home'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Brain Check',2,'stats'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0
 function loadState(){
- const fresh={bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
+ const fresh={passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,miamiArt:false,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,dark:true}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('vybsy-v1')||'null')
   if(!saved)return fresh
+  if(Number.isInteger(saved.passCount)&&saved.passCount>0&&saved.passCount<100){
+   fresh.passCount=saved.passCount
+   fresh.passUsed=saved.passUsed===true
+  }
   fresh.progress=readProgress(saved.progress)
   fresh.haptic=saved.haptic===true
   if(Object.hasOwn(trainingModes,saved.trainingMode))fresh.trainingMode=saved.trainingMode
@@ -145,13 +150,14 @@ function loadState(){
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
   fresh.welcomed=saved.welcomed===true||Number(saved.n)>0
-  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<6)fresh.mascot=saved.mascot
+  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<mascots.length)fresh.mascot=saved.mascot
   if(Number.isFinite(saved.matchBest)&&saved.matchBest>0)fresh.matchBest=saved.matchBest
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
   const g=saved.game
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
+   if(!Number.isInteger(g.skipped)||g.skipped<0||g.skipped>g.j-g.score+Number(g.pick!==undefined))g.skipped=0
    const id=g.ids[g.j]
    if(g.mode!=='rush')delete g.deadline
    if(!Number.isFinite(g.activeMs))delete g.activeMs
@@ -204,9 +210,9 @@ function tileProgress(i,count){
  return '<span class="tileScore"><b>'+n+' / '+total+'</b> richtig<i aria-hidden="true" style="--pct:'+100*n/total+'%"></i></span>'
 }
 const homeSections=[
- ["What’s Poppin’?", "Zeitgeist 2026", [20,23]],
+ ["What’s Poppin’?", "Zeitgeist 2026", [20,23,28]],
  ["Street Talk", "Slang Spots", [0,5,2,6,17,7,24,26]],
- ["The Daily Grind", "Alltag & Job", [14,15,18,19,8,25]],
+ ["The Daily Grind", "Alltag & Job", [14,15,18,19,8,25,27,29]],
  ["After Hours", "Dating & Nachtleben", [12,13,11,16]],
  ["Gen Check", "Gen Alpha bis Gen Z", [10,4,21,9]],
  ["Bot or Not?", "AI & Co.", [1,22,3]]
@@ -229,12 +235,15 @@ function show(p){
  pauseQuestion()
  clearTimeout(timer);msg.hidden=true;stopSpeech();page=p;started=0;weather();window.scrollTo(0,0)
  points.innerHTML='✦ '+state.ok*10+' XP'+(streakDays()?'<span class="flame">🔥 '+streakDays()+'</span>':'')
- nav.innerHTML=labels.map((s,i)=>'<button class="'+(([5,7,8].includes(p)?0:p)===[0,1,6,2,3][i]?'on':'')+'" onclick="show('+[0,1,6,2,3][i]+')">'+icon(['home','heart','cup','stats','gear'][i])+s+'</button>').join('')
+ nav.innerHTML=navItems.map(([label,route,symbol])=>{
+  const active=route===([5,7,8].includes(p)?0:p)
+  return `<button ${active?'class="on" aria-current="page"':''} onclick="show(${route})">${icon(symbol)}${label}</button>`
+ }).join('')
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
- if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
+ if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}${g&&state.season===1?leaningSanta:''}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
  ${homeStrip()}
- <div class="powerTiles"><button class="power play" onclick="show(7)"><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5Z"/></svg></i><span class="pwrTxt"><b>Playground</b><span>Mini-Games</span></span></button><button class="power top" onclick="show(5)"><i class="pwrIco" aria-hidden="true">🏆</i><span class="pwrTxt"><b lang="en">Charts</b><span>Deine Ranglisten</span></span></button></div>
+ <div class="powerTiles"><button class="power play" onclick="show(7)"><i class="pwrIco" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5l12 7.5-12 7.5Z"/></svg></i><span class="pwrTxt"><b>Playground</b><span>Mini-Games</span></span></button><button class="power top" onclick="show(5)"><i class="pwrIco" aria-hidden="true">${chartTrophy()}</i><span class="pwrTxt"><b lang="en">Charts</b><span>Deine Ranglisten</span></span></button></div>
  ${ticker(0)}
  <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSections.map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
  ${topicSections()}`
@@ -294,13 +303,48 @@ function entry(id,full){
  let [en,de,ex]=bank[id].a
  return `<section class="box"><div class="row"><button class="circle" aria-label="Aussprache" onclick="speak(${id})">${icon('sound')}</button>${state.game.name===topics[bank[id].t]?'':'<small>'+topics[bank[id].t]+'</small>'}${heart(id)}</div><h1 lang="en">${en}</h1>${full?'<b>'+de+'</b>':''}<button class="example" aria-label="Beispielsatz vorlesen" onclick="speak(${id},2)">${icon("sound")}<span lang="en">${ex}</span></button>${bank[id].t>=8&&bank[id].t<=10?'<small class="usage">'+topicHints[bank[id].t]+' · '+['Alltag & frühe soziale Medien','Chats & Popkultur','Gaming & Memes'][bank[id].t-8]+' · auch anderswo gebräuchlich</small>':bank[id].t===5?'<small class="usage">Bronx · Auch in anderen Teilen von NYC und den USA gebräuchlich</small>':bank[id].t===6?'<small class="usage">US-Englisch · In den 80ern populär, heute teils retro</small>':''}</section>`
 }
+// One non-stackable pass per 100 resolved quiz cards across rounds.
+function countCard(skipped=false){
+ if(skipped)state.passUsed=true
+ if(++state.passCount===100){
+  state.passCount=0
+  state.passUsed=false
+ }
+}
+function passButton(g){
+ const used=state.passUsed,left=100-state.passCount
+ const hint=used?'Neuer Joker nach '+left+(left===1?' Frage':' Fragen'):'Überspringen · Serie bleibt · 0 XP'
+ return `<button type="button" class="hardPass" onclick="hardPass(${g.j})" ${used?'disabled':''}>
+ <svg aria-hidden="true" viewBox="0 0 50 42"><path fill="${used?'#ddd':'#eaff86'}" d="M3 5H47V15Q37 21 47 27V37H3V27Q13 21 3 15Z"/><path fill="none" stroke-width="3.5" d="M17 14L25 21L17 28M26 14L34 21L26 28"/></svg>
+ <span><strong lang="en">Hard Pass!</strong><span>${hint}</span></span><b>${used?0:1} / 1</b>
+ </button><div class="passInfo">1 Joker pro 100 Fragen · Frage ${state.passCount+1} von 100</div>`
+}
+function hardPass(index){
+ const g=state.game
+ if(!g||g.j!==index||g.pick!==undefined||state.passUsed||index>=g.ids.length)return
+ if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g)
+ stopSpeech()
+ weather()
+ started=0
+ delete g.activeMs
+ countCard(true)
+ g.skipped=(g.skipped||0)+1
+ g.j++
+ delete g.opts
+ delete g.decoy
+ delete g.textOnly
+ if(g.topic!=null)g.mode=state.trainingMode
+ if(g.j===g.ids.length)finishPlay(g)
+ else{save();quiz();window.scrollTo(0,0)}
+ notify('Hard Pass! '+g.combo+' in Serie · +0 XP'+(state.passUsed?'':' · Neuer Joker bereit'))
+}
 function quiz(play=false){
  let g=state.game,id=g.ids[g.j]
  if(id===undefined||g.deadline&&Date.now()>=g.deadline)return finishPlay(g)
  const done=g.pick!==undefined,k=g.textOnly?'classic':kind(g,id)
  if(!g.opts||!done&&k==='fake'&&!bank[g.decoy])prepare(g,id,k)
  const nextLabel=g.j+1===g.ids.length?'Ergebnis':'Weiter'
- app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':''}</div>`
+ app.innerHTML=`<div class="quiz ${state.effects?'softQuiz':''}"><div class="row"><button aria-label="Zurück" onclick="show(${g.mode&&g.topic==null&&g.mode!=='classic'?7:0})">${icon('back')}</button><b>${g.name}</b><span class="counter" id="rushTime">${g.j+1} / ${g.ids.length}</span>${g.topic!=null?modeSwitcher():''}</div><div class="bar"><i style="width:${100*(g.j+Number(done))/g.ids.length}%"></i></div>${done?exerciseFeedback(g,id,k):exerciseBody(g,id,k)}${done?'<button class="cta full" onclick="advance()">'+nextLabel+icon('arrow')+'</button>':passButton(g)}</div>`
  const focus=app.querySelector?.(done?'.full':'h1')
  if(focus){if(!done)focus.tabIndex=-1;focus.focus({preventScroll:true})}
  if(g.deadline){tickRush();if(!state.game)return}
@@ -314,7 +358,7 @@ function pick(i){
  if(g.deadline&&Date.now()>=g.deadline)return finishPlay(g)
  g.known=state.learned.includes(id)||state.errors.includes(id)
  stopSpeech();const ms=recordAnswer(g,id,ok)
- g.lost=ok?0:g.combo;g.pick=i;state.n++;state.errors??=[]
+ g.lost=ok?0:g.combo;g.pick=i;state.n++;countCard();state.errors??=[]
  if(ok){state.ok++;g.score++;g.combo++;g.wrong=0;state.best=Math.max(state.best,g.combo);if(!state.learned.includes(id))state.learned.push(id);state.errors=state.errors.filter(x=>x!==id)}
  else{g.combo=0;g.wrong++;if(!state.errors.includes(id))state.errors.push(id)}
  if(!ok&&(g.name==='Survival'||g.mode==='death'))g.ids.length=g.j+1
@@ -334,13 +378,13 @@ async function statusCheck(){
  try{
   const reg=await navigator.serviceWorker?.getRegistration()
   const names=await caches.keys()
-  if(!reg?.active||!names.includes('vybsy-68')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
-  const cache=await caches.open('vybsy-68')
+  if(!reg?.active||!names.includes('vybsy-83')){el.textContent='Grundpaket noch nicht bereit. Online erneut prüfen.';return}
+  const cache=await caches.open('vybsy-83')
   const files=['/',...Array.from(document.querySelectorAll('script[src],link[rel="stylesheet"]'),el=>el.src||el.href),'/face.svg']
   const all=await Promise.all(files.map(f=>cache.match(f)))
   const audio=await caches.open('vybsy-audio-v1')
   const count=(await audio.keys()).filter(r=>/\/audio\/\d+\.mp3$/.test(r.url)).length
-  el.textContent=all.every(Boolean)?'Grundpaket bereit · '+count+' / 20 Audiopakete offline.':'Grundpaket unvollständig.'
+  el.textContent=all.every(Boolean)?'Grundpaket bereit · '+count+' / 23 Audiopakete offline.':'Grundpaket unvollständig.'
  }catch{el.textContent='Offline-Speicher nicht verfügbar.'}
 }
 async function checkRelease(manual=false){
@@ -399,14 +443,19 @@ function optionTab(i){
  document.querySelectorAll('.optionPane').forEach((el,j)=>el.hidden=i!==j)
  if(i===3)statusCheck()
 }
+function mascotImage([src,name,panel]){
+ if(panel===undefined)return `<img src="${src}" alt="">`
+ return `<svg class="crushDog" role="img" aria-label="Hündin – ${name}" viewBox="${panel*724} 0 724 724" overflow="hidden"><image href="${src}" width="2172" height="724"/></svg>`
+}
+function mascotGrid(){return `<div class="mascotPick" role="group" aria-label="Maskottchen">${mascots.map((m,i)=>`<button aria-pressed="${state.mascot===i}" onclick="pickMascot(${i})">${mascotImage(m)}${m[1]}</button>`).join('')}</div>`}
 function options(){
  const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery();if(this.id==='miamiArt')document.documentElement.dataset.miamiArt=this.checked">${title}</label>`
  const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
  return `<div class="settings"><h2>Optionen</h2>
- <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
+ <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App','Weiter'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar?</span></div>${art(0)}</div>
- <section class="box"><h3>Maskottchen</h3><div class="mascotPick" role="group" aria-label="Maskottchen">${mascots.map((m,i)=>`<button aria-pressed="${state.mascot===i}" onclick="pickMascot(${i})"><img src="${m[0]}" alt="">${m[1]}</button>`).join('')}</div></section>
+ <section class="box"><h3>Maskottchen</h3>${mascotGrid()}</section>
  <section class="box"><h3>Erscheinungsbild</h3>${group('display','Darstellung',['Hell','Night','System'])}
  ${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><h3>Farben</h3><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
@@ -439,12 +488,13 @@ function options(){
  <div class="backupRow"><button class="sample" onclick="exportBackup()">Als Datei sichern</button><button class="sample" onclick="copyBackup()">Code kopieren</button></div>
  <div class="backupRow"><button class="sample" onclick="document.getElementById('backupFile').click()">Datei laden</button><input id="backupFile" type="file" accept=".json,application/json,text/plain" hidden onchange="importFile(this)"><button class="sample" onclick="importCode()">Code einfügen</button></div>
  <button class="sample" onclick="restorePrevious()">Letzten Import rückgängig machen</button><textarea aria-label="Backup-Code" id="backupCode" rows="3" placeholder="Backup-Code hier einfügen" hidden></textarea></section>
- <section class="box"><h3>Über Vybsy</h3><p>Englisch, wie es wirklich gesprochen wird: 2.025 Lernkarten in ${mix} Kategorien.</p>
+ <section class="box"><h3>Über Vybsy</h3><p>Englisch, wie es wirklich gesprochen wird: 2.425 Lernkarten in ${mix} Kategorien.</p>
  <p>Datenschutz: Vybsy hat kein Konto und keine Werbung. Dein Lernstand bleibt auf deinem Gerät. Diese App wird über ChatGPT Sites bereitgestellt. Beim Aufruf werden technische Verbindungsdaten übertragen. Je nach Geräteeinstellung kann die Sprachausgabe einen Online-Dienst nutzen. Wenn du Browserdaten löschst oder das Gerät wechselst, benötigst du deine eigene Sicherung.</p>
  ${about.contact?`<p><a href="mailto:${about.contact}?subject=Feedback%20zu%20Vybsy">Feedback senden</a></p>`:''}${about.imprint?`<p class="imprint">${about.imprint}</p>`:''}
  <p class="credits">Schriften: Inter, Instrument Serif (SIL Open Font License) · Stimme: FLITE<br><a href="/fonts/Inter-OFL.txt">Inter</a> · <a href="/fonts/InstrumentSerif-OFL.txt">Instrument Serif</a> · <a href="/audio/FLITE-LICENSE.txt">FLITE-Lizenz</a></p></section>
  <details class="box"><summary>Was ist neu?</summary><p><b>1.8 · Quality Edition</b><br>Geprüfte Sicherungen, Wochenrückblick, Tagesdiagramme, getrennte Zeitrekorde und neue Trophäenansicht.</p><p><b>1.7</b> Lernverlauf, Bestenlisten und Sticker.</p><p><b>1.6</b> Neue Navigation und Statistik.</p><p><b>1.5</b> Miami und Maskottchen.</p></details>
- <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div></div>`
+ <small class="versionMark">Vybsy · Version ${appVersion.n} · Quality Edition · Stand ${appVersion.date}</small></div>
+ <div class="optionPane" hidden><section class="box"><h3>Vorlagen</h3><details open><summary>Startseite</summary>${mascotGrid()}</details></section></div></div>`
 }
 let audio,voice,source,lastTrack
 function stopSpeech(){
@@ -520,30 +570,59 @@ function recordAnswer(g,id,ok){
   r.tries[id]=(r.tries[id]||0)+1
   if(g.combo)r.streak[id]=Math.max(r.streak[id]||0,g.combo)
  }
- if(g.j===g.ids.length-1&&g.topic!=null&&g.elapsed&&g.score+Number(ok)===g.ids.length-1)
+ if(!g.skipped&&g.j===g.ids.length-1&&g.topic!=null&&g.elapsed&&g.score+Number(ok)===g.ids.length-1)
    {const times=g.ids.length===75?r.almost75:r.almost;times[g.topic]=Math.min(g.elapsed,times[g.topic]||Infinity)}
  started=0;return ms
 }
-function charts(i=chartIndex){
- const retain=!!document.activeElement?.closest?.('.fineTabs')
- chartIndex=i
- const counts=ids=>topics.map((name,t)=>[name,ids.filter(id=>bank[id]?.t===t).length])
- const rows=(key)=>Object.entries(state.records[key]||{}).map(([id,n])=>[key==='night'?id.split('-').reverse().join('.'):key==='almost75'?topics[id]:bank[id].a[0],n])
- const lists=[
- ['Slang-Bosse','Verschiedene Ausdrücke mindestens einmal richtig',counts(state.learned),10],
- ['Baustellen','Noch offene Fehler pro Thema',counts(state.errors),0],
- ['Herzensbrecher','Favoriten pro Thema',counts(state.fav),11],
- ['R.I.P. Serie','Längste Serie, die an diesem Ausdruck endete',rows('streak'),7],
- ['Comeback Kids','Meiste Fehlversuche vor einem Treffer',rows('back'),2],
- ['Erzfeinde','Häufigste falsche Antworten pro Ausdruck',rows('miss'),4],
- ['Blitzbirnen','Schnellste richtige Antwort pro Ausdruck',rows('speed'),1,true],
- ['Fast perfekt','Schnellste reine Antwortzeit pro Thema mit genau einem Fehler',rows('almost75'),6,true],
- ['Nachtschicht','Meiste Treffer pro Nacht von 0 bis 5 Uhr',rows('night'),8]]
- const [title,hint,items,badge,timed]=lists[i]
- const best=items.filter(x=>x[1]).sort((a,b)=>timed?a[1]-b[1]:b[1]-a[1]).slice(0,9)
- app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall"><section class="brainIntro"><small>Deine Ranglisten</small><h1 lang="en">Charts</h1><b aria-hidden="true">🏆</b></section><div class="tabs fineTabs">${lists.map(([name],k)=>`<button aria-pressed="${k===i}" onclick="charts(${k})">${name}</button>`).join('')}</div><section class="box ranks" aria-live="polite"><h3>${title}</h3><p>${hint}</p>${best.length?best.map(([name,n],k)=>`<div class="rank" data-place="${best.findIndex(row=>row[1]===n)+1}"><strong aria-label="Rang ${best.findIndex(row=>row[1]===n)+1}">${best.findIndex(row=>row[1]===n)+1}</strong><div>${name}<div class="bar"><i style="width:${100*(timed?best[0][1]/n:n/best[0][1])}%"></i></div></div><b>${timed?(n/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s':n+' '+[n===1?'Karte':'Karten','offen','♥','in Folge',n===1?'Versuch':'Versuche','Fehler','','','richtig'][i]}</b></div>`).join(''):'<div class="empty">'+art(badge)+'<p>Noch kein Eintrag. '+['Hol dir deinen ersten Treffer!','Alles sauber. Kein Fehler offen!','Markiere einen Ausdruck mit dem Herz.','Hier landen nur beendete Serien.','Verbessere einen Fehler beim nächsten Versuch.','Noch keine Patzer seit dem Update.','Beantworte eine Frage ohne Unterbrechung.','Spiele ein Thema ohne Pause mit 74 von 75 Treffern.','Die Nachtschicht schläft noch.'][i]+'</p></div>'}</section>${i>2?'<p class="hint">Diese Liste zählt seit dem Charts-Update.</p>':''}</div>`
- if(retain)app.querySelector('.fineTabs [aria-pressed=true]')?.focus({preventScroll:true})
+function chartTrophy(){
+ return `<svg class="chartTrophy" aria-hidden="true" viewBox="0 0 32 32"><g stroke="#362300" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#ffb222" d="M8 7H2q0 11 11 11m11-11h6q0 11-11 11M14 18h4v8h-4z"/>
+ <path fill="#ffda54" d="M7 4h18q0 17-9 17T7 4Z"/>
+ <path fill="#fff9db" stroke="none" d="m16 6 1.7 3.6 4 .5-3 2.8.8 4-3.5-2-3.5 2 .8-4-3-2.8 4-.5Z"/>
+ <path fill="#f3a326" d="M10 25h12l2 4H8Z"/></g></svg>`
 }
+const chartDefs=[
+ ['On Repeat','Meiste Wiederholungen','Jede Antwort nach dem ersten Versuch zählt.',w=>w.n-1,'×'],
+ ['My Nemesis','Meiste Fehler','Falsche Antworten je Karte.',(w,id)=>Math.max(w.miss||0,state.records.miss?.[id]||0,w.n-w.ok),' Fehler'],
+ ['Lightning Fast','Schnellste richtige Antwort','Deine kürzeste gemessene Zeit bei einer richtigen Antwort.',(w,id)=>state.records.speed?.[id],'s',true],
+ ['Turtle Mode','Längste Antwortzeit','Längste einzelne Antwort, richtig oder falsch. Ab dem Charts-Update.',w=>w.longestMs,'s'],
+ ['Bullseye','Höchste Trefferquote','Mindestens drei Antworten pro Karte.',w=>w.n>=3?w.ok/w.n:null,'%'],
+ ['Brain Freeze','Niedrigste Trefferquote','Mindestens drei Antworten pro Karte.',w=>w.n>=3?w.ok/w.n:null,'%',true],
+ ['Flawless','Immer richtig','Mindestens drei Antworten und kein einziger Fehler.',w=>w.n>=3&&w.ok===w.n?w.n:null,' richtig'],
+ ['On Fire','Längste Erfolgsserie','Die Karte, mit der du die Serie erreicht hast. Ab dem Charts-Update.',w=>w.bestCombo,' in Folge'],
+ ['Hard Nuts','Meiste Versuche bis zum Lernerfolg','Längste Fehlerfolge pro Karte plus der nächste richtige Versuch.',(w,id)=>state.records.back?.[id]+1,' Versuche'],
+ ['Easy Peasy','Am schnellsten gemeistert','Wenigste Versuche bis zum ersten Erreichen von Big Brain. Ab dem Charts-Update.',w=>w.masteredAt,' Versuche',true],
+ ['Never Forgotten','Auch nach langer Pause gewusst','Längste Pause vor einem Treffer, mindestens sieben Tage. Ab dem Charts-Update.',w=>w.recallGap,' Tage'],
+ ['Deep Thinking','Längste durchschnittliche Antwortzeit','Durchschnitt aus mindestens zwei Zeitmessungen pro Karte. Ab dem Charts-Update.',w=>w.clockN>=2?w.clockMs/w.clockN:null,'s']
+]
+function chartRows(i){
+ const [,,,metric,unit,asc]=chartDefs[i]
+ return bank.map(({i:id})=>{
+  const w=state.progress.words[id]||{}
+  return {id,n:w.n||0,value:metric(w,id)}
+ }).filter(r=>Number.isFinite(r.value)&&(unit==='%'?r.value>=0:r.value>0))
+ .sort((a,b)=>(asc?1:-1)*(a.value-b.value)||b.n-a.n||a.id-b.id).slice(0,9)
+}
+function chartValue(v,unit){
+ if(unit==='s')return (v/1000).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:3})+' s'
+ if(unit==='%')return (v*100).toLocaleString('de-DE',{maximumFractionDigits:1})+' %'
+ return v+unit
+}
+function charts(i=chartIndex){
+ chartIndex=i
+ const [title,subtitle,rule,,unit]=chartDefs[i],rows=chartRows(i)
+ const max=unit==='%'?1:Math.max(...rows.map(r=>r.value))
+ app.innerHTML=`<button class="back" onclick="show(0)">${icon('back')} Home</button><div class="hall chartsV">
+ <section class="brainIntro"><small>Deine Ranglisten</small><h1>Charts</h1>${chartTrophy()}</section>
+ <div class="chartPicker">${chartDefs.map(([name,sub],k)=>`<button aria-pressed="${i===k}" title="${sub}" onclick="charts(${k})">${name}</button>`).join('')}</div>
+ <section class="box ranks" aria-live="polite"><h3 lang="en">${title}</h3><p>${subtitle}</p>
+ ${rows.length?rows.map(({id,value,n},j)=>{
+ const rank=rows.findIndex(r=>r.value===value)+1
+ return `<div class="rank" data-place="${rank}"><strong>${rank}</strong><div><span lang="en">${bank[id].a[0]}</span><div class="bar"><i style="width:${100*value/max}%"></i></div></div><b>${chartValue(value,unit)}${unit==='%'?`<span class="rateDetail">${state.progress.words[id].ok} von ${n}</span>`:''}</b></div>`
+ }).join(''):'<p class="chartEmpty">Noch keine passenden Antworten.</p>'}
+ <p class="hint">${rule}</p></section></div>`
+}
+
 initProgress()
 if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!==2){state.season=2;save()}history.replaceState(null,"",location.pathname+location.hash)}
 applyTheme(state.theme)

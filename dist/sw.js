@@ -1,17 +1,20 @@
-const version='vybsy-68',media='vybsy-audio-v1'
+const version='vybsy-83',media='vybsy-audio-v1'
 const core=[
  "/",
- "/style.css?v=61",
+ "/style.css?v=73",
  "/phrases.js?v=39",
- "/art.js?v=29",
+ "/art.js?v=33",
  "/weather.js?v=25",
  "/jump.js?v=25",
  "/clips.js?v=15",
- "/progress.js?v=44",
+ "/objects.js?v=1",
+ "/vice.js?v=1",
+ "/indie.js?v=1",
+ "/progress.js?v=51",
  "/heartbeat.js?v=38",
- "/moods.js?v=42",
- "/playground.js?v=46",
- "/app.js?v=61",
+ "/moods.js?v=44",
+ "/playground.js?v=48",
+ "/app.js?v=74",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -21,6 +24,9 @@ const core=[
  "/mascot-nocap.svg",
  "/mascot-slay.svg",
  "/mascot-gold.svg",
+ "/crush-dogs.png?v=2",
+ "/dog-outfits.png",
+ "/magic-christmas.png",
  "/miami.svg",
  "/fonts/inter.woff2",
  "/fonts/instrument-serif.woff2",
@@ -35,7 +41,7 @@ const core=[
  "/crush-v23-192.png",
  "/crush-v23-512.png"
 ]
-const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3')
+const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading
 function retryMedia(){
  if(downloading)return downloading

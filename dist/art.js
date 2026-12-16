@@ -5,7 +5,7 @@ const drawings=[
 '<path d="M7 16Q6 10 14 10H47Q54 10 53 17L51 40Q51 46 45 46H13Q6 46 7 39Z" fill="white"/><path d="M24 19l14 9-14 9Z" fill="black"/><path d="M18 52h24M30 46v6M12 18v6"/>',
 '<path d="M7 28Q-1 6 24 9Q47-1 50 18Q62 28 48 38Q48 52 30 46L15 54L17 44Q0 45 7 28Z" fill="white"/><path d="M16 24l7-1m1-5v10m8-5h7m-4-5v10M19 32q10 10 20-2"/>',
 '<path d="M6 16c24 0 17 28 44 28m-8-8 9 8-9 8M6 44q13 0 17-10m11-12q5-7 16-6M42 8l9 8-9 8" stroke-width="4"/>']
-const paths={home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',heart:'M12 21C-6 10 5-2 12 6c7-8 18 4 0 15Z',stats:'M5 20V12M12 20V4M19 20V8',gear:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',back:'M20 12H4m7-7-7 7 7 7',arrow:'M3 12h17m-7-7 7 7-7 7'}
+const paths={charts:'M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5',home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',heart:'M12 21C-6 10 5-2 12 6c7-8 18 4 0 15Z',stats:'M5 20V12M12 20V4M19 20V8',gear:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',back:'M20 12H4m7-7-7 7 7 7',arrow:'M3 12h17m-7-7 7 7-7 7'}
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
 function art(i){return '<svg aria-hidden="true" class="pic" viewBox="0 0 60 60">'+drawings[i]+'</svg>'}
 drawings.splice(5,0,
@@ -65,3 +65,38 @@ drawings.splice(20,0,
  '<path fill="#ffab98" d="m30 4 7 11 14-4-3 15 9 9-14 5-2 14-12-8-13 8-1-15-12-6 10-10-2-13 13 5Z"/><path d="M21 25v4m17-4v4m-13 9q5-6 10 0"/>',
  '<circle cx="30" cy="32" r="20" fill="#ffb38f"/><circle cx="30" cy="32" r="14" fill="#fffaf0"/><path d="M30 22v10l7 4M15 47l-4 7m34-7 4 7M7 21Q0 5 21 6ZM39 6q21-1 14 15Z"/>',
  '<path fill="#c6b7ef" d="M7 24h46v29H7Z"/><path fill="#fff7dc" d="M6 24 4 14 49 4l3 10Z"/><path d="m13 12 7 8m6-11 7 8m6-11 7 8M7 33h46M18 40h24M18 46h13"/>')
+
+// Lord of the Dings – crowned box of odds and ends
+drawings.splice(27,0,`<path fill="#ffc94e" d="M17 19 13 5l11 6 6-9 6 9 11-6-4 14Z"/>
+<path fill="#ac90ff" d="M9 26h42v24l-21 7-21-7Z"/>
+<path fill="#fff1b7" d="m9 26 21-7 21 7-21 7Z"/>
+<path d="m20 26-5-9m24 10 5-9" /><circle cx="14" cy="15" r="5" fill="#5cf1da"/>
+<path fill="#ff779f" d="m37 22 5-10 4 3 6-1-2 6 3 4-6 1-3 5-3-6Z"/>
+<path fill="#dacaff" d="m9 26 21 7-6 7-21-7Zm42 0-21 7 6 7 21-7Z"/>
+<path d="M21 43v2m18-2v2m-13 2q4 5 8 0"/>`)
+
+// Glitch Gator rides a flamingo float.
+drawings.splice(28,0,`<g stroke-width="2.1" stroke-linejoin="round">
+<circle cx="29" cy="27" r="23" fill="#ffca78" stroke="none"/>
+<path fill="#52d9ac" d="M22 43Q14 36 17 26Q5 28 4 20Q3 15 10 15L17 14Q16 7 23 7L28 9Q36 3 39 14L43 25L39 24L43 32L39 32L41 43Z"/>
+<path fill="#fff" d="M9 23l3 6 3-5 4 5 2-6 4 4 3-7Q20 24 9 23Z"/>
+<path fill="#302145" d="M15 12L27 12Q26 23 18 18ZM29 12L41 11Q40 22 32 18Z"/>
+<path stroke="white" d="M19 14l2 2m12-2 2 2"/><path d="M8 18h1m17 12 4 2"/>
+<path fill="#ff73b2" fill-rule="evenodd" d="M4 43a25 11 0 1 0 50 0a25 11 0 1 0-50 0M14 41a15 4 0 1 0 30 0a15 4 0 1 0-30 0"/>
+<path fill="#ff73b2" d="M42 43Q46 38 44 29Q42 18 51 18Q58 18 56 26L51 27Q56 38 50 46"/>
+<path fill="#ffdc74" d="M54 23q6 0 4 8l-6-4Z"/><circle cx="50" cy="22" r="1" fill="#191a17"/>
+<path stroke="#fff" d="M12 46q4 3 10 3"/><path fill="#52d9ac" d="M17 33q-8 7 0 9l5-6"/>
+</g>`)
+
+// Camden's least punctual busker
+drawings.splice(29,0,`<g stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+<path stroke="#de7642" d="M22 48v8m-5 0 5-2 4 2m9-8v8m-4 0 4-2 5 2"/>
+<path fill="#abb9dc" d="M17 25Q9 10 26 10Q41 10 36 27Q53 51 30 52Q15 52 13 43L3 45l7-12Z"/>
+<path fill="#5bcbba" d="M15 25q12 6 21 0l3 6q-12 6-26 0Z"/>
+<path fill="#ffb540" d="M34 19l10 4-10 3Z"/>
+<circle cx="29" cy="20" r="4" fill="white"/><circle cx="30" cy="21" r="1.5" fill="#17151f"/>
+<g transform="rotate(-12 24 11)"><path fill="#302b46" d="M12 12 14 2l10 2 9-2 3 10Z"/><path stroke="#fa627f" d="M14 9h20"/><path d="M7 12h34" stroke-width="4"/></g>
+<path fill="#ffd190" d="M30 40 51 22l1-4 6 3-3 6-4-1-18 18Z"/>
+<path fill="#ff8275" d="M20 38q3-9 10-5 10 2 5 10l-5 2q-2 14-14 7-10-10 4-14Z"/>
+<circle cx="27" cy="41" r="3" fill="#26223a"/><path fill="#8694c2" d="M10 31q-1 16 11 13l-2-6Z"/>
+<path d="M46 11V4l8 2"/><ellipse cx="43" cy="12" rx="3" ry="2" fill="#252036"/></g>`)

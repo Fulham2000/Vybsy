@@ -3,7 +3,7 @@ function seasonArt(i){
  return '<svg aria-hidden="true" viewBox="0 0 60 60">'+[drawings[10],santaFace,drawings[10]][i]+'</svg>'
 }
 function homeFace(){
- if(state.season!==1)return '<img src="'+(mascots[state.mascot||0]?.[0]||'face.svg')+'" alt="">'
+ if(state.season!==1 || mascots[state.mascot]?.[2]!==undefined)return mascotImage(mascots[state.mascot]||mascots[0])
  return '<div class="seasonFace" aria-hidden="true">'+seasonArt(state.season)+'<i>✦</i><i>✧</i></div>'
 }
 // Each note is [start frequency, end frequency, duration in seconds].
@@ -51,8 +51,12 @@ async function playAnswer(ok){
  }catch{notify('Ton ist auf diesem Gerät nicht verfügbar')}
 }
 
-const wheel=x=>`<g class="wheel" stroke="#ffdc8a" stroke-width="2"><circle cx="${x}" cy="81" r="13" fill="#652635"/><path d="M${x-13} 81h26M${x} 68v26M${x-9} 72l18 18m0-18l-18 18"/></g>`;
-const coach=`<svg class="coach" viewBox="0 0 226 100"><path d="M88 64L182 54" stroke="#fcc668" stroke-width="4"/><path fill="#92382f" stroke="#ffd779" stroke-width="3" d="M6 38Q21 60 59 51L100 46 91 74H21Z"/><circle cx="27" cy="40" r="15" fill="#c6944c"/><path fill="#e83943" d="M38 52Q49 12 74 40L93 44 87 52Z"/><circle cx="63" cy="25" r="13" fill="#ffd1a1"/><path fill="white" d="M49 22q12 13 27 6l-9 17q-16-3-18-23"/><path fill="#ed3340" d="M47 22Q46 1 32 14Q57 -9 76 18Z"/><path stroke="white" stroke-width="6" d="M46 22l30-4"/><circle cx="33" cy="13" r="5" fill="white"/><circle cx="69" cy="23" r="1.8"/>${wheel(30)}${wheel(80)}<g fill="#ce8753"><ellipse cx="153" cy="56" rx="33" ry="16"/><path d="M161 57l17-38 4 7 11 1 17 20-10 5-15-6-7 19Z"/><path stroke="#ce8753" stroke-width="7" fill="none" d="M136 61l-7 17-17 11M146 65l11 26M168 62l-1 28M174 61l17 11-2 15"/></g><path fill="#4c2326" d="M129 46q-28-6-23 32l18-20M158 42l18-21-5 27"/><circle cx="189" cy="35" r="2"/><path d="M84 45Q155 68 200 44" fill="none" stroke="#fdd168" stroke-width="2"/></svg>`;
+// Two transparent sprites from the approved artwork. Keep the label as live text.
+function winterSprite(name,viewBox,outline){
+ return `<svg class="${name}" aria-hidden="true" viewBox="${viewBox}" overflow="hidden"><defs><clipPath id="${name}Mask"><path d="${outline}"/></clipPath></defs><image clip-path="url(#${name}Mask)" href="magic-christmas.png" width="2042" height="770"/></svg>`
+}
+const sleigh=winterSprite('magicSleigh','890 0 1152 770','M890 502H970V0H2042V770H890Z')
+const leaningSanta=winterSprite('leaningSanta','790 268 174 228','M790 268H964V496H848V420L838 410V397L817 393H790Z')
 
 function scenery(){
  let sky=document.getElementById('skyline')
@@ -63,6 +67,6 @@ function scenery(){
  const decor=winter?['❄','❅','•','❆','•','❄']:miami?['✦','◆','✧','✦','●','✧']:['✦','⋆','✧']
  const bits=Array.from({length:winter?54:miami?16:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
- sky.innerHTML=(state.skyMotion?bits:'')+(winter?coach:'')
+ sky.innerHTML=(state.skyMotion?bits:'')+(winter?sleigh:'')
 }
 

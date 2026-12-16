@@ -226,11 +226,11 @@ function prepare(g,id,k){
  const score=i=>{const s=raw(i),f=form(s);let n=(f[0]===refForm[0]?3:0)+(f[1]===refForm[1]?2:0)+(f[2]===refForm[2]?1:0)-Math.abs(s.length-ref.length)/10;for(const w of words(s))if(refWords.has(w))n+=1.5;return n+Math.random()*(state.level===2?.3:1.5)}
  const ordered=k==='talk'||k==='gap'||state.level===0?shuffle(pool):pool.map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
  for(const i of ordered){
-  if(seen.has(label(i))||bank[i].a[0]===bank[id].a[0]||bank[i].a[1]===bank[id].a[1])continue
+  if(opts.some(o=>sameObject(o,i))||seen.has(label(i))||bank[i].a[0]===bank[id].a[0]||bank[i].a[1]===bank[id].a[1])continue
   if(k==='talk'&&bank[i].t===bank[id].t)continue
   seen.add(label(i));opts.push(i);if(opts.length===3)break
  }
- if(k==='fake')g.decoy=shuffle(decks[bank[id].t]).find(i=>!opts.includes(i)&&opts.every(o=>bank[o].a[1]!==bank[i].a[1]))
+ if(k==='fake')g.decoy=shuffle(decks[bank[id].t]).find(i=>!opts.includes(i)&&opts.every(o=>!sameObject(o,i)&&bank[o].a[1]!==bank[i].a[1]))
  g.gapV2=true;g.opts=shuffle(opts);save()
 }
 function exerciseBody(g,id,k){
@@ -277,10 +277,10 @@ function tickRush(){
 }
 function finishPlay(g){
  clearTimeout(rushTimer);stopSpeech();started=0
- const n=Math.min(g.ids.length,g.j+Number(g.pick!==undefined)),key=bestKey(g)
+ const n=Math.min(g.ids.length,g.j+Number(g.pick!==undefined))-(g.skipped||0),key=bestKey(g)
  const best=recordBest(g,n)
  state.game=null;save();window.scrollTo(0,0)
- app.innerHTML=`<section class="box"><small>${g.name}</small><h1>${g.score} / ${n} richtig</h1><p>+${g.score*10} XP${best?' <span class="personalBest">★ Persönlicher Rekord</span>':'' }</p>
+ app.innerHTML=`<section class="box"><small>${g.name}</small><h1>${n?g.score+' / '+n+' richtig':'Runde beendet'}</h1>${g.skipped?'<p>Hard Pass! · '+g.skipped+' übersprungen</p>':''}<p>+${g.score*10} XP${best?' <span class="personalBest">★ Persönlicher Rekord</span>':'' }</p>
  ${g.score<n&&state.errors.length?'<button class="box choice" onclick="start(errors)">Offene Fehler üben</button>':''}
  ${key!=='bonus'?'<button class="box choice" onclick="launch(\'bonus\')">One More Thing · Bonusfrage</button>':''}
  <button class="cta" onclick="show(0)">Zur Startseite</button> <button class="textAction" onclick="show(7)">Playground</button></section>`
@@ -290,7 +290,7 @@ function recordBest(g,n){
  const key=bestKey(g)
  const timed=['rush','death','survival'].includes(key)
  const pb=state.pbs[key]
- const best=g.score>0&&key!=='bonus'&&(!pb||(timed?g.score>pb.score:g.score*pb.total>pb.score*n||g.score*pb.total===pb.score*n&&n>pb.total))
+ const best=(timed||!g.skipped)&&g.score>0&&key!=='bonus'&&(!pb||(timed?g.score>pb.score:g.score*pb.total>pb.score*n||g.score*pb.total===pb.score*n&&n>pb.total))
  if(best){state.pbs[key]={score:g.score,total:n,day:dayKey()};g.newBest=true}
  if(key==='daily'&&g.day===state.five?.day)state.five.score=Math.max(state.five.score||0,g.score)
  return g.newBest===true

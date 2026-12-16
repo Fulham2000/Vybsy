@@ -45,8 +45,8 @@ assert.equal(state.pbs.spin.score,9);assert.equal(state.pbs.survival.score,3)
 for(const k of ['classic','mix','listen','flip']){start(26,k);complete(75)}
 start(errors);complete(state.game.ids.length)
 launch('rush');reply(true);advance();state.game.deadline=Date.now()-1;const n=state.n;pick(state.game.ids[1]);assert.equal(state.n,n);assert(!state.game);assert.equal(state.pbs.rush.score,1)
-for(let t=0;t<27;t++){chooseCategory(t);clean()}
-for(let t=0;t<9;t++){charts(t);clean()}
+for(let t=0;t<topics.length;t++){chooseCategory(t);clean()}
+for(let t=0;t<12;t++){charts(t);clean()}
 for(let t=0;t<4;t++){brain(t);clean()}
 for(let t=0;t<4;t++){loot(t);clean()}
 for(let t of [0,3,7]){show(t);clean()}
