@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- 14:10 – **3.1:** Halloween gelöscht. NY mit mehr U-Bahn-Vibe: schwarze Stationsschilder (Startkarte, Bereichstitel, Sprungleiste), Linien-Bullets in Originalfarben, gelber MetroCard-Button, Fliesen-Hintergrund, Fortschrittsbalken in Linienfarben.
 - 13:55 – **3.0:** Neue Looks Winter (Schneefall, Mütze und Schal), Easter (Hasenohren, Eier, hoppelnder Hase, Blüten) und Halloween (eigene Idee: Hexenhut, Kürbis, schwebender Geist, Vollmond). „NYC Subway“ heißt jetzt „NY“. Schneefall-Code so umgebaut, dass Christmas und Winter ihn teilen.
 - 13:40 – **2.9:** Aufräumen (30 alte Dateien, ~6 MB weg), Design-Code entschlackt (ungenutzte und doppelte Regeln entfernt, mit 176 Vergleichsbildern geprüft: 0 Unterschiede), Golden Hour und Dolce Vita entfernt (wer sie gewählt hatte, bekommt wieder Classic), Miami-Vibes-Karten im Quick Spin nur im Miami-Look, Anhören-Knöpfe mit Satz für VoiceOver, spürbares Tippen wie bei der iPhone-Tastatur (Schalter „Spürbares Tippen“).
 - 13:15 – **2.8:** Glitzer-Sterne um Golden Hour und Dolce Vita entfernt (Maskottchen-Dateien mit neuer Versionsnummer, damit das iPhone die neue Fassung lädt).

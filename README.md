@@ -1,4 +1,4 @@
-# Vybsy · Version 3.0
+# Vybsy · Version 3.1
 
 [App öffnen](https://vybsy.fulham1969.chatgpt.site)
 
@@ -37,9 +37,14 @@ node tests/offline.cjs
 
 Die Tests prüfen Karten, Antwortoptionen, vollständige Runden und die Übernahme älterer Spielstände. Die Sprachausgabe und die Bedienung auf einem echten Gerät erfordern separate Tests.
 
+## Version 3.1
+
+- NY im U-Bahn-Look: Startkarte als schwarzes Stationsschild mit weißer Linie und Linien-Bullets (A, 4, N, 7, L, 1), gelber MetroCard-Button, Überschriften als Stationsschilder, weiße Fliesen als Hintergrund, Sprungleiste mit farbigen Linienpunkten, Fortschrittsbalken in der jeweiligen Linienfarbe, durchfahrende U-Bahn.
+- Halloween entfernt (wer es gewählt hatte, landet bei Original).
+
 ## Version 3.0
 
-- Drei neue Looks unter Optionen → Look → Motiv: **Winter** (Eisblau, Schneefall, verschneite Hügel, Mütze mit Bommel und Schal), **Easter** (Pastell, Blüten fallen, Wiese, Hasenohren, Ostereier, hoppelnder Hase), **Halloween** (Kürbis-Orange und Lila, Vollmond, Hexenhut, Kürbis, schwebender Geist).
+- Drei neue Looks unter Optionen → Look → Motiv: **Winter** (Eisblau, Schneefall, verschneite Hügel, Mütze mit Bommel und Schal), **Easter** (Pastell, Blüten fallen, Wiese, Hasenohren, Ostereier, hoppelnder Hase), ~~Halloween~~ (in 3.1 entfernt).
 - „NYC Subway“ heißt jetzt „NY“.
 
 ## Version 2.9

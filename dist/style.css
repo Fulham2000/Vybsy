@@ -993,10 +993,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .lookRide.bus{transform:scaleX(-1)}
 #skyline[data-kind="city"] i{color:#fccc0a;opacity:.5}
 /* NYC Subway */
-:root[data-season="3"]{--paper:#f6f5f1;--lime:#fccc0a;--pop:#cfe0ff;--ink:#0039a6;--border:#e2e0d8}
+:root[data-season="3"]{--paper:#f3f2ec;--lime:#fccc0a;--pop:#d6e2f7;--ink:#0039a6;--border:#dcdad2}
 :root.night[data-season="3"]{--paper:#101216;--card:#1b1e25;--border:#323743;--ink:#fccc0a;--lime:#fccc0a;--pop:#1d3566}
-[data-season="3"] #app .hero{background:linear-gradient(0deg,transparent 0 0),repeating-linear-gradient(90deg,#191a17 0 10px,#fff 10px 20px) left bottom/100% 10px no-repeat,linear-gradient(170deg,#ffd84a,#fcc60a)}
-.night[data-season="3"] #app .hero{background:repeating-linear-gradient(90deg,#fccc0a 0 10px,#191a17 10px 20px) left bottom/100% 8px no-repeat,linear-gradient(170deg,#141a2b,#24304f)}
+[data-season="3"] #app .hero{background:linear-gradient(#fff,#fff) left 0 top 12px/100% 2px no-repeat,linear-gradient(170deg,#121212,#1d1d1f)}
+.night[data-season="3"] #app .hero{background:linear-gradient(#fff,#fff) left 0 top 12px/100% 2px no-repeat,linear-gradient(170deg,#0b0b0c,#18181b);box-shadow:0 0 0 1px #2c2c30}
 [data-season="3"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:#fff;box-shadow:0 0 0 3px var(--mta)}
 [data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+1){--mta:#ee352e}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+2){--mta:#00933c}
 [data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+3){--mta:#0039a6}[data-season="3"] #app .grid .tile[data-topic]:nth-child(8n+4){--mta:#ff6319}
@@ -1006,9 +1006,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 [data-season="3"] .jumpBar button:nth-child(6n+1){--mta:#ee352e}[data-season="3"] .jumpBar button:nth-child(6n+2){--mta:#00933c}[data-season="3"] .jumpBar button:nth-child(6n+3){--mta:#0039a6}
 [data-season="3"] .jumpBar button:nth-child(6n+4){--mta:#ff6319}[data-season="3"] .jumpBar button:nth-child(6n+5){--mta:#b933ad}[data-season="3"] .jumpBar button:nth-child(6n+6){--mta:#6cbe45}
 /* Night-Heldentext für die neuen Looks */
-.night[data-season="3"] #app .hero :is(h1,p,small){color:#fff}
-.night[data-season="3"] #app .hero .cta{background:#fccc0a;color:#191a17}
-[data-season="3"]:not(.night) #app .hero .cta{background:#191a17;color:#fff}
+[data-season="3"] #app .hero :is(h1,p,small){color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+[data-season="3"] #app .hero h1{font-weight:700;letter-spacing:-.02em}
+[data-season="3"] #app .hero .cta{background:#fccc0a;color:#191a17}
 /* Miami: Neon-Logo, Farben nach Tageszeit, Flamingo */
 [data-season="2"] header .logo{animation:neonOn 1.6s steps(1) 1}
 .night[data-season="2"] header .logo{color:#fff;text-shadow:0 0 6px #ff4fa3,0 0 16px #ff4fa3,0 0 28px #ff4fa388}
@@ -1047,7 +1047,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
 
-/* v3.0 Looks: Winter (4), Easter (5), Halloween (6) */
+/* v3.0 Looks: Winter (4), Easter (5) – Halloween in 3.1 entfernt */
 :root[data-season="4"]{--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
 :root.night[data-season="4"]{--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#1c3a5e}
 [data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
@@ -1060,18 +1060,23 @@ button:disabled{opacity:.6;cursor:not-allowed}
 #skyline[data-kind="easter"] i{opacity:.55}
 #skyline[data-kind="easter"] i:nth-child(3n){color:#ff9cc8}#skyline[data-kind="easter"] i:nth-child(3n+1){color:#8fd0ff}#skyline[data-kind="easter"] i:nth-child(3n+2){color:#ffd24d}
 #skyline[data-kind="easter"].animate i{animation:snowDrift linear infinite}
-:root[data-season="6"]{--paper:#f6f1ea;--lime:#ffb562;--pop:#d9c8f2;--ink:#7a2fb8;--border:#e8dccd}
-:root.night[data-season="6"]{--paper:#140f1c;--card:#211a2d;--border:#3a2f4d;--ink:#ff9a3c;--lime:#ffb562;--pop:#3a2556}
-[data-season="6"] #app .hero{background:radial-gradient(circle at 84% 20%,#fff4c4 0 26px,transparent 27px),linear-gradient(170deg,#ffb562 0%,#ff8a3d 55%,#b85bd6 100%)}
-.night[data-season="6"] #app .hero{background:radial-gradient(circle at 84% 20%,#fff1b0 0 24px,#fff1b022 25px 40px,transparent 41px),linear-gradient(170deg,#2a1840 0%,#3d1f55 60%,#5a2a3a 100%)}
-#skyline[data-kind="spooky"] i{color:#ff9a3c;opacity:.6}
-#skyline[data-kind="spooky"] i:nth-child(2n){color:#b07be8}
-.night:is([data-season="4"],[data-season="5"],[data-season="6"]) #app .hero :is(h1,p,small){color:#fff}
-[data-season="6"]:not(.night) #app .hero :is(h1,p,small){color:#2a1236}
-[data-season="6"] #app .hero .cta{background:#2a1236;color:#ffb562}
+.night:is([data-season="4"],[data-season="5"]) #app .hero :is(h1,p,small){color:#fff}
 [data-season="5"]:not(.night) #app .hero .cta{background:#c2417d;color:#fff}
 [data-season="4"]:not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
 .hero>.lookRide.bunny{height:28px;bottom:-16px;animation:hop 9s linear infinite}
 @keyframes hop{0%{left:-15%;transform:translateY(0);opacity:0}5%{opacity:1}10%,30%,50%,70%,90%{transform:translateY(-14px)}20%,40%,60%,80%{transform:translateY(0)}95%{opacity:1}100%{left:100%;opacity:0;transform:translateY(0)}}
-.hero>.lookRide.ghost{height:30px;bottom:auto;top:-12px;z-index:0;animation:float 12s ease-in-out infinite;opacity:.9}
-@keyframes float{0%{left:-15%;transform:translateY(0) rotate(-6deg);opacity:0}8%{opacity:.85}25%{transform:translateY(-12px) rotate(6deg)}50%{transform:translateY(8px) rotate(-6deg)}75%{transform:translateY(-10px) rotate(4deg)}92%{opacity:.9}100%{left:100%;transform:none;opacity:0}}
+
+/* v3.1 NY: U-Bahn-Look – schwarze Stationsschilder, weiße Fliesen, Linienfarben */
+[data-season="3"]:not(.night) body{background:linear-gradient(#e4e2da 1px,transparent 1px) 0 0/36px 18px,linear-gradient(90deg,#e4e2da 1px,transparent 1px) 0 0/36px 18px,#f3f2ec}
+[data-season="3"] .spotGroup h2>span{display:inline-block;background:#121212;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700;font-size:.72em;letter-spacing:-.01em;padding:5px 12px 6px;border-radius:4px;box-shadow:inset 0 2px 0 #121212,inset 0 4px 0 #fff}
+.night[data-season="3"] .spotGroup h2>span{background:#000;box-shadow:inset 0 2px 0 #000,inset 0 4px 0 #fff,0 0 0 1px #333}
+[data-season="3"] .jumpBar button{background:#121212;color:#fff;border-color:#121212;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:700}
+[data-season="3"] .jumpBar button::before{width:14px;height:14px;box-shadow:0 0 0 2px #121212}
+.hero>.nyBullets{position:absolute;left:20px;top:20px;display:flex;gap:4px;z-index:2;pointer-events:none}
+.nyBullets i{display:grid;place-items:center;width:18px;height:18px;border-radius:50%;color:#fff;font:700 11px/1 "Helvetica Neue",Helvetica,Arial,sans-serif;font-style:normal}
+[data-season="3"] #app .hero>div:not(.nyBullets):not(.lookFace){padding-top:22px}
+[data-season="3"] #app .powerTiles .power.play .pwrIco{background:#0039a6;color:#fff}
+[data-season="3"] #app .powerTiles .power.top .pwrIco{background:#fccc0a}
+[data-season="3"] #app .grid .tile .tileScore i,[data-season="3"] .bar i{background:var(--mta,#0039a6)}
+[data-season="3"] #points{background:#121212;color:#fff;border-color:#121212}
+.hero>.lookRide.subway{height:26px;bottom:-13px}
