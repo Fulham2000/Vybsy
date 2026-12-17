@@ -1484,3 +1484,11 @@ html{font-size:17px}
 .night[data-season="6"] #app .chartsV .chartPicker button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
 .night[data-season="6"] #app .brainStats .metrics section:first-child{background:color-mix(in srgb,#0a84ff 22%,var(--card));border-color:color-mix(in srgb,#0a84ff 45%,var(--card))}
 .night[data-season="6"] .brainStats:not(.lootRoom) .brainIntro{background:linear-gradient(125deg,color-mix(in srgb,#0a84ff 20%,var(--card)),var(--card))}
+/* 5.40 Begrüßung: Maskottchen mit Look-Outfit richtig platzieren; Arctic-Farben für die Begrüßungskarte */
+.welcomeCard>.lookFace{position:relative;width:150px;max-width:46%}
+.welcomeCard>.lookFace>img{display:block;width:100%;max-width:none}
+.welcomeCard>.lookFace .lookProp{max-width:none}
+@media (max-height:700px){.welcomeCard>.lookFace{width:70px}}
+[data-season="6"] .welcomeCard{background:#dcebff;border-color:#0040dd;box-shadow:6px 6px 0 #0040dd}
+[data-season="6"] .welcomeCard .textAction{color:#0040dd}
+body:has(.welcome) nav{display:none}
