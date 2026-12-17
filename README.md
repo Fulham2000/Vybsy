@@ -1,4 +1,4 @@
-# Chufflet · Version 5.49
+# Chufflet · Version 5.50
 
 Vormals Vybsy. Die Webadresse lautet vorerst weiter vybsy.vercel.app.
 

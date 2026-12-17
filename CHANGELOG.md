@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.50** – Original zeigt oben ebenfalls fix Hang Loose
 - **5.49** – Arctic zeigt oben fix das Maskottchen Hang Loose (passend zum App-Icon)
 - **5.48** – Look London gelöscht (Nutzer wechseln zu Original, Look-Nummern stabil, Roundel, Garde-Symbol und London-CSS entfernt); Maskottchen London Vlogger bleibt
 - **5.47** – Look Original + gelöscht (Nutzer wechseln zu Original, Look-Nummern bleiben stabil, CSS bereinigt); Christmas zeigt oben Swag Santa statt der gezeichneten Santa-Figur; Miami zeigt oben fix Lowkey Selfie; neue Maskottchen Incognito (bei London Vlogger), Coffee Santa und Turbo Sleigh (bei Swag Santa)
