@@ -1316,6 +1316,26 @@ svg.karma{overflow:hidden}
 .usageBox p{font-size:.8824rem;margin:6px 0 2px;line-height:1.4}
 .night .usageBox .uLabel{color:#c9b8ff}
 .night .uChip{background:rgba(255,255,255,.1)}
+/* 5.78: Stilebene, Szene, Besser vermeiden */
+.uLevel{display:inline-flex;align-items:center;gap:6px;font-size:.7059rem;font-weight:700;padding:3px 9px;border-radius:20px;background:var(--surface-tint,#f1f1ec);white-space:nowrap}
+.uDots{display:inline-flex;gap:3px}
+.uDots i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.22}
+.uDots i.on{opacity:1}
+.uLevel[data-level="1"],.uLevel[data-level="2"]{color:#1f6f4a}
+.uLevel[data-level="3"]{color:#2f5fb3}
+.uLevel[data-level="4"]{color:#a14d00}
+.uLevel[data-level="5"]{color:#b3261e}
+.night .uLevel{background:rgba(255,255,255,.1)}
+.night .uLevel[data-level="1"],.night .uLevel[data-level="2"]{color:#7fe0b0}
+.night .uLevel[data-level="3"]{color:#9cc2ff}
+.night .uLevel[data-level="4"]{color:#ffb870}
+.night .uLevel[data-level="5"]{color:#ff9a90}
+.uFacts{margin:8px 0 2px;display:grid;gap:3px;font-size:.8824rem;line-height:1.4}
+.uFacts dt{font-size:max(11px,.6471rem);font-weight:700;text-transform:uppercase;letter-spacing:.04em;opacity:.7;margin-top:5px}
+.uFacts dd{margin:0}
+.uFacts dd .uChip{margin:2px 0}
+.uFacts .uAvoid{padding:6px 9px;border-radius:10px;background:rgba(179,38,30,.08);border-left:3px solid #b3261e}
+.night .uFacts .uAvoid{background:rgba(255,154,144,.12);border-left-color:#ff9a90}
 /* 5.24 Design-Feinschliff */
 #app .toplink{background:var(--card,#fff);border:1px solid var(--rule,#e3e2da);border-radius:var(--card-radius,16px);padding:12px 14px;margin-top:10px;gap:10px}
 #app .toplink.revenge{background:#ffe9e5;border:1px solid #f6c6bd}
@@ -1366,7 +1386,7 @@ svg.karma{overflow:hidden}
 [data-season="2"] #app .hardPass svg path[fill="#eaff86"]{fill:var(--pink)}
 [data-season="2"] #app .hardPass{border-color:#e9a8c8}
 [data-season="2"] #app .hardPass b{background:var(--pop);color:var(--ink)}
-[data-season="2"] #app .usageBox>summary span{color:var(--ink)}
+[data-season="2"] #app .usageBox>summary span:not(.uLevel,.uDots){color:var(--ink)}
 .night[data-season="2"] #app .jumpBar button.on{background:var(--pink);color:#2a0618;border-color:var(--pink)}
 .night[data-season="2"] #app .jumpBar button{background:var(--card);border-color:var(--border)}
 /* 5.32 Miami: Art-Deco und kleiner Flamingo */
