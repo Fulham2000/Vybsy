@@ -156,7 +156,7 @@ function homeStrip(){
  const next=[[goal,'zum Tagesziel 🎯'],...(n===-1?[]:[[daily[i],'🏆 '+prizes[i]]])].filter(t=>t[0]>today).sort((x,y)=>x[0]-y[0])[0]
  const max=Math.max(goal,n===-1?today:daily[i]),pos=v=>Math.min(100,v/max*100)
  const head=today>=goal?'<b>🎯 Daily Quest</b> geschafft ✓':'<b>🎯 Daily Quest</b> '+today+'/'+goal
- const tail=next?'Noch <b>'+(next[0]-today)+'</b> bis '+next[1]:'Alle Daily Drops abgeräumt 🎉'
+ const tail=next?'Noch <b>'+(next[0]-today)+'</b> bis '+next[1]:'Alle Tagestrophäen abgeräumt 🎉'
  return `<button class="homeStrip quest" onclick="lootTab=0;show(6)" aria-label="${today} richtig heute. ${tail.replace(/<[^>]+>/g,'')}"><span class="qHead">${head}</span><span class="qNext">${tail}</span><span class="qBar" aria-hidden="true"><i style="--pct:${pos(today)}%"></i><em style="--at:${pos(goal)}%" class="${today>=goal?'done':''}">🎯</em>${n===-1?'':`<em style="--at:${pos(daily[i])}%">🏆</em>`}</span></button>`+(due.length?`<button class="toplink" onclick="review()"><b>↻ Replay</b> ${due.length} fällig ${icon('arrow')}</button>`:'')+(typeof wrapButton==='function'?wrapButton():'')+((state.errors||[]).length>=3&&!state.game?`<button class="toplink revenge" onclick="start(errors)"><b>⚔️ Revenge Round</b> ${state.errors.length} wollen Revanche ${icon('arrow')}</button>`:'')
 }
 const tickerCache={}
@@ -247,7 +247,6 @@ function validBackup(d){
  if(d.goal!==undefined&&![10,20,50,100].includes(d.goal))return false
  if(d.favTopics!==undefined&&(!Array.isArray(d.favTopics)||!d.favTopics.every(i=>nat(i)&&i<topics.length)))return false
  if(!dict(d.sceneBest??{},(k,n)=>/^[a-z]+$/.test(k)&&nat(n)&&n<=4))return false
- if(d.matchBest!=null&&(!Number.isFinite(d.matchBest)||d.matchBest<0))return false
  if(d.five!=null&&(!date(d.five.day)||!ids(d.five.ids)||d.five.ids.length!==5||d.five.score!=null&&(!nat(d.five.score)||d.five.score>5)))return false
  const g=d.game
  if(g!=null){
@@ -314,16 +313,14 @@ function importCode(){const t=document.getElementById('backupCode');if(t.hidden|
 function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
 const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
-// 5.46: Speicher einmalig von vybsy-v1 auf chufflet-v1 umziehen; der alte Eintrag wird erst nach erfolgreicher Kopie gelöscht
-try{for(const s of ['','-undo']){const o=localStorage.getItem('vybsy-v1'+s);if(o===null)continue;if(localStorage.getItem('chufflet-v1'+s)===null)localStorage.setItem('chufflet-v1'+s,o);if(localStorage.getItem('chufflet-v1'+s)===o)localStorage.removeItem('vybsy-v1'+s)}}catch{}
 const key='chufflet-v1',state=loadState()
 const navItems=[['Home',0,'home'],['Spiele',7,'game'],['Heartbeat',1,'heart'],['Loot',6,'cup'],['Optionen',3,'gear']]
 let page=0,timer,started=0,chartIndex=0,hallOrigin=0,prevPage=0 // hallOrigin: woher Charts/Brain Check geöffnet wurden
 function loadState(){
- const fresh={tapFeel:true,lookV:5,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,bestVersion:21,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],matchBest:null,sceneBest:{},welcomed:false,mascot:0,mascotV:2,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,boss:null,wrapSeen:'',capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
+ const fresh={tapFeel:true,chartSeen:{},lookProps:true,fx:{},passCount:0,passUsed:false,pbs:{},five:null,haptic:false,trainingMode:'classic',display:0,size:0,space:0,shape:0,skyMotion:true,season:0,night:false,sound:0,progress:readProgress(),lootSound:true,effects:true,ok:0,n:0,best:0,fav:[],broken:[],learned:[],errors:[],game:null,records:{},auto:false,rate:1,accent:"Auto",chime:true,theme:0,goal:20,roundLen:10,level:1,favTopics:[],sceneBest:{},welcomed:false,mascot:0,dark:true,bonusXp:0,autoNext:0,remindOn:false,remindAt:19,seenLevel:0,chests:null,boss:null,wrapSeen:'',capBest:null,exampleFirst:false,healRow:{},seenVersion:''}
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
-  const saved=JSON.parse(localStorage.getItem('chufflet-v1')??localStorage.getItem('vybsy-v1')??'null')
+  const saved=JSON.parse(localStorage.getItem('chufflet-v1')??'null')
   if(!saved){fresh.seenVersion=appVersion.n;fresh.season=6;return fresh} // 5.40: neue Nutzer starten im Look Arctic
   if(Number.isInteger(saved.passCount)&&saved.passCount>0&&saved.passCount<100){
    fresh.passCount=saved.passCount
@@ -333,7 +330,7 @@ function loadState(){
   fresh.haptic=saved.haptic===true
   if(Object.hasOwn(trainingModes,saved.trainingMode))fresh.trainingMode=saved.trainingMode
   if(Array.isArray(saved.five?.ids)&&saved.five.ids.length===5&&saved.five.ids.every(valid)&&saved.five.day===dayKey())fresh.five={day:saved.five.day,ids:saved.five.ids,score:Number.isInteger(saved.five.score)?saved.five.score:null}
-  for(const [k,b] of Object.entries(saved.pbs||{}))if(Object.hasOwn(bestLabels,k)&&Number.isInteger(b?.score)&&b.score>0&&b.score<=b.total&&Number.isInteger(b.total)&&/^\d{4}-\d{2}-\d{2}$/.test(b.day))fresh.pbs[k==='classic'&&saved.bestVersion!==21?'legacy':k]=b
+  for(const [k,b] of Object.entries(saved.pbs||{}))if(Object.hasOwn(bestLabels,k)&&Number.isInteger(b?.score)&&b.score>0&&b.score<=b.total&&Number.isInteger(b.total)&&/^\d{4}-\d{2}-\d{2}$/.test(b.day))fresh.pbs[k]=b
   for(const field of ['ok','n','best'])if(Number.isSafeInteger(saved[field])&&saved[field]>=0)fresh[field]=saved[field]
   for(const field of ['fav','broken','learned','errors'])if(Array.isArray(saved[field]))fresh[field]=[...new Set(saved[field].filter(valid))]
   fresh.theme=Number.isInteger(saved.theme)&&saved.theme>=0&&saved.theme<8?saved.theme:0
@@ -341,8 +338,7 @@ function loadState(){
   for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
-  const oldLook=saved.lookV===3&&saved.season===5?0:![3,4,5].includes(saved.lookV)&&Number.isInteger(saved.season)&&saved.season>2?({3:0,4:3,5:0})[saved.season]??0:saved.season
-  fresh.season=oldLook===6&&saved.lookV!==5?2:Number.isInteger(oldLook)&&seasons[oldLook]?oldLook:0 // 5.30: Original 3 ist jetzt Miami; 5.47/5.48: Original + und London werden zu Original
+  fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:0
   fresh.sound=Number.isInteger(saved.sound)&&sounds[saved.sound-1]?saved.sound:0
   fresh.auto=saved.auto===true
   fresh.lootSound=saved.lootSound!==false
@@ -354,10 +350,7 @@ function loadState(){
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
   fresh.welcomed=saved.welcomed===true||Number(saved.n)>0
-  // 5.1: Biker Bot (Platz 22) entfernt, Keep It Real und Bar Banter rücken eine Stelle vor
-  const savedMascot=saved.mascotV===2||!Number.isInteger(saved.mascot)?saved.mascot:saved.mascot===22?0:saved.mascot>22?saved.mascot-1:saved.mascot
-  if(Number.isInteger(savedMascot)&&savedMascot>=0&&savedMascot<mascots.length)fresh.mascot=savedMascot
-  if(Number.isFinite(saved.matchBest)&&saved.matchBest>0)fresh.matchBest=saved.matchBest
+  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<mascots.length)fresh.mascot=saved.mascot
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
   fresh.dark=saved.dark!==false
@@ -378,8 +371,6 @@ function loadState(){
   if(remindHours.includes(saved.remindAt))fresh.remindAt=saved.remindAt
   if(saved.fx&&typeof saved.fx==='object')for(const [k,v] of Object.entries(saved.fx))if(typeof v==='boolean'&&/^[a-z]{2,12}$/.test(k))fresh.fx[k]=v
   const g=saved.game
-  // 5.43: entfernte Spiele laufen als Mix weiter
-  if(g&&['flash','rusty','close','fresh','fake','recall'].includes(g.mode)){g.mode='mix';delete g.opts;delete g.pick;delete g.decoy}
   if(g&&(g.mode==null||Object.hasOwn(games,g.mode))&&(g.mode!=='rush'||Number.isFinite(g.deadline))&&Array.isArray(g.ids)&&g.ids.every(valid)&&Number.isInteger(g.j)&&valid(g.ids[g.j])&&[g.combo,g.wrong,g.score].every(n=>Number.isInteger(n)&&n>=0)){
    if(typeof g.marks!=='string'||!/^[01-]*$/.test(g.marks)||g.marks.length>g.ids.length)delete g.marks
    if(!Number.isSafeInteger(g.xp)||g.xp<0)delete g.xp
@@ -392,8 +383,6 @@ function loadState(){
    if(g.mode!=='listen')delete g.textOnly
    if(g.mode==='clock'){if(!(Number.isInteger(g.lvl)&&g.lvl>=1&&g.lvl<=17))g.lvl=1}else delete g.lvl
    if(g.mode==='talk'&&!g.ids.every(i=>replies.includes(i))||g.mode==='spell'&&!g.ids.every(i=>spellSet.has(i)))g.mode='classic'
-   if(g.mode==='bonus'&&!g.gapV2)g.oldBonus=true
-   if(g.pick===undefined&&!g.gapV2&&(g.mode==='gap'||['mix','daily','death'].includes(g.mode)&&g.j%5===1))delete g.opts
    if(g.topic!=null&&(!Number.isInteger(g.topic)||!decks[g.topic]))g.topic=null
    if(kind(g,id)==='fake'&&!valid(g.decoy)&&g.pick===undefined)delete g.opts
    const options=Array.isArray(g.opts)&&g.opts.length===3&&g.opts.every(valid)&&g.opts.includes(id)&&new Set(g.opts).size===3
@@ -416,7 +405,7 @@ function loadState(){
 }
 function resetData(){
  if(!confirm('Lernstand, Favoriten und lokale Wiederherstellungskopie löschen?'))return
- try{for(const k of [key,'vybsy-v1'])localStorage.removeItem(k+'-undo'),localStorage.removeItem(k);location.reload()}catch{notify('Speicher nicht verfügbar')}
+ try{localStorage.removeItem(key+'-undo');localStorage.removeItem(key);location.reload()}catch{notify('Speicher nicht verfügbar')}
 }
 function pauseQuestion(){
  const g=state.game

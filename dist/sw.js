@@ -99,9 +99,7 @@ self.oninstall=e=>e.waitUntil((async()=>{
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  await self.clients.claim()
- for(const k of await caches.keys())if(/^(vybsy|chufflet)-\d+$/.test(k)&&k!==version||/^(vybsy|chufflet)-img-/.test(k)&&k!==images)await caches.delete(k)
- // 5.46: schon geladene Audiopakete aus dem alten Vybsy-Speicher übernehmen statt neu herunterzuladen
- if(await caches.has('vybsy-audio-v1')){const from=await caches.open('vybsy-audio-v1'),to=await caches.open(media);for(const r of await from.keys()){const hit=await from.match(r);if(hit)await to.put(r,hit)}await caches.delete('vybsy-audio-v1')}
+ for(const k of await caches.keys())if(/^chufflet-\d+$/.test(k)&&k!==version||/^chufflet-img-/.test(k)&&k!==images)await caches.delete(k)
  // Audio lädt die Seite nach dem Start an (retry-media), damit die Aktivierung nicht auf 25 MB wartet
 })())
 self.onmessage=e=>{if(e.data==='retry-media')e.waitUntil(retryMedia().catch(()=>{}))}

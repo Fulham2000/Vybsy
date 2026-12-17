@@ -484,7 +484,7 @@ function loot(tab=lootTab){
  const head=`<section class="brainIntro"><small class="secKick">${icon('cup')}Deine Sammlung</small><h1>Loot</h1>${mascotImage(mascots.find(m=>m[1]==='Royal Raccoon'))}
  ${state.dark?'<p>Behalten bis ans Lebensende. Backup empfohlen.</p>':''}
  <div class="lootCounts">${labels.map((name,i)=>`<span><strong>${totals[i]} / ${caps[i]}</strong>${name}</span>`).join('')}</div></section>`
- const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Daily Quests geschafft':'Nächster Daily Drop'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
+ const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Daily Quests geschafft':'Nächste Tagestrophäe'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
  const recent=Object.entries(p.badges).filter(([key])=>/^[thsg]/.test(key))
  for(const [i,n] of daily.entries()){
   const day=Object.keys(p.days).sort().reverse().find(d=>p.days[d].ok>=n)
@@ -493,7 +493,7 @@ function loot(tab=lootTab){
  const newest=recent.sort((a,b)=>b[1].localeCompare(a[1])||Number(b[0]===p.latest?.key)-Number(a[0]===p.latest?.key))[0]
  const highlight=newest?`<div class="recentPrize"><span>Zuletzt gewonnen · ${pretty(newest[1])}</span><b>${badgeMeta(newest[0])[0]}</b></div>`:''
  const panels=[
- ()=>goal+highlight+'<h2>Daily Drops</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks),
+ ()=>goal+highlight+'<h2>Tagestrophäen</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks),
  secretShelf,
  ()=>'<h2>Stickeralbum</h2>'+stickerBook(),records]
  app.innerHTML='<div class="brainStats lootRoom hall chartsV">'+head+switcher([...labels,'Rekorde'],tab,'loot').replace('class="switcher"','class="chartPicker"')+panels[tab]()+'</div>'

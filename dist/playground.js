@@ -1,5 +1,5 @@
 const games={
- daily:['Daily Drop','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
+ daily:['Daily Mix','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
  listen:['Eavesdrop','Hören und die Bedeutung erkennen'],
  flip:['Flipside','Vom Deutschen ins Englische'],
  talk:['Clapback','Eine passende Antwort im Dialog finden'],
@@ -21,7 +21,7 @@ const gapWords=bank.map(({a:[en,,example]})=>{
  return matches.find(m=>m[0].length>=4&&vocab.has(m[0].toLowerCase())&&matches.filter(x=>x[0].toLowerCase()===m[0].toLowerCase()).length===1)
 })
 const gapIds=allCards.filter(id=>gapWords[id])
-const bestLabels={legacy:'Archiv · Classic & weitere Runden bis V20',flash:'Flashback',rusty:'Rusty Words',close:'Close Call',fresh:'Fresh Blood',fake:'Spot the Fake',recall:'No Clues',...Object.fromEntries(Object.entries(games).map(([k,v])=>[k,v[0]])),survival:'Survival',spin:'Quick Spin',review:'Replay',mistakes:'My Bad!',favorites:'Heart Eyes',broken:'Heartbreak Club'}
+const bestLabels={...Object.fromEntries(Object.entries(games).map(([k,v])=>[k,v[0]])),survival:'Survival',spin:'Quick Spin',review:'Replay',mistakes:'My Bad!',favorites:'Heart Eyes',broken:'Heartbreak Club'}
 function bestKey(g){
  return g.mode&&g.mode!=='classic'?g.mode:({'Survival':'survival','Quick Spin':'spin','Replay':'review','My Bad!':'mistakes','Heart Eyes':'favorites','Heartbreak Club':'broken'})[g.name]||'classic'
 }
@@ -98,7 +98,7 @@ function playground(){
  const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame()
  app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p>${playCount()} Mini-Games · Tippen und losspielen</p><div class="lootCounts"><span><strong>${playCount()}</strong>Spiele</span><span><strong>${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)}</strong>Rekorde</span><span><strong>${done} / 5</strong>Heute</span></div>
- <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Drop</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
+ <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2×&nbsp;XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
@@ -198,7 +198,7 @@ function kind(g,id){
  if(g.mode==='shirt')return 'shirt'
  if(g.mode==='clock'){const k=clockKind(g.lvl,g.j);return k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id)?'flip':k}
  if(['daily','mix','bonus','death'].includes(g.mode)){
-  const k=['flip','gap','classic','fake','spell'][g.mode==='bonus'&&!g.oldBonus?id%5:g.j%5]
+  const k=['flip','gap','classic','fake','spell'][g.mode==='bonus'?id%5:g.j%5]
   if(k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id))return 'classic'
   return k
  }
@@ -226,7 +226,7 @@ function prepare(g,id,k){
   seen.add(label(i));opts.push(i);if(opts.length===3)break
  }
  if(k==='fake')g.decoy=shuffle(decks[bank[id].t]).find(i=>!opts.includes(i)&&opts.every(o=>!sameObject(o,i)&&bank[o].a[1]!==bank[i].a[1]))
- g.gapV2=true;g.opts=shuffle(opts);save()
+ g.opts=shuffle(opts);save()
 }
 function exerciseBody(g,id,k){
  const [en,de]=bank[id].a
