@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.45** – Neue Kategorie Fresh Drops mit 36 brandneuen Slang-Ausdrücken (2025/26), oben in „What’s Poppin’?“, US-Aussprache
 - **5.44** – Spiele umbenannt (App Store): Talk Back → Clapback, Daily Five → Daily Drop, Say What? → Eavesdrop, Flip It → Flipside, Fill the Gap → Plot Hole, Spellbound → Spell It Out, Scenes → Main Character, Clockwork → Witching Hour, Boss Fight → Final Boss, Match Up → Perfect Pair, Quick & Dirty → Speedrun, Sudden Death → One Life
 - **5.43** – Playground von 22 auf 15 Spiele reduziert: Flashback, Rusty Words, Close Call, Fresh Blood (Wörter jetzt im Daily Five), Spot the Fake, No Clues und Slang Swipe gelöscht; alte Rekorde bleiben unter Personal Best, laufende Runden dieser Spiele laufen als Mix weiter
 - **5.42** – Neues Vokabelspiel Clockwork (nur einzelne Wörter und kurze Ausdrücke, keine Sätze): Schwierigkeit steigt stündlich von 7 Uhr (Stufe 1) bis 23 Uhr (Stufe 17)

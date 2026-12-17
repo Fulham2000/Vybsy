@@ -36,6 +36,7 @@ const usageProfiles={
  'Vice Vibes':['us','casual','hot','Beim Zocken, im Gaming-Chat und unter Freunden.'],
  'For Pete’s Sake!':['uk','casual','timeless','Britischer Indie-Alltag: Konzerte, Pubs, Bandleben.'],
  'Miami Vibes':['miami','casual','hot','Spanglish in Miami. Viele Ausdrücke kommen aus Kuba und der Karibik.'],
+ 'Fresh Drops':['both','casual','new','Unter Jüngeren, auf TikTok und in Chats. Brandneu, ändert sich schnell.'],
  'Whimsy':['uk','playful','old','Britisch, charmant altmodisch. Klingt nach Oma oder ist bewusst witzig gemeint.'],
  'Group Chat Chaos':['both','casual','hot','Im Gruppenchat, in DMs und Kommentaren. Nicht für Mails an den Chef.'],
  'Airport Mode':['both','friendly','timeless','Am Flughafen, im Flugzeug, im Hotel und auf Reisen.'],
