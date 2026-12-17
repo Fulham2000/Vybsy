@@ -1499,5 +1499,5 @@ body:has(.welcome) nav{display:none}
 .clockList{margin-bottom:12px}
 .clockList .clockBar{grid-column:auto}
 
-/* 5.45 NEU-Sticker auf brandneuen Karten */
+/* 5.45 NEW-Sticker auf brandneuen Karten */
 .ultraBadge{display:inline-block;margin:2px 0 8px;font-style:normal;font-size:.6471rem;font-weight:900;letter-spacing:.06em;padding:3px 7px;border-radius:6px;border:2px solid #17171c;transform:rotate(-3deg);box-shadow:2px 2px 0 #17171c;background:var(--lime-accent);color:#17171c}
