@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.73** – Fehlersuche: Charts- und Rekorde-Knöpfe im Brain Check waren fast unsichtbar (fehlende Farbvariable); kleinste Schriften auf mindestens 11 px; „2× XP“ bricht nicht mehr auseinander
 - **5.72** – Neue Maskottchen-Familie Side Quest (sechs Outfits: Holly Jolly, Check Mate, Groovy, Mod Squad, Plaid Up, Dotty), freigestellt, offline verfügbar
 - **5.71** – Neues Maskottchen Nice One (freigestellt, Gruppe mit Keep It Real und Bar Banter), offline verfügbar
 - **5.70** – Menüführung: Daily Quest öffnet immer Loot → Trophäen; Charts und Brain Check markieren unten Loot; Zurück führt zur Herkunftsseite (Home, Loot, Heartbeat, Playground, laufende Runde); Spiele ohne doppelten Zurück-Knopf; XP-Knopf mit Diagramm-Symbol und Bedienungshilfen-Etikett
