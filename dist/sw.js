@@ -1,5 +1,5 @@
 const images='vybsy-img-v2'
-const version='vybsy-179',media='vybsy-audio-v1'
+const version='vybsy-180',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=142",
@@ -58,9 +58,9 @@ const core=[
  "/homescreen.html",
  "/apple-touch-icon.png",
  "/apple-touch-icon-precomposed.png",
- "/vybsy-v27-180.png",
- "/vybsy-v27-192.png",
- "/vybsy-v27-512.png"
+ "/logos/vybsy-v27-180.png",
+ "/logos/vybsy-v27-192.png",
+ "/logos/vybsy-v27-512.png"
 ]
 const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading

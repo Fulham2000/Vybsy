@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.41** – Logos im Ordner dist/logos/ gebündelt (aktuelles Icon vybsy-v27 inkl. 1024-px-Master), alte Crush-Logos und Manifest v24 gelöscht, Startbildschirm der iPhone-App auf aktuelles Logo
 - **5.40** – Arctic ist Standard-Look für neue Nutzer und beim Zurücksetzen des Looks; Begrüßung: Maskottchen-Outfit richtig platziert, Arctic-Farben, Navigation während der Begrüßung ausgeblendet (kleine iPhones)
 - **5.39** – App-Icon auf Arctic-Systemblau (#007AFF) umgefärbt
 - **5.38** – Neuer Look Arctic: Winter-Vorlage mit den iOS-Systemfarben von Apple (systemBlue, Systemgrau, gruppierter Hintergrund), Text in kontrastreicher Blau-Variante; Look-Migration abgesichert (lookV 5)
