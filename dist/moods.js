@@ -4,8 +4,8 @@ function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
  // Original und Arctic: oben immer Hang Loose
  if(state.season===0||state.season===6)return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
- // Miami: oben immer Lowkey Selfie
- if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Lowkey Selfie')||own)
+ // Miami: oben immer Peekaboo (5.65)
+ if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Peekaboo')||own)
  if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
  if(state.season!==1 || own[2]!==undefined || own[3]==='scene')return mascotImage(own)
  // Christmas: oben Swag Santa statt der gezeichneten Santa-Figur
@@ -77,6 +77,16 @@ function winterSprite(name,viewBox,outline){
 }
 const sleigh=winterSprite('magicSleigh','890 0 1152 770','M890 502H970V0H2042V770H890Z')
 
+// 5.65 Christmas: goldene Funkelsterne und kleine Christbaumkugeln im Hintergrund
+const xmasBalls=[['#e0323f','#ff8a8f','#8e1020'],['#e8b53a','#ffe9a6','#9a6a0c'],['#1f8a5b','#7fe0b0','#0d4a30'],['#2f5fd0','#9ec0ff','#16307a'],['#c8326e','#ff9ec4','#6e0f36']]
+function xmasDecor(){
+ const defs='<svg width="0" height="0" style="position:absolute"><defs>'+xmasBalls.map((c,k)=>`<radialGradient id="xb${k}" cx=".35" cy=".32" r=".75"><stop offset="0" stop-color="${c[1]}"/><stop offset=".45" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[2]}"/></radialGradient>`).join('')+'<linearGradient id="xcap" x1="0" x2="1"><stop offset="0" stop-color="#8a6a1c"/><stop offset=".5" stop-color="#ffe7a0"/><stop offset="1" stop-color="#8a6a1c"/></linearGradient><radialGradient id="xstar" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff8d6"/><stop offset=".55" stop-color="#ffd35a"/><stop offset="1" stop-color="#e09a12"/></radialGradient></defs></svg>'
+ const star=(x,y,s,d)=>`<svg class="xStar" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;animation-delay:-${d}s" viewBox="0 0 24 24"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="url(#xstar)"/></svg>`
+ const ball=(x,y,k,s,str,d)=>`<span class="xBall" style="left:${x}%;top:${y}%;--s:${s}px;--str:${str}px;animation-delay:-${d}s"><svg viewBox="0 0 40 52"><circle cx="20" cy="7" r="4" fill="none" stroke="url(#xcap)" stroke-width="2"/><rect x="14" y="10" width="12" height="7" rx="2" fill="url(#xcap)"/><circle cx="20" cy="33" r="18" fill="url(#xb${k})"/><path d="M4 30Q20 37 36 30" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2" stroke-dasharray="1 4" stroke-linecap="round"/><ellipse cx="13" cy="25" rx="5" ry="3.2" fill="#fff" opacity=".55" transform="rotate(-35 13 25)"/></svg></span>`
+ const stars=Array.from({length:22},(_,i)=>star((i*41+7)%97,(i*67+11)%96,8+(i*7)%13,(i*1.37).toFixed(2))).join('')
+ const balls=[[33,0,0,18,8],[17,0,1,16,18],[86,0,2,20,58],[95,0,3,15,22],[71,0,4,14,10],[3,38,1,14,0],[96,44,0,16,0],[2,72,2,15,0],[95,80,4,14,0],[50,92,3,13,0]].map(([x,y,k,s,str],i)=>ball(x,y,k,s,str,i*.9)).join('')
+ return defs+'<div class="xmas">'+stars+balls+'</div>'
+}
 function scenery(){
  let sky=document.getElementById('skyline')
  if(!sky){sky=document.createElement('div');sky.id='skyline';sky.setAttribute('aria-hidden','true');document.body.prepend(sky)}
@@ -87,6 +97,6 @@ function scenery(){
  const decor=winter?['❄','❅','•','❆','•','❄']:miami?['✦','◆','✧','✦','●','✧']:['✦','⋆','✧']
  const bits=Array.from({length:winter?54:miami?16:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
- sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?sleigh:'')
+ sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?xmasDecor()+sleigh:'')
 }
 
