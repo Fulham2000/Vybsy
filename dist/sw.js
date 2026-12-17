@@ -1,5 +1,5 @@
 const images='chufflet-img-v2'
-const version='chufflet-204',media='chufflet-audio-v1'
+const version='chufflet-205',media='chufflet-audio-v1'
 const core=[
  "/",
  "/style.css?v=161",
@@ -17,11 +17,11 @@ const core=[
  "/usage.js?v=3",
  "/progress.js?v=67",
  "/heartbeat.js?v=42",
- "/moods.js?v=71",
+ "/moods.js?v=72",
  "/playground.js?v=72",
  "/fx.js?v=12",
  "/gamefx.js?v=1",
- "/app.js?v=189",
+ "/app.js?v=190",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -37,6 +37,7 @@ const core=[
  "/mascot-vlogger.webp",
  "/hall-of-fame.webp",
  "/mascot-punk-hang.webp",
+ "/mascot-punk-hang-xmas.webp",
  "/mascot-punk-swing.webp",
  "/mascot-punk-tile.webp",
  "/mascot-punk-peek.webp",

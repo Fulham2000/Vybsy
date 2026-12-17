@@ -7,9 +7,9 @@ function homeFace(){
  // Miami: oben immer Peekaboo (5.65)
  if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Peekaboo')||own)
  if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
- if(state.season!==1 || own[2]!==undefined || own[3]==='scene')return mascotImage(own)
- // Christmas: oben Swag Santa statt der gezeichneten Santa-Figur
- return mascotImage(mascots.find(m=>m[1]==='Swag Santa')||own)
+ // Christmas: oben immer Hang Loose mit Weihnachtsmütze (5.66)
+ if(state.season===1)return mascotImage(['mascot-punk-hang-xmas.webp','Hang Loose Xmas',undefined,'scene'])
+ return mascotImage(own)
 }
 // v2.2 Looks: Accessoires im Koordinatensystem der Maskottchen (210×184, Kopf um -12° gedreht)
 function lookProp(s){
