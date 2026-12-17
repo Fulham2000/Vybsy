@@ -1798,7 +1798,7 @@ body:has(.welcome) nav{display:none}
 @media(max-width:360px){.hallLinks{grid-template-columns:1fr}}
 .recCard .recEmpty,.recCard .recNote{opacity:1;color:rgba(255,255,255,.72)}
 /* Hall-Kopf (Loot + Charts) im App-Farbschema */
-.hall{--hx:color-mix(in srgb,var(--ink) 60%,#0b0b12);--hl:color-mix(in srgb,var(--lime) 72%,#fff);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 60%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 20%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#121219 90%)}
+.hall,.playHero{--hx:color-mix(in srgb,var(--ink) 60%,#0b0b12);--hl:color-mix(in srgb,var(--lime) 72%,#fff);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 60%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 20%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#121219 90%)}
 :root #app .hall.lootRoom .brainIntro{background:var(--hbg);color:#fff;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 34px -24px color-mix(in srgb,var(--ink) 80%,#000);overflow:hidden;isolation:isolate}
 #app .hall .brainIntro:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/15px 15px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%);pointer-events:none}
 :root #app .hall.lootRoom .brainIntro h1{color:#fff}
@@ -1815,5 +1815,29 @@ body:has(.welcome) nav{display:none}
 .hallLink.cCharts,.hallLink.cRecords{background:var(--hbg);border:1px solid rgba(255,255,255,.09)}
 .hallLink.cBrain{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 85%,#fff),color-mix(in srgb,var(--ink) 80%,#000))}
 .hallLink .hlIco svg,.hallLink.cBrain .hlIco svg{stroke:var(--hl)}
-.night .hall{--hx:color-mix(in srgb,var(--ink) 30%,#0b0b12);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 22%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 12%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#101016 90%)}
+.night .hall,.night .playHero{--hx:color-mix(in srgb,var(--ink) 30%,#0b0b12);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 22%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 12%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#101016 90%)}
 .night .hallLink.cBrain{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 62%,#0b0b12),color-mix(in srgb,var(--ink) 40%,#0b0b12))}
+/* Playground-Kopf im Hall-Stil */
+#app .playHero{position:relative;margin:4px 0 14px;padding:18px 16px 14px;border-radius:var(--hero-radius,26px);background:var(--hbg);color:#fff;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 34px -24px color-mix(in srgb,var(--ink) 80%,#000);overflow:hidden;isolation:isolate}
+#app .playHero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/15px 15px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%);pointer-events:none}
+#app .playHero .secKick{color:var(--hl)}
+#app .playHero .secKick svg{background:var(--hl);color:#14141a}
+#app .playground .playHero h1{color:#fff;margin:4px 0 4px;font-size:clamp(1.8rem,8vw,2.2353rem)}
+#app .playHero>p{margin:0 0 14px;max-width:62%;font-size:.7647rem;color:rgba(255,255,255,.78)}
+#app .playHero .playPad{position:absolute;right:10px;top:16px;width:118px;height:80px;transform:rotate(-8deg);filter:drop-shadow(0 8px 12px rgba(0,0,0,.45))}
+#app .playHero .lootCounts>span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#app .playHero .lootCounts strong{color:#fff}
+#app .playground .playHero .dailyPlay{margin:10px 0 0;padding:12px 12px 12px 14px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16)}
+#app .playHero .dailyPlay small{color:var(--hl)}
+#app .playHero .dailyPlay b{color:#fff;font-size:1rem!important}
+#app .playHero .dots i{border-color:rgba(255,255,255,.75)}
+#app .playHero .dots i.on{background:var(--hl);border-color:var(--hl)}
+#app .playHero .playGo{background:var(--hl);color:#14141a}
+#app .playHero .playGo svg{stroke:#14141a!important;color:#14141a!important}
+@media(max-width:360px){#app .playHero .playPad{width:92px;height:62px;right:6px}#app .playHero>p{max-width:58%}}
+#app .featPlay{margin-top:0;border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:0 14px 26px -20px color-mix(in srgb,var(--ink) 70%,#000);background:linear-gradient(135deg,color-mix(in srgb,var(--tile,#ffe9a8) 55%,#fff),color-mix(in srgb,var(--lime) 60%,#fff))}
+#app .featPlay small{color:var(--ink)}
+#app .featPlay .tileIco{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+#app .featPlay>svg{width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:50%;background:#191a17;stroke:#fff}
+#app .playground h2.playHead{font-family:var(--display-font);font-weight:400;font-size:1.6471rem;letter-spacing:-.02em}
+#app .playground h2.playHead span{font-family:var(--body-font)}
