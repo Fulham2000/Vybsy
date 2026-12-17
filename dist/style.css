@@ -1841,3 +1841,38 @@ body:has(.welcome) nav{display:none}
 #app .featPlay>svg{width:34px;height:34px;padding:8px;box-sizing:border-box;border-radius:50%;background:#191a17;stroke:#fff}
 #app .playground h2.playHead{font-family:var(--display-font);font-weight:400;font-size:1.6471rem;letter-spacing:-.02em}
 #app .playground h2.playHead span{font-family:var(--body-font)}
+/* Heartbeat – gleiches Design, hochwertiger */
+.heartbeat{--hFav:#ff6f93;--hBrk:color-mix(in srgb,var(--ink) 70%,#a58cff)}
+#app .heartbeat>.row{align-items:center}
+#app .heartbeat>.row h1{margin-bottom:2px}
+.pulseChip{display:grid;place-items:center;width:84px;height:46px;border-radius:999px;background:color-mix(in srgb,var(--hFav) 12%,var(--card));border:1px solid color-mix(in srgb,var(--hFav) 26%,transparent);box-shadow:0 10px 20px -16px var(--hFav)}
+#app .heartbeat .pulseChip .pulse{width:62px;height:30px;stroke:var(--hFav);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--hFav) 55%,transparent))}
+.hbSub{margin:0 0 16px;font-size:.8235rem;font-weight:600;color:var(--muted)}
+html:root #app .heartbeat .heartDeck .heartTab{--hA:var(--hFav);overflow:hidden;isolation:isolate;padding:14px 14px 15px;border-radius:24px;color:var(--text,#242328);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--hA) 30%,transparent),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--hA) 20%,var(--card)),color-mix(in srgb,var(--hA) 6%,var(--card)));border:1px solid color-mix(in srgb,var(--hA) 28%,transparent);box-shadow:0 16px 28px -22px color-mix(in srgb,var(--hA) 80%,#000);transition:transform .2s,box-shadow .2s}
+html:root #app .heartbeat .heartDeck .heartTab.broken:nth-child(2){--hA:var(--hBrk);background:radial-gradient(120% 90% at 100% 0%,color-mix(in srgb,var(--hA) 30%,transparent),transparent 60%),linear-gradient(165deg,color-mix(in srgb,var(--hA) 20%,var(--card)),color-mix(in srgb,var(--hA) 6%,var(--card)))}
+html:root #app .heartbeat .heartDeck .heartTab:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(color-mix(in srgb,var(--hA) 35%,transparent) 1px,transparent 1.6px) 0 0/14px 14px;-webkit-mask-image:linear-gradient(210deg,#000,transparent 50%);mask-image:linear-gradient(210deg,#000,transparent 50%)}
+html:root #app .heartbeat .heartDeck .heartTab[aria-pressed=true]{border:2px solid var(--hA);box-shadow:0 0 0 4px color-mix(in srgb,var(--hA) 16%,transparent),0 18px 30px -20px color-mix(in srgb,var(--hA) 90%,#000);transform:translateY(-2px)}
+html:root #app .heartbeat .heartDeck .heartTab :is(strong,span:not(.count)){color:var(--text,#242328)}
+html:root #app .heartbeat .heartDeck .heartTab>span:last-child{color:var(--muted)}
+html:root #app .heartbeat .heartDeck .heartTab .count{background:var(--card);color:var(--hA);border:1px solid color-mix(in srgb,var(--hA) 30%,transparent);box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+html:root #app .heartbeat .heartDeck .heartTab[aria-pressed=true] .count{background:var(--hA);color:#fff;border-color:var(--hA)}
+html:root #app .heartbeat .heartDeck .heartTab .heartArt{filter:drop-shadow(0 8px 10px color-mix(in srgb,var(--hA) 45%,transparent))}
+html:root #app .heartbeat>.cta{border-radius:18px;box-shadow:0 14px 26px -18px color-mix(in srgb,var(--ink) 80%,#000)}
+html:root #app .heartbeat>.cta:has(+.heartTools){margin-top:16px}
+#app .heartbeat .heartTools label{border-radius:16px;box-shadow:0 8px 18px -16px rgba(0,0,0,.4)}
+#app .heartbeat .heartTools button{border-radius:16px}
+#app .heartWord{position:relative;overflow:hidden;border-radius:22px;padding-left:20px;box-shadow:0 12px 24px -22px rgba(0,0,0,.5)}
+#app .heartWord:before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:4px;border-radius:0 4px 4px 0;background:linear-gradient(var(--hFav),color-mix(in srgb,var(--hFav) 40%,var(--ink)))}
+#app .heartWord .hwHead small{flex:0 1 auto;margin-right:auto;display:inline-flex;width:max-content;max-width:100%;padding:3px 9px;border-radius:999px;background:var(--wash);font-size:.6471rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#app .heartWord .hwHead{align-items:center}
+#app .heartWord>h3{font-family:var(--display-font);font-weight:400;font-size:1.6rem;letter-spacing:-.02em}
+#app .heartWord .example{border-top:0;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--wash);font-style:italic}
+html:root #app .heartbeat .blankHeart{position:relative;overflow:hidden;border-radius:26px;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--hFav) 16%,transparent),transparent 70%),var(--card);box-shadow:0 18px 30px -26px color-mix(in srgb,var(--hFav) 80%,#000)}
+html:root #app .heartbeat .blankHeart .mail svg{filter:drop-shadow(0 10px 12px color-mix(in srgb,var(--hFav) 35%,transparent))}
+@media(prefers-reduced-motion:no-preference){.livebeat .pulseChip{animation:hbGlow 2.4s ease-in-out infinite}.livebeat .blankHeart .mail{animation:hbFloat 3.2s ease-in-out infinite}}
+@keyframes hbGlow{50%{box-shadow:0 10px 26px -10px var(--hFav)}}
+@keyframes hbFloat{50%{transform:translateY(-5px)}}
+.night .heartbeat{--hBrk:color-mix(in srgb,var(--ink) 75%,#c7b8ff)}
+html:root.night #app .heartbeat .heartDeck .heartTab :is(strong,span:not(.count)){color:#f6f5fa}
+html:root.night #app .heartbeat .heartDeck .heartTab>span:last-child{color:rgba(255,255,255,.7)}
+@media(max-width:370px){.pulseChip{width:66px;height:38px}#app .heartbeat .pulseChip .pulse{width:48px}}

@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.64** – Heartbeat hochwertiger bei gleichem Design: Puls-Kapsel, Stand-Zeile, Karten mit Verlauf und Schimmer, Wortkarten mit Farbleiste und Beispielfeld, schwebender Briefumschlag
 - **5.63** – Spiele: hochwertiger Kopfbereich im Hall-Stil (Theme-Farben, Gamepad, Zähler, Daily Drop integriert), Tagesempfehlung ohne harten Rand, Abschnittsüberschriften in der Display-Schrift
 - **5.62** – Loot und Charts: hochwertiger Kopfbereich in den Farben des aktiven Looks (Tag und Nacht), Charts-Zähler im Kopf statt eigenem Banner, Hall of Fame und Querverweise im Theme-Farbton
 - **5.61** – Charts und Loot vereinheitlicht: Charts im Rekord-Look mit Banner und Top 9, doppelte Listen entfernt (On Fire, Deep Thinking, Again? Seriously?), Week of Glory und Best Day Ever, Querverweise zwischen Charts, Rekorden und Brain Check
