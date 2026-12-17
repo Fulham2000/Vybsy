@@ -1,10 +1,10 @@
 # Chufflet · Version 5.46
 
-Vormals Vybsy.
+Vormals Vybsy. Die Webadresse lautet vorerst weiter vybsy.vercel.app.
 
 [App öffnen](https://vybsy.vercel.app)
 
-Vybsy ist eine deutschsprachige Web-App zum Üben von englischer Umgangssprache. Sie enthält 2.425 Lernkarten in 30 Kategorien, den Playground, persönliche Wiederholungen und Statistiken.
+Chufflet ist eine deutschsprachige Web-App zum Üben von englischer Umgangssprache. Sie enthält 2.425 Lernkarten in 30 Kategorien, den Playground, persönliche Wiederholungen und Statistiken.
 
 ## Lokal starten
 
@@ -59,7 +59,7 @@ Einzelheiten stehen in `CHANGELOG.md`.
 
 ## Version 4.9
 
-- iPhone-App: „Als Datei sichern“ (Backup) und „Als Bild speichern“ (Vybsy Unfiltered) öffnen das Teilen-Menü von iOS, weil die App keine Downloads kennt. Die Datei wird dafür kurz im Cache abgelegt (Plugins `@capacitor/filesystem` und `@capacitor/share`). In Safari bleibt der Download wie bisher.
+- iPhone-App: „Als Datei sichern“ (Backup) und „Als Bild speichern“ (Chufflet Unfiltered) öffnen das Teilen-Menü von iOS, weil die App keine Downloads kennt. Die Datei wird dafür kurz im Cache abgelegt (Plugins `@capacitor/filesystem` und `@capacitor/share`). In Safari bleibt der Download wie bisher.
 
 ## Version 4.3
 

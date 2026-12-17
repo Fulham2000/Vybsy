@@ -2,7 +2,7 @@
 
 **Vorschlag für den App Store**
 
-**Vybsy – English, Unfiltered.** – Vybsy – Englisch ohne Filter.
+**Chufflet – English, Unfiltered.** – Chufflet – Englisch ohne Filter.
 
 *Learn the English your teacher never taught you.* – Lern das Englisch, das dir in der Schule keiner beigebracht hat.
 

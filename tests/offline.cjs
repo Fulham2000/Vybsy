@@ -7,7 +7,7 @@ const cache={
  match:async key=>saved.has(key),
  add:async key=>{if(fail&&key==='/audio/3.mp3')throw Error('offline');saved.add(key)}
 }
-const caches={open:async()=>cache,keys:async()=>[],match:cache.match}
+const caches={open:async()=>cache,keys:async()=>[],has:async()=>false,match:cache.match}
 const self={clients:{claim(){},matchAll:async()=>[{postMessage:m=>messages.push(m)}]},skipWaiting(){}}
 vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{self,caches,Request:class{constructor(path){this.path=path}}})
 const run=(fn,props={})=>new Promise((resolve,reject)=>fn({...props,waitUntil:p=>p.then(resolve,reject)}))

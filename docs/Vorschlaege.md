@@ -1,4 +1,4 @@
-# Vybsy – Vorschläge für alle Bereiche
+# Chufflet – Vorschläge für alle Bereiche
 
 Stand: 16.12.2026, App-Version 4.9. Grundlage: Die App wurde auf einem iPhone-Format (390 × 844) durchgeklickt: Begrüßung, Startseite, Quiz, Playground, Heartbeat, Loot, Charts, Brain Check und alle vier Options-Reiter.
 
@@ -277,7 +277,7 @@ Am Ende stehen eine **Top-15-Liste** mit der empfohlenen Reihenfolge und Grenzen
 **c)**
 - **Slang DNA** als Radar-Diagramm („Du bist 40 % London, 25 % Gen Z …“). Teilbar. Das ist Persönlichkeitstest-Material, das Leute gerne posten.
 - **Vergleich mit dir selbst:** „Diese Woche 23 % schneller als letzte Woche.“
-**d)** **Monatsrückblick „Vybsy Wrapped“** (wie Spotify Wrapped): Top-Kategorie, Lieblingswort, schnellste Antwort, Nemesis. Als Wischgeschichte und teilbares Bild. Das bestehende „Vybsy Unfiltered“-Bild ist eine gute Basis.
+**d)** **Monatsrückblick „Chufflet Wrapped“** (wie Spotify Wrapped): Top-Kategorie, Lieblingswort, schnellste Antwort, Nemesis. Als Wischgeschichte und teilbares Bild. Das bestehende „Chufflet Unfiltered“-Bild ist eine gute Basis.
 
 ---
 
@@ -415,7 +415,7 @@ Am Ende stehen eine **Top-15-Liste** mit der empfohlenen Reihenfolge und Grenzen
 
 Diese Mechaniken sind in den Abschnitten oben verteilt. Hier noch einmal gesammelt, nach Wirkung sortiert:
 
-| Mechanik | Warum sie wirkt | Wo in Vybsy |
+| Mechanik | Warum sie wirkt | Wo in Chufflet |
 |---|---|---|
 | **Tägliche Serie mit Streak-Freeze** | Man will die Zahl nicht verlieren | Kopfzeile 🔥, Freeze als Belohnung im Loot |
 | **Tägliche Erinnerung** | Bringt Leute zur Gewohnheitszeit zurück | Optionen → Lernen |
@@ -443,7 +443,7 @@ Diese Mechaniken sind in den Abschnitten oben verteilt. Hier noch einmal gesamme
 
 - **Home-Screen- und Lock-Screen-Widget** (WidgetKit): Wort des Tages, Serie, Maskottchen.
 - **Live Activity** während einer Runde oder bei Quick & Dirty auf dem Sperrbildschirm.
-- **Siri-Kurzbefehl** „Hey Siri, Vybsy Daily Five“.
+- **Siri-Kurzbefehl** „Hey Siri, Chufflet Daily Five“.
 - **Aussprache üben mit Mikrofon**: Satz nachsprechen, die Spracherkennung von iOS bewertet ihn (lokal, ohne Konto).
 - **Freunde-Duell ohne Konto:** Ergebnis-Code per Nachricht schicken („Schaff 9/10 in Tinder Talk, wenn du kannst“), der andere spielt dieselben 10 Karten.
 - **„Slang im Wild“**: Ausdruck der Woche mit Hinweis, in welcher Serie oder welchem Song er vorkommt (Quelle nur nennen, keine Ausschnitte).

@@ -1,10 +1,10 @@
-# Vybsy – Änderungsprotokoll
+# Chufflet (vormals Vybsy) – Änderungsprotokoll
 
 Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
-- **5.46** – App heißt jetzt Chufflet (vormals Vybsy): Name, Logo-Schriftzug, App-Icon, Homebildschirm, iOS-App-Name und Startbildschirm; Lernstände, Speicher-Schlüssel und Webadresse unverändert
+- **5.46** – App heißt jetzt Chufflet (vormals Vybsy): Name, Logo-Schriftzug, App-Icon, Homebildschirm, iOS-App-Name und -Kennung (com.chufflet.app), Startbildschirm, Texte und Dokumente; Lernstand (chufflet-v1), Offline-Speicher und Audiopakete werden automatisch übernommen, alte Sicherungscodes (VYBSY1) bleiben gültig; Webadresse vorerst vybsy.vercel.app
 - **5.45** – NEW: 24 brandaktuelle Ausdrücke aus Gaming-Chats und Gen Alpha (2025/26) in Aura Points, mit NEW-Sticker auf Karte und Kachel, kommen in der Kategorie zuerst dran
 - **5.44** – Spiele umbenannt (App Store): Talk Back → Clapback, Daily Five → Daily Drop, Say What? → Eavesdrop, Flip It → Flipside, Fill the Gap → Plot Hole, Spellbound → Spell It Out, Scenes → Main Character, Clockwork → Witching Hour, Boss Fight → Final Boss, Match Up → Perfect Pair, Quick & Dirty → Speedrun, Sudden Death → One Life
 - **5.43** – Playground von 22 auf 15 Spiele reduziert: Flashback, Rusty Words, Close Call, Fresh Blood (Wörter jetzt im Daily Five), Spot the Fake, No Clues und Slang Swipe gelöscht; alte Rekorde bleiben unter Personal Best, laufende Runden dieser Spiele laufen als Mix weiter

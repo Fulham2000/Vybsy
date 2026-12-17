@@ -1,5 +1,5 @@
-const images='vybsy-img-v2'
-const version='vybsy-185',media='vybsy-audio-v1'
+const images='chufflet-img-v2'
+const version='chufflet-185',media='chufflet-audio-v1'
 const core=[
  "/",
  "/style.css?v=144",
@@ -88,7 +88,9 @@ self.oninstall=e=>e.waitUntil((async()=>{
 })())
 self.onactivate=e=>e.waitUntil((async()=>{
  await self.clients.claim()
- for(const k of await caches.keys())if(/^vybsy-\d+$/.test(k)&&k!==version||/^vybsy-img-/.test(k)&&k!==images)await caches.delete(k)
+ for(const k of await caches.keys())if(/^(vybsy|chufflet)-\d+$/.test(k)&&k!==version||/^(vybsy|chufflet)-img-/.test(k)&&k!==images)await caches.delete(k)
+ // 5.46: schon geladene Audiopakete aus dem alten Vybsy-Speicher übernehmen statt neu herunterzuladen
+ if(await caches.has('vybsy-audio-v1')){const from=await caches.open('vybsy-audio-v1'),to=await caches.open(media);for(const r of await from.keys()){const hit=await from.match(r);if(hit)await to.put(r,hit)}await caches.delete('vybsy-audio-v1')}
  // Audio lädt die Seite nach dem Start an (retry-media), damit die Aktivierung nicht auf 25 MB wartet
 })())
 self.onmessage=e=>{if(e.data==='retry-media')e.waitUntil(retryMedia().catch(()=>{}))}

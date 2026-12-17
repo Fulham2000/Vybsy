@@ -582,7 +582,7 @@ html,body{overflow-x:clip}
 .night .jumpBar{background:color-mix(in srgb,#141318 90%,transparent)}
 .night .jumpBar button{background:#24232b;border-color:#3a3a46;color:#fff}
 /* v1.5 Miami: Logo-Rosa, Sonnenuntergang, Palmen, Neon */
-/* Vybsy 1.6 */
+/* Chufflet 1.6 */
 #app .power.play{background:color-mix(in srgb,var(--pop) 65%,white);color:#203639;border:1.5px solid #20363933}
 #app .power.play b{color:inherit}
 #app .power.play svg{fill:currentColor}
@@ -613,7 +613,7 @@ html,body{overflow-x:clip}
 .brainStats .calendar .now{box-shadow:inset 0 0 0 2px var(--ink)}
 @media(min-width:640px){.brainStats .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:380px){#app .power{gap:6px;padding:9px}#app .pwrTxt b{font-size:.8824rem}#app .power .pwrIco{width:28px;height:30px}}
-/* Vybsy 1.7 */
+/* Chufflet 1.7 */
 .tSticker.goal{background:#baf3ce;color:#124632}
 .tSticker.crush{background:#ffbfde;color:#66204d}
 .brainStats .box,.hall .box{color:var(--text);background:var(--card)}
@@ -1261,7 +1261,7 @@ svg.karma{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.bossFace.hurt,.bossFace.laugh{animation:none}.bossHp i{transition:none}}
 .bossOpts .choice.tapHit.yes{animation:vyPop .38s cubic-bezier(.3,1.6,.5,1)}
 .bossOpts .choice.tapHit.no{animation:vyShake .42s ease}
-/* 5.19 Vybsy Wrapped */
+/* 5.19 Chufflet Wrapped */
 .wrapEntry{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 18px;margin:12px 0 0;border-radius:22px;background:linear-gradient(135deg,#ff5fa2,#8663ee);color:#fff;border:2px solid #191a17;box-shadow:0 4px #191a17}
 .wrapEntry>span:first-child{font-size:1.7647rem}
 .wrapEntry>span:nth-child(2){flex:1;display:grid;gap:1px}

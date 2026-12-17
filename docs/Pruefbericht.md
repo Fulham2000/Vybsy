@@ -1,4 +1,4 @@
-# Vybsy – Prüfbericht (Stand 5.33, 16.12.2026)
+# Chufflet – Prüfbericht (Stand 5.33, 16.12.2026)
 
 Grundlage: alle Dateien in `dist/` (JS, CSS, HTML, Service Worker, Bilder, Fonts) sowie `ios/`, `tests/` und das Repo-Wurzelverzeichnis.
 
