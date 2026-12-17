@@ -145,7 +145,7 @@ function drawScene(){
  :`<p class="sceneAsk">Was sagst du?</p>${r.opts.map(o=>`<button class="box choice" lang="en" onclick="answerScene(${o})">${st[3][o]}</button>`).join('')}`}
  </div>`
 }
-function answerScene(o){const r=sceneRun;if(r.picked!=null)return;r.picked=o;if(o===0)r.score++;if(typeof playAnswer==='function')playAnswer(o===0);drawScene()}
+function answerScene(o){const r=sceneRun;if(r.picked!=null)return;r.picked=o;if(o===0)r.score++;if(typeof playAnswer==='function')playAnswer(o===0);drawScene();if(typeof gameFx==='function')gameFx('scene',o===0,document.querySelector('.scene .bubble.me'))}
 function nextScene(){
  const r=sceneRun,s=sceneList[r.i]
  if(r.step<3){r.step++;r.picked=null;r.opts=null;return drawScene()}
@@ -417,8 +417,9 @@ function swipeDecide(yes){
  try{answerFeedback(ok)}catch{}
  save();points.innerHTML=pointsLabel()
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ if(typeof gameFx==='function')gameFx('cap',ok,document.querySelector('.swStack'))
  if(el){el.classList.add(ok?'okFlash':'badFlash');if(!still){el.style.transition='transform .35s ease-in';el.style.transform=`translateX(${yes?'':'-'}130vw) rotate(${yes?24:-24}deg)`}}
- setTimeout(()=>{if(swipeGame!==s||page!==8)return;s.j++;s.busy=false;drawSwipe()},ok?450:1600)
+ setTimeout(()=>{if(swipeGame!==s||page!==8)return;s.j++;s.busy=false;drawSwipe()},ok?(still?450:900):1600)
 }
 function finishSwipe(){
  const s=swipeGame,n=s.ids.length
@@ -492,11 +493,12 @@ function bossHit(x,el){
  else{f.combo=0;f.hearts--;f.line=miss;if(!state.errors.includes(id))state.errors.push(id)}
  const face=document.getElementById('bossFace')
  face?.classList.add(ok?'hurt':'laugh')
+ if(typeof gameFx==='function')gameFx('boss',ok,face,f.combo>=3)
  const res=document.getElementById('bossRes')
  if(res)res.innerHTML=ok?(f.combo>=3?'Kritischer Treffer! −2 HP':'Treffer! −1 HP'):`Autsch, ein Herz weg · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`
  try{answerFeedback(ok);playAnswer(ok,ok?f.combo-1:0)}catch{}
  save();points.innerHTML=pointsLabel()
- setTimeout(()=>{if(boss!==f||page!==8)return;f.j++;f.busy=false;if(f.j<f.ids.length)f.opts=bossOptions(f.ids[f.j]);drawBoss()},ok?650:1700)
+ setTimeout(()=>{if(boss!==f||page!==8)return;f.j++;f.busy=false;if(f.j<f.ids.length)f.opts=bossOptions(f.ids[f.j]);drawBoss()},ok?900:1700)
 }
 function finishBoss(){
  const f=boss,b=bossState(),win=f.hp<=0,[face,name]=f.who,first=win&&!b.won
