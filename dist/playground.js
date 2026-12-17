@@ -46,7 +46,7 @@ function personalPools(){
 function dailySet(){
  if(state.five?.day===dayKey()&&state.five.ids?.length===5&&state.five.ids.every(id=>bank[id]))return state.five
  const pool=personalPools()
- const ids=[...new Set([...shuffle(state.errors).slice(0,2),...shuffle(dueIds()).slice(0,2),...shuffle(pool.close).slice(0,1),...shuffle(pool.fresh),...shuffle(allCards)])].slice(0,5)
+ const ids=[...new Set([...shuffle(state.errors).slice(0,2),...shuffle(dueIds()).slice(0,1),...shuffle([...pool.rusty,...pool.flash]).slice(0,1),...shuffle(pool.close).slice(0,1),...shuffle(pool.fresh),...shuffle(allCards)])].slice(0,5)
  state.five={day:dayKey(),ids};save();return state.five
 }
 // Clockwork: Stufe 1 um 7 Uhr, jede Stunde eine Stufe schwerer, Stufe 17 ab 23 Uhr und in der Nacht
@@ -92,25 +92,21 @@ const playIcons={
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
 const tileColors={swipe:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',recall:'#c8f2e4',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
-const featuredPool=['listen','flip','talk','gap','spell','fake','recall']
+const featuredPool=['listen','flip','talk','gap','spell']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
 const extraPlay={scene:['scenes()','Scenes','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Match Up','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen'],swipe:['slangSwipe()','Slang Swipe','Kenn ich oder nicht? Schnell sortieren']}
 function playground(){
- const pools=personalPools(),daily=dailySet(),g=state.game
+ const daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
  const tile=k=>`<button class="playTile${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></button>`
  const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'★'.repeat(matchStars(b))+' Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
  const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
- const feat=featuredGame(),dueAny=['flash','rusty','close'].some(k=>pools[k].length)
- const row=k=>{const n=pools[k].length;return `<button class="exercise ${n?'':'calm'}" onclick="launch('${k}')"><span><b>${games[k][0]}</b><span>${games[k][1]}</span></span><small class="${n?'due':''}">${n?n.toLocaleString('de-DE')+(k==='fresh'?' neu':' fällig'):k==='fresh'?'Alles gesehen ✓':'Nichts fällig ✓'}</small>${icon('arrow')}</button>`}
+ const feat=featuredGame()
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Five</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2× XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
- ${dueAny?`<h2>Für dich</h2><div class="box playList">${['flash','rusty','close','fresh'].sort((a,b)=>!!pools[b].length-!!pools[a].length).map(row).join('')}</div>`:''}
- <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','recall'].map(tile).join('')}</div>
- <div class="playGrid">${tile('swipe')}${tile('scene')}</div>
- <h2>Challenges</h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
- ${dueAny?'':`<h2>Für dich</h2><div class="box playList">${['fresh','flash','rusty','close'].map(row).join('')}</div>`}
+ <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','scene'].map(tile).join('')}</div>
+ <h2>Challenges</h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${['cap','match','rush','death'].map(arcade).join('')}</div>
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
 // Match Up: 6 Paare gegen die Uhr
