@@ -942,16 +942,19 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
 /* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
-:root:is([data-season="4"],[data-season="6"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
-:root.night:is([data-season="4"],[data-season="6"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
+:root:is([data-season="1"],[data-season="4"],[data-season="6"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
+:root.night:is([data-season="1"],[data-season="4"],[data-season="6"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
+[data-season="1"] #app .hero,
 [data-season="4"] #app .hero,
 [data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
+.night[data-season="1"] #app .hero,
 .night[data-season="4"] #app .hero,
 .night[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
+[data-season="1"] #skyline[data-kind="snow"] i,
 [data-season="4"] #skyline[data-kind="snow"] i,
 [data-season="6"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
-.night:is([data-season="4"],[data-season="6"]) #app .hero>div :is(h1,p,small){color:#fff}
-:is([data-season="4"],[data-season="6"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
+.night:is([data-season="1"],[data-season="4"],[data-season="6"]) #app .hero>div :is(h1,p,small){color:#fff}
+:is([data-season="1"],[data-season="4"],[data-season="6"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
 /* v3.2 Bonus-Kachel dezenter (Variante B: weiß mit rosa Rand) */
 .grid .moreTile{background:var(--card,#fff);border:1.5px dashed #e7a3c2}
 .moreTile small{color:#b0487a}
