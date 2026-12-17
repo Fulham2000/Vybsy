@@ -1487,3 +1487,8 @@ body:has(.welcome) nav{display:none}
 .hero:has(>img[src*="mascot-incognito"]) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
 .hero>img[src*="mascot-santa-coffee"]{translate:0 22px;max-height:150px}
 .hero>img[src*="mascot-santa-sleigh"]{width:40%;max-height:none;translate:0 36px}
+
+/* 5.51 Merch Drop: Vokabel als T-Shirt-Aufdruck */
+.shirtBox .teeWrap{position:relative;width:min(74%,270px);margin:4px auto 0}
+.teeWrap svg{display:block;width:100%;height:auto}
+.teePrint{position:absolute;left:23%;right:23%;top:38%;bottom:20%;display:grid;place-items:center;text-align:center;color:var(--teeInk);font-family:var(--body-font);font-weight:800;text-transform:uppercase;line-height:1.02;letter-spacing:-.01em;overflow-wrap:break-word;hyphens:manual}

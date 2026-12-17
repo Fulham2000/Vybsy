@@ -7,6 +7,7 @@ const games={
  rush:['Speedrun','60 Sekunden · jeder Treffer zählt'],
  spell:['Spell It Out','Die fehlenden Buchstaben eintippen'],
  death:['One Life','Gemischte Fragen bis zum ersten Fehler'],
+ shirt:['Merch Drop','Vokabeln auf T-Shirts: Was steht da drauf?'],
  clock:['Witching Hour','Vokabeln, jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
  bonus:['One More Thing','Eine Bonusfrage'],classic:['Classic','Englisch → Deutsch'],mix:['Mix','Abwechslungsreiche Aufgaben']
 }
@@ -73,6 +74,7 @@ const playIcons={
  talk:'<path d="M4 5h11v8H8l-4 3Z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
  gap:'<path d="M3 15h4M10 15h4M17 15h4"/><path d="M10 11h4" stroke-dasharray="1.5 2"/><path d="M12 5v3"/>',
  spell:'<path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 18V9m0 0h3a2 2 0 0 1 0 4h-3"/>',
+ shirt:'<path d="M9 4 4 6.5 2 11l3 1.6 2-1.2V20h10v-8.6l2 1.2 3-1.6-2-4.5L15 4q-1 2-3 2T9 4Z"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M4 4.5 6 3M20 4.5 18 3"/>',
  rush:'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M10 3h4M18 6l1.5-1.5"/>',
  death:'<path d="M6 11a6 6 0 1 1 12 0v4h-2v3h-8v-3H6Z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><path d="M11 18v-2M13 18v-2"/>',
@@ -81,7 +83,7 @@ const playIcons={
  share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
-const tileColors={listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
+const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','flip','talk','gap','spell']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
@@ -96,7 +98,7 @@ function playground(){
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Drop</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2× XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
- <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','scene'].map(tile).join('')}</div>
+ <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','scene'].map(tile).join('')}</div><div class="playGrid single">${tile('shirt')}</div>
  <h2>Challenges</h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${['cap','match','rush','death'].map(arcade).join('')}</div>
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
@@ -217,13 +219,14 @@ function launch(k){
  const pool={talk:replies,gap:gapIds,spell:spellIds}[k]||allCards
  if(!pool.length)return notify('Noch keine passenden Karten. '+games[k][1])
  const lvl=k==='clock'?clockLevel():0
- const ids=k==='clock'?clockIds(lvl):k==='daily'?[...dailySet().ids]:shuffle(pool).slice(0,k==='bonus'?1:k==='death'||k==='rush'?pool.length:10)
+ const ids=k==='shirt'?shuffle(vocabIds).slice(0,10):k==='clock'?clockIds(lvl):k==='daily'?[...dailySet().ids]:shuffle(pool).slice(0,k==='bonus'?1:k==='death'||k==='rush'?pool.length:10)
  state.game={mode:k,name:games[k][0]+(lvl?' · Stufe '+lvl:''),...(lvl?{lvl}:{}),ids,j:0,combo:0,wrong:0,score:0,elapsed:0,day:dayKey()}
  if(k==='rush')state.game.deadline=Date.now()+60000
  save();show(4)
 }
 function kind(g,id){
  if(g.mode==='gap'&&!gapSet.has(id))return 'classic'
+ if(g.mode==='shirt')return 'shirt'
  if(g.mode==='clock'){const k=clockKind(g.lvl,g.j);return k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id)?'flip':k}
  if(['daily','mix','bonus','death'].includes(g.mode)){
   const k=['flip','gap','classic','fake','spell'][g.mode==='bonus'&&!g.oldBonus?id%5:g.j%5]
@@ -262,12 +265,25 @@ function exerciseBody(g,id,k){
  const choices=(fn,lang="de")=>g.opts.map(i=>`<button class="box choice" lang="${lang}" onclick="pick(${i})">${fn(i)}</button>`).join('')
  const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0],'en')
  if(k==='listen')return box('Eavesdrop','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
+ if(k==='shirt')return `<section class="box shirtBox"><div class="row"><small>Was steht auf dem Shirt?</small>${heart(id)}</div>${teeShirt(id)}</section>`+german()
  if(k==='flip')return box('Wie heißt das auf Englisch?',de)+english()
  if(k==='talk')return `<section class="box chatBox"><div class="row"><small>Wie antwortest du?</small>${heart(id)}</div><div class="chatLine"><span class="chatAvatar" aria-hidden="true">💬</span><div class="bubble them" lang="en"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><h1 class="msg">${bank[id-1].a[0]}</h1></div></div><button class="textAction" onclick="speak(${id-1})">Nachricht anhören</button></section><div class="replies">`+g.opts.map(i=>`<button class="box choice reply" lang="en" onclick="pick(${i})">${bank[i].a[0]}</button>`).join('')+'</div>'
  if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase(),'en')
  if(k==='fake')return box('Spot the Fake','Welches Paar ist falsch?')+choices(i=>bank[i].a[0]+'<span class="pairDe">'+bank[i===id?g.decoy:i].a[1]+'</span>')
  if(k==='spell')return box('Ergänze die Buchstaben',target(id,true).text,'<p>'+de+'</p>')+`<form class="spellForm" onsubmit="checkSpell(this);return false"><input name="letters" aria-label="Fehlende Buchstaben" placeholder="Fehlende Buchstaben" required maxlength="70" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="cta full">Prüfen</button></form>`
  return entry(id,false,!state.exampleFirst)+'<small>Was bedeutet das?</small>'+german()
+}
+// Merch Drop: die Vokabel als Aufdruck auf einem T-Shirt am Kleiderbügel
+const teeColors=[['#ffffff','#17171c','#e6e6ea'],['#1c1c22','#ffffff','#34343d'],['#ffd1e6','#5c1438','#f3b6d1'],['#cfe6ff','#0b3a75','#acd0fb'],['#e3f9a8','#2c3d05','#c8e57c'],['#ffe7a8','#5a3c00','#f2cf78'],['#e3d9ff','#3a1f7a','#cbbcf7']]
+function teeShirt(id){
+ const en=bank[id].a[0],[fill,ink,shade]=teeColors[id%teeColors.length],n=en.length,w=Math.max(...en.split(/\s+/).map(x=>x.length))
+ const size=Math.min(n<=7?1.7:n<=11?1.35:n<=16?1.1:n<=22?.95:.8,w<=5?1.7:w<=7?1.35:w<=9?1.1:w<=11?.9:.75)+'rem'
+ return `<div class="teeWrap" style="--tee:${fill};--teeInk:${ink};--teeShade:${shade}"><svg viewBox="0 0 300 290" aria-hidden="true"><path d="M95 52 150 20l55 32" fill="none" stroke="#8a8f98" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M150 22v-8a9 9 0 1 1 9-9" fill="none" stroke="#8a8f98" stroke-width="5" stroke-linecap="round"/><path d="M114 44q36 26 72 0l55 18 46 50-34 30-23-20v150q-80 12-160 0V122l-23 20-34-30 46-50Z" fill="var(--tee)" stroke="#17171c" stroke-width="4" stroke-linejoin="round"/><path d="M114 44q36 26 72 0" fill="none" stroke="var(--teeShade)" stroke-width="9"/><path d="M114 44q36 26 72 0" fill="none" stroke="#17171c" stroke-width="3"/><path d="M90 122v146M210 122v146" stroke="var(--teeShade)" stroke-width="3" opacity=".7"/></svg><b class="teePrint" lang="en" style="font-size:${size}">${en}</b></div>`
+}
+function fitTee(){
+ const e=document.querySelector?.('.teePrint');if(!e)return
+ let f=parseFloat(e.style.fontSize)
+ while(f>.6&&(e.scrollWidth>e.clientWidth+1||e.scrollHeight>e.clientHeight+1)){f-=.05;e.style.fontSize=f.toFixed(2)+'rem'}
 }
 function checkSpell(form){
  const g=state.game,id=g.ids[g.j]
