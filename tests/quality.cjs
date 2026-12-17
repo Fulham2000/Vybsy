@@ -41,7 +41,7 @@ for(const len of [5,10,20]){
  assert.equal(loadState().progress.fastBySize[len].length,1)
 }
 assert.equal(state.progress.fast.length,0)
-for(const k of ['daily','talk','gap','spell','flip','fake','listen','recall','fresh','bonus','death','rush']){
+for(const k of ['daily','talk','gap','spell','flip','listen','clock','bonus','death','rush']){
  launch(k);assert(validBackup(JSON.parse(backupText())),k)
 }
 for(const n of [7,14,28]){

@@ -36,7 +36,7 @@ function complete(n){
  assert(!state.game);clean()
 }
 show(0);clean()
-for(const k of ['daily','talk','gap','spell','flip','fake','listen','recall','fresh','close','bonus','death']){
+for(const k of ['daily','talk','gap','spell','flip','listen','clock','bonus','death']){
  launch(k);complete(k==='death'?6:state.game.ids.length);console.log(k,'OK')
 }
 assert.equal(state.five.score,4)
@@ -71,7 +71,7 @@ for(const [mode,id] of [['gap',0],['gap',gapIds[1]],['spell',spellIds[1]],['talk
  assert(personalPools().flash.includes(0));assert(personalPools().rusty.includes(1350))
  show(4);clean();reply(true);advance();clean()
 }
-for(const k of ['flash','rusty']){launch(k);complete(state.game.ids.length)}
+state.five=null;assert(dailySet().ids.some(i=>[0,1350].includes(i)));launch('daily');complete(state.game.ids.length)
 for(const t of [favorites,-1,mix]){start(t);complete(t===-1?3:state.game.ids.length)}
 review([0,2024]);complete(2);restoreCheck()
 function restoreCheck(){const s=loadState();assert(s.pbs.legacy&&s.pbs.review&&s.pbs.spin&&s.pbs.survival&&s.pbs.favorites)}

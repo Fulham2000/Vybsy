@@ -3,10 +3,10 @@ const fs=require('fs'),assert=require('assert'),app={},document={addEventListene
 const read=f=>fs.readFileSync(f+'.js','utf8')
 let a=read('app')
 eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','usage','progress','moods','playground'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
-for(const k of ['talk','flip','fake','gap','listen','spell','recall','mix','classic']){
+for(const k of ['talk','flip','gap','listen','spell','mix','classic','clock']){
  const ids=k==='talk'?replies:k==='gap'?gapIds:k==='spell'?spellIds:allCards
  for(let j=0;j<ids.length;j++){
-  const id=ids[j],g={mode:k,j,ids,name:games[k][0]},m=kind(g,id)
+  const id=ids[j],g={mode:k,j,ids,name:games[k][0],lvl:1+j%17},m=kind(g,id)
   state.game=g;prepare(g,id,m)
   assert(g.opts.includes(id)&&new Set(g.opts).size===3)
   const html=exerciseBody(g,id,m)

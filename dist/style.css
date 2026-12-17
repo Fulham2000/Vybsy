@@ -1160,7 +1160,6 @@ svg.karma{overflow:hidden}
 .swCard{--l:0;--r:0;position:relative;min-height:210px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;padding:30px 20px;text-align:center;background:var(--card,#fff);color:var(--text,#20231f);border:2px solid #191a17;border-radius:24px;box-shadow:0 5px #191a17;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:transform .25s ease}
 .swCard b{font-size:1.5294rem;font-weight:800;line-height:1.15;letter-spacing:-.5px}
 .swCard .swDe{font-size:1rem;line-height:1.35;padding:8px 14px;border-radius:14px;background:color-mix(in srgb,#8663ee 12%,transparent)}
-.swCard .swHint{font-size:.8824rem;color:var(--muted,#595c56)}
 .swTag{position:absolute;top:14px;font-style:normal;font-size:.7647rem;font-weight:800;padding:4px 10px;border-radius:10px;border:2px solid;pointer-events:none}
 .swTag.left{left:14px;color:#c23b2c;opacity:var(--l);rotate:-8deg}
 .swTag.right{right:14px;color:#1f8a4c;opacity:var(--r);rotate:8deg}

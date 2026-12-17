@@ -5,14 +5,8 @@ const games={
  talk:['Talk Back','Eine passende Antwort im Dialog finden'],
  gap:['Fill the Gap','Das fehlende Wort im Satz ergänzen'],
  rush:['Quick & Dirty','60 Sekunden · jeder Treffer zählt'],
- fake:['Spot the Fake','Das falsche Übersetzungspaar finden'],
- flash:['Flashback','Deine Karten von vor 7, 14 oder 30 Tagen'],
  spell:['Spellbound','Die fehlenden Buchstaben eintippen'],
- recall:['No Clues','Selbst übersetzen und aufdecken'],
  death:['Sudden Death','Gemischte Fragen bis zum ersten Fehler'],
- rusty:['Rusty Words','Richtig gelernt, seit mindestens 14 Tagen nicht geübt'],
- fresh:['Fresh Blood','Noch nie beantwortete Karten'],
- close:['Close Call','Zuletzt richtig, aber über 8 Sekunden gebraucht'],
  clock:['Clockwork','Vokabeln, jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
  bonus:['One More Thing','Eine Bonusfrage'],classic:['Classic','Englisch → Deutsch'],mix:['Mix','Abwechslungsreiche Aufgaben']
 }
@@ -26,7 +20,7 @@ const gapWords=bank.map(({a:[en,,example]})=>{
  return matches.find(m=>m[0].length>=4&&vocab.has(m[0].toLowerCase())&&matches.filter(x=>x[0].toLowerCase()===m[0].toLowerCase()).length===1)
 })
 const gapIds=allCards.filter(id=>gapWords[id])
-const bestLabels={legacy:'Archiv · Classic & weitere Runden bis V20',...Object.fromEntries(Object.entries(games).map(([k,v])=>[k,v[0]])),survival:'Survival',spin:'Quick Spin',review:'Replay',mistakes:'My Bad!',favorites:'Heart Eyes',broken:'Heartbreak Club'}
+const bestLabels={legacy:'Archiv · Classic & weitere Runden bis V20',flash:'Flashback',rusty:'Rusty Words',close:'Close Call',fresh:'Fresh Blood',fake:'Spot the Fake',recall:'No Clues',...Object.fromEntries(Object.entries(games).map(([k,v])=>[k,v[0]])),survival:'Survival',spin:'Quick Spin',review:'Replay',mistakes:'My Bad!',favorites:'Heart Eyes',broken:'Heartbreak Club'}
 function bestKey(g){
  return g.mode&&g.mode!=='classic'?g.mode:({'Survival':'survival','Quick Spin':'spin','Replay':'review','My Bad!':'mistakes','Heart Eyes':'favorites','Heartbreak Club':'broken'})[g.name]||'classic'
 }
@@ -74,27 +68,24 @@ function clockCard(){
 // Playground-Icons (Strichgrafiken)
 const playIcons={
  cap:'<path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M4 15h17l-2 2H4Z"/>',
- swipe:'<rect x="7" y="4" width="10" height="15" rx="2"/><path d="M4 10l-2 2 2 2M20 10l2 2-2 2"/>',
  listen:'<path d="M4 10v4h4l5 4V6L8 10H4Z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
  flip:'<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
  talk:'<path d="M4 5h11v8H8l-4 3Z"/><path d="M15 9h5v8l-3-2h-6v-2"/>',
  gap:'<path d="M3 15h4M10 15h4M17 15h4"/><path d="M10 11h4" stroke-dasharray="1.5 2"/><path d="M12 5v3"/>',
  spell:'<path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 18V9m0 0h3a2 2 0 0 1 0 4h-3"/>',
- recall:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="2.5"/>',
  clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M4 4.5 6 3M20 4.5 18 3"/>',
  rush:'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M10 3h4M18 6l1.5-1.5"/>',
- fake:'<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 5 5M9 9l4 4M13 9l-4 4"/>',
  death:'<path d="M6 11a6 6 0 1 1 12 0v4h-2v3h-8v-3H6Z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><path d="M11 18v-2M13 18v-2"/>',
  match:'<rect x="3" y="4" width="7" height="7" rx="2"/><rect x="14" y="13" width="7" height="7" rx="2"/><path d="M10 7.5h3a2 2 0 0 1 2 2V13"/>',
  scene:'<path d="M4 20V9l8-5 8 5v11"/><path d="M9 20v-6h6v6"/><path d="M2 20h20"/>',
  share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
-const tileColors={swipe:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',recall:'#c8f2e4',scene:'#ffdcc8'}
+const tileColors={listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','flip','talk','gap','spell']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
-const extraPlay={scene:['scenes()','Scenes','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Match Up','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen'],swipe:['slangSwipe()','Slang Swipe','Kenn ich oder nicht? Schnell sortieren']}
+const extraPlay={scene:['scenes()','Scenes','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Match Up','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
 function playground(){
  const daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
@@ -223,8 +214,8 @@ function modeSwitcher(){
 }
 function launch(k){
  if(k==='daily'&&state.game?.mode===k&&state.game.day===dayKey()&&!(state.game.j===4&&state.game.pick!==undefined))return show(4)
- const pool={talk:replies,gap:gapIds,spell:spellIds,...personalPools()}[k]||allCards
- if(!pool.length)return notify(k==='fresh'?'Alle Karten schon gespielt.':'Noch keine passenden Karten. '+games[k][1])
+ const pool={talk:replies,gap:gapIds,spell:spellIds}[k]||allCards
+ if(!pool.length)return notify('Noch keine passenden Karten. '+games[k][1])
  const lvl=k==='clock'?clockLevel():0
  const ids=k==='clock'?clockIds(lvl):k==='daily'?[...dailySet().ids]:shuffle(pool).slice(0,k==='bonus'?1:k==='death'||k==='rush'?pool.length:10)
  state.game={mode:k,name:games[k][0]+(lvl?' · Stufe '+lvl:''),...(lvl?{lvl}:{}),ids,j:0,combo:0,wrong:0,score:0,elapsed:0,day:dayKey()}
@@ -239,7 +230,7 @@ function kind(g,id){
   if(k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id))return 'classic'
   return k
  }
- return ['flash','rusty','fresh','close','rush'].includes(g.mode)?'classic':g.mode||'classic'
+ return g.mode==='rush'?'classic':g.mode||'classic'
 }
 function target(id,spell=false){
  const text=bank[id].a[spell?0:2],m=(!spell&&gapWords[id])||wordsOf(text)[0],word=m[0]
@@ -267,7 +258,7 @@ function prepare(g,id,k){
 }
 function exerciseBody(g,id,k){
  const [en,de]=bank[id].a
- const box=(label,text,below='')=>`<section class="box"><div class="row"><small>${label}</small>${heart(id)}</div><h1 lang="${['talk','gap','spell','recall'].includes(k)?'en':'de'}">${text}</h1>${below}</section>`
+ const box=(label,text,below='')=>`<section class="box"><div class="row"><small>${label}</small>${heart(id)}</div><h1 lang="${['talk','gap','spell'].includes(k)?'en':'de'}">${text}</h1>${below}</section>`
  const choices=(fn,lang="de")=>g.opts.map(i=>`<button class="box choice" lang="${lang}" onclick="pick(${i})">${fn(i)}</button>`).join('')
  const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0],'en')
  if(k==='listen')return box('Say What?','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
@@ -276,7 +267,6 @@ function exerciseBody(g,id,k){
  if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase(),'en')
  if(k==='fake')return box('Spot the Fake','Welches Paar ist falsch?')+choices(i=>bank[i].a[0]+'<span class="pairDe">'+bank[i===id?g.decoy:i].a[1]+'</span>')
  if(k==='spell')return box('Ergänze die Buchstaben',target(id,true).text,'<p>'+de+'</p>')+`<form class="spellForm" onsubmit="checkSpell(this);return false"><input name="letters" aria-label="Fehlende Buchstaben" placeholder="Fehlende Buchstaben" required maxlength="70" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="cta full">Prüfen</button></form>`
- if(k==='recall')return box('Was bedeutet das?',en)+`<button class="cta full" onclick="this.hidden=true;this.nextElementSibling.hidden=false">Aufdecken</button><div hidden><h3>${de}</h3><button class="box choice" onclick="pick(${id})">Gewusst</button><button class="box choice" onclick="pick(${g.opts.find(i=>i!==id)})">Noch üben</button></div>`
  return entry(id,false,!state.exampleFirst)+'<small>Was bedeutet das?</small>'+german()
 }
 function checkSpell(form){
@@ -394,7 +384,7 @@ function recordBest(g,n){
  return g.newBest===true
 }
 
-// Wischspiele: Cap or No Cap? (echt oder falsch übersetzt) und Slang Swipe (kenn ich / kenn ich nicht)
+// Wischspiel Cap or No Cap?: echt oder falsch übersetzt
 let swipeGame=null
 function fakeDe(id){const t=bank[id].t,pool=decks[t].filter(x=>x!==id&&bank[x].a[1]!==bank[id].a[1]);return pool.length?pool[Math.floor(Math.random()*pool.length)]:id}
 function capGame(){
@@ -403,23 +393,15 @@ function capGame(){
  swipeGame={kind:'cap',ids,j:0,score:0,combo:0,best:0,miss:[],de:ids.map(id=>Math.random()<.5?id:fakeDe(id))}
  drawSwipe()
 }
-function slangSwipe(){
- show(8)
- const seen=new Set([...state.learned,...state.errors,...state.fav,...state.broken])
- let ids=shuffle(allCards.filter(id=>!seen.has(id)))
- if(ids.length<20)ids=shuffle(allCards)
- swipeGame={kind:'sort',ids:ids.slice(0,20),j:0,known:0,unknown:0,added:[]}
- drawSwipe()
-}
 function drawSwipe(){
- const s=swipeGame,cap=s.kind==='cap',n=s.ids.length
+ const s=swipeGame,n=s.ids.length
  if(s.j>=n)return finishSwipe()
  const id=s.ids[s.j],[en]=bank[id].a
- const [l,r]=cap?[['🧢','Cap'],['✅','No Cap']]:[['🤷','Kenn ich nicht'],['👍','Kenn ich']]
- app.innerHTML=`<div class="playground swipeGame"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1 lang="en">${cap?'Cap or No Cap?':'Slang Swipe'}</h1>
- <p>${cap?'Stimmt die Übersetzung? Nach rechts wischen: echt. Nach links: gelogen.':'Nach rechts: kenn ich. Nach links: kommt in den Heartbreak Club zum Üben.'}</p>
- <div class="swHead"><span>${s.j+1} / ${n}</span><span>${cap?s.score+' richtig'+(s.combo>=3?' · 🔥 '+s.combo:''):'👍 '+s.known+' · 🤷 '+s.unknown}</span></div>
- <div class="swStack"><div class="swCard" id="swCard"><em class="swTag left" aria-hidden="true">${l[0]} ${l[1]}</em><em class="swTag right" aria-hidden="true">${r[1]} ${r[0]}</em><b lang="en">${en}</b>${cap?`<span class="swDe">${bank[s.de[s.j]].a[1]}</span>`:'<span class="swHint">Kennst du das?</span>'}</div></div>
+ const [l,r]=[['🧢','Cap'],['✅','No Cap']]
+ app.innerHTML=`<div class="playground swipeGame"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1 lang="en">Cap or No Cap?</h1>
+ <p>Stimmt die Übersetzung? Nach rechts wischen: echt. Nach links: gelogen.</p>
+ <div class="swHead"><span>${s.j+1} / ${n}</span><span>${s.score+' richtig'+(s.combo>=3?' · 🔥 '+s.combo:'')}</span></div>
+ <div class="swStack"><div class="swCard" id="swCard"><em class="swTag left" aria-hidden="true">${l[0]} ${l[1]}</em><em class="swTag right" aria-hidden="true">${r[1]} ${r[0]}</em><b lang="en">${en}</b><span class="swDe">${bank[s.de[s.j]].a[1]}</span></div></div>
  <div class="swButtons"><button class="swBtn no" onclick="swipeDecide(false)">${l[0]} ${l[1]}</button><button class="swBtn yes" onclick="swipeDecide(true)">${r[1]} ${r[0]}</button></div>
  <p class="swResult" role="status" id="swResult"></p></div>`
  dragCard(document.getElementById('swCard'))
@@ -437,37 +419,29 @@ function swipeDecide(yes){
  if(!s||s.busy||s.j>=s.ids.length||page!==8)return
  s.busy=true
  const el=document.getElementById('swCard'),res=document.getElementById('swResult'),id=s.ids[s.j],[en,de]=bank[id].a
- let ok=true
- if(s.kind==='cap'){
-  const real=s.de[s.j]===id;ok=yes===real
-  if(ok){s.score++;s.combo++;s.best=Math.max(s.best,s.combo);state.bonusXp=(state.bonusXp||0)+5}else{s.combo=0;s.miss.push(id)}
-  if(res)res.innerHTML=ok?(real?'No Cap! Stimmt. +5 XP':'Cap erkannt! +5 XP'):`Leider falsch · <b lang="en">${en}</b> = ${de}`
-  try{playAnswer(ok)}catch{}
- }else{
-  if(yes)s.known++
-  else{s.unknown++;if(!state.broken.includes(id)&&!state.fav.includes(id)){state.broken.push(id);s.added.push(id)}}
-  if(res)res.innerHTML=`<b lang="en">${en}</b> = ${de}`
- }
+ const real=s.de[s.j]===id,ok=yes===real
+ if(ok){s.score++;s.combo++;s.best=Math.max(s.best,s.combo);state.bonusXp=(state.bonusXp||0)+5}else{s.combo=0;s.miss.push(id)}
+ if(res)res.innerHTML=ok?(real?'No Cap! Stimmt. +5 XP':'Cap erkannt! +5 XP'):`Leider falsch · <b lang="en">${en}</b> = ${de}`
+ try{playAnswer(ok)}catch{}
  try{answerFeedback(ok)}catch{}
  save();points.innerHTML=pointsLabel()
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
  if(el){el.classList.add(ok?'okFlash':'badFlash');if(!still){el.style.transition='transform .35s ease-in';el.style.transform=`translateX(${yes?'':'-'}130vw) rotate(${yes?24:-24}deg)`}}
- setTimeout(()=>{if(swipeGame!==s||page!==8)return;s.j++;s.busy=false;drawSwipe()},s.kind==='cap'?(ok?450:1600):1100)
+ setTimeout(()=>{if(swipeGame!==s||page!==8)return;s.j++;s.busy=false;drawSwipe()},ok?450:1600)
 }
 function finishSwipe(){
- const s=swipeGame,cap=s.kind==='cap',n=s.ids.length
+ const s=swipeGame,n=s.ids.length
  let rec=false
- if(cap&&s.score&&(!state.capBest||s.score>state.capBest.score)){state.capBest={score:s.score,day:dayKey()};rec=true;save()}
- const [grade,line]=cap?(s.score===n?['Flawless','Kein Cap entgeht dir.']:s.score>=16?['Solid','Lügen-Detektor an.']:s.score>=11?['Mid','Halb erkannt, halb reingefallen.']:['Down Bad','Da hat dich jemand gecappt.']):['Sorted!',s.added.length?s.added.length+' neue Ausdrücke im Heartbreak Club.':'Du kanntest schon alles. Respekt.']
+ if(s.score&&(!state.capBest||s.score>state.capBest.score)){state.capBest={score:s.score,day:dayKey()};rec=true;save()}
+ const [grade,line]=s.score===n?['Flawless','Kein Cap entgeht dir.']:s.score>=16?['Solid','Lügen-Detektor an.']:s.score>=11?['Mid','Halb erkannt, halb reingefallen.']:['Down Bad','Da hat dich jemand gecappt.']
  app.innerHTML=`<div class="playground swipeGame"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
- <section class="box roundEnd"><small lang="en">${cap?'Cap or No Cap?':'Slang Swipe'}</small><p class="grade" lang="en">${grade}</p><p class="gradeLine">${line}</p>
- <h1>${cap?s.score+' / '+n+' richtig':'👍 '+s.known+' · 🤷 '+s.unknown}</h1>
- ${cap?`<p class="xpLine">+${s.score*5} XP${rec?' <span class="personalBest">★ Persönlicher Rekord</span>':' · Rekord '+(state.capBest?.score||0)+'/'+n}</p>`:''}
- <button class="cta full againBtn" onclick="${cap?'capGame()':'slangSwipe()'}">Noch eine Runde ${icon('arrow')}</button>
- ${!cap&&state.broken.length?'<button class="box choice" onclick="start(broken)">Heartbreak Club üben</button>':''}
- ${cap&&s.miss.length?`<div class="playList">${s.miss.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>`:''}
+ <section class="box roundEnd"><small lang="en">Cap or No Cap?</small><p class="grade" lang="en">${grade}</p><p class="gradeLine">${line}</p>
+ <h1>${s.score} / ${n} richtig</h1>
+ <p class="xpLine">+${s.score*5} XP${rec?' <span class="personalBest">★ Persönlicher Rekord</span>':' · Rekord '+(state.capBest?.score||0)+'/'+n}</p>
+ <button class="cta full againBtn" onclick="capGame()">Noch eine Runde ${icon('arrow')}</button>
+ ${s.miss.length?`<div class="playList">${s.miss.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>`:''}
  <div class="endLinks"><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
- if(cap&&s.score===n&&typeof fxRun==='function')setTimeout(()=>fxRun('goal','Flawless!'),250)
+ if(s.score===n&&typeof fxRun==='function')setTimeout(()=>fxRun('goal','Flawless!'),250)
  if(typeof checkLevelUp==='function')checkLevelUp()
 }
 
