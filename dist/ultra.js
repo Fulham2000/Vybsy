@@ -1,4 +1,4 @@
-// ⚡ ULTRA NEU: Slang, der gerade erst auftaucht (Gaming-Chats, Gen Alpha, 2025/26).
+// NEU-Sticker: Slang, der gerade erst auftaucht (Gaming-Chats, Gen Alpha, 2025/26).
 // Neue Karten immer hinten anhängen, damit gespeicherte Lernstände ihre Karten behalten.
 const ultraNew=new Set()
 ;(t=>[["6-7!", "Sinnloser Meme-Ruf, ungefähr „naja, so mittel“", "How was the maths test? Honestly, 6-7!"],
