@@ -29,7 +29,11 @@ Alle Maskottchen und Bilder (Royal Raccoon, Lord Pug, Butler Bot, Bot & Pug, Swa
 
 1. **Impressum.** In `dist/app.js` gibt es dafür `const about={contact:'',imprint:''}`. Einzutragen: Name, Anschrift, E-Mail (in Österreich nach § 5 ECG / § 25 MedienG, in Deutschland nach § 5 DDG).
 2. **Datenschutzerklärung als eigene Seite.** Apple verlangt im App Store eine Datenschutz-URL. Entwurf unten; vor der Veröffentlichung Verantwortlichen eintragen.
-3. **Markenrecherche „Chufflet“** bei EUIPO (euipo.europa.eu, eSearch plus) und beim Österreichischen Patentamt (see.ip), Klassen 9 und 41.
+3. **Markenrecherche „Chufflet“** – Vorrecherche im Web am 17.12.2026 (ersetzt keine Registerrecherche):
+   - Kein Treffer für „Chufflet“ als Marke, App, Firma oder Wort.
+   - Ähnliche Namen: **CHUFFTY** (Wellness-Check-in-App, App Store und Google Play; Software, also Klasse 9 – am nächsten dran), **DUFFLET** (Backwaren, Kanada), **KUFFLET** (Lederwaren, USA), **Chofflet** (Weingut, Burgund). Nur CHUFFTY liegt in derselben Branche, Klang und Schriftbild unterscheiden sich aber deutlich.
+   - „chuffed“ ist ein gängiges Slangwort und wird von vielen Englisch-Lernseiten verwendet; als Marke für eine Slang-App wäre es schwach, „Chufflet“ als Fantasiewort ist stärker.
+   - Noch zu tun: Abfrage in TMview (tmdn.org, deckt EUIPO, DPMA, Österreich und weitere Ämter ab), beim Österreichischen Patentamt (see.ip) und bei USPTO, Klassen 9 (Software/App) und 41 (Sprachunterricht); danach Anmeldung, idealerweise als EU-Marke.
 
 ## Entwurf Datenschutzerklärung
 
