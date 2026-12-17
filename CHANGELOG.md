@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.38** – Neuer Look Arctic: Winter-Vorlage mit den iOS-Systemfarben von Apple (systemBlue, Systemgrau, gruppierter Hintergrund), Text in kontrastreicher Blau-Variante; Look-Migration abgesichert (lookV 5)
 - **5.37** – Neues App-Icon (kopfüber hängende Punkerin auf Grün) für Homebildschirm, Web-Manifest und iOS-App
 - **5.36** – Fehlerrunde: grauer Block im Quiz nach der Antwort (nachts unlesbar) behoben, Saison-Looks nutzen eigene Akzentfarbe statt Lime, Heartbeat-Titel auch in Miami in Serifenschrift, gesperrte Sticker im Night-Modus dunkel, Mindest-Textgröße 16 px Grundgröße
 - **5.35** – Bereichsfarben und Bereichs-Icons (Navigation, Seitenköpfe, Umschalter), einheitliche Seitentitel, Schrift-Skala nach iOS mit Unterstützung der iPhone-Textgröße (15–23 px)

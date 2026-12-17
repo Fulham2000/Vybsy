@@ -1,4 +1,4 @@
-const seasons=['Original','Christmas','Miami','Original +','Winter','London']
+const seasons=['Original','Christmas','Miami','Original +','Winter','London','Arctic']
 function seasonArt(i){
  return '<svg aria-hidden="true" viewBox="0 0 60 60">'+([drawings[10],santaFace][i]||drawings[10])+'</svg>'
 }
@@ -16,7 +16,7 @@ function lookProp(s){
 
   4:`<g transform="rotate(-12 105 93)"><path d="M58 60Q60 20 104 18Q148 18 150 60Z" fill="#7cc4ff" stroke="#191a17" stroke-width="4"/><path d="M64 42Q104 30 146 42M60 52Q104 40 150 52" stroke="#fff" stroke-width="6" fill="none"/><rect x="52" y="54" width="104" height="14" rx="7" fill="#e8f5ff" stroke="#191a17" stroke-width="4"/><circle cx="104" cy="14" r="10" fill="#fff" stroke="#191a17" stroke-width="4"/></g><path d="M62 150Q104 172 150 146L156 160Q104 186 56 164Z" fill="#ff6b6b" stroke="#191a17" stroke-width="4"/><path d="M128 158l6 26h14l-6-28Z" fill="#ff6b6b" stroke="#191a17" stroke-width="4"/><path d="M78 158l4 8M96 163l2 8M114 162l2 8" stroke="#fff" stroke-width="3"/>`,
   5:`<g transform="rotate(-12 105 93)"><ellipse cx="104" cy="52" rx="58" ry="10" fill="#191a17"/><path d="M70 52Q68 14 104 14Q140 14 138 52Z" fill="#191a17"/><path d="M70 44Q104 36 138 44" stroke="#dc241f" stroke-width="5" fill="none"/></g><g transform="translate(150 132) rotate(-8)"><circle cx="16" cy="16" r="14" fill="#dc241f" stroke="#fff" stroke-width="3"/><text x="16" y="19.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fff">LDN</text></g>`
- }[s]
+ }[s===6?4:s] // Arctic trägt die Winter-Mütze
  return k?'<svg class="lookProp" aria-hidden="true" viewBox="0 0 210 184" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>':''
 }
 function lookRide(s){
@@ -80,7 +80,7 @@ const sleigh=winterSprite('magicSleigh','890 0 1152 770','M890 502H970V0H2042V77
 function scenery(){
  let sky=document.getElementById('skyline')
  if(!sky){sky=document.createElement('div');sky.id='skyline';sky.setAttribute('aria-hidden','true');document.body.prepend(sky)}
- const winter=state.season===1||state.season===4,miami=state.season===2
+ const winter=state.season===1||state.season===4||state.season===6,miami=state.season===2
  sky.innerHTML=''
  sky.dataset.kind=winter?'snow':miami?'neon':'stars'
  if(!winter&&!miami&&!state.night)return

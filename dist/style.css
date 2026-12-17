@@ -942,15 +942,18 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night #app .powerTiles .power{background:var(--card);color:#fff;border-color:#3a3a46}
 .night #app .powerTiles .power.play .pwrIco{background:color-mix(in srgb,var(--pop) 45%,#23232d);color:#fff}
 /* v3.0 Look Winter (4) – Halloween in 3.1, Easter in 3.8 entfernt */
-:root:is([data-season="3"],[data-season="4"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
-:root.night:is([data-season="3"],[data-season="4"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
-[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
+:root:is([data-season="3"],[data-season="4"],[data-season="6"]){--paper:#eef5fb;--lime:#cfe7fb;--pop:#d9ecff;--ink:#1f5fa8;--border:#d6e4f0}
+:root.night:is([data-season="3"],[data-season="4"],[data-season="6"]){--paper:#0c1626;--card:#16233a;--border:#2a3d5c;--ink:#9fd0ff;--lime:#cfe7fb;--pop:#d9ecff}
+[data-season="4"] #app .hero,
+[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#f4f9ff 0 60%,transparent 61%),radial-gradient(#ffffffaa 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
 [data-season="3"] #app .hero{background:linear-gradient(170deg,#bfe1ff 0%,#dcefff 60%,#eef7ff 100%)}
-.night[data-season="4"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
+.night[data-season="4"] #app .hero,
+.night[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2a3f63 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#253a5c 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
 .night[data-season="3"] #app .hero{background:linear-gradient(170deg,#0f2342 0%,#173055 60%,#1d3a66 100%)}
-[data-season="4"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
-.night:is([data-season="3"],[data-season="4"]) #app .hero>div :is(h1,p,small){color:#fff}
-:is([data-season="3"],[data-season="4"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
+[data-season="4"] #skyline[data-kind="snow"] i,
+[data-season="6"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #5b8cc2,0 0 5px #5b8cc288}
+.night:is([data-season="3"],[data-season="4"],[data-season="6"]) #app .hero>div :is(h1,p,small){color:#fff}
+:is([data-season="3"],[data-season="4"],[data-season="6"]):not(.night) #app .hero .cta{background:#1f5fa8;color:#fff}
 /* v3.2 Bonus-Kachel dezenter (Variante B: weiß mit rosa Rand) */
 .grid .moreTile{background:var(--card,#fff);border:1.5px dashed #e7a3c2}
 .moreTile small{color:#b0487a}
@@ -1458,5 +1461,26 @@ html{font-size:17px}
 :root:root #app .selectLine button{font-size:min(.8824rem,17px)}
 :root:root .heroBubble small{font-size:min(.7059rem,13px)}
 /* 5.36 Saison-Looks: Akzent aus dem Look statt festem Lime */
-:root:is([data-season="1"],[data-season="2"],[data-season="4"],[data-season="5"]){--lime-accent:var(--lime)}
+:root:is([data-season="1"],[data-season="2"],[data-season="4"],[data-season="6"],[data-season="5"]){--lime-accent:var(--lime)}
 .night #app .sticker.locked{color:var(--muted)}.night #app .sticker.locked :is(b,span){color:inherit}
+/* 5.38 Arctic: Winter-Vorlage mit den iOS-Systemfarben von Apple (systemBlue, Systemgrau, gruppierter Hintergrund).
+   Text in der kontrastreichen Blau-Variante (#0040DD hell, #409CFF dunkel), damit auch kleine Schrift WCAG AA erfüllt */
+:root[data-season="6"]{--paper:#f2f2f7;--card:#fff;--lime:#d6e8ff;--pop:#dcebff;--ink:#0040dd;--border:#e5e5ea;--muted:#56565b;--text:#1c1c1e;--lime-accent:#d6e8ff;--arctic:#007aff}
+:root.night[data-season="6"]{--paper:#000;--card:#1c1c1e;--lime:#64aaff;--pop:#a7ceff;--ink:#409cff;--border:#38383a;--muted:#aeaeb2;--text:#f2f2f7;--lime-accent:#64aaff;--arctic:#0071e3}
+[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#eef4ff 0 60%,transparent 61%),radial-gradient(#ffffff55 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#0040dd 0%,#0062e6 45%,#007aff 100%)}
+.night[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2c2c2e 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#242426 0 60%,transparent 61%),radial-gradient(#ffffff40 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#0a1f4d 0%,#0a3d91 55%,#0a5ed6 100%)}
+[data-season="6"] #app .hero>div :is(h1,p,small){color:#fff}
+[data-season="6"]:not(.night) #app .hero .cta{background:#fff;color:#0040dd}
+.night[data-season="6"] #app .hero .cta{background:#0071e3;color:#fff}
+[data-season="6"] #skyline[data-kind="snow"] i{color:#fff;text-shadow:0 0 2px #007aff,0 0 5px #007aff88}
+.night[data-season="6"] #skyline[data-kind="snow"] i{color:#d6e8ff;text-shadow:none}
+[data-season="6"] #points,[data-season="6"] .ticker{background:#0040dd;color:#fff;border-color:#0040dd}
+[data-season="6"] .ticker .tw{color:#fff}
+.night[data-season="6"] #points,.night[data-season="6"] .ticker{background:#1c1c1e;color:#fff;border-color:#38383a}
+[data-season="6"] .spotGroup h2>span{color:var(--ink)}
+[data-season="6"] #app .cta:not(.hero .cta){background:#0040dd;color:#fff}
+.night[data-season="6"] #app .cta:not(.hero .cta){background:#0071e3;color:#fff}
+[data-season="6"] #app .chartsV .chartPicker button[aria-pressed=true]{background:#0040dd;border-color:#0040dd;color:#fff;box-shadow:none}
+.night[data-season="6"] #app .chartsV .chartPicker button[aria-pressed=true]{background:#0071e3;border-color:#0071e3;color:#fff}
+.night[data-season="6"] #app .brainStats .metrics section:first-child{background:color-mix(in srgb,#0a84ff 22%,var(--card));border-color:color-mix(in srgb,#0a84ff 45%,var(--card))}
+.night[data-season="6"] .brainStats:not(.lootRoom) .brainIntro{background:linear-gradient(125deg,color-mix(in srgb,#0a84ff 20%,var(--card)),var(--card))}
