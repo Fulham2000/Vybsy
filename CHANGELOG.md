@@ -1,9 +1,11 @@
 # Chufflet (vormals Vybsy) – Änderungsprotokoll
 
 Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
-Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
+Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.68** – Umzug zu Cloudflare: Teilen-Links auf neue Adresse, Datenschutzhinweis nennt Cloudflare
+- **Technik** – Umzug von Vercel zu Cloudflare: vercel.json entfernt, Teilen-Texte und Recap verlinken die eigene Adresse (im Web automatisch, in der iPhone-App die Cloudflare-Adresse), README aktualisiert
 - **Technik** – wrangler.jsonc: Chufflet kann auf Cloudflare (Workers mit statischen Assets) aus dem Ordner dist veröffentlicht werden
 - **Technik** – vercel.json: Vercel veröffentlicht nur noch main, Pushes auf Arbeitszweige lösen keinen Deploy mehr aus (Tageslimit)
 - **5.67** – Christmas nutzt jetzt die Winterfarben (Hell und Dunkel), inklusive Schneehügel-Startkarte und Schnee in Winter-Optik; Sterne, Kugeln und Hang Loose mit Mütze bleiben

@@ -349,7 +349,7 @@ function finishPlay(g){
  const marks=(g.marks||'').slice(0,20)
  const grid=marks&&!timed?[...marks].map(c=>c==='1'?'🟩':c==='0'?'🟥':'⬜').join(''):''
  const xp=g.xp??g.score*10,chest=rollChest(g,n)
- lastShare=n?`Chufflet · ${g.name}\n${grid?grid+'\n':''}${g.score}${timed?' richtig':' / '+n} · ${grade}\nhttps://vybsy.vercel.app`:''
+ lastShare=n?`Chufflet · ${g.name}\n${grid?grid+'\n':''}${g.score}${timed?' richtig':' / '+n} · ${grade}\n${appUrl}`:''
  const near=!best&&timed&&pb&&pb.score>g.score&&pb.score-g.score<=3?`<p class="nearBest">Nur ${pb.score-g.score} bis zu deinem Rekord (${pb.score})!</p>`:''
  app.innerHTML=`<section class="box roundEnd"><small>${g.name}</small>
  <p class="grade" lang="en">${n?grade:'Runde beendet'}</p>${n?`<p class="gradeLine">${line}</p>`:''}
@@ -505,7 +505,7 @@ function finishBoss(){
  b.best=Math.max(b.best,f.dmg)
  if(first){b.won=true;b.wins=(b.wins||0)+1;state.bonusXp=(state.bonusXp||0)+150}
  save();points.innerHTML=pointsLabel()
- lastShare=`Chufflet · Final Boss\n${face} ${name}: ${win?'besiegt! 🏆':'noch nicht geschafft'}\n${'❤️'.repeat(f.hearts)}${'🖤'.repeat(bossHearts-f.hearts)} · ${f.hits} Treffer\nhttps://vybsy.vercel.app`
+ lastShare=`Chufflet · Final Boss\n${face} ${name}: ${win?'besiegt! 🏆':'noch nicht geschafft'}\n${'❤️'.repeat(f.hearts)}${'🖤'.repeat(bossHearts-f.hearts)} · ${f.hits} Treffer\n${appUrl}`
  app.innerHTML=`<div class="playground bossFight"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
  <section class="box roundEnd"><small>Final Boss · ${name}</small><p class="bossBig" aria-hidden="true">${win?'🏆':face}</p>
  <p class="grade" lang="en">${win?'Boss defeated!':f.hearts<=0?'K.O.':'Boss escaped'}</p>

@@ -550,7 +550,7 @@ function wrapSlides(w){
  return s
 }
 let wrap=null
-function wrapShareText(w){return `Mein Chufflet Recap · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
+function wrapShareText(w){return `Mein Chufflet Recap · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\n${appUrl}`}
 function openWrapped(month=dayKey().slice(0,7)){
  const w=wrapData(month)
  if(!w)return notify('Für diesen Monat gibt es noch keine Antworten')

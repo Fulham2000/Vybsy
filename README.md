@@ -1,8 +1,8 @@
-# Chufflet · Version 5.67
+# Chufflet · Version 5.68
 
-Vormals Vybsy. Die Webadresse lautet vorerst weiter vybsy.vercel.app.
+Vormals Vybsy. Die Web-App läuft auf Cloudflare unter chufflet.rudolf-stelzer.workers.dev.
 
-[App öffnen](https://vybsy.vercel.app)
+[App öffnen](https://chufflet.rudolf-stelzer.workers.dev)
 
 Chufflet ist eine deutschsprachige Web-App zum Üben von englischer Umgangssprache. Sie enthält 2.425 Lernkarten in 30 Kategorien, den Playground, persönliche Wiederholungen und Statistiken.
 
@@ -171,7 +171,7 @@ Einzelheiten stehen in `CHANGELOG.md`.
 
 ## Version 1.8
 
-[Miami öffnen](https://vybsy.vercel.app/?look=miami)
+[Miami öffnen](https://chufflet.rudolf-stelzer.workers.dev/?look=miami)
 
 - Unter Optionen → App kann der aktuelle Stand als Datei gesichert werden. Ein geprüfter Import legt vor dem Austausch eine lokale Wiederherstellungskopie an. Löschen der Browserdaten entfernt auch diese Kopie.
 - Persönliche Empfehlungen setzen je Thema oder Tageszeit mindestens zehn Antworten voraus. Ab 80 Prozent zählt ein Thema als Stärke.
