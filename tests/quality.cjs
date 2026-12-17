@@ -50,7 +50,7 @@ for(const n of [7,14,28]){
  assert(!/NaN|undefined/.test(panel))
 }
 for(let i=0;i<4;i++){brain(i);assert(!/NaN|undefined/.test(app.innerHTML));loot(i);assert(!/NaN|undefined/.test(app.innerHTML))}
-for(let i=0;i<12;i++){charts(i);assert(!/NaN|undefined/.test(app.innerHTML))}
+for(let i=0;i<chartDefs.length;i++){charts(i);assert(!/NaN|undefined/.test(app.innerHTML))}
 assert.equal(state.trainingMode,'classic')
 chooseCategory(0)
 assert.equal(state.game.mode,'classic')

@@ -385,6 +385,7 @@ function brain(tab=brainTab){
  <section class="brainIntro"><small class="secKick">${icon('stats')}Deine Statistik</small><h1>Brain Check</h1>
  <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
  ${meter(100*learned/bank.length)}</section>
+ ${typeof hallLinks==='function'?hallLinks('brain'):''}
  ${typeof levelCard==='function'?levelCard():''}
  ${wrapEntry()}
  ${switcher(['Übersicht','Wörter','Slang DNA','Rückblick'],tab,'brain')}
@@ -447,6 +448,8 @@ function recordCats(){
  const p=state.progress,pb=state.pbs||{},row=(label,v)=>[label,v]
  const games=[...['rush','clock','shirt','listen','spell','daily'].filter(k=>pb[k]).map(k=>row(bestLabels?.[k]||k,pb[k].score+(['rush','death'].includes(k)?' Treffer':' / '+pb[k].total))),...(state.capBest?[row('Cap or No Cap?',state.capBest.score+' / 20')]:[]),...Object.entries(state.sceneBest||{}).filter(([,v])=>v>0).map(([id,v])=>row('Main Character · '+((typeof sceneList!=='undefined'&&sceneList.find(s=>s.id===id)?.title)||id),v+' / 4'))]
  const boss=state.boss||{}
+ const wk={};for(const [d,v] of Object.entries(p.days)){const t=new Date(d+'T12:00:00');t.setDate(t.getDate()-((t.getDay()+6)%7));const k=t.toISOString().slice(0,10);wk[k]=(wk[k]||0)+(v.ok||0)}
+ const weeks=Object.entries(wk).filter(([,n])=>n>0).sort((a,b)=>b[1]-a[1]).map(([k,n])=>row('Woche ab '+pretty(k),n+' richtig'))
  return [
   ['gold','75','Absolute Legends','Eine Kategorie komplett: 75/75 ohne Fehler',p.perfect75.map(x=>row(topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)))],
   ['lime','5','Lightning Five','Quick Spin 5/5 · schnellste Runde',p.fastBySize[5].map(x=>row(pretty(x.date),secs(x.value)))],
@@ -454,18 +457,18 @@ function recordCats(){
   ['pink','20','Twenty Twenty','Quick Spin 20/20 · schnellste Runde',p.fastBySize[20].map(x=>row(pretty(x.date),secs(x.value)))],
   ['gold','🔥','Rest in Streak','Längste Serien ohne Fehler',p.over.map(x=>row(bank[x.id].a[0]+' · '+pretty(x.date),x.value+' in Folge'))],
   ['silver','💀','Last One Standing','One Life · bis zum ersten Fehler',[...(pb.death?[row('One Life · '+pretty(pb.death.day),pb.death.score+' Treffer')]:[]),...(pb.survival?[row('Survival · '+pretty(pb.survival.day),pb.survival.score+' Treffer')]:[])].sort((x,y)=>parseInt(y[1])-parseInt(x[1]))],
-  ['bronze','📅','Daily Charts','Deine stärksten Tage',Object.keys(p.days).filter(d=>p.days[d].ok>0).sort((a,b)=>p.days[b].ok-p.days[a].ok).map(d=>row(pretty(d),p.days[d].ok+' richtig'))],
+  ['bronze','📅','Best Day Ever','Deine stärksten Tage',Object.keys(p.days).filter(d=>p.days[d].ok>0).sort((a,b)=>p.days[b].ok-p.days[a].ok).map(d=>row(pretty(d),p.days[d].ok+' richtig'))],
   ['violet','👑','Boss Slayer','Besiegte Wochen-Bosse',boss.wins?[row('Bosse besiegt',boss.wins+'×'),...(boss.best?[row('Meister-Schaden diese Woche',boss.best+' HP')]:[])]:[]],
   ['lime','🎮','Arcade Legend','Bestwerte in den Spielen',games],
-  ['bronze','🙈','Again? Seriously?','Wörter, die du am öftesten geübt hast',Object.entries(p.words).filter(([id])=>bank[id]).sort((a,b)=>b[1].n-a[1].n).map(([id,w])=>row(bank[id].a[0],w.ok+' / '+w.n))]]
+  ['pink','🗓️','Week of Glory','Deine stärksten Wochen (Mo–So)',weeks]]
 }
 function records(){
  const cats=recordCats(),won=cats.filter(c=>c[4].length).length
  const card=([cup,mark,name,sub,rows],i)=>`<details class="recCard${rows.length?' won':''}" style="--d:${i*40}ms"><summary><span class="recIco">${recTrophy(rows.length?cup:'silver',mark)}</span><span class="recTxt"><b lang="en">${name}</b><span>${sub}</span></span><span class="recVal">${rows.length?`<small>Rekord</small><b>${rows[0][1]}</b>`:'<em>Noch frei</em>'}</span></summary>${rows.length?`<ol class="recList">${rows.slice(0,9).map(([l,v],j)=>`<li><i>${j+1}</i><span>${l}</span><b>${v}</b></li>`).join('')}</ol>`:'<p class="recEmpty">Hol dir den ersten Eintrag – dieser Pokal wartet noch auf dich.</p>'}</details>`
  return `<section class="hallBanner"><img src="hall-of-fame.webp" alt="Jubel mit Pokal" loading="lazy" decoding="async"><div><small>Hall of Fame</small><b>${won} / ${cats.length} Rekorde</b><span>${won?'Weiter so – da geht noch mehr!':'Dein erster Pokal wartet.'}</span></div></section>
+ ${typeof hallLinks==='function'?hallLinks('records'):''}
  <h2 class="playHead">Rekorde<span>10 Kategorien</span></h2><div class="recGrid">${cats.map(card).join('')}</div>
- <button class="toplink" onclick="show(5)"><b class="bestLabel" lang="en">★ Charts</b> Deine Ranglisten ${icon('arrow')}</button>
- <p class="hint">Bestzeiten zählen die Antwortzeiten ununterbrochener Runden. Tippe auf eine Kategorie für die Top 9.</p>`
+ <p class="hint">Rekorde zeigen deine Bestleistungen, die Charts zeigen deine Wörter. Tippe auf eine Kategorie für die Top 9.</p>`
 }
 function loot(tab=lootTab){
  const retain=!!document.activeElement?.closest?.('.chartPicker')

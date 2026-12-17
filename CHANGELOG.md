@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.61** – Charts und Loot vereinheitlicht: Charts im Rekord-Look mit Banner und Top 9, doppelte Listen entfernt (On Fire, Deep Thinking, Again? Seriously?), Week of Glory und Best Day Ever, Querverweise zwischen Charts, Rekorden und Brain Check
 - **5.60** – Neues Maskottchen Peekaboo (Punkerin lugt von unten in die Startkarte)
 - **5.59** – Loot: Survival-Karte und alte Archiv-Listen entfernt; Last One Standing zeigt One Life (alter Survival-Rekord bleibt sichtbar)
 - **5.58** – Loot: Rekorde neu als 10 Kategorien im Challenge-Look mit Pokalen (Absolute Legends, Lightning Five, Perfect Ten, Twenty Twenty, Rest in Streak, Last One Standing, Daily Charts, Boss Slayer, Arcade Legend, Again? Seriously?), Hall-of-Fame-Banner mit Bild, Survival als Spielkarte, Archiv eingeklappt
