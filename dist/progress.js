@@ -381,7 +381,7 @@ function brain(tab=brainTab){
  brainTab=tab
  const today=dayKey(),d=state.progress.days
  const learned=state.learned.length
- app.innerHTML=`<button class="back" onclick="show(5)">${icon('back')} Charts</button><div class="brainStats">
+ app.innerHTML=`${prevPage===5?`<button class="back" onclick="show(5)">${icon('back')} Charts</button>`:hallBack()}<div class="brainStats">
  <section class="brainIntro"><small class="secKick">${icon('stats')}Deine Statistik</small><h1>Brain Check</h1>
  <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
  ${meter(100*learned/bank.length)}</section>

@@ -1,8 +1,8 @@
 const images='chufflet-img-v2'
-const version='chufflet-208',media='chufflet-audio-v1'
+const version='chufflet-209',media='chufflet-audio-v1'
 const core=[
  "/",
- "/style.css?v=163",
+ "/style.css?v=164",
  "/phrases.js?v=43",
  "/art.js?v=34",
  "/weather.js?v=25",
@@ -15,13 +15,13 @@ const core=[
  "/whimsy.js?v=1",
  "/ultra.js?v=1",
  "/usage.js?v=3",
- "/progress.js?v=68",
+ "/progress.js?v=69",
  "/heartbeat.js?v=42",
  "/moods.js?v=72",
- "/playground.js?v=73",
+ "/playground.js?v=74",
  "/fx.js?v=12",
  "/gamefx.js?v=1",
- "/app.js?v=193",
+ "/app.js?v=194",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",

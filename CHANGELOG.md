@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.70** – Menüführung: Daily Quest öffnet immer Loot → Trophäen; Charts und Brain Check markieren unten Loot; Zurück führt zur Herkunftsseite (Home, Loot, Heartbeat, Playground, laufende Runde); Spiele ohne doppelten Zurück-Knopf; XP-Knopf mit Diagramm-Symbol und Bedienungshilfen-Etikett
 - **5.69** – Kompakte Köpfe für Loot, Charts und Spiele (etwa halbe Höhe, Zähler als Pillen); Loot hochwertiger: Daily-Drop-Karte im Theme-Dunkel, Trophäen als Medaillen mit Haken bzw. Schloss, dunkle Secret-Karten, Stickeralbum mit Rarity-Glanz
 - **5.68** – Umzug zu Cloudflare: Teilen-Links auf neue Adresse, Datenschutzhinweis nennt Cloudflare
 - **Technik** – Umzug von Vercel zu Cloudflare: vercel.json entfernt, Teilen-Texte und Recap verlinken die eigene Adresse (im Web automatisch, in der iPhone-App die Cloudflare-Adresse), README aktualisiert

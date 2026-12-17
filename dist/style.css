@@ -1976,3 +1976,4 @@ html:root.night #app .heartbeat .heartDeck .heartTab>span:last-child{color:rgba(
 #app .lootRoom .nextPrize h3{font-size:1.25rem;margin:2px 0}
 #app .lootRoom .nextPrize .meter{margin:5px 0}
 html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
+#points .ptsGo{width:15px;height:15px;margin-left:-1px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;opacity:.75}
