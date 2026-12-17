@@ -13,6 +13,7 @@ const games={
  rusty:['Rusty Words','Richtig gelernt, seit mindestens 14 Tagen nicht geübt'],
  fresh:['Fresh Blood','Noch nie beantwortete Karten'],
  close:['Close Call','Zuletzt richtig, aber über 8 Sekunden gebraucht'],
+ clock:['Clockwork','Jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
  bonus:['One More Thing','Eine Bonusfrage'],classic:['Classic','Englisch → Deutsch'],mix:['Mix','Abwechslungsreiche Aufgaben']
 }
 const allCards=bank.map(x=>x.i)
@@ -48,6 +49,26 @@ function dailySet(){
  const ids=[...new Set([...shuffle(state.errors).slice(0,2),...shuffle(dueIds()).slice(0,2),...shuffle(pool.close).slice(0,1),...shuffle(pool.fresh),...shuffle(allCards)])].slice(0,5)
  state.five={day:dayKey(),ids};save();return state.five
 }
+// Clockwork: Stufe 1 um 7 Uhr, jede Stunde eine Stufe schwerer, Stufe 17 ab 23 Uhr und in der Nacht
+function clockLevel(h=new Date().getHours()){return h>=7?h-6:17}
+const clockNames=['Easy','Medium','Hard','Brutal','Endboss']
+const clockName=l=>clockNames[l===17?4:Math.floor((l-1)/4)]
+function clockKind(l,j){return l<=6?'classic':l<=9?'flip':l<=12?'gap':l<=14?['gap','fake','flip'][j%3]:l<=16?['spell','gap'][j%2]:'spell'}
+const clockTask=l=>l<=6?'Bedeutung wählen':l<=9?'Ins Englische übersetzen':l<=12?'Fehlendes Wort finden':l<=14?'Lücke, Fake und Übersetzung':l<=16?'Buchstaben tippen und Lücken':'Nur noch Buchstaben tippen'
+const wordFreq=new Map(),toks=s=>s.toLowerCase().replace(/’/g,"'").match(/[a-z']+/g)||[]
+for(const x of bank)for(const t of toks(x.a[0]+' '+x.a[2]))wordFreq.set(t,(wordFreq.get(t)||0)+1)
+// Schwierigkeit: seltene Wörter zählen viel, Länge etwas
+const hardness=bank.map(({a:[en]})=>{const w=toks(en);return w.reduce((n,t)=>n+(wordFreq.get(t)<4?3:wordFreq.get(t)<12?1.2:.2),0)+en.length/25})
+function clockIds(l){
+ const pool=(l===17?spellIds:allCards).map(i=>[hardness[i]+(l>=9&&state.errors.includes(i)?3:0)-(l<=4&&state.learned.includes(i)?2:0),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+ const w=Math.max(40,Math.round(pool.length*.2)),from=Math.round((l-1)/16*(pool.length-w))
+ return shuffle(pool.slice(from,from+w)).slice(0,10)
+}
+function clockCard(){
+ const l=clockLevel(),h=new Date().getHours(),b=state.pbs.clock
+ const next=h>=7&&h<22?'Stufe '+(l+1)+' ab '+(h+1)+':00 Uhr':h===22?'Ab 23:00 Uhr Endboss':'Ab 7:00 Uhr wieder Stufe 1'
+ return `<button class="arcade clockPlay" onclick="launch('clock')" aria-label="Clockwork, Stufe ${l} von 17, ${clockName(l)}"><span class="tileIco">${pIcon('clock')}</span><span class="arcText"><b>Clockwork</b><span>Stufe ${l} von 17 · ${clockName(l)} · ${clockTask(l)}</span><span class="clockBar" aria-hidden="true">${Array.from({length:17},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></span><small>${next}${b?' · Best '+b.score+'/'+b.total:''}</small></button>`
+}
 // Playground-Icons (Strichgrafiken)
 const playIcons={
  cap:'<path d="M4 15a8 8 0 0 1 16 0Z"/><path d="M4 15h17l-2 2H4Z"/>',
@@ -58,6 +79,7 @@ const playIcons={
  gap:'<path d="M3 15h4M10 15h4M17 15h4"/><path d="M10 11h4" stroke-dasharray="1.5 2"/><path d="M12 5v3"/>',
  spell:'<path d="M4 18 9 6l5 12M6 14h6"/><path d="M16 18V9m0 0h3a2 2 0 0 1 0 4h-3"/>',
  recall:'<path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z"/><circle cx="12" cy="12" r="2.5"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M4 4.5 6 3M20 4.5 18 3"/>',
  rush:'<circle cx="12" cy="13" r="7.5"/><path d="M12 13V9M10 3h4M18 6l1.5-1.5"/>',
  fake:'<circle cx="11" cy="11" r="6"/><path d="m15.5 15.5 5 5M9 9l4 4M13 9l-4 4"/>',
  death:'<path d="M6 11a6 6 0 1 1 12 0v4h-2v3h-8v-3H6Z"/><circle cx="9.5" cy="11" r="1.4"/><circle cx="14.5" cy="11" r="1.4"/><path d="M11 18v-2M13 18v-2"/>',
@@ -85,7 +107,7 @@ function playground(){
  ${dueAny?`<h2>Für dich</h2><div class="box playList">${['flash','rusty','close','fresh'].sort((a,b)=>!!pools[b].length-!!pools[a].length).map(row).join('')}</div>`:''}
  <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','recall'].map(tile).join('')}</div>
  <div class="playGrid">${tile('swipe')}${tile('scene')}</div>
- <h2>Challenges</h2>${bossCard()}<div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
+ <h2>Challenges</h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${['cap','match','rush','fake','death'].map(arcade).join('')}</div>
  ${dueAny?'':`<h2>Für dich</h2><div class="box playList">${['fresh','flash','rusty','close'].map(row).join('')}</div>`}
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
@@ -205,13 +227,15 @@ function launch(k){
  if(k==='daily'&&state.game?.mode===k&&state.game.day===dayKey()&&!(state.game.j===4&&state.game.pick!==undefined))return show(4)
  const pool={talk:replies,gap:gapIds,spell:spellIds,...personalPools()}[k]||allCards
  if(!pool.length)return notify(k==='fresh'?'Alle Karten schon gespielt.':'Noch keine passenden Karten. '+games[k][1])
- const ids=k==='daily'?[...dailySet().ids]:shuffle(pool).slice(0,k==='bonus'?1:k==='death'||k==='rush'?pool.length:10)
- state.game={mode:k,name:games[k][0],ids,j:0,combo:0,wrong:0,score:0,elapsed:0,day:dayKey()}
+ const lvl=k==='clock'?clockLevel():0
+ const ids=k==='clock'?clockIds(lvl):k==='daily'?[...dailySet().ids]:shuffle(pool).slice(0,k==='bonus'?1:k==='death'||k==='rush'?pool.length:10)
+ state.game={mode:k,name:games[k][0]+(lvl?' · Stufe '+lvl:''),...(lvl?{lvl}:{}),ids,j:0,combo:0,wrong:0,score:0,elapsed:0,day:dayKey()}
  if(k==='rush')state.game.deadline=Date.now()+60000
  save();show(4)
 }
 function kind(g,id){
  if(g.mode==='gap'&&!gapSet.has(id))return 'classic'
+ if(g.mode==='clock'){const k=clockKind(g.lvl,g.j);return k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id)?'flip':k}
  if(['daily','mix','bonus','death'].includes(g.mode)){
   const k=['flip','gap','classic','fake','spell'][g.mode==='bonus'&&!g.oldBonus?id%5:g.j%5]
   if(k==='gap'&&!gapSet.has(id)||k==='spell'&&!spellSet.has(id))return 'classic'
@@ -225,7 +249,7 @@ function target(id,spell=false){
  return {text:text.slice(0,m.index)+(spell?word[0]+'·'.repeat(missing.length)+word.at(-1):'____')+text.slice(m.index+word.length),missing}
 }
 function prepare(g,id,k){
- const seen=new Set(),opts=[id]
+ const seen=new Set(),opts=[id],lv=g.mode==='clock'?(g.lvl<=3?0:g.lvl>=10?2:1):state.level
  const label=i=>k==='gap'?target(i).missing.toLowerCase():bank[i].a[k==='talk'||k==='flip'?0:1].trim().toLowerCase()
  seen.add(label(id))
  const pool=k==='talk'?replies:k==='gap'?gapIds:decks[bank[id].t]
@@ -233,8 +257,8 @@ function prepare(g,id,k){
  const raw=i=>bank[i].a[k==='flip'?0:1].trim(),words=s=>new Set(s.toLowerCase().match(/[\p{L}’']{4,}/gu)||[])
  const form=s=>[/\?$/.test(s),/^(ein|eine|einen|einem|einer|der|die|das|a|an|the)\b/i.test(s),/!$/.test(s)]
  const ref=raw(id),refForm=form(ref),refWords=words(ref)
- const score=i=>{const s=raw(i),f=form(s);let n=(f[0]===refForm[0]?3:0)+(f[1]===refForm[1]?2:0)+(f[2]===refForm[2]?1:0)-Math.abs(s.length-ref.length)/10;for(const w of words(s))if(refWords.has(w))n+=1.5;return n+Math.random()*(state.level===2?.3:1.5)}
- const ordered=k==='talk'||k==='gap'||state.level===0?shuffle(pool):pool.map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
+ const score=i=>{const s=raw(i),f=form(s);let n=(f[0]===refForm[0]?3:0)+(f[1]===refForm[1]?2:0)+(f[2]===refForm[2]?1:0)-Math.abs(s.length-ref.length)/10;for(const w of words(s))if(refWords.has(w))n+=1.5;return n+Math.random()*(lv===2?.3:1.5)}
+ const ordered=k==='talk'||k==='gap'||lv===0?shuffle(pool):pool.map(i=>[score(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
  for(const i of ordered){
   if(opts.some(o=>sameObject(o,i))||seen.has(label(i))||bank[i].a[0]===bank[id].a[0]||bank[i].a[1]===bank[id].a[1])continue
   if(k==='talk'&&bank[i].t===bank[id].t)continue
@@ -265,8 +289,8 @@ function checkSpell(form){
 }
 function textFallback(){state.game.textOnly=true;stopSpeech();save();quiz()}
 function xpNote(g){
- const gain=g.gain||10,c=typeof comboMult==='function'?comboMult(g.combo):1,feat=gain>=Math.round(20*c)
- return (g.wasError?'Revenge! 👋 ':'Richtig! ')+'+'+gain+' XP'+(c>1?' · Combo ×'+String(c).replace('.',','):'')+(feat?' · 2× Spiel des Tages':'')
+ const gain=g.gain||10,c=typeof comboMult==='function'?comboMult(g.combo):1,feat=g.mode===featuredGame(g.day||dayKey())
+ return (g.wasError?'Revenge! 👋 ':'Richtig! ')+'+'+gain+' XP'+(c>1?' · Combo ×'+String(c).replace('.',','):'')+(feat?' · 2× Spiel des Tages':'')+(g.mode==='clock'&&g.lvl>8?' · ×'+(g.lvl===17?2:'1,5')+' Stufe '+g.lvl:'')
 }
 function exerciseFeedback(g,id,k){
  const [en,de]=bank[id].a
