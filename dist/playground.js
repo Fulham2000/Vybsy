@@ -102,7 +102,7 @@ function playground(){
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2×&nbsp;XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
- <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
+ <details class="box"><summary>Bestwerte</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
 // Main Character: kleine Rollenspiele
 const sceneList=[

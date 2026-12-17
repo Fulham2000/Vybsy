@@ -41,7 +41,7 @@ function showLevelUp(L){
  document.querySelectorAll('.fxPop').forEach(e=>e.remove())
  const el=document.createElement('div');el.className='levelUp';el.setAttribute('role','dialog');el.setAttribute('aria-label','Level '+L)
  const bits=matchMedia('(prefers-reduced-motion: reduce)').matches?'':Array.from({length:34},(_,i)=>`<i style="left:${(i*29)%100}%;--d:${(i%9)*90}ms;--r:${(i*47)%360}deg;background:${['#ff5fae','#ffd24d','#5ec8ff','#b5a2ff','#c9f27a'][i%5]}"></i>`).join('')
- el.innerHTML=`<div class="lvlConfetti" aria-hidden="true">${bits}</div><div class="levelUpCard"><small>Level up!</small><span class="lvlNum">${L}</span>${newTitle?'<p class="lvlNew">Neuer Titel</p>':''}<b lang="en">${title}</b><span>${meaning}</span><button class="cta" onclick="this.closest('.levelUp').remove()">Let’s go ${icon('arrow')}</button></div>`
+ el.innerHTML=`<div class="lvlConfetti" aria-hidden="true">${bits}</div><div class="levelUpCard"><small>Level up!</small><span class="lvlNum">${L}</span>${newTitle?'<p class="lvlNew">Neuer Titel</p>':''}<b lang="en">${title}</b><span>${meaning}</span><button class="cta" onclick="this.closest('.levelUp').remove()">Weiter ${icon('arrow')}</button></div>`
  el.addEventListener('click',e=>{if(e.target===el)el.remove()})
  document.body.append(el);el.querySelector('button').focus({preventScroll:true})
  if(state.lootSound)try{jingle?.()}catch{}
@@ -55,7 +55,7 @@ function showNews(){
  if(!state.welcomed||!state.n||seen&&seen.localeCompare('5.10','en',{numeric:true})>=0)return
  try{
   const el=document.createElement('div');el.className='levelUp newsSheet';el.setAttribute('role','dialog');el.setAttribute('aria-label','Was ist neu')
-  el.innerHTML=`<div class="levelUpCard"><small>Neu in Chufflet ${cur}</small><b>Fresh drop! ✨</b><ul>${newsItems.map(([e,t,d])=>`<li><span aria-hidden="true">${e}</span><div><strong>${t}</strong>${d}</div></li>`).join('')}</ul><button class="cta" onclick="this.closest('.newsSheet').remove()">Let’s go ${icon('arrow')}</button></div>`
+  el.innerHTML=`<div class="levelUpCard"><small>Neu in Chufflet ${cur}</small><b>Fresh drop! ✨</b><ul>${newsItems.map(([e,t,d])=>`<li><span aria-hidden="true">${e}</span><div><strong>${t}</strong>${d}</div></li>`).join('')}</ul><button class="cta" onclick="this.closest('.newsSheet').remove()">Weiter ${icon('arrow')}</button></div>`
   el.addEventListener('click',e=>{if(e.target===el)el.remove()})
   document.body.append(el);el.querySelector('button').focus({preventScroll:true})
  }catch{}
@@ -200,13 +200,14 @@ function welcomeDone(){
  const len=state.roundLen;state.roundLen=5;start(mix);state.roundLen=len;save()
 }
 function welcomeScreen(){
- const st=onboard.step,dots=`<span class="obDots" aria-hidden="true">${[1,2,3].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</span>`
+ const st=onboard.step,dots=`<span class="obDots" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</span>`
  const wrap=(label,body)=>`<div class="welcome" role="dialog" aria-modal="true" aria-label="${label}"><div class="welcomeCard${st?' ob':''}">${body}</div></div>`
  const pickBtn=(on,html,click)=>`<button class="obPick" aria-pressed="${on}" onclick="${click}">${html}</button>`
  if(st===1)return wrap('Was willst du draufhaben?',`${dots}<h1>Was willst du draufhaben?</h1><p>Wähle, so viel du willst. Diese Themen kommen öfter dran.</p><div class="obGrid">${onboardThemes.map(([e,n],i)=>pickBtn(onboard.themes.includes(i),'<b>'+e+'</b>'+n,`onboard.themes=onboard.themes.includes(${i})?onboard.themes.filter(x=>x!==${i}):[...onboard.themes,${i}];this.setAttribute('aria-pressed',onboard.themes.includes(${i}))`)).join('')}</div><button class="cta" onclick="welcomeStep(2)">Weiter ${icon('arrow')}</button>`)
  if(st===2)return wrap('Wie gut ist dein Englisch?',`${dots}<h1>Wie gut ist dein Englisch?</h1><div class="obList">${[['🐣','Geht so','Die falschen Antworten sind leicht zu erkennen.'],['😎','Ganz okay','Ein bisschen Nachdenken.'],['🔥','Ziemlich gut','Alle Antworten sehen fast gleich aus.']].map(([e,n,h],i)=>pickBtn(onboard.level===i,'<b>'+e+'</b><span><strong>'+n+'</strong>'+h+'</span>',`onboard.level=${i};welcomeStep(3)`)).join('')}</div><button class="textAction" onclick="welcomeStep(1)">Zurück</button>`)
- if(st===3)return wrap('Wie viel Zeit hast du am Tag?',`${dots}<h1>Wie viel Zeit am Tag?</h1><p>Daraus wird deine Daily Quest.</p><div class="obList">${[['☕','2 Minuten',10],['🎧','5 Minuten',20],['🧠','15 Minuten',50]].map(([e,n,g])=>pickBtn(onboard.goal===g,'<b>'+e+'</b><span><strong>'+n+'</strong>'+g+' richtige Antworten</span>',`onboard.goal=${g};welcomeDone()`)).join('')}</div><button class="textAction" onclick="welcomeStep(2)">Zurück</button>`)
- return wrap('Willkommen',`<span class="heroSticker big">CRUSH?</span>${homeFace()}<h1>Verliebt oder zerquetscht?</h1><p>Lern das Englisch, das dir in der Schule keiner beigebracht hat. Echter Slang, kleine Spiele, große Erfolge.</p><button class="cta" onclick="welcomeStep(1)">Let’s crush it! ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button>`)
+ if(st===3)return wrap('Welcher Look gefällt dir?',`${dots}<h1>Welcher Look gefällt dir?</h1><p>Lässt sich jederzeit unter Optionen ändern.</p><div class="obList">${[[6,'🧊','Kühl und klar, mit Hang Loose'],[4,'❄️','Verschneit und gemütlich'],[1,'🎄','Weihnachten mit Swag Santa'],[2,'🌴','Neon und Palmen mit Peekaboo'],[0,'✨','Hell und schlicht']].map(([k,e,h])=>pickBtn(state.season===k,'<b>'+e+'</b><span><strong>'+seasons[k]+'</strong>'+h+'</span>',`state.season=${k};applyTheme(state.theme);save();welcomeStep(4)`)).join('')}</div><button class="textAction" onclick="welcomeStep(2)">Zurück</button>`)
+ if(st===4)return wrap('Wie viel Zeit hast du am Tag?',`${dots}<h1>Wie viel Zeit am Tag?</h1><p>Daraus wird deine Daily Quest.</p><div class="obList">${[['☕','2 Minuten',10],['🎧','5 Minuten',20],['🧠','15 Minuten',50]].map(([e,n,g])=>pickBtn(onboard.goal===g,'<b>'+e+'</b><span><strong>'+n+'</strong>'+g+' richtige Antworten</span>',`onboard.goal=${g};welcomeDone()`)).join('')}</div><button class="textAction" onclick="welcomeStep(3)">Zurück</button>`)
+ return wrap('Willkommen',`<span class="heroSticker big">CRUSH?</span>${homeFace()}<h1>Verliebt oder zerquetscht?</h1><p>Lern das Englisch, das dir in der Schule keiner beigebracht hat. Echter Slang, kleine Spiele, große Erfolge.</p><button class="cta" onclick="welcomeStep(1)">Los geht’s ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button>`)
 }
 // Einstellungen: Auswahlgruppen und Lieblingskategorien
 function choice(key,label,values,name){return `<div class="selectLine" role="group" aria-label="${label}" data-choice="${key}">${values.map(v=>`<button aria-pressed="${state[key]===v}" onclick="setChoice('${key}',${v})">${name(v)}</button>`).join('')}</div>`}
@@ -310,7 +311,7 @@ function fromBase64(code){return new TextDecoder('utf-8',{fatal:true}).decode(Ui
 function copyBackup(){const code='CHUFFLET1:'+toBase64(backupText());(navigator.clipboard?.writeText(code)||Promise.reject()).then(()=>notify('Backup-Code kopiert'),()=>{const t=document.getElementById('backupCode');t.hidden=false;t.value=code;t.select();notify('Code markiert, bitte kopieren')})}
 function importCode(){const t=document.getElementById('backupCode');if(t.hidden||!t.value.trim()){t.hidden=false;t.value='';t.focus();notify('Code einfügen und nochmal tippen');return}restoreBackup(t.value)}
 // Begrüßung je nach Tageszeit
-function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Rise & shine']:h>=11&&h<17?['What’s good?','Let’s go']:h>=17&&h<22?['Evening vibes.','Let’s roll']:['Still up, mate?','One more round']}
+function greeting(){const h=new Date().getHours();return h>=5&&h<11?['Morning, mate.','Los geht’s']:h>=11&&h<17?['What’s good?','Los geht’s']:h>=17&&h<22?['Evening vibes.','Auf geht’s']:['Still up, mate?','Noch eine Runde']}
 const mix=topics.length,errors=mix+1,favorites=mix+2,broken=mix+3
 const decks=topics.map((_,t)=>bank.filter(x=>x.t===t).map(x=>x.i))
 const key='chufflet-v1',state=loadState()
@@ -745,10 +746,10 @@ function options(){
  const toggle=(key,title,on)=>`<label><input id="${key}" type="checkbox" ${on?'checked':''} onchange="state.${key}=this.checked;save();if(this.id==='skyMotion')scenery()">${title}</label>`
  const group=(key,label,items)=>`<div class="selectLine" role="group" aria-label="${label}" data-setting="${key}">${items.map((name,i)=>name==null?'':`<button aria-pressed="${state[key]===i}" onclick="styleChoice('${key}',${i})">${name}</button>`).join('')}</div>`
  return `<div class="settings"><small class="secKick">${icon('gear')}Einstellungen</small><h2>Optionen</h2>
- <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','App'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
+ <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','Daten'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar? · Live-Vorschau</span></div>${art(0)}</div>
- <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Darstellung</p>${group('display','Darstellung',['Hell','Night','System'])}
+ <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Darstellung</p>${group('display','Darstellung',['Hell','Nacht','System'])}
  <p class="lookLabel">Motiv</p>${group('season','Motiv',seasons)}
  <div id="colors" ${state.season?'hidden':''}><p class="lookLabel">Farbe</p><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
  <section class="box lookSec"><h3>Maskottchen</h3><p class="lookHint">Zum Blättern wischen · Antippen zeigt alle Varianten</p>${mascotGrid(1)}${toggle('lookProps','Outfit passend zum Motiv (Brille, Mütze, Hut)',state.lookProps!==false)}</section>
@@ -765,22 +766,22 @@ function options(){
  <section class="box"><h3>Trainingsmodus</h3>
  <div class="trainingModes" role="group" aria-label="Trainingsmodus für alle Kategorien">${Object.entries(trainingModes).map(([mode,label])=>`<button data-mode="${mode}" aria-pressed="${state.trainingMode===mode}" onclick="setTrainingMode(this.dataset.mode)">${label}</button>`).join('')}</div>
  <p>Gilt für alle Kategorien. Mit ⇄ kannst du den Modus auch während einer Runde wechseln. Die Übungen im Playground bleiben unabhängig.</p></section>
- <section class="box"><h3>Training</h3>
- <h3>Daily Quest</h3>${choice('goal','Daily Quest',[10,20,50,100],n=>n+' richtig')}
- <h3>Quick Spin</h3>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}
- ${toggle('exampleFirst','Beispielsatz schon vor der Antwort zeigen',state.exampleFirst)}<p>Sonst erscheint er erst nach der Antwort, weil er die Lösung oft verrät. Antippen von „Beispielsatz zeigen“ holt ihn trotzdem.</p>
- <h3>Automatisch weiter</h3>${choice('autoNext','Nach richtiger Antwort automatisch weiter',[0,1200,2000],n=>n?String(n/1000).replace('.',',')+' s':'Aus')}<p>Nach einer richtigen Antwort geht es von selbst zur nächsten Frage. Antippen hält an.</p>
- <h3>Schwierigkeit</h3>${choice('level','Schwierigkeit',[0,1,2],n=>['Entspannt','Normal','Hardcore'][n])}
+ <section class="box"><h3>Tagesziel und Runde</h3>
+ <p class="lookLabel">Daily Quest</p>${choice('goal','Daily Quest',[10,20,50,100],n=>n+' richtig')}
+ <p class="lookLabel">Quick Spin</p>${choice('roundLen','Fragen pro Runde',[5,10,20],n=>n+' Fragen')}
+ <p class="lookLabel">Schwierigkeit</p>${choice('level','Schwierigkeit',[0,1,2],n=>['Entspannt','Normal','Hardcore'][n])}
  <p>Entspannt mischt die falschen Antworten zufällig. Bei Hardcore sehen alle Antworten fast gleich aus.</p>
- <h3>Lieblingskategorien</h3><div class="favTopics" role="group" aria-label="Lieblingskategorien">${topics.map((n,t)=>`<button aria-pressed="${state.favTopics.includes(t)}" onclick="toggleFavTopic(${t},this)">${n}</button>`).join('')}</div>
+ <p class="lookLabel">Lieblingskategorien</p><div class="favTopics" role="group" aria-label="Lieblingskategorien">${topics.map((n,t)=>`<button aria-pressed="${state.favTopics.includes(t)}" onclick="toggleFavTopic(${t},this)">${n}</button>`).join('')}</div>
  <p>Kommen im Quick Spin häufiger dran.</p></section>
- ${reminderBox()}
+ <section class="box"><h3>Antworten</h3>${toggle('exampleFirst','Beispielsatz schon vor der Antwort zeigen',state.exampleFirst)}<p>Sonst erscheint er erst nach der Antwort, weil er die Lösung oft verrät. Antippen von „Beispielsatz zeigen“ holt ihn trotzdem.</p>
+ <p class="lookLabel">Automatisch weiter</p>${choice('autoNext','Nach richtiger Antwort automatisch weiter',[0,1200,2000],n=>n?String(n/1000).replace('.',',')+' s':'Aus')}<p>Nach einer richtigen Antwort geht es von selbst zur nächsten Frage. Antippen hält an.</p>
+</section>
  <section class="box"><h3>Aussprache</h3>${toggle('auto','Automatisch vorlesen',state.auto)}
  <label>Akzent<select onchange="state.accent=this.value;save()">${['Auto','en-GB','en-US'].map((a,i)=>'<option value="'+a+'" '+(a===state.accent?'selected':'')+'>'+['Je nach Thema','Britisch','Amerikanisch'][i]+'</option>').join('')}</select></label>
  <label>Tempo<select onchange="state.rate=Number(this.value);save()">${[.6,.7,.85,1,1.15,1.3].map(n=>'<option '+(state.rate===n?'selected':'')+' value="'+n+'">'+n.toLocaleString("de-DE")+' ×</option>').join('')}</select></label>
  <button class="sample" onclick="speak(0,2)">${icon('sound')} Stimme testen</button><p>Für alle Karten empfiehlt sich eine englische Systemstimme. Für die ersten 1.000 Karten ist zusätzlich eine US-Stimme gespeichert.</p></section>
  <section class="box"><h3>Spiel</h3>${toggle('effects','Spieleffekte und Feuerwerk',state.effects)}${toggle('dark','Schwarzer Humor',state.dark!==false)}${toggle('tapFeel','Spürbares Tippen (wie die iPhone-Tastatur)',state.tapFeel!==false)}${iphoneApp?toggle('haptic','Haptik bei Antworten',state.haptic):''}<p>${iphoneApp?'Für spürbares Feedback muss die Systemhaptik aktiviert sein.':'Spürbares Tippen in Safari benötigt iOS 18 oder neuer und aktivierte Systemhaptik. Antwortfeedback gibt es in der iPhone-App.'} Bei zehn Treffern in Folge gibt es Feuerwerk. Mit schwarzem Humor erscheint bei Fehlern ein Blitz.</p></section></div>
- <div class="optionPane" hidden>${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
+ <div class="optionPane" hidden>${reminderBox()}${soundOptions()}<section class="box"><h3>Erfolgstöne</h3>${toggle('chime','Jingle bei 10 Treffern in Folge',state.chime)}${toggle('lootSound','Ton bei neuen Auszeichnungen',state.lootSound)}<button class="sample" onclick="jingle()">♫ Probehören</button></section></div>
  <div class="optionPane" hidden><section class="box"><h3>Chufflet auf dem iPhone</h3>${iphoneApp?'<p>Version '+appVersion.n+' · Quiz und Audiopakete sind offline verfügbar.</p><p>Dein Lernstand aus Safari lässt sich über eine Sicherung übertragen.</p>':`<p>In Safari auf „Teilen“ tippen, dann „Zum Home-Bildschirm“ wählen. „Als Web-App öffnen“ aktivieren, falls angezeigt.</p><p id="offline" role="status">Offline-Status wird geprüft …</p><button class="sample" onclick="statusCheck()">Offline-Status prüfen</button><button class="sample" onclick="checkRelease(true)">Nach Updates suchen</button><p id="releaseStatus" role="status"></p>`}</section>
  <section class="box"><h3>Lokale Daten</h3><p>Deine Favoriten und Lernstände bleiben in diesem Browser oder der installierten App. Zurücksetzen löscht sie auf diesem Gerät.</p><button class="erase" onclick="resetData()">Daten zurücksetzen</button></section>
  <section class="box"><h3>Backup</h3><p>Speichere die Datei an einem sicheren Ort. Zum Übertragen auf dem anderen Gerät „Datei laden“ wählen. Vor jedem Import bleibt der letzte Stand hier als lokale Kopie erhalten.</p>

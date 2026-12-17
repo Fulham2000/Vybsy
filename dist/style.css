@@ -1977,3 +1977,6 @@ html:root.night #app .heartbeat .heartDeck .heartTab>span:last-child{color:rgba(
 #app .lootRoom .nextPrize .meter{margin:5px 0}
 html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 #points .ptsGo{width:15px;height:15px;margin-left:-1px;stroke:currentColor;fill:none;stroke-width:2.6;stroke-linecap:round;opacity:.75}
+/* 5.74: Zwischenüberschriften in allen Options-Kästen */
+.settings .box .lookLabel{margin:16px 0 8px;font-size:.7059rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.settings .box h3+.lookLabel{margin-top:4px}
