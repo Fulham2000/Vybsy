@@ -65,7 +65,7 @@ nav{gap:0;display:grid;grid-template-columns:15fr 23fr 15fr 27fr 20fr}nav button
 .stickerRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.sticker{display:grid;place-items:center;gap:5px;padding:14px 0;border-radius:15px;background:#f3f2ed;font-size:.8824rem}.sticker .pic{background:#fff9;transform:rotate(-7deg);width:56px;height:56px}
 .sticker.level0{background:var(--pop)}.level1{background:linear-gradient(125deg,#ffd668,#fff4ae,#f5af31)}.level2{background:linear-gradient(130deg,#d9bcff,#ffaee0,#b2fdff,#fff6a3,#d9bcff);background-size:230%}
 .award{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 9px}.award .pin{width:62px;height:62px;font-size:2.2353rem;background:var(--lime)}.award:nth-child(even) .pin{background:var(--pop);transform:rotate(7deg)}
-.locked{background:#eeeee9}.locked .pic,.locked .pin{filter:grayscale(1);opacity:.45}
+:is(.award,.sticker).locked{background:var(--wash)}:is(.award,.sticker).locked :is(.pic,.pin){filter:grayscale(1);opacity:.45}
 #msg{width:max-content;max-width:92vw;text-align:center}
 .celebrate{display:flex;gap:14px;align-items:center;max-width:315px;text-align:left;font-size:.8824rem}.celebrate b{color:var(--lime);font-size:1rem}.celebrate span{font-size:2.1176rem}.celebrate .pic{margin:0;stroke:#191919}
 @media(min-width:660px){.statusgrid,.badges{grid-template-columns:repeat(3,1fr)}.album{grid-template-columns:1fr 1fr}.metrics{grid-template-columns:repeat(4,1fr)}}
@@ -1443,7 +1443,7 @@ body{--sec:var(--lime);--sec-strong:var(--lime-accent,var(--lime));--sec-ink:var
 :root.night:is([data-season="0"],[data-season="3"]) #app .heartTab{background:var(--sec-strong)}
 :root.night:is([data-season="0"],[data-season="3"]) #app .heartTab :is(strong,span:not(.count)){color:#191a17}
 :root.night:is([data-season="0"],[data-season="3"]) #app .heartTab:nth-child(2){background:color-mix(in srgb,var(--sec-strong) 55%,#fff)}
-:root:not([data-season="2"]) .heartbeat h1{font:normal 2rem/1.1 var(--display-font);letter-spacing:-.8px;margin:4px 0 17px}
+:root .heartbeat h1{font:normal 2rem/1.1 var(--display-font);letter-spacing:-.8px;margin:4px 0 17px}
 /* 5.35 Grundgröße für rem; das Skript im Kopf von index.html passt sie an die iPhone-Textgröße an */
 html{font-size:17px}
 /* 5.35 Feste Bedienleisten wachsen mit großer iPhone-Schrift nur begrenzt mit (wie bei iOS selbst) */
@@ -1457,3 +1457,6 @@ html{font-size:17px}
 :root:root #app .optionNav button{font-size:min(.7647rem,15px)}
 :root:root #app .selectLine button{font-size:min(.8824rem,17px)}
 :root:root .heroBubble small{font-size:min(.7059rem,13px)}
+/* 5.36 Saison-Looks: Akzent aus dem Look statt festem Lime */
+:root:is([data-season="1"],[data-season="2"],[data-season="4"],[data-season="5"]){--lime-accent:var(--lime)}
+.night #app .sticker.locked{color:var(--muted)}.night #app .sticker.locked :is(b,span){color:inherit}

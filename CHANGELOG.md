@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 16.12.2026
+- **5.36** – Fehlerrunde: grauer Block im Quiz nach der Antwort (nachts unlesbar) behoben, Saison-Looks nutzen eigene Akzentfarbe statt Lime, Heartbeat-Titel auch in Miami in Serifenschrift, gesperrte Sticker im Night-Modus dunkel, Mindest-Textgröße 16 px Grundgröße
 - **5.35** – Bereichsfarben und Bereichs-Icons (Navigation, Seitenköpfe, Umschalter), einheitliche Seitentitel, Schrift-Skala nach iOS mit Unterstützung der iPhone-Textgröße (15–23 px)
 - **5.34** – Prüfbericht umgesetzt: Miami-Kontraste (hell und Nacht), Service Worker startet schneller und lädt Audio nach dem Start, Schriften vorgeladen, größere Mini-Schriften, Bilder verkleinert, toter Code, ungenutzte CSS-Regeln und Dateien entfernt, Backup-Code ohne veraltete Funktionen
 - **5.33** – App-Icon wieder das bisherige Crush-Logo. Die Punkerin bleibt als Maskottchen.
