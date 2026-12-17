@@ -2,6 +2,8 @@
 const seasons=['Original','Christmas','Miami',null,'Winter',null,'Arctic']
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
+ // Arctic: oben immer Hang Loose
+ if(state.season===6)return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
  // Miami: oben immer Lowkey Selfie
  if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Lowkey Selfie')||own)
  if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
