@@ -49,6 +49,7 @@ const core=[
  "/mascot-side-quest-5.webp",
  "/mascot-side-quest-6.webp",
  "/mascot-all-chat.webp",
+ "/mascot-all-chat-line.webp",
  "/mascot-robo-hang.webp",
  "/mascot-robo-swing.webp",
  "/mascot-robo-tile.webp",
