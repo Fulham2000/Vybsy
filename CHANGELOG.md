@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.75** – Selbst gewähltes Maskottchen erscheint in jedem Look oben auf der Startseite (vorher nur bei Winter); Knopf „Maskottchen passend zum Look“ stellt das Look-Maskottchen wieder her
 - **5.74** – Aufgeräumt und klarer: Daily Mix statt Daily Drop im Playground, Tagestrophäen in Loot; Look-Wahl beim ersten Start; Optionen neu gegliedert (Erinnerung bei Töne, Reiter Daten); Knöpfe einheitlich auf Deutsch; Altlasten aus der Vybsy-Zeit entfernt; Stylesheet ohne tote und doppelte Regeln (pixelgleich geprüft); neuer Oberflächen-Test
 - **5.73** – Fehlersuche: Charts- und Rekorde-Knöpfe im Brain Check waren fast unsichtbar (fehlende Farbvariable); kleinste Schriften auf mindestens 11 px; „2× XP“ bricht nicht mehr auseinander
 - **5.72** – Neue Maskottchen-Familie Side Quest (sechs Outfits: Holly Jolly, Check Mate, Groovy, Mod Squad, Plaid Up, Dotty), freigestellt, offline verfügbar

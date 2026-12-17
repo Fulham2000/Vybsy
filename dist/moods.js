@@ -2,6 +2,8 @@
 const seasons=['Original','Christmas','Miami',null,'Winter',null,'Arctic']
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
+ // Selbst gewähltes Maskottchen hat Vorrang vor dem Look-Maskottchen (5.75)
+ if(state.mascotPicked)return own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false&&state.season>=2?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>'+lookRide(state.season):mascotImage(own)+(state.season>=2?lookRide(state.season):'')
  // Original und Arctic: oben immer Hang Loose
  if(state.season===0||state.season===6)return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
  // Miami: oben immer Peekaboo (5.65)
