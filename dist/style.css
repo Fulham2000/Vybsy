@@ -1575,3 +1575,43 @@ body:has(.welcome) nav{display:none}
 @keyframes kjBlink{0%,30%,60%,100%{scale:1 1}15%,45%{scale:1 .08}}
 @keyframes kjPuff{from{translate:0 12px;scale:.5;opacity:0}35%{opacity:1}to{translate:4px -22px;scale:1.25;opacity:.55}}
 @keyframes kjEmber{from{translate:0 0;opacity:1}to{translate:var(--ex,0) var(--ey,-16px);opacity:0}}
+/* Home: Playground & Charts als hochwertige Karten */
+#app .powerTiles{gap:10px}
+#app .powerTiles .power{position:relative;overflow:hidden;display:grid;grid-template-rows:auto 1fr;align-items:end;gap:6px;min-height:118px;padding:12px 13px 12px;border-radius:22px;text-align:left;border:0;box-shadow:0 10px 22px -12px rgba(30,20,80,.55),inset 0 1px 0 rgba(255,255,255,.25)}
+#app .powerTiles .power.play{background:radial-gradient(120% 90% at 100% 0%,#9b6bff 0,transparent 60%),linear-gradient(150deg,#3d5cff 0%,#5b3cf0 55%,#3a1fb8 100%);color:#fff}
+#app .powerTiles .power.top{background:radial-gradient(110% 90% at 100% 0%,#5a4610 0,transparent 60%),linear-gradient(160deg,#26252d 0%,#141318 100%);color:#fff}
+#app .powerTiles .power .pwrTxt{display:grid;gap:1px;position:relative;z-index:1}
+#app .powerTiles .power .pwrTxt small{font-size:.6471rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;opacity:1;color:#d7ff5a}
+#app .powerTiles .power.top .pwrTxt small{color:#ffd24d}
+#app .powerTiles .power .pwrTxt b{color:#fff;font-size:1.0588rem;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+#app .powerTiles .power .pwrTxt span{color:rgba(255,255,255,.78);font-size:.7647rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#app .powerTiles .pwrArt{display:block;justify-self:start;height:44px;width:auto;filter:drop-shadow(0 6px 8px rgba(0,0,0,.28))}
+#app .powerTiles .pwrArt.pad{width:66px;height:auto;rotate:-10deg;margin:-2px 0 0 -4px;fill:none;stroke:none}
+#app .powerTiles .pwrArt.cup .chartTrophy{width:44px;height:44px}
+#app .powerTiles .pwrGo{position:absolute;right:11px;top:11px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#d7ff5a;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+#app .powerTiles .power.top .pwrGo{background:rgba(255,255,255,.12);box-shadow:none}
+#app .powerTiles .pwrGo svg{width:15px;height:15px;fill:#17171c;stroke:none}
+#app .powerTiles .power.top .pwrGo svg{fill:none;stroke:#fff;stroke-width:2.4}
+#app .powerTiles .power:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);background-size:250% 100%;background-position:120% 0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){#app .powerTiles .power.play:after{animation:pwrShine 5s 1s ease-in-out infinite}}
+@keyframes pwrShine{0%,70%{background-position:120% 0}100%{background-position:-60% 0}}
+@media(max-width:360px){#app .powerTiles .power{min-height:108px;padding:11px}#app .powerTiles .pwrArt.pad{width:56px}#app .powerTiles .pwrArt.cup .chartTrophy{width:38px;height:38px}}
+/* Playground: Spiele als Spielkarten mit Cover */
+.playground .playSub{margin:-14px 0 14px;font-size:.8235rem;color:var(--muted);font-weight:600}
+.playground h2.playHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.playground h2.playHead span{font-size:.7059rem;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+#app .playTile.gameCard{padding:0 0 13px;overflow:hidden;gap:3px;min-height:0;border-radius:20px;box-shadow:0 8px 18px -14px rgba(20,20,40,.5)}
+#app .playTile.gameCard>b,#app .playTile.gameCard>span:last-child,#app .playTile.gameCard>em{margin:0 13px}
+#app .playTile.gameCard>b{margin-top:9px}
+.gameCard .cover{position:relative;display:flex;align-items:center;height:78px;padding:0 13px;background:radial-gradient(circle at 88% 18%,rgba(255,255,255,.55) 0 13px,transparent 14px),radial-gradient(circle at 66% 110%,rgba(255,255,255,.4) 0 26px,transparent 27px),radial-gradient(circle at 100% 100%,rgba(0,0,0,.08) 0 40px,transparent 41px),linear-gradient(135deg,var(--tile),color-mix(in srgb,var(--tile) 78%,#5b3cf0))}
+#app .gameCard .cover .tileIco{width:48px;height:48px;margin:0;border-radius:15px;background:#fff;box-shadow:0 6px 12px -6px rgba(0,0,0,.35);rotate:-6deg}
+.gameCard .cover .tileIco svg{width:26px;height:26px}
+.gameCard .playBtn{position:absolute;right:11px;bottom:-15px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#17171c;border:3px solid var(--card,#fff);box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.gameCard .playBtn svg{width:14px;height:14px;fill:#d7ff5a;stroke:none;margin-left:2px}
+#app .playGrid.single .playTile.gameCard{grid-template-columns:104px 1fr;padding:0;column-gap:13px;align-items:center}
+#app .playGrid.single .gameCard .cover{grid-row:1/3;height:100%;min-height:86px}
+#app .playGrid.single .gameCard .playBtn{bottom:auto;top:50%;right:-17px;translate:0 -50%}
+#app .playGrid.single .playTile.gameCard>b{margin:12px 13px 0 10px}
+#app .playGrid.single .playTile.gameCard>span:last-child{margin:0 13px 12px 10px}
+@media(prefers-reduced-motion:no-preference){.gameCard:active .cover .tileIco{rotate:4deg;scale:1.08;transition:.15s}}
+.arcade .arcText+small{position:relative}
