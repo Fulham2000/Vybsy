@@ -1,13 +1,11 @@
-const seasons=['Original','Christmas','Miami','Original +','Winter','London','Arctic']
-function seasonArt(i){
- return '<svg aria-hidden="true" viewBox="0 0 60 60">'+([drawings[10],santaFace][i]||drawings[10])+'</svg>'
-}
+// 5.47: Original + (Index 3) gelöscht; der Platz bleibt frei, damit gespeicherte Looks ihre Nummer behalten
+const seasons=['Original','Christmas','Miami',null,'Winter','London','Arctic']
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
- if(state.season===3)return mascotImage(own)
  if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
  if(state.season!==1 || own[2]!==undefined || own[3]==='scene')return mascotImage(own)
- return '<div class="seasonFace" aria-hidden="true">'+seasonArt(state.season)+'<i>✦</i><i>✧</i></div>'
+ // Christmas: oben Swag Santa statt der gezeichneten Santa-Figur
+ return mascotImage(mascots.find(m=>m[1]==='Swag Santa')||own)
 }
 // v2.2 Looks: Accessoires im Koordinatensystem der Maskottchen (210×184, Kopf um -12° gedreht)
 function lookProp(s){
