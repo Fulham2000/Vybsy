@@ -402,21 +402,21 @@ function recap(days,today){
  const champion=s.topics.map(x=>x[0])
  const hour=s.hours.map(x=>x[0])
  recapLines=[['Treffer',s.ok+' / '+s.n],['Aktive Tage',data.length],['Längste Serie',s.best],['Meiste Treffer',s.ok?topics[champion.indexOf(Math.max(...champion))]:'–'],['Stärkste Stunde',s.ok?hour.indexOf(Math.max(...hour))+' Uhr':'–'],['Dauerbrenner',best?bank[best].a[0]:'–'],['Endgegner',worst?bank[worst].a[0]:'–']]
- return weeklyReview(days,today)+'<section class="box"><h2>Vybsy Unfiltered</h2><label>Zeitraum <select onchange="periodKey=this.value;brain(3)">'+keys.map(k=>'<option '+(k===periodKey?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+recapLines.map(row=>stat(...row)).join('')+(s.n?'<button class="cta" onclick="exportRecap()">Als Bild speichern ↓</button>':'<p>Spiele deine erste Runde für deinen Rückblick.</p>')+'</section>'
+ return weeklyReview(days,today)+'<section class="box"><h2>Chufflet Unfiltered</h2><label>Zeitraum <select onchange="periodKey=this.value;brain(3)">'+keys.map(k=>'<option '+(k===periodKey?'selected':'')+'>'+k+'</option>').join('')+'</select></label>'+recapLines.map(row=>stat(...row)).join('')+(s.n?'<button class="cta" onclick="exportRecap()">Als Bild speichern ↓</button>':'<p>Spiele deine erste Runde für deinen Rückblick.</p>')+'</section>'
 }
 function exportRecap(){
  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.width=1080;canvas.height=1350
  ctx.fillStyle=getComputedStyle(document.documentElement).getPropertyValue('--lime').trim()
  ctx.fillRect(0,0,1080,1350)
- ctx.fillStyle='#191a17';ctx.font='bold 92px Arial';ctx.fillText('vybsy. ✦',65,125)
+ ctx.fillStyle='#191a17';ctx.font='bold 92px Arial';ctx.fillText('chufflet. ✦',65,125)
  ctx.font='bold 52px Arial';ctx.fillText('Unfiltered   /   '+periodKey,65,215)
  ctx.fillStyle='#fffef9';ctx.beginPath();ctx.roundRect(45,268,990,1035,48);ctx.fill()
  recapLines.forEach(([label,v],i)=>{
   ctx.fillStyle='#555';ctx.font='34px Arial';ctx.fillText(label,95,348+i*139)
   ctx.fillStyle='#191a17';ctx.font='bold 54px Arial';ctx.fillText(String(v),95,412+i*139,885)
  })
- saveFile('Vybsy-'+periodKey+'.png',canvas.toDataURL('image/png').split(',')[1],'image/png',true).then(ok=>ok&&notify('Bild gespeichert'),()=>notify('Bild nicht möglich'))
+ saveFile('Chufflet-'+periodKey+'.png',canvas.toDataURL('image/png').split(',')[1],'image/png',true).then(ok=>ok&&notify('Bild gespeichert'),()=>notify('Bild nicht möglich'))
 }
 function badgeGrid(prefix,items){
  const p=state.progress,days=Object.keys(p.days).sort().reverse()
@@ -499,7 +499,7 @@ function initProgress(){
  if(won.length)save()
 }
 
-// Vybsy Wrapped: Monatsrückblick als Story zum Durchtippen und Teilen
+// Chufflet Wrapped: Monatsrückblick als Story zum Durchtippen und Teilen
 const monthNames=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember']
 const wrapHours=[[0,5,'🦇','Vampire','Du lernst, wenn alle anderen schlafen.'],[5,11,'🌅','Early Bird','Slang zum Frühstück. Respekt.'],[11,15,'🥪','Lunch Break Legend','Mittagspause? Lernpause.'],[15,20,'🛋️','After-Work Scholar','Feierabend heißt bei dir: Vokabeln.'],[20,24,'🌙','Night Owl','Abends läuft bei dir Englisch statt Netflix.']]
 function wrapData(month){
@@ -521,7 +521,7 @@ function wrapData(month){
 function wrapSlides(w){
  const lv=w.rate>=90?['Big Brain','Fast fehlerfrei.']:w.rate>=75?['Solid','Mehr richtig als falsch, und zwar deutlich.']:w.rate>=55?['Getting There','Jeder Fehler ist ein Lehrer.']:['Chaos Mode','Mutig geraten ist halb gelernt.']
  const s=[
-  ['🎁',`Dein ${w.name}`,'Vybsy Recap','Tippe rechts für weiter.'],
+  ['🎁',`Dein ${w.name}`,'Chufflet Recap','Tippe rechts für weiter.'],
   ['💬',w.n.toLocaleString('de-DE'),'Antworten gegeben',`${w.ok.toLocaleString('de-DE')} davon richtig · ${w.distinct.toLocaleString('de-DE')} verschiedene Ausdrücke`],
   ['🎯',w.rate+' %','Trefferquote',lv[0]+' · '+lv[1]],
   ['✅',w.active+' / '+w.inMonth,'Tage aktiv',w.maxRun>1?`Bis zu ${w.maxRun} Tage am Stück geübt`:'Jeder Tag zählt. Nächsten Monat mehr?'],
@@ -534,14 +534,14 @@ function wrapSlides(w){
  return s
 }
 let wrap=null
-function wrapShareText(w){return `Mein Vybsy Recap · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
+function wrapShareText(w){return `Mein Chufflet Recap · ${w.name} ${w.year}\n${w.persona[2]} ${w.persona[3]}\n💬 ${w.n} Antworten · 🎯 ${w.rate} %\n✅ ${w.active} Tage aktiv · 🔥 Combo ${w.best}\nhttps://vybsy.vercel.app`}
 function openWrapped(month=dayKey().slice(0,7)){
  const w=wrapData(month)
  if(!w)return notify('Für diesen Monat gibt es noch keine Antworten')
  if(month<dayKey().slice(0,7)){state.wrapSeen=month;save()}
  document.querySelector('.wrapped')?.remove()
  wrap={w,slides:wrapSlides(w),i:0}
- const el=document.createElement('div');el.className='wrapped';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vybsy Recap '+w.name)
+ const el=document.createElement('div');el.className='wrapped';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Chufflet Recap '+w.name)
  document.body.appendChild(el);drawWrapped()
  document.addEventListener('keydown',wrapKeys)
 }
@@ -569,6 +569,6 @@ function wrapButton(){const m=wrapReady();if(!m)return '';return `<button class=
 function wrapEntry(){
  const now=dayKey().slice(0,7),prev=shift(now+'-01',-1).slice(0,7),cur=wrapData(now),old=Number(dayKey().slice(8))<=7?wrapData(prev):null
  if(!cur&&!old)return ''
- const b=(m,w,t)=>`<button class="wrapEntry" onclick="openWrapped('${m}')"><span aria-hidden="true">🎁</span><span><small>Vybsy Recap</small><b>${t}</b><span>${w.n.toLocaleString('de-DE')} Antworten · ${w.active} Tage aktiv</span></span>${icon('arrow')}</button>`
+ const b=(m,w,t)=>`<button class="wrapEntry" onclick="openWrapped('${m}')"><span aria-hidden="true">🎁</span><span><small>Chufflet Recap</small><b>${t}</b><span>${w.n.toLocaleString('de-DE')} Antworten · ${w.active} Tage aktiv</span></span>${icon('arrow')}</button>`
  return (cur?b(now,cur,'Dein '+cur.name+' bisher'):'')+(old?b(prev,old,'Dein '+old.name):'')
 }

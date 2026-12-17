@@ -1,5 +1,5 @@
 const images='vybsy-img-v2'
-const version='vybsy-184',media='vybsy-audio-v1'
+const version='vybsy-185',media='vybsy-audio-v1'
 const core=[
  "/",
  "/style.css?v=144",
@@ -15,12 +15,12 @@ const core=[
  "/whimsy.js?v=1",
  "/ultra.js?v=1",
  "/usage.js?v=3",
- "/progress.js?v=62",
+ "/progress.js?v=63",
  "/heartbeat.js?v=41",
  "/moods.js?v=66",
- "/playground.js?v=65",
+ "/playground.js?v=66",
  "/fx.js?v=12",
- "/app.js?v=169",
+ "/app.js?v=170",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -55,13 +55,13 @@ const core=[
  "/fonts/instrument-serif.woff2",
  "/fonts/instrument-serif-italic.woff2",
  "/manifest.webmanifest",
- "/vybsy-v27.webmanifest",
+ "/chufflet-v1.webmanifest",
  "/homescreen.html",
  "/apple-touch-icon.png",
  "/apple-touch-icon-precomposed.png",
- "/logos/vybsy-v27-180.png",
- "/logos/vybsy-v27-192.png",
- "/logos/vybsy-v27-512.png"
+ "/logos/chufflet-v1-180.png",
+ "/logos/chufflet-v1-192.png",
+ "/logos/chufflet-v1-512.png"
 ]
 const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading
