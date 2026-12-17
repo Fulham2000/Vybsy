@@ -1,5 +1,5 @@
-// 5.47: Original + (Index 3) gelöscht; der Platz bleibt frei, damit gespeicherte Looks ihre Nummer behalten
-const seasons=['Original','Christmas','Miami',null,'Winter','London','Arctic']
+// 5.47/5.48: Original + (3) und London (5) gelöscht; die Plätze bleiben frei, damit gespeicherte Looks ihre Nummer behalten
+const seasons=['Original','Christmas','Miami',null,'Winter',null,'Arctic']
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
  // Miami: oben immer Lowkey Selfie
@@ -15,12 +15,10 @@ function lookProp(s){
   2:`<g transform="rotate(-12 105 93)"><path d="M70 80h28a4 4 0 0 1 4 4v4a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12v-4a4 4 0 0 1 4-4Z" fill="#191a17" stroke="#ff4fa3" stroke-width="3"/><path d="M110 80h28a4 4 0 0 1 4 4v4a12 12 0 0 1-12 12h-8a12 12 0 0 1-12-12v-4a4 4 0 0 1 4-4Z" fill="#191a17" stroke="#ff4fa3" stroke-width="3"/><path d="M102 84q4-3 8 0M66 82l-10-4M142 82l10-4" stroke="#ff4fa3" stroke-width="3" fill="none"/><path d="M76 85l9-3M116 85l9-3" stroke="#5ee7df" stroke-width="3"/><g stroke="#191a17" stroke-width="2">${[[72,140,'#ff4fa3'],[86,149,'#ffd24d'],[101,153,'#5ee7df'],[116,151,'#ff7a3d'],[130,144,'#ff4fa3'],[142,134,'#ffd24d']].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7.5" fill="${c}"/><circle cx="${x}" cy="${y}" r="2.2" fill="#fff"/>`).join('')}</g></g>`,
 
   4:`<g transform="rotate(-12 105 93)"><path d="M58 60Q60 20 104 18Q148 18 150 60Z" fill="#7cc4ff" stroke="#191a17" stroke-width="4"/><path d="M64 42Q104 30 146 42M60 52Q104 40 150 52" stroke="#fff" stroke-width="6" fill="none"/><rect x="52" y="54" width="104" height="14" rx="7" fill="#e8f5ff" stroke="#191a17" stroke-width="4"/><circle cx="104" cy="14" r="10" fill="#fff" stroke="#191a17" stroke-width="4"/></g><path d="M62 150Q104 172 150 146L156 160Q104 186 56 164Z" fill="#ff6b6b" stroke="#191a17" stroke-width="4"/><path d="M128 158l6 26h14l-6-28Z" fill="#ff6b6b" stroke="#191a17" stroke-width="4"/><path d="M78 158l4 8M96 163l2 8M114 162l2 8" stroke="#fff" stroke-width="3"/>`,
-  5:`<g transform="rotate(-12 105 93)"><ellipse cx="104" cy="52" rx="58" ry="10" fill="#191a17"/><path d="M70 52Q68 14 104 14Q140 14 138 52Z" fill="#191a17"/><path d="M70 44Q104 36 138 44" stroke="#dc241f" stroke-width="5" fill="none"/></g><g transform="translate(150 132) rotate(-8)"><circle cx="16" cy="16" r="14" fill="#dc241f" stroke="#fff" stroke-width="3"/><text x="16" y="19.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="9" fill="#fff">LDN</text></g>`
  }[s===6?4:s] // Arctic trägt die Winter-Mütze
  return k?'<svg class="lookProp" aria-hidden="true" viewBox="0 0 210 184" stroke-linecap="round" stroke-linejoin="round">'+k+'</svg>':''
 }
 function lookRide(s){
- if(s===5)return '<div class="ldnRoundel" aria-hidden="true"><svg viewBox="0 0 44 28"><rect x="6" y="1.5" width="32" height="22" rx="4" fill="#dc241f" stroke="#fff" stroke-width="1.6"/><rect x="9" y="4" width="26" height="6" rx="1.5" fill="#fff" opacity=".9"/><rect x="9" y="13" width="26" height="6" rx="1.5" fill="#fff" opacity=".9"/><path d="M6 11.5h32" stroke="#a5121b" stroke-width="1.2"/><circle cx="13" cy="24.5" r="3" fill="#191a17"/><circle cx="31" cy="24.5" r="3" fill="#191a17"/></svg></div><span class="mindGap" aria-hidden="true"><i>'+'CHEERS, MATE · '.repeat(12)+'</i></span>'
 
  return ''
 }
@@ -90,21 +88,3 @@ function scenery(){
  sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?sleigh:'')
 }
 
-function londonBadge(guard){
- const drawing=guard?`
- <path fill="#ed2636" d="M5 45v-5q0-9 19-9t19 9v5Z"/>
- <path fill="#fff" d="M11 33l6-2 17 14h-8Z"/>
- <rect x="12" y="18" width="24" height="16" rx="8" fill="#ffca99"/>
- <path fill="#24232c" d="M10 22Q6 16 10 12Q8 6 15 5Q17 0 24 3Q31 0 34 6Q40 6 38 13Q42 18 38 22Z"/>
- <path stroke="#555260" stroke-width="3" d="M14 15l1-4m4-2 2-2m-1 10 1-3"/>
- <path stroke-width="3" d="M19 26v1m10-1v1"/>
- <path fill="none" stroke="#a56a11" d="M12 23q12 19 24 0"/>
- <path stroke="#ffce55" d="M7 36h5m24 0h5"/>`:`
- <path fill="#fff" d="M31 16h10q5 0 5 6v8q0 7-13 9v-6q8-1 8-5v-6h-9Z"/>
- <path fill="#ffba23" d="M6 13h29v28q0 3-4 3H10q-4 0-4-3Z"/>
- <path fill="#fff" d="M6 39h29v3q0 2-4 2H10q-4 0-4-2Z"/>
- <path stroke="#cb6711" stroke-width="3" d="M21 21v13m7-13v13"/>
- <path stroke="#fff6c2" stroke-width="3" d="M13 24v10"/>
- <path fill="#fff" d="M6 16Q0 14 4 9q1-3 6-3 6-8 13-1 7-3 10 3 8 2 3 9H16q0 7-5 5-2-1-2-6Z"/>`
- return `<svg viewBox="0 0 48 48" aria-hidden="true"><g stroke="#281e22" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">${drawing}</g></svg>`
-}

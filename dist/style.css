@@ -961,29 +961,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .night .moreTile small,.night .moreTile .moreOpen>span,.night .spotGroup.open .moreTile .moreClose{color:#ffa3cf}
 /* v3.3 Flamingo bleibt beim Hereinlaufen im Antwortbild */
 svg.karma{overflow:hidden}
-/* London */
-:root[data-season="5"]{--paper:#fff;--lime:#ffe4e6;--pop:#ffedef;--ink:#b71225;--border:#ead6d9;--tube:#ce1428}
-:root.night[data-season="5"]{--paper:#191416;--card:#292124;--border:#53363b;--ink:#ff98a2;--tube:#ff7584}
-[data-season="5"] #app .hero{background:linear-gradient(#be1126 calc(100% - 17px),#fff 0);box-shadow:0 0 0 1px var(--border)}
-[data-season="5"] #app .hero>div :is(h1,p,small){color:white}
-[data-season="5"] #app .hero .cta{background:white;color:#ae1022}
-[data-season="5"] #app .hero>div:not(.ldnRoundel):not(.lookFace){padding-top:28px;padding-bottom:13px}
-.hero>.ldnRoundel{position:absolute;left:15px;top:11px;pointer-events:none}
-.ldnRoundel svg{width:44px;height:28px}
 .hero>.mindGap{position:absolute;left:0;right:0;bottom:0;height:17px;overflow:hidden;border-radius:0 0 22px 22px;pointer-events:none}
 .mindGap i{display:block;white-space:nowrap;font:800 .6471rem/1rem var(--body-font);letter-spacing:.16em;color:#ae1022;padding-left:16px}
-[data-season="5"] .spotGroup h2>span{display:inline-block;background:#be1126;color:white;font:700 .62em var(--body-font);padding:7px 14px;border-radius:5px}
-[data-season="5"] .jumpBar button{background:var(--card);color:var(--ink);border-color:var(--border);font-weight:700}
-[data-season="5"] #app .grid .tile[data-topic] .pic{border-radius:50%;background:white;box-shadow:0 0 0 3px var(--tube)}
-[data-season="5"] #points,[data-season="5"] .ticker{background:#be1126;color:white;border-color:#be1126}
-[data-season="5"] #app .powerTiles .power{background:var(--card);color:var(--ink);border:1.5px solid var(--tube)}
-[data-season="5"] #app .powerTiles .power .pwrIco{background:transparent}
-[data-season="5"] #app .powerTiles .power .pwrIco svg{width:32px;height:32px}
 .hero>img[src$="-error.webp"]{translate:0 12px}
-.ldnRoundel rect+rect{stroke:none}
-[data-season="5"] #app .powerTiles .power .pwrTxt span{opacity:1;color:var(--text)}
-[data-season="5"] .hero .lookProp rect{stroke:none}
-@media(max-width:360px){[data-season="5"] #app .powerTiles .power .pwrIco svg{width:24px;height:24px}}
+@media(max-width:360px){}
 .mascotPick>[data-family]{position:relative}
 .mascotPick>[data-family] small{position:absolute;top:3px;right:3px;background:var(--card);color:var(--ink);border-radius:12px;padding:2px 5px}
 .mascotPick>[aria-expanded=true]{outline:2px dashed var(--ink);outline-offset:-5px}
@@ -1366,7 +1347,6 @@ svg.karma{overflow:hidden}
 .hero>img:is([src*="mascot-punk-"],[src*="mascot-robo-"]){width:44%;max-height:none}
 .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
 .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble:after{bottom:auto;top:-11px;left:auto;right:30px;transform:rotate(-145deg) skewX(10deg)}
-[data-season="5"] .hero:has(>img:is([src*="mascot-punk-"],[src*="mascot-robo-"])) .heroBubble{bottom:26px}
 /* 5.30 Look „Miami“ (früher Original 3): Rosa aus dem App-Icon (#ff70b5), Beere als Akzent */
 :root[data-season="2"]{--paper:#fff7fb;--card:#fff;--lime:#ffd3e8;--pop:#ffe5f1;--ink:#b0186e;--border:#f4d6e5;--muted:#6b5862;--text:#2a1b23;--pink:#ff70b5}
 :root.night[data-season="2"]{--paper:#170e13;--card:#25161f;--lime:#ff70b5;--pop:#ffc2df;--ink:#ff9fcf;--border:#46283a;--muted:#c4a9b8;--text:#fbeef5}
@@ -1458,7 +1438,7 @@ html{font-size:17px}
 :root:root #app .selectLine button{font-size:min(.8824rem,17px)}
 :root:root .heroBubble small{font-size:min(.7059rem,13px)}
 /* 5.36 Saison-Looks: Akzent aus dem Look statt festem Lime */
-:root:is([data-season="1"],[data-season="2"],[data-season="4"],[data-season="6"],[data-season="5"]){--lime-accent:var(--lime)}
+:root:is([data-season="1"],[data-season="2"],[data-season="4"],[data-season="6"]){--lime-accent:var(--lime)}
 .night #app .sticker.locked{color:var(--muted)}.night #app .sticker.locked :is(b,span){color:inherit}
 /* 5.38 Arctic: Winter-Vorlage mit den iOS-Systemfarben von Apple (systemBlue, Systemgrau, gruppierter Hintergrund).
    Text in der kontrastreichen Blau-Variante (#0040DD hell, #409CFF dunkel), damit auch kleine Schrift WCAG AA erfüllt */
