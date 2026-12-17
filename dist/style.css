@@ -1744,11 +1744,6 @@ body:has(.welcome) nav{display:none}
 .hallBanner b{font-family:var(--display-font);font-weight:400;font-size:1.7rem;line-height:1.05;letter-spacing:-.5px}
 .hallBanner span{font-size:.7647rem;color:rgba(255,255,255,.8)}
 .hallBanner:after{content:"✦";position:absolute;right:14px;top:10px;color:#ffd23d;font-size:1.1rem;opacity:.8}
-.lootArcade{margin:14px 0 6px}
-.lootArcade .arcade{background:radial-gradient(120% 100% at 100% 0%,#5b3cf0 0,transparent 60%),#17171c;min-height:72px}
-.lootArcade .arcade .tileIco{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;overflow:hidden}
-.lootArcade .arcade .tileIco svg{width:34px;height:34px}
-.lootArcade .arcText b{font-size:1.0588rem;font-weight:800}
 .recGrid{display:grid;gap:9px}
 .recCard{border-radius:20px;background:#17171c;color:#fff;overflow:hidden;border:1.5px solid #17171c}
 .night .recCard{border-color:#3a3a46}
@@ -1776,7 +1771,6 @@ body:has(.welcome) nav{display:none}
 @media(prefers-reduced-motion:no-preference){.recCard{animation:recIn .4s var(--d,0ms) ease-out both}.recCard.won .recCup{animation:recShine 2.6s 1s ease-in-out infinite}}
 @keyframes recIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
 @keyframes recShine{0%,80%,100%{rotate:0deg}85%{rotate:-8deg}92%{rotate:6deg}}
-.recArchive summary{font-weight:700}
 @media(max-width:360px){.hallBanner img{width:74px;height:92px}.hallBanner b{font-size:1.4rem}.recTxt span{display:none}}
 .lootRoom h2.playHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .lootRoom h2.playHead span{font-family:var(--body-font);font-size:.7059rem;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}

@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.59** – Loot: Survival-Karte und alte Archiv-Listen entfernt; Last One Standing zeigt One Life (alter Survival-Rekord bleibt sichtbar)
 - **5.58** – Loot: Rekorde neu als 10 Kategorien im Challenge-Look mit Pokalen (Absolute Legends, Lightning Five, Perfect Ten, Twenty Twenty, Rest in Streak, Last One Standing, Daily Charts, Boss Slayer, Arcade Legend, Again? Seriously?), Hall-of-Fame-Banner mit Bild, Survival als Spielkarte, Archiv eingeklappt
 - **5.57** – Home: Karten Playground und Charts kompakter (68 statt 118 px hoch)
 - **5.56** – Eigene Animationen für alle Spiele: Eavesdrop (Ohr, Schallwellen), Daily Drop (Fallschirm-Paket/THUD), Witching Hour (Fledermaus/Glocke), Speedrun (+1-Flamme/Bremsspur), One Life (Herzschlag/zerspringendes Herz), Spell It Out (Buchstaben hüpfen/fallen), Main Character (Scheinwerfer, Rosen/Grillen), Cap or No Cap? (Kappe/Pants on fire), Final Boss (POW/KRIT/HA HA)

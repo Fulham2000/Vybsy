@@ -445,7 +445,7 @@ const recCups={gold:['#fff3a6','#ffd23d','#d98e00'],silver:['#ffffff','#d5dbe4',
 function recTrophy(c='gold',mark=''){const [l,m,d]=recCups[c]||recCups.gold;return `<svg class="recCup" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="rc${c}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${d}"/></linearGradient></defs><path d="M13 9H5q0 13 12 14M35 9h8q0 13-12 14" fill="none" stroke="${d}" stroke-width="3.2" stroke-linecap="round"/><path d="M12 5h24q0 22-12 22T12 5Z" fill="url(#rc${c})" stroke="#2a2418" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 9q0 9 4 13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/><path d="M21 27h6v7h-6Z" fill="${m}" stroke="#2a2418" stroke-width="1.4"/><rect x="13" y="34" width="22" height="8" rx="2" fill="#2a2418"/><rect x="17" y="36.5" width="14" height="3" rx="1" fill="${m}"/>${mark?`<text x="24" y="20" text-anchor="middle" font-size="11" font-weight="900" fill="#2a2418" font-family="system-ui,sans-serif">${mark}</text>`:''}</svg>`}
 function recordCats(){
  const p=state.progress,pb=state.pbs||{},row=(label,v)=>[label,v]
- const games=[...['rush','death','clock','shirt','listen','spell','daily'].filter(k=>pb[k]).map(k=>row(bestLabels?.[k]||k,pb[k].score+(['rush','death'].includes(k)?' Treffer':' / '+pb[k].total))),...(state.capBest?[row('Cap or No Cap?',state.capBest.score+' / 20')]:[]),...Object.entries(state.sceneBest||{}).filter(([,v])=>v>0).map(([id,v])=>row('Main Character · '+((typeof sceneList!=='undefined'&&sceneList.find(s=>s.id===id)?.title)||id),v+' / 4'))]
+ const games=[...['rush','clock','shirt','listen','spell','daily'].filter(k=>pb[k]).map(k=>row(bestLabels?.[k]||k,pb[k].score+(['rush','death'].includes(k)?' Treffer':' / '+pb[k].total))),...(state.capBest?[row('Cap or No Cap?',state.capBest.score+' / 20')]:[]),...Object.entries(state.sceneBest||{}).filter(([,v])=>v>0).map(([id,v])=>row('Main Character · '+((typeof sceneList!=='undefined'&&sceneList.find(s=>s.id===id)?.title)||id),v+' / 4'))]
  const boss=state.boss||{}
  return [
   ['gold','75','Absolute Legends','Eine Kategorie komplett: 75/75 ohne Fehler',p.perfect75.map(x=>row(topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)))],
@@ -453,25 +453,18 @@ function recordCats(){
   ['violet','10','Perfect Ten','Quick Spin 10/10 · schnellste Runde',p.fastBySize[10].map(x=>row(pretty(x.date),secs(x.value)))],
   ['pink','20','Twenty Twenty','Quick Spin 20/20 · schnellste Runde',p.fastBySize[20].map(x=>row(pretty(x.date),secs(x.value)))],
   ['gold','🔥','Rest in Streak','Längste Serien ohne Fehler',p.over.map(x=>row(bank[x.id].a[0]+' · '+pretty(x.date),x.value+' in Folge'))],
-  ['silver','💀','Last One Standing','Survival · bis zum ersten Fehler',pb.survival?[row(pretty(pb.survival.day),pb.survival.score+' Treffer')]:[]],
+  ['silver','💀','Last One Standing','One Life · bis zum ersten Fehler',[...(pb.death?[row('One Life · '+pretty(pb.death.day),pb.death.score+' Treffer')]:[]),...(pb.survival?[row('Survival · '+pretty(pb.survival.day),pb.survival.score+' Treffer')]:[])].sort((x,y)=>parseInt(y[1])-parseInt(x[1]))],
   ['bronze','📅','Daily Charts','Deine stärksten Tage',Object.keys(p.days).filter(d=>p.days[d].ok>0).sort((a,b)=>p.days[b].ok-p.days[a].ok).map(d=>row(pretty(d),p.days[d].ok+' richtig'))],
   ['violet','👑','Boss Slayer','Besiegte Wochen-Bosse',boss.wins?[row('Bosse besiegt',boss.wins+'×'),...(boss.best?[row('Meister-Schaden diese Woche',boss.best+' HP')]:[])]:[]],
   ['lime','🎮','Arcade Legend','Bestwerte in den Spielen',games],
   ['bronze','🙈','Again? Seriously?','Wörter, die du am öftesten geübt hast',Object.entries(p.words).filter(([id])=>bank[id]).sort((a,b)=>b[1].n-a[1].n).map(([id,w])=>row(bank[id].a[0],w.ok+' / '+w.n))]]
 }
-function survivalCard(){const b=state.pbs?.survival;return `<div class="arcadeList lootArcade"><button class="arcade" onclick="start(-1)"><span class="tileIco">${art(10)}</span><span class="arcText"><b>Survival</b><span>Bis zum ersten Fehler · jede Kategorie</span></span><small>${b?'Rekord '+b.score:'Noch kein Rekord'}</small></button></div>`}
 function records(){
- const p=state.progress,cats=recordCats(),won=cats.filter(c=>c[4].length).length
- const table=(title,rows)=>'<section class="box"><h3>'+title+'</h3>'+rows.slice(0,9).map(([label,v],i)=>stat((i+1)+'. '+label,v)).join('')+'</section>'
- const archive=(p.perfect.length?table('Archiv · 50/50',p.perfect.map(x=>[topics[bank[x.id].t]+' · '+pretty(x.date),secs(x.value)])):'')+
-  (Object.keys(state.records.almost||{}).length?table('Archiv · 49/50',Object.entries(state.records.almost).sort((a,b)=>a[1]-b[1]).map(([t,v])=>[topics[t],secs(v)])):'')+
-  (p.fast.length?table('Archiv · Quick Spin · gemischte Längen',p.fast.map(x=>[pretty(x.date),secs(x.value)])):'')
+ const cats=recordCats(),won=cats.filter(c=>c[4].length).length
  const card=([cup,mark,name,sub,rows],i)=>`<details class="recCard${rows.length?' won':''}" style="--d:${i*40}ms"><summary><span class="recIco">${recTrophy(rows.length?cup:'silver',mark)}</span><span class="recTxt"><b lang="en">${name}</b><span>${sub}</span></span><span class="recVal">${rows.length?`<small>Rekord</small><b>${rows[0][1]}</b>`:'<em>Noch frei</em>'}</span></summary>${rows.length?`<ol class="recList">${rows.slice(0,9).map(([l,v],j)=>`<li><i>${j+1}</i><span>${l}</span><b>${v}</b></li>`).join('')}</ol>`:'<p class="recEmpty">Hol dir den ersten Eintrag – dieser Pokal wartet noch auf dich.</p>'}</details>`
  return `<section class="hallBanner"><img src="hall-of-fame.webp" alt="Jubel mit Pokal" loading="lazy" decoding="async"><div><small>Hall of Fame</small><b>${won} / ${cats.length} Rekorde</b><span>${won?'Weiter so – da geht noch mehr!':'Dein erster Pokal wartet.'}</span></div></section>
- ${survivalCard()}
  <h2 class="playHead">Rekorde<span>10 Kategorien</span></h2><div class="recGrid">${cats.map(card).join('')}</div>
  <button class="toplink" onclick="show(5)"><b class="bestLabel" lang="en">★ Charts</b> Deine Ranglisten ${icon('arrow')}</button>
- ${archive?`<details class="box recArchive"><summary>Archiv</summary>${archive}</details>`:''}
  <p class="hint">Bestzeiten zählen die Antwortzeiten ununterbrochener Runden. Tippe auf eine Kategorie für die Top 9.</p>`
 }
 function loot(tab=lootTab){
@@ -497,7 +490,7 @@ function loot(tab=lootTab){
  const newest=recent.sort((a,b)=>b[1].localeCompare(a[1])||Number(b[0]===p.latest?.key)-Number(a[0]===p.latest?.key))[0]
  const highlight=newest?`<div class="recentPrize"><span>Zuletzt gewonnen · ${pretty(newest[1])}</span><b>${badgeMeta(newest[0])[0]}</b></div>`:''
  const panels=[
- ()=>goal+highlight+'<h2>Daily Drops</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks)+survivalCard(),
+ ()=>goal+highlight+'<h2>Daily Drops</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks),
  secretShelf,
  ()=>'<h2>Stickeralbum</h2>'+stickerBook(),records]
  app.innerHTML='<div class="brainStats lootRoom hall chartsV">'+head+switcher([...labels,'Rekorde'],tab,'loot').replace('class="switcher"','class="chartPicker"')+panels[tab]()+'</div>'

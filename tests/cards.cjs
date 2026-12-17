@@ -22,6 +22,6 @@ for(const n of [50,75]){
  const g={topic:0,ids:decks[0].slice(0,n),j:n-1,elapsed:1000,combo:n,score:n}
  updateProgress(g,g.ids[n-1],true,100)
 }
-assert(records().includes('Archiv · 50/50')&&records().includes('75/75'))
+assert(!records().includes('Archiv')&&records().includes('75/75')&&records().includes('Absolute Legends'))
 console.log('PASS',bank.length,homeSections.map(x=>x[2].length))
 `)
