@@ -13,7 +13,7 @@ const games={
  rusty:['Rusty Words','Richtig gelernt, seit mindestens 14 Tagen nicht geübt'],
  fresh:['Fresh Blood','Noch nie beantwortete Karten'],
  close:['Close Call','Zuletzt richtig, aber über 8 Sekunden gebraucht'],
- clock:['Clockwork','Jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
+ clock:['Clockwork','Vokabeln, jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
  bonus:['One More Thing','Eine Bonusfrage'],classic:['Classic','Englisch → Deutsch'],mix:['Mix','Abwechslungsreiche Aufgaben']
 }
 const allCards=bank.map(x=>x.i)
@@ -54,13 +54,15 @@ function clockLevel(h=new Date().getHours()){return h>=7?h-6:17}
 const clockNames=['Easy','Medium','Hard','Brutal','Endboss']
 const clockName=l=>clockNames[l===17?4:Math.floor((l-1)/4)]
 function clockKind(l,j){return l<=6?'classic':l<=9?'flip':l<=12?'gap':l<=14?['gap','fake','flip'][j%3]:l<=16?['spell','gap'][j%2]:'spell'}
-const clockTask=l=>l<=6?'Bedeutung wählen':l<=9?'Ins Englische übersetzen':l<=12?'Fehlendes Wort finden':l<=14?'Lücke, Fake und Übersetzung':l<=16?'Buchstaben tippen und Lücken':'Nur noch Buchstaben tippen'
+const clockTask=l=>'Vokabeln · '+(l<=6?'Bedeutung wählen':l<=9?'ins Englische':l<=12?'Lücke im Satz':l<=14?'Lücke, Fake, Englisch':l<=16?'tippen und Lücken':'nur tippen')
 const wordFreq=new Map(),toks=s=>s.toLowerCase().replace(/’/g,"'").match(/[a-z']+/g)||[]
 for(const x of bank)for(const t of toks(x.a[0]+' '+x.a[2]))wordFreq.set(t,(wordFreq.get(t)||0)+1)
 // Schwierigkeit: seltene Wörter zählen viel, Länge etwas
 const hardness=bank.map(({a:[en]})=>{const w=toks(en);return w.reduce((n,t)=>n+(wordFreq.get(t)<4?3:wordFreq.get(t)<12?1.2:.2),0)+en.length/25})
+// Nur Vokabeln: einzelne Wörter und kurze Ausdrücke, keine Sätze
+const vocabIds=allCards.filter(i=>{const e=bank[i].a[0].trim();return !/[.?!,…]/.test(e)&&e.split(/\s+/).length<=3&&!/\b(I|I’m|I'm|me|my|you|your|you’re|we|our|he|she|they|it’s|that’s)\b/i.test(e)})
 function clockIds(l){
- const pool=(l===17?spellIds:allCards).map(i=>[hardness[i]+(l>=9&&state.errors.includes(i)?3:0)-(l<=4&&state.learned.includes(i)?2:0),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
+ const pool=(l===17?vocabIds.filter(i=>spellSet.has(i)):vocabIds).map(i=>[hardness[i]+(l>=9&&state.errors.includes(i)?3:0)-(l<=4&&state.learned.includes(i)?2:0),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])
  const w=Math.max(40,Math.round(pool.length*.2)),from=Math.round((l-1)/16*(pool.length-w))
  return shuffle(pool.slice(from,from+w)).slice(0,10)
 }
