@@ -1615,3 +1615,12 @@ body:has(.welcome) nav{display:none}
 #app .playGrid.single .playTile.gameCard>span:last-child{margin:0 13px 12px 10px}
 @media(prefers-reduced-motion:no-preference){.gameCard:active .cover .tileIco{rotate:4deg;scale:1.08;transition:.15s}}
 .arcade .arcText+small{position:relative}
+/* Brain Check-Zugang auf der Charts-Seite */
+.brainLink{display:flex;align-items:center;gap:13px;width:100%;margin:4px 0 14px;padding:13px 15px;text-align:left;border-radius:20px;background:linear-gradient(150deg,#3d5cff,#5b3cf0 60%,#3a1fb8);color:#fff;box-shadow:0 10px 22px -14px rgba(30,20,80,.6)}
+.brainLink>span:nth-child(2){display:grid;gap:1px;flex:1;min-width:0}
+.brainLink small{font-size:.6471rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#d7ff5a}
+.brainLink b{font-size:1.0588rem;font-weight:800;letter-spacing:-.02em;color:#fff}
+.brainLink>span:nth-child(2)>span{font-size:.7647rem;color:rgba(255,255,255,.8)}
+.brainLink .blIco{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.16);flex:none}
+.brainLink svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.2}
+.brainLink>svg{flex:none}

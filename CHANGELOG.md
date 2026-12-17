@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **5.55** – Menü: Spiele statt Brain Check (Brain Check über die Charts-Seite erreichbar); Playground auf 10 Spiele reduziert (Flipside, Clapback, Plot Hole, Perfect Pair entfernt)
 - **5.54** – Home: Playground- und Charts-Karten hochwertig (Gamepad, Pokal, Play-Button); Playground: Spiele als Spielkarten mit Cover und Play-Button, Anzahl der Spiele sichtbar
 - **5.53** – Antwort-Animationen hochwertig neu: Engel mit Flügelschlag und leuchtendem Heiligenschein, Lichtstrahlen und Funkeln; bei falsch Gewitterwolke, Blitz mit Leuchten, Röntgen-Blitz, Rauch und Glut
 - **5.52** – Merch Drop hochwertig: Shirt mit Stoffstruktur, Rippkragen, Nähten und Etikett an Holzbügel und Kleiderstange; bei richtiger Antwort fällt es vom Haken, bei falscher wackelt es

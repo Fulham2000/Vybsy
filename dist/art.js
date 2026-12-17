@@ -5,7 +5,7 @@ const drawings=[
 '<path d="M7 16Q6 10 14 10H47Q54 10 53 17L51 40Q51 46 45 46H13Q6 46 7 39Z" fill="white"/><path d="M24 19l14 9-14 9Z" fill="black"/><path d="M18 52h24M30 46v6M12 18v6"/>',
 '<path d="M7 28Q-1 6 24 9Q47-1 50 18Q62 28 48 38Q48 52 30 46L15 54L17 44Q0 45 7 28Z" fill="white"/><path d="M16 24l7-1m1-5v10m8-5h7m-4-5v10M19 32q10 10 20-2"/>',
 '<path d="M6 16c24 0 17 28 44 28m-8-8 9 8-9 8M6 44q13 0 17-10m11-12q5-7 16-6M42 8l9 8-9 8" stroke-width="4"/>']
-const paths={charts:'M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5',home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',heart:'M12 21C-6 10 5-2 12 6c7-8 18 4 0 15Z',stats:'M5 20V12M12 20V4M19 20V8',gear:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',back:'M20 12H4m7-7-7 7 7 7',arrow:'M3 12h17m-7-7 7 7-7 7'}
+const paths={charts:'M3 3v18h18M6 15l5-6 4 3 6-8M16 4h5v5',home:'M3 11 12 3l9 8v10h-6v-7H9v7H3Z',heart:'M12 21C-6 10 5-2 12 6c7-8 18 4 0 15Z',stats:'M5 20V12M12 20V4M19 20V8',gear:'M3 7h3m5 0h10M3 17h10m5 0h3M6 7a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0M13 17a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14',back:'M20 12H4m7-7-7 7 7 7',arrow:'M3 12h17m-7-7 7 7-7 7',game:'M7 7h10a5 5 0 0 1 4.8 6.4l-1.1 3.7a2 2 0 0 1-3.4.8L15 15.5H9l-2.3 2.4a2 2 0 0 1-3.4-.8l-1.1-3.7A5 5 0 0 1 7 7ZM8 10v3.5M6.25 11.75h3.5M15.5 10.5h.01M17.5 12.5h.01'}
 function icon(i){return '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[i]+'"/></svg>'}
 function art(i){return '<svg aria-hidden="true" class="pic" viewBox="0 0 60 60">'+drawings[i]+'</svg>'}
 drawings.splice(5,0,

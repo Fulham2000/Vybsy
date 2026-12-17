@@ -83,59 +83,26 @@ const playIcons={
  share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
-const practiceGames=['listen','flip','talk','gap','spell','scene','shirt'],challengeGames=['cap','match','rush','death']
+const practiceGames=['listen','spell','scene','shirt'],challengeGames=['cap','rush','death']
 const playCount=()=>1+practiceGames.length+2+challengeGames.length
 const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
-const featuredPool=['listen','flip','talk','gap','spell']
+const featuredPool=['listen','spell','shirt']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
-const extraPlay={scene:['scenes()','Main Character','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Perfect Pair','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
+const extraPlay={scene:['scenes()','Main Character','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
 function playground(){
  const daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
  const tile=k=>`<button class="playTile gameCard${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="cover" aria-hidden="true"><span class="tileIco">${pIcon(k)}</span><i class="playBtn"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg></i></span><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></button>`
- const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=k==='match'?state.matchBest:state.pbs[k];return b?(k==='match'?'★'.repeat(matchStars(b))+' Best '+b.toLocaleString('de-DE',{maximumFractionDigits:1})+' s':'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total)):'Noch kein Rekord'}
+ const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=state.pbs[k];return b?'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total):'Noch kein Rekord'}
  const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame()
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1><p class="playSub">${playCount()} Spiele · Tippen und losspielen</p>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Drop</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2× XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
- <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.filter(k=>k!=='shirt').map(tile).join('')}</div>${practiceGames.includes('shirt')?`<div class="playGrid single">${tile('shirt')}</div>`:''}
+ <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
-}
-// Perfect Pair: 6 Paare gegen die Uhr
-let match=null
-function matchUp(){
- show(8)
- const seenDe=new Set(),ids=[]
- for(const id of shuffle(allCards)){const [en,de]=bank[id].a;if(en.length>34||de.length>40||seenDe.has(de))continue;seenDe.add(de);ids.push(id);if(ids.length===6)break}
- match={ids,left:shuffle(ids),right:shuffle(ids),sel:null,done:[],miss:0,t0:Date.now()}
- drawMatch()
-}
-function drawMatch(){
- const m=match,cell=(id,side)=>{const d=m.done.includes(id);return `<button class="mCard ${d?'done':''} ${m.sel===id&&side==='en'?'sel':''}" ${d?'disabled':''} data-side="${side}" data-id="${id}" onclick="matchPick(${id},'${side}',this)" ${side==='en'?'lang="en"':''}>${bank[id].a[side==='en'?0:1]}</button>`}
- app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Perfect Pair</h1><p>Tippe links den englischen Ausdruck und rechts die passende Übersetzung.</p>
- <div class="matchHead"><span>${m.done.length}/6 Paare</span><span>${m.miss} Fehler</span></div>
- <div class="matchGrid"><div>${m.left.map(id=>cell(id,'en')).join('')}</div><div>${m.right.map(id=>cell(id,'de')).join('')}</div></div></div>`
-}
-function matchPick(id,side,el){
- const m=match
- if(side==='en'){m.sel=id;document.querySelectorAll('.mCard[data-side=en]').forEach(b=>b.classList.toggle('sel',b===el));return}
- if(m.sel==null)return notify('Zuerst links den englischen Ausdruck wählen')
- if(id===m.sel){m.done.push(id);m.sel=null;if(state.haptic)answerFeedback(true)
-  if(m.done.length===6)return finishMatch()
-  drawMatch()}
- else{m.miss++;el.classList.add('wrong');if(state.haptic)answerFeedback(false);setTimeout(drawMatch,450)}
-}
-const matchStars=sec=>sec<=20?3:sec<=35?2:1
-function finishMatch(){
- const m=match,sec=Math.round((Date.now()-m.t0)/100)/10+m.miss*3,rec=!state.matchBest||sec<state.matchBest
- if(rec){state.matchBest=sec;save()}
- app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>${rec?'New record!':'Nice one!'}</h1>
- <section class="box resultBox"><p class="stars" aria-label="${matchStars(sec)} von 3 Sternen">${'★'.repeat(matchStars(sec))}<span>${'★'.repeat(3-matchStars(sec))}</span></p><b>${sec.toLocaleString('de-DE',{maximumFractionDigits:1})} s</b><p>${matchStars(sec)<3?'3 Sterne unter 20 s · ':''}${m.miss?m.miss+' Fehler · je 3 Strafsekunden':'Ohne Fehler!'} · Rekord ${state.matchBest.toLocaleString('de-DE',{maximumFractionDigits:1})} s</p></section>
- <div class="box playList">${m.ids.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>
- <button class="cta" onclick="matchUp()">Nochmal ${icon('arrow')}</button></div>`
 }
 // Main Character: kleine Rollenspiele
 const sceneList=[
