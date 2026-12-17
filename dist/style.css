@@ -1774,3 +1774,8 @@ body:has(.welcome) nav{display:none}
 @media(max-width:360px){.hallBanner img{width:74px;height:92px}.hallBanner b{font-size:1.4rem}.recTxt span{display:none}}
 .lootRoom h2.playHead{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
 .lootRoom h2.playHead span{font-family:var(--body-font);font-size:.7059rem;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+/* Peekaboo: lugt von unten in die Home-Karte, Sprechblase oben */
+.hero>img[src*="mascot-punk-peek"]{align-self:flex-end;max-height:132px;margin-bottom:calc(-1 * var(--hero-pad,18px));translate:0 0}
+.hero:has(>img[src*="mascot-punk-peek"]){overflow:hidden}
+#app .hero:has(>img[src*="mascot-punk-peek"]) .heroBubble{top:10px;bottom:auto;right:10px;transform:rotate(3deg)}
+#app .hero:has(>img[src*="mascot-punk-peek"]) .heroBubble:after{top:auto;bottom:-11px;left:auto;right:34px;transform:rotate(35deg) skewX(10deg)}
