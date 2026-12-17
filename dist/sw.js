@@ -1,5 +1,5 @@
 const images='chufflet-img-v2'
-const version='chufflet-214',media='chufflet-audio-v1'
+const version='chufflet-215',media='chufflet-audio-v1'
 const core=[
  "/",
  "/style.css?v=167",
@@ -21,7 +21,7 @@ const core=[
  "/playground.js?v=76",
  "/fx.js?v=12",
  "/gamefx.js?v=1",
- "/app.js?v=197",
+ "/app.js?v=198",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
