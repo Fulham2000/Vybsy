@@ -1896,3 +1896,83 @@ html:root.night #app .heartbeat .heartDeck .heartTab>span:last-child{color:rgba(
 @media(max-width:360px){#skyline .xBall{--s:12px!important}}
 #skyline .xStar,#skyline .xStar path,#skyline .xBall svg>:not(path):not(circle[fill=none]){stroke:none}
 #skyline .xBall svg circle[fill=none]{fill:none}
+/* 5.69 Kompakte Köpfe (Loot, Charts, Spiele) */
+:root #app .hall.lootRoom .brainIntro,#app .playHero{padding:12px 14px 12px;border-radius:22px;margin-bottom:12px}
+:root #app .hall.lootRoom .brainIntro .secKick,#app .playHero .secKick{font-size:.6rem;gap:5px}
+:root #app .hall.lootRoom .brainIntro .secKick svg,#app .playHero .secKick svg{width:18px;height:18px;padding:3px}
+:root #app .hall.lootRoom .brainIntro h1,#app .playground .playHero h1{font-size:1.65rem;margin:2px 0 0;line-height:1.05}
+:root #app .hall.lootRoom .brainIntro p,#app .playHero>p{font-size:.6824rem;margin:3px 0 0;max-width:64%;line-height:1.35}
+#app .lootRoom .brainIntro>img{width:64px!important;height:64px!important;top:8px!important;right:10px!important}
+#app .chartsV .brainIntro>.chartTrophy{width:46px!important;height:46px!important;top:12px!important;right:14px!important}
+#app .playHero .playPad{width:78px;height:52px;top:10px;right:12px}
+#app .hall .lootCounts,#app .playHero .lootCounts{gap:6px;margin-top:10px!important}
+#app .hall .lootCounts>span,#app .playHero .lootCounts>span{display:flex;align-items:baseline;justify-content:center;gap:5px;padding:6px 4px;font-size:.6rem;border-radius:12px}
+#app .hall .lootCounts strong,#app .playHero .lootCounts strong{display:inline;font-size:.8235rem;margin:0}
+#app .playground .playHero .dailyPlay{margin-top:8px;padding:8px 8px 8px 12px;border-radius:14px;min-height:0}
+#app .playHero .dailyPlay b{font-size:.8824rem!important}
+#app .playHero .dots{margin-top:4px;gap:5px}#app .playHero .dots i{width:8px;height:8px;border-width:1.5px}
+#app .playHero .playGo{padding:7px 12px;font-size:.8rem}
+@media(max-width:360px){#app .hall .lootCounts>span,#app .playHero .lootCounts>span{flex-direction:column;align-items:center;gap:0}}
+
+/* 5.69 Loot: Trophäen */
+#app .lootRoom h2{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:22px 0 2px}
+#app .lootRoom .hint{margin:0 0 10px;font-size:.7647rem;color:var(--muted)}
+#app .lootRoom .nextPrize{position:relative;overflow:hidden;isolation:isolate;background:var(--hbg);color:#fff;border:1px solid rgba(255,255,255,.09);border-radius:22px;padding:14px;grid-template-columns:56px 1fr;box-shadow:0 18px 30px -24px color-mix(in srgb,var(--ink) 80%,#000)}
+#app .lootRoom .nextPrize .pin{width:56px;height:56px;border-radius:18px;background:var(--hl);box-shadow:0 0 0 4px rgba(255,255,255,.08),0 8px 16px -8px rgba(0,0,0,.6)}
+#app .lootRoom .nextPrize small{color:var(--hl);letter-spacing:.12em;text-transform:uppercase;font-weight:800;font-size:.6rem}
+#app .lootRoom .nextPrize h3{color:#fff}
+#app .lootRoom .nextPrize span{color:rgba(255,255,255,.72)}
+#app .lootRoom .nextPrize .meter{background:rgba(255,255,255,.14);height:7px}
+#app .lootRoom .nextPrize .meter i{background:linear-gradient(90deg,var(--hl),#fff)}
+#app .lootRoom .recentPrize{display:flex;flex-direction:column;gap:1px;border:0;border-radius:16px;padding:10px 14px;margin:10px 0 4px;background:var(--card);box-shadow:inset 3px 0 0 var(--ink),0 8px 18px -16px rgba(0,0,0,.5)}
+#app .lootRoom .award{border-radius:20px;border:1px solid var(--border);padding:14px 8px 12px;box-shadow:0 10px 20px -18px rgba(0,0,0,.45);overflow:hidden;isolation:isolate}
+#app .lootRoom .award .pin{width:54px;height:54px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--lime) 70%,var(--card)));box-shadow:0 0 0 3px var(--card),0 0 0 5px color-mix(in srgb,var(--ink) 55%,transparent),0 8px 14px -8px color-mix(in srgb,var(--ink) 70%,#000)}
+#app .lootRoom .award.earned{background:radial-gradient(110% 70% at 50% 0%,color-mix(in srgb,var(--lime) 45%,transparent),transparent 70%),var(--card);border-color:color-mix(in srgb,var(--ink) 30%,var(--border))}
+#app .lootRoom .award.earned:after{content:'✓';top:9px;right:9px;width:20px;line-height:20px;background:var(--ink);color:#fff;font-weight:700}
+#app .lootRoom .award.locked{background:var(--card)}
+#app .lootRoom .award.locked .pin{opacity:1;background:var(--wash);box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--border);filter:grayscale(1);color:var(--muted)}
+#app .lootRoom .award.locked :is(.pin svg,.pin img,.charm){opacity:.45}
+#app .lootRoom .award.locked:after{content:'';position:absolute;top:9px;right:9px;width:16px;height:16px;opacity:.5;background:no-repeat center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23777' stroke-width='2.4' stroke-linecap='round'%3E%3Crect x='5' y='11' width='14' height='10' rx='2'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E")}
+#app .lootRoom .award.nearly{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 14%,transparent)}
+#app .lootRoom .award.nearly .meter i{background:var(--ink)}
+#app .lootRoom .award b{font-size:.8824rem}
+
+/* 5.69 Loot: Secrets */
+#app .lootRoom .secretCase{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(150deg,#1d1c25,#121217);color:#fff;border:1px solid #2a2935;border-radius:18px;margin:8px 0;box-shadow:0 12px 22px -18px rgba(0,0,0,.7)}
+#app .lootRoom .secretCase:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.6px) 0 0/14px 14px;-webkit-mask-image:linear-gradient(270deg,#000,transparent 60%);mask-image:linear-gradient(270deg,#000,transparent 60%)}
+#app .lootRoom .secretCase summary>span{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,color-mix(in srgb,var(--ink) 55%,#2a2935),#1b1a22);color:var(--hl);font-family:var(--display-font);font-weight:400;font-size:1.35rem;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+#app .lootRoom .secretCase summary b{color:#fff}
+#app .lootRoom .secretCase summary div div{color:rgba(255,255,255,.6)}
+#app .lootRoom .secretCase summary:after{content:'';flex:none;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.1) no-repeat center/12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E");transition:transform .2s}
+#app .lootRoom .secretCase[open] summary:after{transform:rotate(45deg)}
+#app .lootRoom .secretCase p{color:rgba(255,255,255,.78);border-top:1px solid rgba(255,255,255,.08);padding-top:10px;font-style:italic}
+#app .lootRoom .secretCase.found{background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--lime) 30%,transparent),transparent 55%),linear-gradient(150deg,#232031,#131218);border-color:color-mix(in srgb,var(--hl) 40%,#2a2935)}
+#app .lootRoom .secretCase .ghostPic{border-radius:14px;box-shadow:0 0 14px color-mix(in srgb,var(--hl) 60%,transparent)}
+
+/* 5.69 Loot: Sticker */
+#app .lootRoom .album .box{position:relative;overflow:hidden;border-radius:22px;padding:14px;background:radial-gradient(90% 60% at 100% 0%,color-mix(in srgb,var(--lime) 40%,transparent),transparent 70%),var(--card);box-shadow:0 14px 26px -22px rgba(0,0,0,.5)}
+#app .lootRoom .album small{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--wash);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+#app .lootRoom .album h3{font-family:var(--display-font);font-weight:400;font-size:1.5rem;margin:6px 0 12px}
+#app .lootRoom .stickerRow{gap:7px}
+#app .lootRoom .sticker{border-radius:16px;padding:10px 2px 8px;gap:3px;position:relative;border:1px solid transparent}
+#app .lootRoom .sticker span{display:inline-block;padding:1px 7px;border-radius:999px;background:rgba(255,255,255,.65);font-weight:700;font-size:.6rem;color:#2a2a2e}
+#app .lootRoom .sticker.locked{background:var(--wash);border:1.5px dashed color-mix(in srgb,var(--muted) 35%,transparent)}
+#app .lootRoom .sticker.locked .pic,#app .lootRoom .sticker.locked svg{filter:grayscale(1);opacity:.4}
+#app .lootRoom .sticker.locked span{background:var(--card);color:var(--muted)}
+#app .lootRoom .sticker:not(.locked){box-shadow:0 8px 14px -10px rgba(0,0,0,.45),inset 0 0 0 1px rgba(255,255,255,.5)}
+#app .lootRoom .sticker.level0{background:linear-gradient(150deg,color-mix(in srgb,var(--pop) 80%,#fff),var(--pop))}
+#app .lootRoom .sticker.level1{background:linear-gradient(125deg,#ffd668,#fff4ae 45%,#f5af31)}
+#app .lootRoom .sticker.level2{background:linear-gradient(130deg,#d9bcff,#ffaee0,#b2fdff,#fff6a3,#d9bcff);background-size:200% 200%}
+#app .lootRoom .sticker:not(.locked):before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.shine #app .lootRoom .sticker.level2,#app .lootRoom .album.shine .sticker.level2{animation:holo 5s ease-in-out infinite}}
+@keyframes holo{50%{background-position:100% 100%}}
+.night #app .lootRoom .album .box{background:radial-gradient(90% 60% at 100% 0%,color-mix(in srgb,var(--ink) 22%,transparent),transparent 70%),var(--card)}
+.night #app .lootRoom .award.earned{background:radial-gradient(110% 70% at 50% 0%,color-mix(in srgb,var(--ink) 30%,transparent),transparent 70%),var(--card)}
+:root #app .hall.lootRoom .brainIntro>p,#app .playHero>p{display:none}
+:root #app .hall.lootRoom .brainIntro h1,#app .playground .playHero h1{margin-bottom:2px}
+#app .lootRoom .nextPrize{padding:12px;grid-template-columns:46px 1fr;gap:12px}
+#app .lootRoom .nextPrize .pin{width:46px;height:46px;border-radius:15px}
+#app .lootRoom .nextPrize .charm{width:36px;height:36px}
+#app .lootRoom .nextPrize h3{font-size:1.25rem;margin:2px 0}
+#app .lootRoom .nextPrize .meter{margin:5px 0}
+html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
