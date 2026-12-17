@@ -5,10 +5,10 @@ const data=new Map(),localStorage={getItem:k=>data.get(k)||null,setItem:(k,v)=>d
 let reloaded=0,confirmed=0
 const confirm=()=>{confirmed++;return true},location={reload(){reloaded++}}
 const read=f=>fs.readFileSync(f+'.js','utf8'),a=read('app')
-eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','usage','progress','moods','playground','heartbeat'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
+eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','ultra','usage','progress','moods','playground','heartbeat'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
 function jump(){} function weather(){}
 speak=()=>{};state.lootSound=state.chime=state.effects=false
-assert.equal(new Set(bank.map(x=>x.a[0])).size,2575)
+assert.equal(new Set(bank.map(x=>x.a[0])).size,2599)
 assert.equal(bank[1152].a[0],'Would that put you off?')
 assert(validBackup(JSON.parse(backupText())))
 save()
@@ -73,5 +73,5 @@ chooseCategory(1);assert.equal(state.game.mode,'flip')
 launch('listen');setTrainingMode('classic');assert.equal(state.game.mode,'listen')
 console.log('PASS category defaults, three answers, mode changes, resume and Playground')
 clearTimeout(timer);clearTimeout(rushTimer)
-console.log('PASS backups, undo, quota, 2575 prompts, split records, charts and views')
+console.log('PASS backups, undo, quota, 2599 prompts, split records, charts and views')
 `)

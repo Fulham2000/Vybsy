@@ -2,7 +2,7 @@
 // Grundlage ist ein Profil pro Kategorie (nach Namen), dazu Ausnahmen pro Karte.
 const usageRegions={uk:['🇬🇧','UK'],us:['🇺🇸','USA'],both:['🌍','UK & USA'],ny:['🗽','New York'],miami:['🌴','Miami'],au:['🇦🇺','Australien'],nz:['🇳🇿','Neuseeland'],ie:['🇮🇪','Irland'],ca:['🇨🇦','Kanada']}
 const usageTones={friendly:['🤝','freundlich'],casual:['😎','locker'],cheeky:['😏','frech'],rude:['🤬','derb'],work:['💼','sachlich'],playful:['🎈','verspielt']}
-const usageFresh={new:['🆕','brandneu'],hot:['🔥','angesagt'],timeless:['✅','zeitlos'],dated:['🌀','etwas angestaubt'],retro:['📼','retro'],old:['🧓','altmodisch']}
+const usageFresh={new:['🆕','brandneu'],hot:['🔥','angesagt'],timeless:['✅','zeitlos'],dated:['🌀','etwas angestaubt'],retro:['📼','retro'],old:['🧓','altmodisch'],ultra:['⚡','ultra neu']}
 // [Region, Tonfall, Aktualität, Situation]
 const usageProfiles={
  'Alright, mate?':['uk','casual','timeless','Im Pub, unterwegs in London und unter Freunden.'],
@@ -87,7 +87,7 @@ function usageOf(id){
  const c=bank[id];if(!c)return null
  const p=usageProfiles[topics[c.t]];if(!p)return null
  const n=usageFromNote(c.a[1]),o=usageCards[id]||[]
- const region=o[0]||n.region||p[0],tone=o[1]||n.tone||p[1],fresh=o[2]||n.fresh||p[2]
+ const region=o[0]||n.region||p[0],tone=o[1]||n.tone||p[1],fresh=typeof ultraNew!=='undefined'&&ultraNew.has(id)?'ultra':o[2]||n.fresh||p[2]
  return {region:usageRegions[region],tone:usageTones[tone],fresh:usageFresh[fresh],situation:p[3],note:o[3]||n.note||''}
 }
 function usageBox(id){

@@ -1498,3 +1498,7 @@ body:has(.welcome) nav{display:none}
 .clockBar i.on{background:#e5ff7a}
 .clockList{margin-bottom:12px}
 .clockList .clockBar{grid-column:auto}
+
+/* 5.45 Ultra neu */
+.tSticker.ultra{background:linear-gradient(100deg,#7a2cff,#ff3fa4);color:#fff;letter-spacing:.02em;right:26px;padding:2px 5px}
+.ultraBadge{display:inline-block;margin:2px 0 6px;padding:3px 9px;border-radius:999px;background:linear-gradient(100deg,#7a2cff,#ff3fa4);color:#fff;font-style:normal;font-size:.7059rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
