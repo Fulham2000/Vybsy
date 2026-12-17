@@ -989,7 +989,7 @@ svg.karma{overflow:hidden}
  :root.night{--rule:#44444d}
 }
 .spotGroup>h2{scroll-margin-top:calc(72px + env(safe-area-inset-top,0px))}
-.hero>img:is([src$="keep-it-real.webp"],[src$="bar-banter.webp"],[src$="nice-one.webp"]){translate:0 14px}
+.hero>img:is([src$="keep-it-real.webp"],[src$="bar-banter.webp"],[src$="nice-one.webp"],[src*="side-quest-"]){translate:0 14px}
 /* 5.0: Lesbarkeit im Night-Modus und Begrüßung auf kleinen iPhones */
 .welcome{z-index:100}
 .night #app .welcomeCard :is(p,strong,small){color:#17171c}

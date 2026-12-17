@@ -1,5 +1,5 @@
 const images='chufflet-img-v2'
-const version='chufflet-210',media='chufflet-audio-v1'
+const version='chufflet-211',media='chufflet-audio-v1'
 const core=[
  "/",
  "/style.css?v=165",
@@ -42,6 +42,12 @@ const core=[
  "/mascot-punk-tile.webp",
  "/mascot-punk-peek.webp",
  "/mascot-nice-one.webp",
+ "/mascot-side-quest-1.webp",
+ "/mascot-side-quest-2.webp",
+ "/mascot-side-quest-3.webp",
+ "/mascot-side-quest-4.webp",
+ "/mascot-side-quest-5.webp",
+ "/mascot-side-quest-6.webp",
  "/mascot-robo-hang.webp",
  "/mascot-robo-swing.webp",
  "/mascot-robo-tile.webp",
