@@ -1968,3 +1968,7 @@ html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 /* 5.74: Zwischenüberschriften in allen Options-Kästen */
 .settings .box .lookLabel{margin:16px 0 8px;font-size:.7059rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .settings .box h3+.lookLabel{margin-top:4px}
+/* 5.77: All Chat – Maskottchen mit eigenem Hintergrund, als Foto in der Karte */
+.hero>img[src*="mascot-all-chat"]{align-self:center;height:min(168px,42vw);width:auto;max-height:none;border-radius:18px;border:3px solid #fff;box-shadow:0 12px 22px -12px rgba(0,0,0,.55);rotate:2.5deg;translate:0 4px;object-fit:cover}
+#app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{top:auto;bottom:10px;right:auto;left:50%;transform:rotate(-3deg);z-index:4}
+.mascotPick img[src*="mascot-all-chat"],.mascotViewer img[src*="mascot-all-chat"]{border-radius:8px;object-fit:cover}
