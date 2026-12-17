@@ -1,13 +1,13 @@
 const games={
- daily:['Daily Five','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
- listen:['Say What?','Hören und die Bedeutung erkennen'],
- flip:['Flip It','Vom Deutschen ins Englische'],
- talk:['Talk Back','Eine passende Antwort im Dialog finden'],
- gap:['Fill the Gap','Das fehlende Wort im Satz ergänzen'],
- rush:['Quick & Dirty','60 Sekunden · jeder Treffer zählt'],
- spell:['Spellbound','Die fehlenden Buchstaben eintippen'],
- death:['Sudden Death','Gemischte Fragen bis zum ersten Fehler'],
- clock:['Clockwork','Vokabeln, jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
+ daily:['Daily Drop','Fünf Karten aus Fehlern, Wiederholungen und neuen Ausdrücken'],
+ listen:['Eavesdrop','Hören und die Bedeutung erkennen'],
+ flip:['Flipside','Vom Deutschen ins Englische'],
+ talk:['Clapback','Eine passende Antwort im Dialog finden'],
+ gap:['Plot Hole','Das fehlende Wort im Satz ergänzen'],
+ rush:['Speedrun','60 Sekunden · jeder Treffer zählt'],
+ spell:['Spell It Out','Die fehlenden Buchstaben eintippen'],
+ death:['One Life','Gemischte Fragen bis zum ersten Fehler'],
+ clock:['Witching Hour','Vokabeln, jede Stunde schwerer: um 7 Uhr leicht, um 23 Uhr am schwersten'],
  bonus:['One More Thing','Eine Bonusfrage'],classic:['Classic','Englisch → Deutsch'],mix:['Mix','Abwechslungsreiche Aufgaben']
 }
 const allCards=bank.map(x=>x.i)
@@ -43,7 +43,7 @@ function dailySet(){
  const ids=[...new Set([...shuffle(state.errors).slice(0,2),...shuffle(dueIds()).slice(0,1),...shuffle([...pool.rusty,...pool.flash]).slice(0,1),...shuffle(pool.close).slice(0,1),...shuffle(pool.fresh),...shuffle(allCards)])].slice(0,5)
  state.five={day:dayKey(),ids};save();return state.five
 }
-// Clockwork: Stufe 1 um 7 Uhr, jede Stunde eine Stufe schwerer, Stufe 17 ab 23 Uhr und in der Nacht
+// Witching Hour: Stufe 1 um 7 Uhr, jede Stunde eine Stufe schwerer, Stufe 17 ab 23 Uhr und in der Nacht
 function clockLevel(h=new Date().getHours()){return h>=7?h-6:17}
 const clockNames=['Easy','Medium','Hard','Brutal','Endboss']
 const clockName=l=>clockNames[l===17?4:Math.floor((l-1)/4)]
@@ -63,7 +63,7 @@ function clockIds(l){
 function clockCard(){
  const l=clockLevel(),h=new Date().getHours(),b=state.pbs.clock
  const next=h>=7&&h<22?'Stufe '+(l+1)+' ab '+(h+1)+':00 Uhr':h===22?'Ab 23:00 Uhr Endboss':'Ab 7:00 Uhr wieder Stufe 1'
- return `<button class="arcade clockPlay" onclick="launch('clock')" aria-label="Clockwork, Stufe ${l} von 17, ${clockName(l)}"><span class="tileIco">${pIcon('clock')}</span><span class="arcText"><b>Clockwork</b><span>Stufe ${l} von 17 · ${clockName(l)} · ${clockTask(l)}</span><span class="clockBar" aria-hidden="true">${Array.from({length:17},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></span><small>${next}${b?' · Best '+b.score+'/'+b.total:''}</small></button>`
+ return `<button class="arcade clockPlay" onclick="launch('clock')" aria-label="Witching Hour, Stufe ${l} von 17, ${clockName(l)}"><span class="tileIco">${pIcon('clock')}</span><span class="arcText"><b>Witching Hour</b><span>Stufe ${l} von 17 · ${clockName(l)} · ${clockTask(l)}</span><span class="clockBar" aria-hidden="true">${Array.from({length:17},(_,i)=>`<i class="${i<l?'on':''}"></i>`).join('')}</span></span><small>${next}${b?' · Best '+b.score+'/'+b.total:''}</small></button>`
 }
 // Playground-Icons (Strichgrafiken)
 const playIcons={
@@ -85,7 +85,7 @@ const tileColors={listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',s
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','flip','talk','gap','spell']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
-const extraPlay={scene:['scenes()','Scenes','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Match Up','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
+const extraPlay={scene:['scenes()','Main Character','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],match:['matchUp()','Perfect Pair','6 Paare zuordnen · gegen die Uhr'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
 function playground(){
  const daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
@@ -94,13 +94,13 @@ function playground(){
  const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame()
  app.innerHTML=`<div class="playground"><button class="back" onclick="show(0)">${icon('back')} Home</button><h1>The Playground</h1>
- <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Five</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
+ <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Drop</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2× XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  <h2>Üben</h2><div class="playGrid">${['listen','flip','talk','gap','spell','scene'].map(tile).join('')}</div>
  <h2>Challenges</h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${['cap','match','rush','death'].map(arcade).join('')}</div>
  <details class="box"><summary>Personal Best</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
-// Match Up: 6 Paare gegen die Uhr
+// Perfect Pair: 6 Paare gegen die Uhr
 let match=null
 function matchUp(){
  show(8)
@@ -111,7 +111,7 @@ function matchUp(){
 }
 function drawMatch(){
  const m=match,cell=(id,side)=>{const d=m.done.includes(id);return `<button class="mCard ${d?'done':''} ${m.sel===id&&side==='en'?'sel':''}" ${d?'disabled':''} data-side="${side}" data-id="${id}" onclick="matchPick(${id},'${side}',this)" ${side==='en'?'lang="en"':''}>${bank[id].a[side==='en'?0:1]}</button>`}
- app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Match Up</h1><p>Tippe links den englischen Ausdruck und rechts die passende Übersetzung.</p>
+ app.innerHTML=`<div class="playground matchUp"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Perfect Pair</h1><p>Tippe links den englischen Ausdruck und rechts die passende Übersetzung.</p>
  <div class="matchHead"><span>${m.done.length}/6 Paare</span><span>${m.miss} Fehler</span></div>
  <div class="matchGrid"><div>${m.left.map(id=>cell(id,'en')).join('')}</div><div>${m.right.map(id=>cell(id,'de')).join('')}</div></div></div>`
 }
@@ -133,7 +133,7 @@ function finishMatch(){
  <div class="box playList">${m.ids.map(id=>`<p class="pairRow"><b lang="en">${bank[id].a[0]}</b><span class="pairDe">${bank[id].a[1]}</span></p>`).join('')}</div>
  <button class="cta" onclick="matchUp()">Nochmal ${icon('arrow')}</button></div>`
 }
-// Scenes: kleine Rollenspiele
+// Main Character: kleine Rollenspiele
 const sceneList=[
  {id:'pub',title:'Pub in London',sub:'Ein Abend im Local',flag:'🇬🇧',steps:[
   ['Barkeeper','Alright, mate? What can I get you?','Na, alles klar? Was darf’s sein?',['A pint of lager, cheers.','I’m knackered, innit.','Give us a bell later.'],'„Cheers“ heißt in Großbritannien auch einfach „danke“.'],
@@ -159,7 +159,7 @@ const sceneList=[
 let sceneRun=null
 function scenes(){
  show(8)
- app.innerHTML=`<div class="playground"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Scenes</h1><p>Wähle die Antwort, die in der Situation wirklich passt.</p>
+ app.innerHTML=`<div class="playground"><button class="back" onclick="show(7)">${icon('back')} Playground</button><h1>Main Character</h1><p>Wähle die Antwort, die in der Situation wirklich passt.</p>
  <div class="arcadeList">${sceneList.map((s,i)=>`<button class="sceneCard" onclick="playScene(${i})"><span class="flag">${s.flag}</span><span class="arcText"><b>${s.title}</b><span>${s.sub}</span></span><small>${state.sceneBest?.[s.id]!=null?'Best '+state.sceneBest[s.id]+'/4':'4 Szenen'}</small></button>`).join('')}</div></div>`
 }
 function playScene(i){sceneRun={i,step:0,score:0,opts:null,picked:null};show(8);drawScene()}
@@ -167,7 +167,7 @@ function drawScene(){
  const r=sceneRun,s=sceneList[r.i],st=s.steps[r.step]
  r.opts??=shuffle([0,1,2])
  const answered=r.picked!=null
- app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Scenes</button>
+ app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Main Character</button>
  <div class="sceneTop"><span>${s.flag} ${s.title}</span><span>${r.step+1}/4</span></div>
  <div class="bubble them"><small>${st[0]}</small><b lang="en">${st[1]}</b><span>${st[2]}</span></div>
  ${answered?`<div class="bubble me ${r.picked===0?'good':'bad'}" lang="en">${st[3][r.picked]}</div><p class="sceneNote">${r.picked===0?'Passt perfekt! ':'Eher nicht. Besser wäre „'+st[3][0]+'“ – '}${st[4]}</p><button class="cta" onclick="nextScene()">${r.step<3?'Weiter':'Ergebnis'} ${icon('arrow')}</button>`
@@ -179,7 +179,7 @@ function nextScene(){
  const r=sceneRun,s=sceneList[r.i]
  if(r.step<3){r.step++;r.picked=null;r.opts=null;return drawScene()}
  state.sceneBest??={};if(!(state.sceneBest[s.id]>=r.score))state.sceneBest[s.id]=r.score;save()
- app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Scenes</button><h1>${r.score===4?'Smooth operator!':r.score>=2?'Not bad at all!':'Awkward…'}</h1>
+ app.innerHTML=`<div class="playground scene"><button class="back" onclick="scenes()">${icon('back')} Main Character</button><h1>${r.score===4?'Smooth operator!':r.score>=2?'Not bad at all!':'Awkward…'}</h1>
  <section class="box resultBox"><b>${r.score}/4</b><p>${s.flag} ${s.title}</p></section>
  <button class="cta" onclick="playScene(${r.i})">Nochmal ${icon('arrow')}</button> <button class="sample" onclick="scenes()">Andere Szene</button></div>`
 }
@@ -261,7 +261,7 @@ function exerciseBody(g,id,k){
  const box=(label,text,below='')=>`<section class="box"><div class="row"><small>${label}</small>${heart(id)}</div><h1 lang="${['talk','gap','spell'].includes(k)?'en':'de'}">${text}</h1>${below}</section>`
  const choices=(fn,lang="de")=>g.opts.map(i=>`<button class="box choice" lang="${lang}" onclick="pick(${i})">${fn(i)}</button>`).join('')
  const german=()=>choices(i=>bank[i].a[1]),english=()=>choices(i=>bank[i].a[0],'en')
- if(k==='listen')return box('Say What?','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
+ if(k==='listen')return box('Eavesdrop','<button class="cta" onclick="speak('+id+')">'+icon('sound')+' Anhören</button>','<button class="textAction" onclick="textFallback()">Kein Ton? Als Text üben</button>')+german()
  if(k==='flip')return box('Wie heißt das auf Englisch?',de)+english()
  if(k==='talk')return `<section class="box chatBox"><div class="row"><small>Wie antwortest du?</small>${heart(id)}</div><div class="chatLine"><span class="chatAvatar" aria-hidden="true">💬</span><div class="bubble them" lang="en"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span><h1 class="msg">${bank[id-1].a[0]}</h1></div></div><button class="textAction" onclick="speak(${id-1})">Nachricht anhören</button></section><div class="replies">`+g.opts.map(i=>`<button class="box choice reply" lang="en" onclick="pick(${i})">${bank[i].a[0]}</button>`).join('')+'</div>'
  if(k==='gap')return box('Welches Wort fehlt?',target(id).text,'<p>'+de+'</p>')+choices(i=>target(i).missing.toLowerCase(),'en')
@@ -445,7 +445,7 @@ function finishSwipe(){
  if(typeof checkLevelUp==='function')checkLevelUp()
 }
 
-// Boss Fight: einmal pro Woche ein Boss mit 20 Lebenspunkten, du hast 3 Herzen
+// Final Boss: einmal pro Woche ein Boss mit 20 Lebenspunkten, du hast 3 Herzen
 const bosses=[
  ['🫖','Lady Tea','Queen des Smalltalks','Oh dear, is that all?','Bloody hell, that hurt!'],
  ['🧢','Big Cap','Lügt, sobald er den Mund aufmacht','Cap! Total cap!','No cap, that stung.'],
@@ -512,9 +512,9 @@ function finishBoss(){
  b.best=Math.max(b.best,f.dmg)
  if(first){b.won=true;b.wins=(b.wins||0)+1;state.bonusXp=(state.bonusXp||0)+150}
  save();points.innerHTML=pointsLabel()
- lastShare=`Vybsy · Boss Fight\n${face} ${name}: ${win?'besiegt! 🏆':'noch nicht geschafft'}\n${'❤️'.repeat(f.hearts)}${'🖤'.repeat(bossHearts-f.hearts)} · ${f.hits} Treffer\nhttps://vybsy.vercel.app`
+ lastShare=`Vybsy · Final Boss\n${face} ${name}: ${win?'besiegt! 🏆':'noch nicht geschafft'}\n${'❤️'.repeat(f.hearts)}${'🖤'.repeat(bossHearts-f.hearts)} · ${f.hits} Treffer\nhttps://vybsy.vercel.app`
  app.innerHTML=`<div class="playground bossFight"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
- <section class="box roundEnd"><small>Boss Fight · ${name}</small><p class="bossBig" aria-hidden="true">${win?'🏆':face}</p>
+ <section class="box roundEnd"><small>Final Boss · ${name}</small><p class="bossBig" aria-hidden="true">${win?'🏆':face}</p>
  <p class="grade" lang="en">${win?'Boss defeated!':f.hearts<=0?'K.O.':'Boss escaped'}</p>
  <p class="gradeLine">${win?(first?'Du hast den Boss dieser Woche besiegt. +150 XP Bonus!':'Schon wieder besiegt. Der Bonus gibt’s einmal pro Woche.'):'Noch '+f.hp+' HP übrig. Neuer Versuch, neues Glück.'}</p>
  <p class="xpLine">+${f.hits*5+(first?150:0)} XP · ${f.hits} Treffer${f.hearts>0&&win?' · '+f.hearts+' ❤️ übrig':''}</p>
@@ -530,7 +530,7 @@ function bossCard(){
  return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg: +150 XP'}</span></span>${icon('arrow')}</button>`
 }
 
-// Rekord-Geist: dein bisheriger Rekord läuft in Quick & Dirty und Sudden Death als Schatten mit
+// Rekord-Geist: dein bisheriger Rekord läuft in Speedrun und One Life als Schatten mit
 function ghostBest(g){const k=bestKey(g);if(k!=='rush'&&k!=='death')return 0;return state.pbs[k]?.score||0}
 function ghostPos(g){const b=ghostBest(g);if(!b)return 0;if(!g.deadline)return b;const t=Math.min(1,Math.max(0,1-(g.deadline-Date.now())/60000));return b*t}
 function ghostBar(g){
