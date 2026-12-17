@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Vercel veröffentlicht sie automatisch auf https://vybsy.vercel.app. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 17.12.2026
+- **Technik** – vercel.json: Vercel veröffentlicht nur noch main, Pushes auf Arbeitszweige lösen keinen Deploy mehr aus (Tageslimit)
 - **5.67** – Christmas nutzt jetzt die Winterfarben (Hell und Dunkel), inklusive Schneehügel-Startkarte und Schnee in Winter-Optik; Sterne, Kugeln und Hang Loose mit Mütze bleiben
 - **5.66** – Christmas: neue Variante Hang Loose mit Weihnachtsmütze (mascot-punk-hang-xmas.webp), fix oben auf der Startkarte statt Swag Santa
 - **5.65** – Miami: oben fix Peekaboo statt Lowkey Selfie. Christmas: goldene Funkelsterne und kleine Christbaumkugeln (5 Farben, an Fäden schwingend) im Hintergrund
