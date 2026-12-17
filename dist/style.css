@@ -1796,10 +1796,24 @@ body:has(.welcome) nav{display:none}
 .chartGo svg{width:16px;height:16px;stroke:#17171c}
 .chartsV .brainIntro p{margin:4px 0 0;font-size:.8235rem;max-width:72%}
 @media(max-width:360px){.hallLinks{grid-template-columns:1fr}}
-.chartBanner{background:radial-gradient(120% 120% at 0% 0%,#d7ff5a 0,transparent 55%),linear-gradient(140deg,#2b2440,#17171c)}
-.chartBanner small{color:#d7ff5a}
-.chartBanner:after{color:#d7ff5a}
-.hbCup{flex:none;display:grid;place-items:center;width:92px;height:92px;border-radius:18px;background:rgba(255,255,255,.08);border:2.5px solid #d7ff5a;rotate:-3deg}
-.hbCup .recCup{width:64px;height:64px}
-@media(max-width:360px){.hbCup{width:74px;height:74px}.hbCup .recCup{width:52px;height:52px}}
 .recCard .recEmpty,.recCard .recNote{opacity:1;color:rgba(255,255,255,.72)}
+/* Hall-Kopf (Loot + Charts) im App-Farbschema */
+.hall{--hx:color-mix(in srgb,var(--ink) 60%,#0b0b12);--hl:color-mix(in srgb,var(--lime) 72%,#fff);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 60%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 20%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#121219 90%)}
+:root #app .hall.lootRoom .brainIntro{background:var(--hbg);color:#fff;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 34px -24px color-mix(in srgb,var(--ink) 80%,#000);overflow:hidden;isolation:isolate}
+#app .hall .brainIntro:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.6px) 0 0/15px 15px;-webkit-mask-image:linear-gradient(200deg,#000,transparent 55%);mask-image:linear-gradient(200deg,#000,transparent 55%);pointer-events:none}
+:root #app .hall.lootRoom .brainIntro h1{color:#fff}
+:root #app .hall.lootRoom .brainIntro .secKick{color:var(--hl)}
+#app .hall .brainIntro .secKick svg{background:var(--hl);color:#14141a}
+:root #app .hall.lootRoom .brainIntro p{color:rgba(255,255,255,.78)}
+#app .hall .lootCounts>span{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#app .hall .lootCounts strong{color:#fff}
+#app .chartsV .brainIntro>.chartTrophy{width:64px;height:64px;top:22px;transform:rotate(6deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45))}
+#app .chartsV .brainIntro .lootCounts{margin-top:14px}
+.hall .hallBanner{background:var(--hbg);border:1px solid rgba(255,255,255,.09)}
+.hall .hallBanner small,.hall .hallBanner:after{color:var(--hl)}
+.hall .hallBanner img{border-color:var(--hl)}
+.hallLink.cCharts,.hallLink.cRecords{background:var(--hbg);border:1px solid rgba(255,255,255,.09)}
+.hallLink.cBrain{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 85%,#fff),color-mix(in srgb,var(--ink) 80%,#000))}
+.hallLink .hlIco svg,.hallLink.cBrain .hlIco svg{stroke:var(--hl)}
+.night .hall{--hx:color-mix(in srgb,var(--ink) 30%,#0b0b12);--hbg:radial-gradient(110% 90% at 100% 0%,color-mix(in srgb,var(--ink) 22%,transparent),transparent 62%),radial-gradient(90% 80% at 0% 100%,color-mix(in srgb,var(--lime) 12%,transparent),transparent 70%),linear-gradient(155deg,var(--hx),#101016 90%)}
+.night .hallLink.cBrain{background:linear-gradient(150deg,color-mix(in srgb,var(--ink) 62%,#0b0b12),color-mix(in srgb,var(--ink) 40%,#0b0b12))}
