@@ -2,7 +2,7 @@ process.chdir(require("node:path").resolve(__dirname, "../dist"))
 const fs=require('fs'),assert=require('assert'),app={},document={addEventListener(){}},window={addEventListener(){}};let season=3;const localStorage={setItem(){},getItem(){return null}};const oldStorage={getItem:()=>JSON.stringify({season,night:true,fav:[100]})};
 const read=f=>fs.readFileSync(f+'.js','utf8')
 let a=read('app')
-eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','drops','usage','progress','moods','playground'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
+eval(['phrases','clips','objects','vice','indie','art','miamivibes','whimsy','usage','progress','moods','playground'].map(read).join('\n;')+';'+a.slice(0,a.lastIndexOf('initProgress()'))+`
 for(const k of ['talk','flip','gap','listen','spell','mix','classic','clock']){
  const ids=k==='talk'?replies:k==='gap'?gapIds:k==='spell'?spellIds:allCards
  for(let j=0;j<ids.length;j++){

@@ -1498,6 +1498,3 @@ body:has(.welcome) nav{display:none}
 .clockBar i.on{background:#e5ff7a}
 .clockList{margin-bottom:12px}
 .clockList .clockBar{grid-column:auto}
-
-/* 5.45 Fresh Drops */
-.tile[data-topic="33"] .pic{background:#ffd1e6}
