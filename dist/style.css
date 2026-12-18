@@ -2176,3 +2176,4 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 .night #app .lootRoom .stickerRow .sticker.locked:nth-child(3){background:linear-gradient(130deg,#2c2546,#173238 60%,var(--wash))}
 .homeStrip .qHead svg{width:15px;height:15px;margin:-2px 3px 0 0;stroke-width:2.4;color:#e8457c}
 @media (max-width:360px){#app .mogHero{padding-right:min(30%,100px)}#app .mogHero h1{font-size:2rem}}
+#app:focus:not(:focus-visible){outline:none}

@@ -633,6 +633,7 @@ function cupPool(k,stage,n,easy){
  for(let i=0;ids.length<n+6&&i<pref.length+rest.length;i++){const id=ids.length%3<2&&pref.length?pref.shift():rest.shift()??pref.shift();if(ok(id)&&!ids.includes(id))ids.push(id)}
  return ids
 }
+const cupPhrase=id=>bank[id].a[0].replace(/[.!?…]+$/,'')
 function mogMsg(id){const ex=bank[id].a[2]||'';return ex&&ex.length<=120&&!ex.includes(' — ')?ex:bank[id].a[0]}
 const cupDay=()=>typeof dayKey==='function'?dayKey():new Date().toISOString().slice(0,10)
 function cupPolaroids(k,max=6){
@@ -678,7 +679,7 @@ function drawMog(){
  const id=m.ids[m.j];m.at=performance.now()
  if(m.prep){app.innerHTML=`<div class="playground mogPage" data-cup="${m.key}"><button class="back" onclick="cupHub('${m.key}')">${icon('back')} ${c.name}</button>
  <section class="mogTop prepTop"><span class="mogFace" aria-hidden="true">${icon('star')}</span><span class="mogWho"><small>Warm-up · ${dt}</small><b>${c.prep[1]}</b><span>Karte ${m.j+1} von 3 · ohne Risiko</span></span></section>
- <p class="mogAsk">Was bedeutet <b lang="en">${bank[id].a[0]}</b>?</p>
+ <p class="mogAsk">Was bedeutet <b lang="en">${cupPhrase(id)}</b>?</p>
  <div class="bossOpts">${m.opts.map(x=>`<button class="box choice" onclick="mogPick(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
  <p class="swResult" role="status" id="mogRes"></p><button class="textAction prepSkip" onclick="cupGo('${m.key}',true)">Warm-up überspringen</button></div>`;return}
  const pct=Math.min(100,Math.round(100*m.hearts/(m.n*2)))
@@ -687,7 +688,7 @@ function drawMog(){
  <div class="mogBar"><span aria-label="${m.hearts} ${c.plus[2]}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${c.minus[2]}">${c.minus[0].repeat(m.red)}<span class="lost">${'🏳️'.repeat(Math.max(0,m.flags-m.red))}</span></span><span>Nachricht ${m.j+1}/${m.n}</span></div>
  <div class="cupMeter" role="img" aria-label="${c.meter} ${pct} Prozent"><span>${c.meter}</span><i style="--p:${pct}%"></i></div>
  <div class="mogChat" aria-live="polite">${m.chat.slice(-2).join('')}<div class="mogMsg them"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div></div>
- <p class="mogAsk">Was meint ${name} mit <b lang="en">${bank[id].a[0]}</b>?</p>
+ <p class="mogAsk">Was meint ${name} mit <b lang="en">${cupPhrase(id)}</b>?</p>
  <div class="bossOpts">${m.opts.map(x=>`<button class="box choice" onclick="mogPick(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
  <p class="swResult" role="status" id="mogRes"></p></div>`
 }
