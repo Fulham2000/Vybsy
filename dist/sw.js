@@ -2,7 +2,7 @@ const images='chufflet-img-v2'
 const version='chufflet-229',media='chufflet-audio-v1'
 const core=[
  "/",
- "/style.css?v=177",
+ "/style.css?v=178",
  "/phrases.js?v=45",
  "/art.js?v=36",
  "/weather.js?v=25",
@@ -51,6 +51,7 @@ const core=[
  "/mascot-lean-ginger.webp",
  "/mascot-perch-hound-gold.webp",
  "/mascot-perch-opart-gold.webp",
+ "/mascot-wide-shades.webp",
  "/mascot-nice-one.webp",
  "/mascot-side-quest-1.webp",
  "/mascot-side-quest-2.webp",

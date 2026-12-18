@@ -2215,3 +2215,9 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .hero:has(>img[src*="mascot-lean-"])>div{position:relative;z-index:2}
 #app .hero:has(>img[src*="mascot-lean-"]) .heroBubble{top:calc(var(--lw) * -.72);right:auto;left:min(10%,50px);transform:rotate(-3deg)}
 #app .hero:has(>img[src*="mascot-lean-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
+/* 5.87: Peekaboo Shades lehnt mit ausgebreiteten Armen auf der Oberkante (680×308), Unterarme bei 85 % der Bildhöhe, Sprechblase oben links */
+#app .hero:has(>img[src*="mascot-wide-"]){--ww:min(72vw,300px);margin-top:calc(var(--ww) * .453 * .85 + 6px)}
+#app .hero>img[src*="mascot-wide-"]{position:absolute;top:0;bottom:auto;right:2%;width:var(--ww);max-height:none;translate:0 -85%;z-index:1;pointer-events:none}
+#app .hero:has(>img[src*="mascot-wide-"])>div{position:relative;z-index:2}
+#app .hero:has(>img[src*="mascot-wide-"]) .heroBubble{top:calc(var(--ww) * -.40);right:auto;left:2px;transform:rotate(-3deg);z-index:3}
+#app .hero:has(>img[src*="mascot-wide-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
