@@ -100,8 +100,9 @@ function playground(){
  app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p>${playCount()} Mini-Games · Tippen und losspielen</p><div class="lootCounts"><span><strong>${playCount()}</strong>Spiele</span><span><strong>${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)}</strong>Rekorde</span><span><strong>${done} / 5</strong>Heute</span></div>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen</small><b>${games[feat][0]} <em class="x2">2×&nbsp;XP</em></b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
- <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
  <h2 class="playHead">Turniere<span>${cupKeys.length} Turniere</span></h2>${cupCards()}
+ <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
+ 
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
  ${(()=>{const rows=Object.entries(state.pbs).filter(([k])=>bestLabels[k]);return rows.length?`<details class="box"><summary>Bestwerte</summary>${rows.map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')}</details>`:''})()}</div>`
 }

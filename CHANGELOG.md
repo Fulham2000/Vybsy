@@ -4,6 +4,7 @@ Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
 ## 18.12.2026
+- **5.81** – Playground: Turniere stehen jetzt vor „Spiele zum Üben“.
 - **5.80** – Design-Audit umgesetzt und vier neue Turniere.
   - Turniere: London Pub Quiz, Bronx Block Party, Gen Clash und Bot or Not, jeweils mit eigener Farbe, eigenen Figuren und Sprüchen; im Playground hinter „+4 weitere Turniere“. Alle Turniere (auch Match or Ghost) haben jetzt ein Warm-up vor jeder Runde (alle drei richtig = ein Fehler wird verziehen), steigende Schwierigkeit (Stilebene und Länge), kürzere Spark-Zeit im Finale, eine Live-Anzeige mit Stimmungsbalken, eine Siegerehrung zum Antippen und eine Turnier-Vitrine mit Erinnerungsfotos unter Loot → Trophäen. Das Maskottchen moderiert als Host.
   - Kritisch: Schnee liegt nicht mehr über Kopfzeile und XP-Abzeichen und pausiert im Quiz und in Spielen; „Heute empfohlen“ hat Nachtfarben; die Leiste unten markiert bei Brain Check und Charts den Bereich, aus dem man kam; Abzeichen auf Kategoriekarten verdecken den Pfeil nicht mehr; auf kleinen iPhones passen alle vier Quiz-Antworten; Match-or-Ghost-Texte gut lesbar.
