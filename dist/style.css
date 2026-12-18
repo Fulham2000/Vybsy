@@ -2218,3 +2218,9 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .quiz .qCard{position:relative;overflow:hidden;background:var(--card);border-color:transparent;box-shadow:0 1px 2px #1a1c2a14,0 8px 24px -6px color-mix(in srgb,var(--ink) 28%,transparent),0 24px 48px -20px #1a1c2a26}
 #app .quiz .qCard::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 40%,#b48cff));pointer-events:none}
 .night #app .quiz .qCard{border-color:color-mix(in srgb,var(--ink) 18%,var(--border));box-shadow:0 0 0 1px #ffffff08,0 10px 30px -8px color-mix(in srgb,var(--ink) 34%,transparent),0 24px 48px -20px #000c}
+/* 5.91: Figuren in der Startkarte auf ähnliche Kopfgröße gebracht (wächst von unten, Bild bleibt in der Karte) */
+#app .hero>img:is([src*="mascot-santa.webp"],[src*="mascot-lowkey.webp"],[src*="mascot-raccoon.webp"],[src*="mascot-robot.webp"],[src*="mascot-santa-sleigh.webp"]){transform-origin:50% 100%}
+#app .hero>img[src*="mascot-santa.webp"]{scale:1.3}
+#app .hero>img:is([src*="mascot-lowkey.webp"],[src*="mascot-raccoon.webp"]){scale:1.2}
+#app .hero>img[src*="mascot-robot.webp"]{scale:1.15}
+#app .hero>img[src*="mascot-santa-sleigh.webp"]{scale:1.25}
