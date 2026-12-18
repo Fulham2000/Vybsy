@@ -54,6 +54,7 @@ const core=[
  "/mascot-wide-ink.webp",
  "/mascot-wide-xmas.webp",
  "/mascot-wide-beats.webp",
+ "/mascot-wide-master.webp",
  "/mascot-nice-one.webp",
  "/mascot-side-quest-1.webp",
  "/mascot-side-quest-2.webp",
