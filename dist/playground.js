@@ -84,7 +84,7 @@ const playIcons={
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
 const practiceGames=['listen','spell','scene','shirt'],challengeGames=['cap','rush','death']
-const playCount=()=>1+practiceGames.length+3+challengeGames.length
+const playCount=()=>1+practiceGames.length+2+cupKeys.length+challengeGames.length
 const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','spell','shirt']
@@ -99,11 +99,11 @@ function playground(){
  const feat=featuredGame()
  app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p>${playCount()} Mini-Games · Tippen und losspielen</p><div class="lootCounts"><span><strong>${playCount()}</strong>Spiele</span><span><strong>${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)}</strong>Rekorde</span><span><strong>${done} / 5</strong>Heute</span></div>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
- <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2×&nbsp;XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
+ <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen</small><b>${games[feat][0]} <em class="x2">2×&nbsp;XP</em></b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
- <h2 class="playHead">Turniere<span>1 Turnier</span></h2>${mogCard()}
+ <h2 class="playHead">Turniere<span>${cupKeys.length} Turniere</span></h2>${cupCards()}
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
- <details class="box"><summary>Bestwerte</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
+ ${(()=>{const rows=Object.entries(state.pbs).filter(([k])=>bestLabels[k]);return rows.length?`<details class="box"><summary>Bestwerte</summary>${rows.map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')}</details>`:''})()}</div>`
 }
 // Main Character: kleine Rollenspiele
 const sceneList=[
@@ -521,7 +521,7 @@ function finishBoss(){
 function bossCard(){
  const b=state.boss?.week===weekKey()?state.boss:{won:false,tries:0,best:0},[face,name,sub]=weekBoss()
  const left=7-((new Date().getDay()+6)%7)
- return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg: +150 XP'}</span></span>${icon('arrow')}</button>`
+ return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg:&nbsp;+150 XP'}</span></span>${icon('arrow')}</button>`
 }
 
 // Rekord-Geist: dein bisheriger Rekord läuft in Speedrun und One Life als Schatten mit
@@ -546,55 +546,146 @@ function ghostTick(g){
  el.classList.toggle('ahead',g.score>ghostPos(g));el.classList.toggle('record',g.score>b)
 }
 
-// Match or Ghost: Dating-Show als Turnier. Drei Dates hintereinander, jede Nachricht ist eine Karte.
-// Richtig = Herz (sehr schnell = Spark, zwei Herzen), falsch = Red Flag. Zu viele Red Flags = geghostet, die Show beginnt von vorn.
-const mogDates=[
- ['☕','Coffee Date','Café um die Ecke',6,3],
- ['🍝','Dinner','Kleines Bistro mit Kerzenlicht',7,3],
- ['🌇','Rooftop','Drinks über der Stadt · das Finale',8,2]]
-const mogPeople=[
- ['🎧','Jules','Sammelt Vinyl, kennt jede Indie-Band'],
- ['🛹','Kai','Skatet zur Arbeit, Meme-Lord'],
- ['🌱','Mila','Plant Mom mit 40 Pflanzen'],
- ['📸','Noah','Fotografiert nur auf Film'],
- ['🧗','Zoe','Bouldert, bevor du wach bist'],
- ['🍜','Theo','Kennt den besten Ramen der Stadt']]
-const mogYes=['Haha, love that 😂','Okay, you’re funny 😏','Same!! 🙌','Stop it 😍','Vibe check: passed ✨','You get me 🫶']
-const mogNo=['Uh… what? 😬','Weird flex, but ok','k.','That’s a bit of a red flag 🚩','Did you just…? 😐','Hmm. Moving on.']
-let mog=null
-function mogState(){state.mog??={round:0,who:null,log:[],wins:0,tries:0,best:0};return state.mog}
-function mogTopics(){return ['Flirt Mode','Swipe Talk','Match Buzz'].map(n=>topics.indexOf(n)).filter(t=>t>=0)}
-function mogPool(n){
- const pref=shuffle(mogTopics().flatMap(t=>decks[t]||[])),rest=shuffle(allCards),ids=[]
- for(let i=0;ids.length<n+6&&i<pref.length+rest.length;i++){const id=ids.length%3<2&&pref.length?pref.shift():rest.shift()??pref.shift();if(id!=null&&bank[id]&&!ids.includes(id)&&bank[id].a[0].length<=70)ids.push(id)}
+// Turniere (ab 5.79, ab 5.80 mit mehreren Shows): drei Runden mit je einer Person, jede Nachricht ist eine Karte.
+// Vor jeder Runde ein kurzes Warm-up mit drei leichten Karten. Richtig = Plus (sehr schnell doppelt), falsch = Minus.
+// Zu viele Minus = raus, die Show beginnt von vorn. Die Karten werden von Runde zu Runde schwerer.
+// Match or Ghost speichert weiter unter state.mog (bestehende Spielstände), die anderen Shows unter state.cupx.
+const cupShows={
+ mog:{name:'Match or Ghost',kick:'Dating-Show',face:'💘',topics:['Flirt Mode','Swipe Talk','Match Buzz','Beige Flag Bingo'],
+  stages:[['coffee','Coffee Date','Café um die Ecke',6,3],['dinner','Dinner','Kleines Bistro mit Kerzenlicht',7,3],['city','Rooftop','Drinks über der Stadt · das Finale',8,2]],
+  cast:[['🎧','Jules','Sammelt Vinyl, kennt jede Indie-Band'],['🛹','Kai','Skatet zur Arbeit, Meme-Lord'],['🌱','Mila','Plant Mom mit 40 Pflanzen'],['📸','Noah','Fotografiert nur auf Film'],['🧗','Zoe','Bouldert, bevor du wach bist'],['🍜','Theo','Kennt den besten Ramen der Stadt']],
+  plus:['❤️','Herz','Herzen'],minus:['🚩','Red Flag','Red Flags'],meter:'Chemie',stageWord:'Date',
+  yes:['Haha, love that 😂','Okay, you’re funny 😏','Same!! 🙌','Stop it 😍','Vibe check: passed ✨','You get me 🫶'],
+  no:['Uh… what? 😬','Weird flex, but ok','k.','That’s a bit of a red flag 🚩','Did you just…? 😐','Hmm. Moving on.'],
+  intro:'Drei Dates bis zum Match. Dein Date schreibt dir, du erkennst, was gemeint ist.',
+  prep:['Outfit-Check','Sitzt das Outfit?','Eine Red Flag wird verziehen.'],
+  pass:'Second date? Yes! ❤️',passLine:(n,st,nx)=>n+' will dich wiedersehen. Als Nächstes: '+st+' mit '+nx+'.',
+  lose:'Ghosted 👻',loseFace:'👻',loseLine:n=>n+' hat dich auf „gelesen“ gelassen. Die Show beginnt wieder beim Coffee Date.',
+  win:'It’s a Match! 💘',winLine:'Du hast alle drei Dates gerockt.',prize:['rose','Rose','Tippe, um die Rose zu überreichen'],
+  wall:'Wall of Matches',unit:['Match','Matches'],next:'Zum nächsten Date'},
+ pub:{name:'London Pub Quiz',kick:'Quiz-Abend',face:'🍺',topics:['Alright, mate?','For Pete’s Sake!','Hangxiety','Get In!'],
+  stages:[['pint','Warm-up Round','The Local um die Ecke',6,3],['target','Picture Round','Volles Pub, laute Tische',7,3],['cup','Final Round','Last Orders · das Finale',8,2]],
+  cast:[['🎩','Nigel','Quizmaster seit 1987'],['🧣','Poppy','Gewinnt jeden Dienstag'],['🐶','Alfie','Bringt immer seinen Hund mit'],['☂️','Imogen','Hat nie keinen Schirm dabei'],['🎯','Dev','Darts-Champion des Pubs'],['🫖','Maggie','Trinkt nur Tee, sogar im Pub']],
+  plus:['🍺','Punkt','Punkte'],minus:['❌','Patzer','Patzer'],meter:'Punktestand',stageWord:'Runde',
+  yes:['Spot on! 👌','Cracking answer!','Proper good, mate.','Bang on! 🎯','Lovely jubbly!','Top marks 🍻'],
+  no:['Oh dear… 😬','Not quite, love.','Bit of a howler, that.','Bless you for trying.','Wrong-o!','Hmm, no. Next!'],
+  intro:'Drei Runden im Pub. Deine Gegner reden britischen Slang, du weißt, was gemeint ist.',
+  prep:['Warm-up Pint','Bist du bereit fürs Quiz?','Ein Patzer wird verziehen.'],
+  pass:'Next round! 🍻',passLine:(n,st,nx)=>n+' ist geschlagen. Nächste Runde: '+st+' gegen '+nx+'.',
+  lose:'Last orders! 🔔',loseFace:'🔔',loseLine:n=>n+' hat dich rausgequizzt. Das Quiz beginnt wieder bei der ersten Runde.',
+  win:'Pub Champions! 🏆',winLine:'Du hast alle drei Runden gewonnen.',prize:['cup','Quiz-Pokal','Tippe, um den Pokal zu heben'],
+  wall:'Pub-Pokale',unit:['Sieg','Siege'],next:'Zur nächsten Runde'},
+ bronx:{name:'Bronx Block Party',kick:'Street-Party',face:'🎧',topics:['Yo, What’s Good?','Vice Vibes','No Cap'],
+  stages:[['boom','Stoop','Vor dem Haus mit den Nachbarn',6,3],['city','Bodega','Sandwich, Katze, Smalltalk',7,3],['mic','Rooftop Jam','DJ und Lichterketten · das Finale',8,2]],
+  cast:[['🎧','DJ Nova','Legt seit der Highschool auf'],['🏀','Marcus','Spielt jeden Abend am Court'],['🐈','Rosa','Führt die Bodega, kennt alle'],['🎨','Jay','Malt Murals an jede freie Wand'],['🛼','Tasha','Rollt die ganze Avenue runter'],['🎤','Lil Tito','Freestylt bei jeder Gelegenheit']],
+  plus:['🔥','Hype','Hype'],minus:['🧊','Cringe','Cringe'],meter:'Hype',stageWord:'Station',
+  yes:['Yo, that’s fire! 🔥','Facts. 💯','You’re mad smart.','Deadass! 🙌','Okay, you from the block?','Bet. 😎'],
+  no:['Nah… 😬','That ain’t it.','Who sent you? 😂','Yikes. Mad cringe.','Bro… no.','Kinda sus. 🤨'],
+  intro:'Drei Stationen im Block. Die Nachbarschaft redet New Yorker Slang, du hältst mit.',
+  prep:['Fresh Fit','Bist du fresh genug?','Ein Cringe-Moment wird verziehen.'],
+  pass:'You’re good, fam! 🔥',passLine:(n,st,nx)=>n+' feiert dich. Weiter zur '+st+' mit '+nx+'.',
+  lose:'Party’s over 🚫',loseFace:'🚫',loseLine:n=>n+' hat dich aus dem Block geschickt. Die Party beginnt wieder am Stoop.',
+  win:'King of the Block! 👑',winLine:'Der ganze Block feiert dich.',prize:['mic','Goldenes Mikro','Tippe, um das Mikro hochzuhalten'],
+  wall:'Goldene Mikros',unit:['Mikro','Mikros'],next:'Zur nächsten Station'},
+ gen:{name:'Gen Clash',kick:'Generationen-Duell',face:'⚡',topics:['Aura Points','It’s Giving','Totally Rad!','Unc Status'],
+  stageTopics:[['Aura Points'],['It’s Giving','No Cap'],['Totally Rad!','Unc Status']],
+  stages:[['phone','Gen Alpha','Aura, Rizz und Sigma',6,3],['star','Gen Z','No cap, it’s giving',7,3],['boom','Millennials & Boomer','Totally rad · das Finale',8,2]],
+  cast:[['🧒','Mia','12, lebt auf Video-Apps'],['🎮','Ben','14, sagt alles mit Aura'],['💅','Lea','22, immer on'],['🧢','Finn','25, sagt fr fr in jedem Satz'],['📼','Karin','52, hat noch Kassetten'],['🕺','Uwe','60, findet alles totally rad']],
+  stageCast:[[0,1],[2,3],[4,5]],
+  plus:['⚡','Aura','Aura'],minus:['💀','Cringe','Cringe'],meter:'Aura',stageWord:'Runde',
+  yes:['Slay! 💅','W rizz.','Okay, sigma 😎','No cap, correct.','Bussin. 🔥','Rad, dude!'],
+  no:['L + ratio 💀','That’s so cringe.','Ok boomer. 😂','Bro is lost.','Not you trying… 😭','Major ick.'],
+  intro:'Drei Generationen, drei Slang-Welten. Du verstehst alle, von Gen Alpha bis Boomer.',
+  prep:['Vibe Check','Stimmt dein Vibe?','Ein Cringe-Moment wird verziehen.'],
+  pass:'Generation geknackt! ⚡',passLine:(n,st,nx)=>n+' ist beeindruckt. Weiter mit '+st+': '+nx+'.',
+  lose:'Total cringe 💀',loseFace:'💀',loseLine:n=>n+' hat dich abgehängt. Der Clash beginnt wieder bei Gen Alpha.',
+  win:'Generation Legend! 👑',winLine:'Du sprichst jetzt jede Generation.',prize:['crown','Aura-Krone','Tippe, um die Krone aufzusetzen'],
+  wall:'Aura-Kronen',unit:['Krone','Kronen'],next:'Zur nächsten Generation'},
+ bot:{name:'Bot or Not',kick:'Gerichtsshow',face:'⚖️',topics:['Bot Banter','Slopaganda','Main Character Energy'],
+  stages:[['scale','Vorverhandlung','Erste Fragen an dich',6,3],['phone','Kreuzverhör','Die Anklage wird scharf',7,3],['gavel','Urteil','Letzte Chance · das Finale',8,2]],
+  cast:[['👩‍⚖️','Richterin Byte','Glaubt keinem Chatbot'],['🕵️','Agent Prompt','Jagt Fakes seit Jahren'],['🤖','Ankläger X-9','Ein Bot, der Bots anklagt'],['🦉','Professor Owl','Stellt nur Fangfragen'],['📰','Reporterin Lu','Schreibt über jedes Urteil'],['🧑‍💻','Hackerin Pixel','Findet jeden Fake']],
+  plus:['✅','Beweis','Beweise'],minus:['⚠️','Verdacht','Verdachtsmomente'],meter:'Menschlichkeit',stageWord:'Sitzung',
+  yes:['Very human. 🧠','Objection overruled! ✅','That sounds human.','Noted. Convincing.','The court is impressed.','No bot would say that.'],
+  no:['Beep boop? 🤖','Suspicious…','Objection sustained! ⚠️','That’s what a bot would say.','Hmm. Very robotic.','The jury looks worried.'],
+  intro:'Du stehst vor Gericht: Bist du ein Bot? Beweise mit echtem Slang, dass du ein Mensch bist.',
+  prep:['Beweisaufnahme','Hast du deine Beweise?','Ein Verdacht wird fallen gelassen.'],
+  pass:'Weiter im Verfahren ⚖️',passLine:(n,st,nx)=>n+' ist überzeugt. Nächste Sitzung: '+st+' mit '+nx+'.',
+  lose:'Urteil: Bot! 🤖',loseFace:'🤖',loseLine:n=>n+' hält dich für einen Bot. Das Verfahren beginnt von vorn.',
+  win:'Freispruch: 100 % Mensch! 🎉',winLine:'Das Gericht erklärt dich offiziell zum Menschen.',prize:['gavel','Richterhammer','Tippe, um den Hammer fallen zu lassen'],
+  wall:'Freisprüche',unit:['Freispruch','Freisprüche'],next:'Zur nächsten Sitzung'}}
+const cupKeys=Object.keys(cupShows)
+// Alte Namen bleiben für Tests und gespeicherte Abläufe erhalten
+const mogDates=cupShows.mog.stages,mogPeople=cupShows.mog.cast
+let mog=null,cupKey='mog'
+function cupState(k=cupKey){
+ const blank=()=>({round:0,who:null,log:[],wins:0,tries:0,best:0,wall:[]})
+ if(k==='mog'){state.mog??=blank();state.mog.wall??=[];return state.mog}
+ state.cupx??={};state.cupx[k]??=blank();state.cupx[k].wall??=[];return state.cupx[k]
+}
+function mogState(){return cupState('mog')}
+function cupTopics(k,stage){const c=cupShows[k],names=c.stageTopics?.[stage]||c.topics;return names.map(n=>topics.indexOf(n)).filter(t=>t>=0)}
+// Schwierigkeit: Stilebene (1 formell … 5 derb) und Länge des Ausdrucks
+function cupLevel(id){const u=typeof usageOf==='function'?usageOf(id):null;return (u?.level||3)*10+bank[id].a[0].length/3}
+function cupPool(k,stage,n,easy){
+ const ok=id=>id!=null&&bank[id]&&bank[id].a[0].length<=70
+ const tier=list=>{const s=[...new Set(list)].filter(ok).sort((a,b)=>cupLevel(a)-cupLevel(b)),t=easy?0:stage,a=Math.floor(s.length*t/3),z=Math.max(a+n+6,Math.floor(s.length*(t+1)/3));return shuffle(s.slice(Math.max(0,Math.min(a,s.length-n-6)),z))}
+ const pref=tier(cupTopics(k,stage).flatMap(t=>decks[t]||[])),rest=tier(allCards),ids=[]
+ for(let i=0;ids.length<n+6&&i<pref.length+rest.length;i++){const id=ids.length%3<2&&pref.length?pref.shift():rest.shift()??pref.shift();if(ok(id)&&!ids.includes(id))ids.push(id)}
  return ids
 }
 function mogMsg(id){const ex=bank[id].a[2]||'';return ex&&ex.length<=120&&!ex.includes(' — ')?ex:bank[id].a[0]}
-function mogHub(){
- show(8);const s=mogState(),fresh=!s.who
- const path=mogDates.map(([e,t,sub],i)=>`<li class="${i<s.round?'done':i===s.round&&!fresh?'now':''}"><span aria-hidden="true">${i<s.round?'💘':e}</span><span><b>${t}</b><small>${i<s.round?'Geschafft · '+s.log[i]:i===s.round&&!fresh?'mit '+mogPeople[s.who[i]][1]+' '+mogPeople[s.who[i]][0]:sub}</small></span></li>`).join('')
- app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
- <section class="mogHero"><small>Turnier · Dating-Show</small><h1 lang="en">Match or Ghost</h1><p>Drei Dates bis zum Match. Dein Date schreibt dir, du erkennst, was gemeint ist.</p>
- <details class="mogRules"><summary>So funktioniert’s</summary><p>Jede richtige Antwort bringt ein Herz ❤️, eine sehr schnelle sogar einen Spark ✨ mit zwei Herzen. Jede falsche ist eine Red Flag 🚩. Beim Coffee Date und beim Dinner sind drei Red Flags erlaubt, beim Rooftop-Finale nur zwei. Wer zu viele sammelt, wird geghostet, und die Show beginnt von vorn.</p></details></section>
- <ol class="mogPath">${path}</ol>
- ${s.wins?`<p class="mogWins">💘 Matches bisher: <b>${s.wins}</b>${s.best?' · Bestes Finale: '+s.best+' ❤️':''}</p>`:''}
- <button class="cta full" onclick="mogGo()">${fresh?'Show starten':'Date '+(s.round+1)+' starten'} ${icon('arrow')}</button>
- ${fresh?'':`<button class="textAction" onclick="mogQuit()">Show abbrechen</button>`}</div>`
+const cupDay=()=>typeof dayKey==='function'?dayKey():new Date().toISOString().slice(0,10)
+function cupPolaroids(k,max=6){
+ const c=cupShows[k],w=cupState(k).wall.slice(-max).reverse()
+ return w.length?`<div class="cupWall" data-cup="${k}">${w.map(e=>`<figure class="polaroid"><span aria-hidden="true">${e.w.map(i=>c.cast[i]?.[0]||'').join('')}</span><figcaption><b>${e.h} ${c.plus[0]}</b>${pretty(e.d)}</figcaption></figure>`).join('')}</div>`:''
 }
-function mogQuit(){if(!confirm('Show wirklich abbrechen? Du startest dann wieder beim Coffee Date.'))return;const s=mogState();s.round=0;s.who=null;s.log=[];save();mogHub()}
-function mogGo(){
- const s=mogState();if(!s.who){s.who=shuffle([0,1,2,3,4,5]).slice(0,3);s.round=0;s.log=[];s.tries++}
- const [,, ,n,flags]=mogDates[s.round],ids=mogPool(n)
- mog={round:s.round,who:mogPeople[s.who[s.round]],ids,j:0,n,flags,red:0,hearts:0,sparks:0,busy:false,chat:[],opts:bossOptions(ids[0]),at:0}
+function cupHub(k=cupKey){
+ cupKey=k;show(8);const c=cupShows[k],s=cupState(k),fresh=!s.who
+ const path=c.stages.map(([e,t,sub],i)=>`<li class="${i<s.round?'done':i===s.round&&!fresh?'now':''}"><span class="mogStep" aria-hidden="true">${icon(i<s.round?'heart':e)}</span><span><b>${t}</b><small>${i<s.round?'Geschafft · '+s.log[i]:i===s.round&&!fresh?'mit '+c.cast[s.who[i]][1]+' '+c.cast[s.who[i]][0]:sub}</small></span></li>`).join('')
+ app.innerHTML=`<div class="playground mogPage" data-cup="${k}"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
+ <section class="mogHero"><span class="mogHost" aria-hidden="true"><img src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""><i>${icon('mic')}</i></span><small>Turnier · ${c.kick}</small><h1 lang="en">${c.name}</h1><p>${c.intro}</p>
+ <details class="mogRules"><summary>So funktioniert’s</summary><p>Vor jeder Runde gibt es ein kurzes Warm-up, den ${c.prep[0]}, mit drei leichten Wörtern. Alle richtig: ${c.prep[2]}</p><p>Jede richtige Antwort bringt ${c.plus[0]} ${c.plus[1]}, eine sehr schnelle sogar doppelt. Jede falsche bringt ${c.minus[0]} ${c.minus[1]}. In den ersten beiden Runden sind drei erlaubt, im Finale nur zwei. Die Wörter werden von Runde zu Runde schwerer. Wer zu viele sammelt, fliegt raus, und die Show beginnt von vorn.</p></details></section>
+ <ol class="mogPath">${path}</ol>
+ ${s.wins?`<p class="mogWins">${c.face} ${c.unit[s.wins===1?0:1]} bisher: <b>${s.wins}</b>${s.best?' · Bestes Finale: '+s.best+' '+c.plus[0]:''}</p>`:''}
+ <button class="cta full" onclick="cupGo('${k}')">${fresh?'Show starten':c.stageWord+' '+(s.round+1)+' starten'} ${icon('arrow')}</button>
+ ${fresh?'':`<button class="textAction" onclick="cupQuit('${k}')">Show abbrechen</button>`}
+ ${s.wall.length?`<h2 class="playHead">${c.wall}<span>${s.wall.length}</span></h2>${cupPolaroids(k)}`:''}</div>`
+}
+function mogHub(){cupHub('mog')}
+function cupQuit(k=cupKey){if(!confirm('Show wirklich abbrechen? Du startest dann wieder bei Runde 1.'))return;const s=cupState(k);s.round=0;s.who=null;s.log=[];save();cupHub(k)}
+const mogQuit=()=>cupQuit('mog')
+function cupGo(k=cupKey,skipPrep){
+ cupKey=k;const c=cupShows[k],s=cupState(k)
+ if(!s.who){s.who=c.stageCast?c.stageCast.map(g=>g[Math.floor(Math.random()*g.length)]):shuffle([0,1,2,3,4,5]).slice(0,3);s.round=0;s.log=[];s.tries++}
+ const [,, ,n,flags]=c.stages[s.round]
+ if(!skipPrep){const ids=cupPool(k,s.round,3,true).slice(0,3);mog={key:k,prep:true,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n:3,flags:99,red:0,hearts:0,sparks:0,busy:false,chat:[],opts:bossOptions(ids[0]),at:0,bonus:0};save();show(8);drawMog();return}
+ const bonus=mog?.prep&&mog.key===k?mog.bonus:0,ids=cupPool(k,s.round,n)
+ mog={key:k,round:s.round,who:c.cast[s.who[s.round]],ids,j:0,n,flags:flags+bonus,bonus,red:0,hearts:0,sparks:0,busy:false,chat:[],opts:bossOptions(ids[0]),at:0}
  save();show(8);drawMog()
 }
+const mogGo=()=>cupGo('mog')
+function prepDone(){
+ const m=mog,c=cupShows[m.key],perfect=m.red===0;m.bonus=perfect?1:0
+ app.innerHTML=`<div class="playground mogPage" data-cup="${m.key}"><button class="back" onclick="cupHub('${m.key}')">${icon('back')} ${c.name}</button>
+ <section class="box roundEnd prepEnd"><small>${c.prep[0]}</small><p class="bossBig" aria-hidden="true">${perfect?'✨':'👍'}</p>
+ <p class="grade">${perfect?'Perfekt vorbereitet!':'Okay, das reicht.'}</p><p class="gradeLine">${perfect?c.prep[2]:'Ohne Bonus, aber bereit.'} Gleich geht’s los mit ${m.who[1]} ${m.who[0]}.</p>
+ <button class="cta full againBtn" onclick="cupGo('${m.key}',true)">${c.stageWord} starten ${icon('arrow')}</button></section></div>`
+}
 function drawMog(){
- const m=mog,[face,name,bio]=m.who,[de,dt,dsub]=mogDates[m.round]
- if(m.red>=m.flags||m.j>=m.n)return finishMog()
+ const m=mog,c=cupShows[m.key],[face,name,bio]=m.who,[,dt]=c.stages[m.round]
+ if(m.prep&&m.j>=m.n)return prepDone()
+ if(!m.prep&&(m.red>=m.flags||m.j>=m.n))return finishMog()
  const id=m.ids[m.j];m.at=performance.now()
- app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="mogHub()">${icon('back')} Match or Ghost</button>
- <section class="mogTop"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${de} ${dt} · Date ${m.round+1}/3</small><b>${name}</b><span>${bio}</span></span></section>
- <div class="mogBar"><span aria-label="${m.hearts} Herzen">❤️ ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} Red Flags">${'🚩'.repeat(m.red)}<span class="lost">${'🏳️'.repeat(m.flags-m.red)}</span></span><span>Nachricht ${m.j+1}/${m.n}</span></div>
+ if(m.prep){app.innerHTML=`<div class="playground mogPage" data-cup="${m.key}"><button class="back" onclick="cupHub('${m.key}')">${icon('back')} ${c.name}</button>
+ <section class="mogTop prepTop"><span class="mogFace" aria-hidden="true">${icon('star')}</span><span class="mogWho"><small>Warm-up · ${dt}</small><b>${c.prep[1]}</b><span>Karte ${m.j+1} von 3 · ohne Risiko</span></span></section>
+ <p class="mogAsk">Was bedeutet <b lang="en">${bank[id].a[0]}</b>?</p>
+ <div class="bossOpts">${m.opts.map(x=>`<button class="box choice" onclick="mogPick(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
+ <p class="swResult" role="status" id="mogRes"></p><button class="textAction prepSkip" onclick="cupGo('${m.key}',true)">Warm-up überspringen</button></div>`;return}
+ const pct=Math.min(100,Math.round(100*m.hearts/(m.n*2)))
+ app.innerHTML=`<div class="playground mogPage" data-cup="${m.key}"><button class="back" onclick="cupHub('${m.key}')">${icon('back')} ${c.name}</button>
+ <section class="mogTop"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${dt} · ${c.stageWord} ${m.round+1}/3</small><b>${name}</b><span>${bio}</span></span><span class="cupLive" aria-hidden="true"><i></i>Live</span></section>
+ <div class="mogBar"><span aria-label="${m.hearts} ${c.plus[2]}">${c.plus[0]} ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} ${c.minus[2]}">${c.minus[0].repeat(m.red)}<span class="lost">${'🏳️'.repeat(Math.max(0,m.flags-m.red))}</span></span><span>Nachricht ${m.j+1}/${m.n}</span></div>
+ <div class="cupMeter" role="img" aria-label="${c.meter} ${pct} Prozent"><span>${c.meter}</span><i style="--p:${pct}%"></i></div>
  <div class="mogChat" aria-live="polite">${m.chat.slice(-2).join('')}<div class="mogMsg them"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div></div>
  <p class="mogAsk">Was meint ${name} mit <b lang="en">${bank[id].a[0]}</b>?</p>
  <div class="bossOpts">${m.opts.map(x=>`<button class="box choice" onclick="mogPick(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
@@ -602,39 +693,61 @@ function drawMog(){
 }
 function mogPick(x,el){
  const m=mog;if(!m||m.busy||page!==8)return;m.busy=true
- const id=m.ids[m.j],ok=x===id,fast=ok&&performance.now()-m.at<2500,[,name]=m.who
+ const c=cupShows[m.key],id=m.ids[m.j],ok=x===id,fast=ok&&!m.prep&&performance.now()-m.at<[3000,2500,2000][m.round],[,name]=m.who
  document.querySelectorAll('.bossOpts button').forEach(b=>{b.disabled=true;if(b===el)b.classList.add(ok?'yes':'no','tapHit')})
  if(!ok)[...document.querySelectorAll('.bossOpts button')].find(b=>b.textContent===bank[id].a[1])?.classList.add('yes','reveal')
- if(ok){m.hearts+=fast?2:1;if(fast)m.sparks++;state.bonusXp=(state.bonusXp||0)+5}else{m.red++;if(!state.errors.includes(id))state.errors.push(id)}
- const reply=ok?mogYes[(m.j+m.round)%mogYes.length]:mogNo[(m.j+m.round)%mogNo.length]
- m.chat.push(`<div class="mogMsg them past"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div>`,`<div class="mogMsg me ${ok?'good':'bad'}">${bank[x].a[1]}</div><div class="mogMsg them react"><b lang="en">${reply}</b></div>`)
+ if(ok){m.hearts+=fast?2:1;if(fast)m.sparks++;state.bonusXp=(state.bonusXp||0)+(m.prep?2:5)}else{m.red++;if(!state.errors.includes(id))state.errors.push(id)}
  const res=document.getElementById('mogRes')
- if(res)res.innerHTML=ok?(fast?'✨ Spark! Zwei Herzen.':'❤️ Passt!'):`🚩 Red Flag · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`
+ if(m.prep){if(res)res.innerHTML=ok?'✓ Sitzt!':`Fast · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`}
+ else{
+  const reply=ok?c.yes[(m.j+m.round)%c.yes.length]:c.no[(m.j+m.round)%c.no.length]
+  m.chat.push(`<div class="mogMsg them past"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div>`,`<div class="mogMsg me ${ok?'good':'bad'}">${bank[x].a[1]}</div><div class="mogMsg them react"><b lang="en">${reply}</b></div>`)
+  if(res)res.innerHTML=ok?(fast?`✨ Doppelt! Zwei ${c.plus[2]}.`:c.plus[0]+' Passt!'):`${c.minus[0]} ${c.minus[1]} · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`
+ }
  const face=document.getElementById('mogFace');face?.classList.add(ok?'laugh':'hurt')
  try{answerFeedback(ok);playAnswer(ok,0)}catch{}
- if(typeof gameFx==='function')gameFx('boss',ok,face,fast)
+ if(!m.prep&&typeof gameFx==='function')gameFx('boss',ok,face,fast)
  save();points.innerHTML=pointsLabel()
- setTimeout(()=>{if(mog!==m||page!==8)return;m.j++;m.busy=false;if(m.j<m.ids.length)m.opts=bossOptions(m.ids[m.j]);drawMog()},ok?1000:1800)
+ setTimeout(()=>{if(mog!==m||page!==8)return;m.j++;m.busy=false;if(m.j<m.ids.length)m.opts=bossOptions(m.ids[m.j]);drawMog()},ok?(m.prep?700:1000):1800)
 }
 function finishMog(){
- const m=mog,s=mogState(),[face,name]=m.who,[,dt]=mogDates[m.round],ghosted=m.red>=m.flags,final=m.round===2&&!ghosted
- let head,line,btnTxt,action
- if(ghosted){s.round=0;s.who=null;s.log=[];head='Ghosted 👻';line=name+' hat dich auf „gelesen“ gelassen. Die Show beginnt wieder beim Coffee Date.';btnTxt='Neue Show';action='mogGo()'}
- else{s.log[m.round]=m.hearts+' ❤️';if(final){s.wins=(s.wins||0)+1;s.best=Math.max(s.best||0,m.hearts);s.round=0;s.who=null;s.log=[];state.bonusXp=(state.bonusXp||0)+100;head='It’s a Match! 💘';line='Du hast alle drei Dates gerockt. +100 XP Bonus!';btnTxt='Neue Show';action='mogGo()'}
-  else{s.round++;const nx=mogPeople[s.who[s.round]];head='Second date? Yes! ❤️';line=name+' will dich wiedersehen. Als Nächstes: '+mogDates[s.round][1]+' mit '+nx[1]+' '+nx[0]+'.';btnTxt='Zum nächsten Date';action='mogGo()'}}
+ const m=mog,k=m.key,c=cupShows[k],s=cupState(k),[face,name]=m.who,[,dt]=c.stages[m.round],out=m.red>=m.flags,final=m.round===2&&!out
+ let head,line,btnTxt
+ if(out){s.round=0;s.who=null;s.log=[];head=c.lose;line=c.loseLine(name);btnTxt='Neue Show'}
+ else{s.log[m.round]=m.hearts+' '+c.plus[0];if(final){s.wins=(s.wins||0)+1;s.best=Math.max(s.best||0,m.hearts);s.wall.push({d:cupDay(),h:m.hearts,w:[...s.who]});s.wall=s.wall.slice(-24);s.round=0;s.who=null;s.log=[];state.bonusXp=(state.bonusXp||0)+100;head=c.win;line=c.winLine+' +100 XP Bonus!';btnTxt='Neue Show'}
+  else{s.round++;const nx=c.cast[s.who[s.round]];head=c.pass;line=c.passLine(name,c.stages[s.round][1],nx[1]+' '+nx[0]);btnTxt=c.next}}
  save();points.innerHTML=pointsLabel()
- lastShare=`Chufflet · Match or Ghost\n${face} ${dt} mit ${name}: ${ghosted?'ghosted 👻':final?'It’s a Match! 💘':'Second date ❤️'}\n❤️ ${m.hearts} · 🚩 ${m.red}${m.sparks?' · ✨ '+m.sparks:''}\n${appUrl}`
- app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="mogHub()">${icon('back')} Match or Ghost</button>
- <section class="box roundEnd"><small>${dt} · ${name}</small><p class="bossBig" aria-hidden="true">${ghosted?'👻':final?'💘':face}</p>
+ lastShare=`Chufflet · ${c.name}\n${face} ${dt} mit ${name}: ${head}\n${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks:''}\n${appUrl}`
+ app.innerHTML=`<div class="playground mogPage" data-cup="${k}"><button class="back" onclick="cupHub('${k}')">${icon('back')} ${c.name}</button>
+ <section class="box roundEnd"><small>${dt} · ${name}</small><p class="bossBig" aria-hidden="true">${out?c.loseFace:final?c.face:face}</p>
  <p class="grade" lang="en">${head}</p><p class="gradeLine">${line}</p>
- <p class="xpLine">❤️ ${m.hearts} · 🚩 ${m.red}${m.sparks?' · ✨ '+m.sparks+' Sparks':''}</p>
- <button class="cta full againBtn" onclick="${action}">${btnTxt} ${icon('arrow')}</button>
+ <p class="xpLine">${c.plus[0]} ${m.hearts} · ${c.minus[0]} ${m.red}${m.sparks?' · ✨ '+m.sparks+'× doppelt':''}</p>
+ <button class="cta full againBtn" onclick="cupGo('${k}')">${btnTxt} ${icon('arrow')}</button>
  <div class="endLinks"><button class="textAction" onclick="shareRound()">Ergebnis teilen</button><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
  mog=null
- if(typeof checkLevelUp==='function')checkLevelUp()
- if(final&&typeof fxRun==='function'&&!document.querySelector('.levelUp'))setTimeout(()=>fxRun('goal','It’s a Match!'),250)
+ if(final)cupCeremony(k,s.wall.length)
+ else if(typeof checkLevelUp==='function')checkLevelUp()
 }
-function mogCard(){
- const s=state.mog||{round:0,who:null,wins:0},on=!!s.who
- return `<button class="bossCard mogCard" onclick="mogHub()"><span class="bossFace" aria-hidden="true">💘</span><span><small>Turnier · Dating-Show${s.wins?' · '+s.wins+(s.wins===1?' Match':' Matches'):''}</small><b lang="en">Match or Ghost</b><span>${on?'Weiter mit Date '+(s.round+1)+' von 3':'Drei Dates bis zum Match · Sieg: +100 XP'}</span></span>${icon('arrow')}</button>`
+// Siegerehrung: Preis antippen, er wird gehoben, Konfetti, kurze Vibration
+function cupCeremony(k,n){
+ const c=cupShows[k],el=document.createElement('div')
+ el.className='cupCeremony';el.dataset.cup=k;el.setAttribute('role','dialog');el.setAttribute('aria-label',c.win)
+ el.innerHTML=`<div class="cerCard"><small>${c.name} · ${n}. ${c.unit[0]}</small><h2 lang="en">${c.win}</h2><button class="cerPrize" aria-label="${c.prize[2]}">${icon(c.prize[0])}</button><p>${c.prize[2]}</p><button class="textAction cerClose">Weiter</button></div>`
+ const close=()=>{el.remove();if(typeof checkLevelUp==='function')checkLevelUp()}
+ el.querySelector('.cerPrize').onclick=e=>{const b=e.currentTarget;if(b.classList.contains('lifted'))return close();b.classList.add('lifted');el.querySelector('p').textContent='Gehört dir! '+c.prize[1]+' steht jetzt in deiner Vitrine. Tippe nochmal zum Weitermachen.';try{navigator.vibrate?.([30,40,60])}catch{};if(typeof fxRun==='function')fxRun('goal',c.win)}
+ el.querySelector('.cerClose').onclick=close
+ document.body.appendChild(el);setTimeout(()=>el.querySelector('.cerPrize')?.focus(),50)
+}
+function cupCard(k,big){
+ const c=cupShows[k],s=k==='mog'?(state.mog||{who:null,wins:0}):(state.cupx?.[k]||{who:null,wins:0}),on=!!s.who
+ return `<button class="bossCard cupCard ${k}Card${k==='mog'?' mogCard':''}${big?'':' slim'}" onclick="cupHub('${k}')"><span class="bossFace" aria-hidden="true">${c.face}</span><span><small>Turnier · ${c.kick}${s.wins?' · '+s.wins+' '+c.unit[s.wins===1?0:1]:''}</small><b lang="en">${c.name}</b><span>${on?'Weiter mit '+c.stageWord+' '+(s.round+1)+' von 3':'3 Runden · Sieg:&nbsp;+100&nbsp;XP'}</span></span>${icon('arrow')}</button>`
+}
+function mogCard(){return cupCard('mog',1)}
+function cupCards(){
+ const rest=cupKeys.slice(1)
+ return cupCard('mog',1)+`<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>cupShows[k].face).join(' ')}</small></summary>${rest.map(k=>cupCard(k)).join('')}</details>`
+}
+function cupVitrine(){
+ const rows=cupKeys.filter(k=>(k==='mog'?state.mog:state.cupx?.[k])?.wall?.length)
+ return `<h2>Turnier-Vitrine</h2><p class="hint">${rows.length?'Jeder Turniersieg bekommt ein Erinnerungsfoto.':'Gewinne ein Turnier im Playground, dann steht hier dein erstes Erinnerungsfoto.'}</p>`+rows.map(k=>`<p class="cupWallHead">${cupShows[k].wall}</p>${cupPolaroids(k,12)}`).join('')
 }

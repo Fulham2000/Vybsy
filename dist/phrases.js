@@ -1007,7 +1007,7 @@ the camera eats first|erst fotografieren, dann essen|Wait, the camera eats first
 resting brunch face|grimmiger Blick beim Brunch|That’s just my resting brunch face.`.split('\n').forEach(line=>bank.push({i:bank.length,t:19,a:line.split('|')}));
 
 topics.push(...["Maxxing Out", "Unc Status", "Slopaganda", "Beige Flag Bingo", "Canon Event", "Cortisol-Coded", "Main Character Energy"])
-topicHints.push(...["Selbstoptimierung & Wellness-Wahn", "Slang, bei dem du dich alt fühlst", "KI-Müll & Fake-Content", "Schräge Date-Macken", "Peinlich, aber jeder erlebt’s", "Stress & Montagsgefühle", "Drama & Selbstinszenierung"])
+topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-Müll & Fake-Content", "Schräge Date-Macken", "Peinlich, aber normal", "Stress & Montagsgefühle", "Drama & Ego-Show"])
 ;[
  [
   "What are you maxxing out?",

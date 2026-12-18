@@ -97,7 +97,7 @@ function scenery(){
  sky.dataset.kind=winter?'snow':miami?'neon':'stars'
  if(!winter&&!miami&&!state.night)return
  const decor=winter?['❄','❅','•','❆','•','❄']:miami?['✦','◆','✧','✦','●','✧']:['✦','⋆','✧']
- const bits=Array.from({length:winter?54:miami?16:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
+ const bits=Array.from({length:winter?32:miami?16:20},(_,i)=>'<i style="left:'+(i*37%100)+'%;top:'+(i*61%100)+'%;font-size:'+(10+i%10)+'px;animation-delay:-'+(i*1.73)+'s;animation-duration:'+(9+i%9)+'s">'+decor[i%decor.length]+'</i>').join('')
  sky.className=state.skyMotion?'animate':''
  sky.innerHTML=(state.skyMotion?bits:'')+(state.season===1?xmasDecor()+sleigh:'')
 }

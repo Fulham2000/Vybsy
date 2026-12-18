@@ -2037,3 +2037,142 @@ html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 .night .mogMsg.them{background:#2e2d36;color:#fff}
 .mogAsk{font-size:.8824rem;margin:6px 2px 10px}
 @media (prefers-reduced-motion:reduce){.mogFace.hurt,.mogFace.laugh{animation:none}}
+/* 5.80 Design-Audit: kritisch und Feinschliff */
+header{position:relative;z-index:2}
+body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
+#skyline[data-kind="snow"] i{opacity:.55}
+.night #app .featPlay{background:linear-gradient(135deg,color-mix(in srgb,var(--tile,#ffe9a8) 22%,#1c1c22),#22222a);border-color:#ffffff1f;color:#f3f3f6;box-shadow:0 14px 26px -20px #000}
+.night #app .featPlay small,.night #app .featPlay b{color:#fff}
+.night #app .featPlay>span:nth-child(2)>span{color:#c9c9d2}
+.night #app .featPlay>svg{background:#fff;stroke:#191a17}
+.featPlay .x2{font-style:normal;display:inline-block;vertical-align:2px;margin-left:4px;padding:2px 7px;border-radius:8px;background:#191a17;color:#e5ff7a;font-size:.6471rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.night #app .featPlay .x2{background:#e5ff7a;color:#191a17}
+#app .tile:has(>.tSticker)>svg:nth-child(2){display:none}
+#app .tSticker{right:12px}
+.hero>img[src$="mascot-punk-hang.webp"]{-webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 24%);mask-image:linear-gradient(90deg,transparent 4%,#000 24%)}
+.jumpBar{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+@media (max-width:360px){.homeStrip .qName{display:none}}
+.homeStrip .qNext{white-space:nowrap}
+.spotGroup.open .tile.extra{animation:spotIn .42s cubic-bezier(.3,1.4,.5,1) both}
+.spotGroup.open .tile.extra:nth-child(6){animation-delay:.04s}.spotGroup.open .tile.extra:nth-child(7){animation-delay:.08s}.spotGroup.open .tile.extra:nth-child(8){animation-delay:.12s}
+@keyframes spotIn{from{opacity:0;transform:translateY(10px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.spotGroup.open .tile.extra{animation:none}}
+#app :is(.bossCard,.mogHero){border-width:1px;border-color:#19181a40;box-shadow:0 10px 24px -16px #3a1460}
+#app .metrics b.nil{font-size:1rem;color:var(--muted)}
+#app .hearts .circle:first-child{background:#ffe3ea;color:#c2185b}
+#app .hearts .circle:last-child{background:#ece7ff;color:#5b3fd0}
+.night #app .hearts .circle:first-child{background:#4a2030;color:#ff9ab8}
+.night #app .hearts .circle:last-child{background:#2c2550;color:#c9b8ff}
+#app .usageBox summary{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#app .usageBox .uLabel{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border-radius:15px;background:#6a4fd814;text-decoration:none;font-size:.7647rem}
+.night #app .usageBox .uLabel{background:#c9b8ff1f}
+@media (max-height:700px){
+ body[data-page="4"] header{display:none}
+ body[data-page="4"]{padding-top:calc(env(safe-area-inset-top) + 6px)}
+ #app .quiz h1{font-size:1.45rem;margin:4px 0}
+ #app .quiz .box{padding:10px 14px;margin:6px 0}
+ #app .quiz .box .row{min-height:0}
+ #app .quiz .circle{width:38px;height:38px;padding:7px}
+ #app .quiz .usageBox:not([open]) .uChips{display:none}
+ #app .quiz .usageBox summary{min-height:36px}
+ #app .quiz .exampleReveal{min-height:36px;padding:4px 0}
+ #app .quiz .choice{padding:10px 14px;margin:3px 0;min-height:44px}
+ #app .quiz>.bar{margin:8px 0}
+}
+.night #app .featPlay .tileIco{background:#ffffff1f;color:#fff}
+.night #app .featPlay .tileIco svg{stroke:#fff}
+.pulseChip{background:none!important;box-shadow:none!important;border:0!important}
+#app .award:not(.earned) .pin{filter:grayscale(1);opacity:.5}
+#app .award b{text-wrap:balance}
+#app .lootSwitch{grid-template-columns:repeat(4,minmax(0,1fr))}
+[data-setting="season"]{flex-wrap:wrap;justify-content:center}
+[data-setting="season"] button{flex:0 1 calc(33.333% - 3px);display:inline-flex;align-items:center;justify-content:center;gap:6px}
+[data-setting="season"] button::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0002}
+[data-setting="season"] button:nth-child(1)::before{background:#c8f560}
+[data-setting="season"] button:nth-child(2)::before{background:linear-gradient(135deg,#c8102e 50%,#1f7a3a 50%)}
+[data-setting="season"] button:nth-child(3)::before{background:linear-gradient(135deg,#ff4fa3,#29d3e0)}
+[data-setting="season"] button:nth-child(4)::before{background:#8fb7d8}
+[data-setting="season"] button:nth-child(5)::before{background:#0a5cff}
+.mascotRow{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+:root{--ease:cubic-bezier(.25,.1,.25,1);--spring:cubic-bezier(.3,1.4,.5,1)}
+#app.pageIn>*{animation:pageIn .32s var(--ease) both}
+@keyframes pageIn{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){#app.pageIn>*{animation:none}}
+#app :is(.tileScore,.mogBar,.lootCounts,.metrics,.fact b,.qHead,.qNext,.bossCard small,.counter){font-variant-numeric:tabular-nums}
+/* 5.80 Turniere: Show-Farben, Host, Live-Anzeige, Warm-up, Zeremonie, Vitrine */
+[data-cup]{--cA:#e8457c;--cB:#7a32e6;--cK:#fff3c4}
+[data-cup="pub"],.pubCard{--cA:#1f6a45;--cB:#0e3324;--cK:#ffd76a}
+[data-cup="bronx"],.bronxCard{--cA:#f08a00;--cB:#d6283f;--cK:#fff1b8}
+[data-cup="gen"],.genCard{--cA:#0ea5d8;--cB:#8b3ff0;--cK:#e8fbff}
+[data-cup="bot"],.botCard{--cA:#33476b;--cB:#0f1830;--cK:#9ff3e4}
+.mogCard{--cA:#e8457c;--cB:#7a32e6;--cK:#fff3c4}
+#app .cupCard{background:linear-gradient(135deg,var(--cA),var(--cB))}
+#app .cupCard small{color:var(--cK)}
+#app .cupCard span span{color:#ffffffe6}
+#app .cupCard.slim{padding:12px 16px;margin-bottom:8px}
+#app .cupCard.slim .bossFace{font-size:1.65rem}
+#app .mogHero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--cA),var(--cB));padding-right:min(34%,130px)}
+#app .mogHero small{color:var(--cK)}
+#app .mogHero p,#app .mogHero .mogRules summary{color:#fffffff0}
+#app .mogHero .mogRules p{color:#ffffffd9}
+.mogHost{position:absolute;right:-6px;top:10px;width:min(32%,120px);pointer-events:none}
+.mogHost img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px #0004)}
+.mogHost i{position:absolute;left:-4px;bottom:-6px;width:38px;height:38px;border-radius:50%;background:#191a17;display:grid;place-items:center;transform:rotate(-14deg);box-shadow:0 4px 10px #0005}
+.mogHost i svg{width:22px;height:22px;stroke:#fff}
+.mogHero:has(.mogRules[open]) .mogHost{opacity:.25}
+.mogStep{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cA) 14%,var(--card,#fff));color:var(--cB)}
+.mogStep svg{width:22px;height:22px}
+.night .mogStep{background:color-mix(in srgb,var(--cA) 30%,#1c1c22);color:#fff}
+#app .mogPath li.now{border-color:var(--cA)}
+#app .mogPath li small{text-transform:none;letter-spacing:0}
+#app .mogTop{background:linear-gradient(135deg,var(--cA),var(--cB))}
+#app .mogTop small{color:var(--cK)}
+.mogTop .mogWho{flex:1}
+.cupLive{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;background:#0006;color:#fff;font-size:.6471rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.cupLive i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:livePulse 1.4s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.25}}
+.cupMeter{display:flex;align-items:center;gap:10px;margin:-2px 2px 12px;font-size:.7059rem;font-weight:700;color:var(--muted)}
+.cupMeter i{flex:1;height:8px;border-radius:8px;background:var(--rule,#e6e5df);position:relative;overflow:hidden}
+.cupMeter i::after{content:"";position:absolute;inset:0;width:var(--p);border-radius:inherit;background:linear-gradient(90deg,var(--cA),var(--cB));transition:width .5s var(--spring,ease)}
+.prepTop .mogFace svg{width:40px;height:40px;stroke:#fff}
+.mogPage .prepSkip{display:block;margin:4px auto 0;min-height:44px}
+.cupWall{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 14px;scrollbar-width:none;scroll-snap-type:x mandatory}
+.cupWall .polaroid{flex:none;margin:0;width:104px;padding:8px 8px 10px;background:#fff;border-radius:6px;box-shadow:0 6px 16px -8px #0006;scroll-snap-align:start;transform:rotate(-2deg)}
+.cupWall .polaroid:nth-child(even){transform:rotate(2deg)}
+.cupWall .polaroid>span{display:grid;place-items:center;height:76px;border-radius:3px;background:linear-gradient(135deg,var(--cA),var(--cB));font-size:1.3rem;letter-spacing:-2px}
+.cupWall figcaption{display:grid;gap:1px;margin-top:6px;font-size:.6471rem;color:#55554f;text-align:center}
+.cupWall figcaption b{font-size:.8235rem;color:#191a17}
+.cupWallHead{margin:10px 0 0;font-weight:700;font-size:.8824rem}
+.moreCups{margin:0 0 12px}
+.moreCups>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:0 16px;border-radius:18px;border:1px dashed var(--border,#d9d8d2);cursor:pointer;font-weight:700;font-size:.8824rem}
+.moreCups>summary::-webkit-details-marker{display:none}
+.moreCups>summary small{letter-spacing:2px}
+.moreCups[open]>summary{margin-bottom:10px}
+.moreCups[open]>.cupCard{animation:spotIn .4s var(--spring) both}
+.cupCeremony{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:calc(env(safe-area-inset-top) + 20px) 20px calc(env(safe-area-inset-bottom) + 20px);background:#120d1ccc;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);animation:vyFade .25s ease}
+.cerCard{width:min(100%,340px);text-align:center;color:#fff;display:grid;justify-items:center;gap:8px}
+.cerCard small{color:var(--cK);font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:.7059rem}
+.cerCard h2{font-size:1.9rem;letter-spacing:-.03em;margin:0}
+.cerCard p{color:#ffffffd9;margin:0;min-height:2.8em}
+.cerPrize{width:150px;height:150px;margin:40px 0 6px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#ffffff55,transparent 45%),linear-gradient(135deg,var(--cA),var(--cB));box-shadow:0 0 0 8px #ffffff1a,0 20px 40px -12px #000a;transition:transform .7s var(--spring,ease),box-shadow .7s}
+.cerPrize svg{width:76px;height:76px;stroke:#fff;stroke-width:1.6}
+.cerPrize:not(.lifted){animation:cerBob 2.2s ease-in-out infinite}
+.cerPrize.lifted{transform:translateY(-16px) scale(1.1) rotate(-6deg);box-shadow:0 0 0 14px #ffd76a40,0 0 60px 10px #ffd76a66}
+@keyframes cerBob{50%{transform:translateY(-6px)}}
+.cerClose{color:#fff;min-height:44px}
+@media (prefers-reduced-motion:reduce){.cerPrize,.cerPrize:not(.lifted),.cupLive i{animation:none;transition:none}}
+/* 5.80 Brain Check bekommt denselben Kopf wie Loot und Charts */
+:root #app .brainHall .brainIntro{background:var(--hbg);color:#fff;border:1px solid rgba(255,255,255,.09);box-shadow:0 20px 34px -24px color-mix(in srgb,var(--ink) 80%,#000);overflow:hidden;isolation:isolate}
+:root #app .brainHall .brainIntro h1{color:#fff;margin-bottom:14px}
+:root #app .brainHall .brainIntro .secKick{color:var(--hl)}
+:root #app .brainHall .brainIntro div{color:rgba(255,255,255,.8)}
+:root #app .brainHall .brainIntro strong{color:#fff}
+:root #app .brainHall .brainIntro .meter{background:rgba(255,255,255,.16)}
+:root #app .brainHall .brainIntro .meter i{background:var(--hl)}
+/* Sticker: leere Gold- und Holo-Plätze zeigen ihr Ziel */
+#app .lootRoom .stickerRow .sticker.locked:nth-child(2){border-color:#e3b448;background:linear-gradient(125deg,#fff7dc,var(--wash) 70%)}
+#app .lootRoom .stickerRow .sticker.locked:nth-child(3){border-color:#b49cff;background:linear-gradient(130deg,#f1eaff,#e6fbff 60%,var(--wash))}
+.night #app .lootRoom .stickerRow .sticker.locked:nth-child(2){background:linear-gradient(125deg,#3a3018,var(--wash) 70%)}
+.night #app .lootRoom .stickerRow .sticker.locked:nth-child(3){background:linear-gradient(130deg,#2c2546,#173238 60%,var(--wash))}
+.homeStrip .qHead svg{width:15px;height:15px;margin:-2px 3px 0 0;stroke-width:2.4;color:#e8457c}
+@media (max-width:360px){#app .mogHero{padding-right:min(30%,100px)}#app .mogHero h1{font-size:2rem}}

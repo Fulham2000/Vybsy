@@ -338,7 +338,7 @@ function summary(days,today){
  const calendar=Array.from({length:28},(_,i)=>shift(today,i-27))
  const dateBest=Object.entries(days).sort((a,b)=>b[1].ok-a[1].ok)[0]
  const p=state.progress
- return `<div class="metrics"><section><small>Trefferquote</small><b>${pct(state.ok,state.n)}</b>${state.ok} richtig · ${state.n-state.ok} Fehler</section><section><small>Tempo</small><b>${secs(s.time,s.timed)}</b>Ø Antwortzeit</section><section><small>Beste Serie</small><b>${state.best}</b>Treffer in Folge</section><section><small>Big Brain</small><b>${bank.filter(x=>tier(x.i,today)===4).length}</b>Langfristig gelernt</section></div>
+ return `<div class="metrics"><section><small>Trefferquote</small><b>${state.n?pct(state.ok,state.n):'0 %'}</b>${state.ok} richtig · ${state.n-state.ok} Fehler</section><section><small>Tempo</small><b${s.timed?'':' class="nil"'}>${s.timed?secs(s.time,s.timed):'Noch offen'}</b>Ø Antwortzeit</section><section><small>Beste Serie</small><b>${state.best}</b>Treffer in Folge</section><section><small>Big Brain</small><b>${bank.filter(x=>tier(x.i,today)===4).length}</b>Langfristig gelernt</section></div>
  <section class="box"><h3>Aktivität</h3><p>Die letzten 28 Tage · ${calendar.filter(k=>days[k]).length} aktiv</p><div class="calendar">${calendar.map(k=>`<span title="${pretty(k)} · ${days[k]?.n||0} Antworten" class="${days[k]?'active':p.frozen?.includes(k)?'frozen':''} ${k===today?'now':''}">${+k.slice(-2)}</span>`).join('')}</div>
  ${stat('Tage in Folge',streakAlive(p,today)?p.run:0)}${stat('Streak-Freeze',p.freezes?'🧊'.repeat(p.freezes)+' '+p.freezes+' / 2':'Keiner · ab 7 Tagen Serie')}${stat('Rekord',p.top+(p.top===1?' Tag':' Tage'))}${stat('Tagesbestleistung',dateBest?dateBest[1].ok+' · '+pretty(dateBest[0]):'–')}</section>
  <div id="trend">${trendPanel(days,today)}</div>
@@ -381,7 +381,7 @@ function brain(tab=brainTab){
  brainTab=tab
  const today=dayKey(),d=state.progress.days
  const learned=state.learned.length
- app.innerHTML=`${prevPage===5?`<button class="back" onclick="show(5)">${icon('back')} Charts</button>`:hallBack()}<div class="brainStats">
+ app.innerHTML=`${prevPage===5?`<button class="back" onclick="show(5)">${icon('back')} Charts</button>`:hallBack()}<div class="brainStats hall brainHall">
  <section class="brainIntro"><small class="secKick">${icon('stats')}Deine Statistik</small><h1>Brain Check</h1>
  <div><span>Bereits richtig beantwortet</span><strong>${learned} / ${bank.length}</strong></div>
  ${meter(100*learned/bank.length)}</section>
@@ -471,7 +471,7 @@ function records(){
  <p class="hint">Rekorde zeigen deine Bestleistungen, die Charts zeigen deine Wörter. Tippe auf eine Kategorie für die Top 9.</p>`
 }
 function loot(tab=lootTab){
- const retain=!!document.activeElement?.closest?.('.chartPicker')
+ const retain=!!document.activeElement?.closest?.('.lootSwitch')
  lootTab=tab
  const p=state.progress,earned=prefix=>Object.keys(p.badges).filter(k=>k.startsWith(prefix)).length
  const today=p.days[dayKey()]?.ok||0
@@ -493,11 +493,11 @@ function loot(tab=lootTab){
  const newest=recent.sort((a,b)=>b[1].localeCompare(a[1])||Number(b[0]===p.latest?.key)-Number(a[0]===p.latest?.key))[0]
  const highlight=newest?`<div class="recentPrize"><span>Zuletzt gewonnen · ${pretty(newest[1])}</span><b>${badgeMeta(newest[0])[0]}</b></div>`:''
  const panels=[
- ()=>goal+highlight+'<h2>Tagestrophäen</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks),
+ ()=>goal+highlight+'<h2>Tagestrophäen</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks)+(typeof cupVitrine==='function'?cupVitrine():''),
  secretShelf,
  ()=>'<h2>Stickeralbum</h2>'+stickerBook(),records]
- app.innerHTML='<div class="brainStats lootRoom hall chartsV">'+head+switcher([...labels,'Rekorde'],tab,'loot').replace('class="switcher"','class="chartPicker"')+panels[tab]()+'</div>'
- if(retain)app.querySelector('.chartPicker [aria-pressed=true]')?.focus({preventScroll:true})
+ app.innerHTML='<div class="brainStats lootRoom hall chartsV">'+head+switcher([...labels,'Rekorde'],tab,'loot').replace('class="switcher"','class="switcher lootSwitch"')+panels[tab]()+'</div>'
+ if(retain)app.querySelector('.lootSwitch [aria-pressed=true]')?.focus({preventScroll:true})
 }
 function initProgress(){
  const day=dayKey(),won=[]
