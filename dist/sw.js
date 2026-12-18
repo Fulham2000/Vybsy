@@ -1,8 +1,8 @@
 const images='chufflet-img-v2'
-const version='chufflet-227',media='chufflet-audio-v1'
+const version='chufflet-228',media='chufflet-audio-v1'
 const core=[
  "/",
- "/style.css?v=176",
+ "/style.css?v=177",
  "/phrases.js?v=45",
  "/art.js?v=36",
  "/weather.js?v=25",
@@ -21,7 +21,7 @@ const core=[
  "/playground.js?v=82",
  "/fx.js?v=12",
  "/gamefx.js?v=1",
- "/app.js?v=209",
+ "/app.js?v=210",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -45,6 +45,9 @@ const core=[
  "/mascot-sit-mod.webp",
  "/mascot-perch-hound.webp",
  "/mascot-perch-opart.webp",
+ "/mascot-lean-outta.webp",
+ "/mascot-lean-groovy.webp",
+ "/mascot-lean-cateye.webp",
  "/mascot-nice-one.webp",
  "/mascot-side-quest-1.webp",
  "/mascot-side-quest-2.webp",

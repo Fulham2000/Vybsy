@@ -2209,3 +2209,9 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .hero:has(>img[src*="mascot-perch-"])>div{position:relative;z-index:2}
 #app .hero:has(>img[src*="mascot-perch-"]) .heroBubble{top:calc(var(--pw) * -.82);right:auto;left:min(14%,70px);transform:rotate(-3deg)}
 #app .hero:has(>img[src*="mascot-perch-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
+/* 5.86: Outta Sight, Leather Mod, Cat Eye lehnen auf der Oberkante: Hände bei 93 % der Bildhöhe (540×≈555), Finger ragen leicht über die Karte */
+#app .hero:has(>img[src*="mascot-lean-"]){--lw:clamp(130px,37vw,160px);margin-top:calc(var(--lw) * .96 + 4px)}
+#app .hero>img[src*="mascot-lean-"]{position:absolute;top:0;bottom:auto;right:3%;width:var(--lw);max-height:none;translate:0 -93%;z-index:1;pointer-events:none}
+#app .hero:has(>img[src*="mascot-lean-"])>div{position:relative;z-index:2}
+#app .hero:has(>img[src*="mascot-lean-"]) .heroBubble{top:calc(var(--lw) * -.72);right:auto;left:min(10%,50px);transform:rotate(-3deg)}
+#app .hero:has(>img[src*="mascot-lean-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
