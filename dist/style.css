@@ -2177,3 +2177,5 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 .homeStrip .qHead svg{width:15px;height:15px;margin:-2px 3px 0 0;stroke-width:2.4;color:#e8457c}
 @media (max-width:360px){#app .mogHero{padding-right:min(30%,100px)}#app .mogHero h1{font-size:2rem}}
 #app:focus:not(:focus-visible){outline:none}
+[data-cup="roast"],.roastCard{--cA:#ff5a4e;--cB:#8a1a3c;--cK:#ffe2a8}
+[data-cup="office"],.officeCard{--cA:#3a7bd5;--cB:#1d2f6f;--cK:#d9f1ff}

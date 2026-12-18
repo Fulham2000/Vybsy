@@ -613,7 +613,31 @@ const cupShows={
   pass:'Weiter im Verfahren ⚖️',passLine:(n,st,nx)=>n+' ist überzeugt. Nächste Sitzung: '+st+' mit '+nx+'.',
   lose:'Urteil: Bot! 🤖',loseFace:'🤖',loseLine:n=>n+' hält dich für einen Bot. Das Verfahren beginnt von vorn.',
   win:'Freispruch: 100 % Mensch! 🎉',winLine:'Das Gericht erklärt dich offiziell zum Menschen.',prize:['gavel','Richterhammer','Tippe, um den Hammer fallen zu lassen'],
-  wall:'Freisprüche',unit:['Freispruch','Freisprüche'],next:'Zur nächsten Sitzung'}}
+  wall:'Freisprüche',unit:['Freispruch','Freisprüche'],next:'Zur nächsten Sitzung'},
+ roast:{name:'Roast Battle',kick:'Comedy-Show',face:'🎤',topics:['Emotional Damage','Resting Brunch Face','Canon Event'],
+  stages:[['mic','Open Mic','Kleine Bühne, wenig Licht',6,3],['flame','Halbfinale','Der Saal wird voller',7,3],['star','Finale','Ausverkauft · das Finale',8,2]],
+  cast:[['🎤','MC Rhea','Moderiert jeden Mittwoch'],['🤡','Benny','Lacht über die eigenen Witze'],['🧢','Kiki','Gewinnt mit einem Blick'],['🥸','Mr. Mustache','Verkleidet sich jede Woche'],['🦩','Flamingo Fred','Trägt nur Pink'],['😎','Dana','Seit drei Wochen unbesiegt']],
+  plus:['😂','Lacher','Lacher'],minus:['🍅','Tomate','Tomaten'],meter:'Applaus',stageWord:'Auftritt',
+  yes:['Oof, emotional damage! 😂','The crowd is screaming!','Savage. 🔥','You ate that.','Mic drop moment! 🎤','Okay, that was brutal 😭'],
+  no:['Crickets… 🦗','Tough crowd.','That joke died.','Someone coughed. 😬','Boo! 🍅','Not your night.'],
+  intro:'Drei Auftritte im Comedy-Club. Dein Gegner teilt Sprüche aus, du verstehst jede Pointe.',
+  prep:['Soundcheck','Sitzt die Stimme?','Eine Tomate wird verziehen.'],
+  pass:'Die Leute lieben dich! 😂',passLine:(n,st,nx)=>n+' ist raus. Als Nächstes: '+st+' gegen '+nx+'.',
+  lose:'Ausgebuht 🍅',loseFace:'🍅',loseLine:n=>n+' hat dich von der Bühne gelacht. Die Show beginnt wieder beim Open Mic.',
+  win:'Roast Champion! 🔥',winLine:'Der ganze Club steht für dich auf.',prize:['flame','Goldene Flamme','Tippe, um die Flamme hochzuhalten'],
+  wall:'Goldene Flammen',unit:['Titel','Titel'],next:'Zum nächsten Auftritt'},
+ office:{name:'Office Survivor',kick:'Büro-Show',face:'💼',topics:['Nine to Die','Cortisol-Coded','Adulting 101'],
+  stages:[['coffee','Montagsmeeting','Kaffee, Kamera an, alle müde',6,3],['phone','Deadline','Alle Mails gleichzeitig',7,3],['star','Betriebsfeier','Karaoke mit der Chefin · das Finale',8,2]],
+  cast:[['💼','Frau Becker','Chefin, liebt Tabellen'],['🧑‍💻','Ole','IT, löst alles mit Neustart'],['☕','Sina','Kennt den ganzen Flurfunk'],['📊','Herr Kaya','Präsentiert gern 80 Folien'],['🌱','Nele','Praktikantin, schon überall vernetzt'],['🎧','Jonas','Arbeitet nur mit Kopfhörern']],
+  plus:['📈','Pluspunkt','Pluspunkte'],minus:['😩','Stresspunkt','Stresspunkte'],meter:'Karriere',stageWord:'Runde',
+  yes:['Great work, team player! 👍','Love the synergy.','You nailed it.','Promotion vibes 📈','Big win for the team!','Let’s circle back… in a good way.'],
+  no:['Per my last email… 😐','Let’s take this offline.','Hmm, not aligned.','That’s a no from me.','Can you loop me in next time?','Awkward silence on the call.'],
+  intro:'Drei Runden Büroalltag. Deine Kollegen reden Office-Slang, du bleibst cool.',
+  prep:['Kaffeepause','Bist du wach?','Ein Stresspunkt wird verziehen.'],
+  pass:'Weiter so! 📈',passLine:(n,st,nx)=>n+' ist beeindruckt. Als Nächstes: '+st+' mit '+nx+'.',
+  lose:'Feierabend 🚪',loseFace:'🚪',loseLine:n=>n+' hat dich in den Feierabend geschickt. Die Woche beginnt wieder mit dem Montagsmeeting.',
+  win:'Mitarbeiter des Monats! 🏅',winLine:'Dein Foto hängt jetzt im Flur.',prize:['star','Goldener Stern','Tippe, um den Stern anzustecken'],
+  wall:'Goldene Sterne',unit:['Stern','Sterne'],next:'Zur nächsten Runde'}}
 const cupKeys=Object.keys(cupShows)
 // Alte Namen bleiben für Tests und gespeicherte Abläufe erhalten
 const mogDates=cupShows.mog.stages,mogPeople=cupShows.mog.cast
@@ -746,8 +770,8 @@ function cupCard(k,big){
 }
 function mogCard(){return cupCard('mog',1)}
 function cupCards(){
- const rest=cupKeys.slice(1)
- return cupCard('mog',1)+`<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>cupShows[k].face).join(' ')}</small></summary>${rest.map(k=>cupCard(k)).join('')}</details>`
+ const open=cupKeys.slice(0,3),rest=cupKeys.slice(3)
+ return open.map(k=>cupCard(k,1)).join('')+`<details class="moreCups"><summary><span>+${rest.length} weitere Turniere</span><small>${rest.map(k=>cupShows[k].face).join(' ')}</small></summary>${rest.map(k=>cupCard(k)).join('')}</details>`
 }
 function cupVitrine(){
  const rows=cupKeys.filter(k=>(k==='mog'?state.mog:state.cupx?.[k])?.wall?.length)
