@@ -1,8 +1,8 @@
 const images='chufflet-img-v2'
-const version='chufflet-230',media='chufflet-audio-v1'
+const version='chufflet-231',media='chufflet-audio-v1'
 const core=[
  "/",
- "/style.css?v=179",
+ "/style.css?v=180",
  "/phrases.js?v=45",
  "/art.js?v=36",
  "/weather.js?v=25",
@@ -21,7 +21,7 @@ const core=[
  "/playground.js?v=82",
  "/fx.js?v=12",
  "/gamefx.js?v=1",
- "/app.js?v=212",
+ "/app.js?v=213",
  "/fonts/Inter-OFL.txt",
  "/fonts/InstrumentSerif-OFL.txt",
  "/audio/FLITE-LICENSE.txt",
@@ -84,7 +84,16 @@ const core=[
  "/apple-touch-icon-precomposed.png",
  "/logos/chufflet-v1-180.png",
  "/logos/chufflet-v1-192.png",
- "/logos/chufflet-v1-512.png"
+ "/logos/chufflet-v1-512.png",
+ "/logos/icon-hangloose-blau-180.png",
+ "/logos/icon-hangloose-pink-180.png",
+ "/logos/icon-hangloose-nacht-180.png",
+ "/logos/icon-hangbot-blau-180.png",
+ "/logos/icon-hangbot-pink-180.png",
+ "/logos/icon-hangbot-nacht-180.png",
+ "/logos/icon-classic-blau-180.png",
+ "/logos/icon-classic-pink-180.png",
+ "/logos/icon-classic-nacht-180.png"
 ]
 const tracks=Array.from({length:20},(_,i)=>'/audio/'+i+'.mp3').concat('/audio/27.mp3','/audio/28.mp3','/audio/29.mp3')
 let downloading
