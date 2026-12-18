@@ -143,3 +143,49 @@ function usageBox(id){
 ${u.who?'<dt>Wer sagt das?</dt><dd>'+u.who+'</dd>':''}<dt>Passt gut</dt><dd>${u.situation}${u.note?' '+u.note:''}</dd>
 ${u.avoid?'<dt>Besser vermeiden</dt><dd class="uAvoid">'+u.avoid+'</dd>':''}</dl></details>`
 }
+
+// 5.83: Zweitbedeutungen und Warnhinweise aus der Übersetzungsprüfung; erscheinen nach dem Antworten unter der Lösung
+const cardHints={
+ 67:"auch: Warte kurz! / Bleib dran!",
+ 73:"bei Personen (UK): durchdrehen, nicht mehr klarkommen",
+ 159:"NYC-Slang für einen engen Freund; „son“ allein ist meist Anrede („Yo, son!“)",
+ 170:"Achtung: in Gen-Z-Sprache ist „a dub“ meist ein Sieg (W)",
+ 191:"auch: gefälscht, erfunden",
+ 202:"als Befehl an jemanden auch: Hau ab!",
+ 215:"„wrap up“ kann auch „abschließen“ heißen",
+ 433:"kurz für off-licence: Laden für Alkohol zum Mitnehmen",
+ 466:"UK-Slang, auch für den Chef",
+ 724:"oft spöttisch: der typische Muckibuden-Typ",
+ 726:"abwertend für Frauen, die nur Ausdauer trainieren",
+ 757:"als Adjektiv: außer Haus, nicht im Büro",
+ 778:"wörtlich: Feueralarmübung",
+ 787:"auch: (einen Termin) nach hinten verschieben",
+ 827:"auch: (betrunken) wegpennen",
+ 904:"kann auch heißen: zu wenig Bargeld dabei",
+ 1457:"„on the hook“ heißt sonst: dafür geradestehen müssen",
+ 2038:"als Slang auch: Coolness, Stil",
+ 2047:"scherzhaft für ein nutzloses, schweres Gerät",
+ 2048:"scherzhaft für ein Gerät, das nicht mehr funktioniert",
+ 2052:"in UK: trägerloses Bandeau-Top",
+ 2066:"meist in „hit the sack“; „get the sack“ heißt gefeuert werden",
+ 2074:"meist aber: eine attraktive Person",
+ 2088:"Achtung: in UK und USA ein String-Tanga",
+ 2095:"sonst: Betrüger, Fremdgeher",
+ 2096:"sonst meist: Mülltonnen",
+ 2097:"Grundbedeutung: Deckel",
+ 2103:"nicht verwechseln mit „duds“ = Blindgänger, Nieten",
+ 2144:"kurz für dinner jacket; sonst: Discjockey",
+ 2151:"in UK meist: selbstgedrehte Zigarette",
+ 2160:"auch: BH-Polster",
+ 2164:"Grundbedeutung: Teppich, Vorleger",
+ 2169:"auch: Würstchen (UK) und, vor allem bei Jüngeren, ein Kracher-Song",
+ 2200:"sonst: Gummi; UK auch Radiergummi, US salopp Kondom",
+ 2214:"Grundbedeutung: Quietscheentchen",
+ 2249:"meint Aussie Rules oder Rugby League; in UK: Fußball",
+ 2279:"auch: noch eine Runde spielen",
+ 2290:"auch: aufkreuzen; „Roll up, roll up!“ = Hereinspaziert!",
+ 2575:"Meme-Ruf ohne feste Bedeutung",
+ 2591:"im Spiel: mich zum Sieg tragen",
+ 2595:"auch: Auf keinen Fall!"
+}
+function hintLine(id){return cardHints[id]?'<p class="cardHint">'+cardHints[id]+'</p>':''}

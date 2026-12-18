@@ -1,10 +1,10 @@
 topics.push('Vice Vibes')
 topicHints.push('Gaming & Street Slang')
 ;[["We got this before GTA 6.", "Das kam noch vor GTA 6.", "We got flying taxis before GTA 6."],
- ["I'm so hyped.", "Ich bin total gehypt.", "I'm so hyped for Vice City."],
+ ["I'm so hyped.", "Ich bin total heiß drauf.", "I'm so hyped for Vice City."],
  ["The wait is killing me.", "Die Warterei macht mich fertig.", "Another countdown? The wait is killing me."],
  ["That trailer goes hard.", "Der Trailer knallt richtig.", "That trailer goes hard with the bass up."],
- ["Run it back.", "Spiel das noch mal ab.", "Run it back, I missed the gator."],
+ ["Run it back.", "Spiel das noch mal ab.", "Run it back, I missed the gator in the trailer."],
  ["That reveal broke the internet.", "Die Enthüllung hat das Netz auf den Kopf gestellt.", "That reveal broke the internet overnight."],
  ["No spoilers, bro.", "Verrat nichts, Alter.", "No spoilers, bro. I'm still at the intro."],
  ["I'm going in blind.", "Ich lasse mich komplett überraschen.", "I'm going in blind, so mute the chat."],

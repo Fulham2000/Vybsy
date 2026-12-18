@@ -2194,3 +2194,5 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 .night .speedBox{border:1.5px solid #3a3a46}
 #app .playHero>p.playStats{display:block;max-width:62%}
 #app .playHero>p.playStats{max-width:none;white-space:nowrap;font-size:.7647rem;position:relative;z-index:1}
+/* 5.83: Zweitbedeutung unter der Lösung */
+.cardHint{margin:6px 0 0;color:#5b5f57;font-size:.8824rem;line-height:1.4}

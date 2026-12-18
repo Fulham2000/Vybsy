@@ -64,7 +64,7 @@ topicHints.push('Schräg & verspielt')
  ["I'm having a mare.", "Bei mir geht heute alles schief.", "Lost my phone, missed my train. I'm having a mare."],
  ["Don't be a numpty.", "Sei kein Trottel.", "Don't be a numpty. Take a coat."],
  ["Hold your horses!", "Immer mit der Ruhe!", "Hold your horses! The pizza isn't even here yet."],
- ["Keep it real.", "Bleib echt.", "Skip the filter and keep it real."],
+ ["Keep it real.", "Bleib authentisch.", "Skip the filter and keep it real."],
  ["Humans only.", "Nur für Menschen.", "The sign on the door says humans only."],
  ["Beep boop, just kidding.", "Piep, piep, war nur Spaß.", "I'm definitely not a robot. Beep boop, just kidding."],
  ["Are you a bot or what?", "Bist du etwa ein Bot?", "You replied in two seconds. Are you a bot or what?"],

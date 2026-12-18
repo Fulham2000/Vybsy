@@ -286,7 +286,7 @@ function exerciseFeedback(g,id,k){
  if(k==='spell')answer=target(id,true).missing+' · '+de
  if(k==='talk')answer=bank[id-1].a[1]+' — '+de
  if(k==='fake'||k==='flip')answer=en+' → '+de
- return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?xpNote(g)+' · ':'Lösung · ')+answer+'</p>'
+ return entry(id,false)+'<div id="jump"></div><p class="result" role="status">'+(right?xpNote(g)+' · ':'Lösung · ')+answer+'</p>'+(typeof hintLine==='function'?hintLine(id):'')
 }
 let rushTimer
 function tickRush(){

@@ -37,7 +37,7 @@ It’s a slow burn.|Es kommt langsam in Fahrt.|Give it time. It’s a slow burn.
 I’m hooked.|Ich bin total gefesselt.|Two episodes in and I’m hooked.
 Skip the intro.|Überspring den Vorspann.|Grab the remote and skip the intro.
 It just dropped.|Das ist gerade erschienen.|The new season? It just dropped.
-What a cliffhanger!|Was für ein spannendes offenes Ende!|How can they stop there? What a cliffhanger!
+What a cliffhanger!|Was für ein Cliffhanger!|How can they stop there? What a cliffhanger!
 It’s buffering.|Das Video lädt gerade nach.|Hang on, it’s buffering again.
 It lived up to the hype.|Es hat die hohen Erwartungen erfüllt.|Everyone loved the show and it lived up to the hype.
 No cap.|Ohne Witz.|That was my best run ever, no cap.
@@ -57,7 +57,7 @@ bank.push({i:bank.length,t:0,a:["I’m gutted.", "Ich bin echt enttäuscht.", "I
 bank.push({i:bank.length,t:0,a:["It’s chucking it down.", "Es schüttet wie aus Eimern.", "Grab a brolly, it’s chucking it down."]})
 bank.push({i:bank.length,t:0,a:["My shout.", "Die Runde geht auf mich.", "Put your wallet away. My shout."]})
 bank.push({i:bank.length,t:0,a:["I’m easy.", "Mir ist beides recht.", "Pizza or curry? I’m easy."]})
-bank.push({i:bank.length,t:0,a:["Mind the gap.", "Pass auf die Lücke auf.", "Mind the gap as you get off."]})
+bank.push({i:bank.length,t:0,a:["Mind the gap.", "Vorsicht, Spalt!", "Mind the gap as you get off."]})
 bank.push({i:bank.length,t:0,a:["That’s dodgy.", "Das ist nicht ganz geheuer.", "A cab with no plates? That’s dodgy."]})
 bank.push({i:bank.length,t:0,a:["I’m peckish.", "Ich hab ein bisschen Hunger.", "I’m peckish. Got any crisps?"]})
 bank.push({i:bank.length,t:0,a:["What a faff!", "Was für ein Aufwand!", "Three forms for one ticket? What a faff!"]})
@@ -92,7 +92,7 @@ bank.push({i:bank.length,t:1,a:["It butchered my name.", "Es hat meinen Namen ve
 bank.push({i:bank.length,t:1,a:["Talk me through it.", "Erklär mir das Schritt für Schritt.", "I’m new to this. Talk me through it."]})
 bank.push({i:bank.length,t:1,a:["Let’s fine-tune it.", "Lass uns noch am Feinschliff arbeiten.", "The first draft works. Let’s fine-tune it."]})
 bank.push({i:bank.length,t:1,a:["That’s a deepfake.", "Das ist eine KI-Fälschung.", "Look at the lips. That’s a deepfake."]})
-bank.push({i:bank.length,t:2,a:["Man on!", "Hinter dir ist ein Gegner!", "Man on! Pass it back!"]})
+bank.push({i:bank.length,t:2,a:["Man on!", "Hintermann!", "Man on! Pass it back!"]})
 bank.push({i:bank.length,t:2,a:["What a nutmeg!", "Was für ein Beinschuss!", "Right through his legs. What a nutmeg!"]})
 bank.push({i:bank.length,t:2,a:["That’s a dive.", "Das ist eine Schwalbe.", "Nobody touched him. That’s a dive."]})
 bank.push({i:bank.length,t:2,a:["He’s offside.", "Er steht im Abseits.", "Don’t celebrate yet. He’s offside."]})
@@ -106,9 +106,9 @@ bank.push({i:bank.length,t:2,a:["Top bins!", "Genau in den Winkel!", "She curls 
 bank.push({i:bank.length,t:2,a:["We’re down to ten.", "Wir sind nur noch zu zehnt.", "After that red card we’re down to ten."]})
 bank.push({i:bank.length,t:2,a:["It hit the woodwork.", "Der Ball ging ans Aluminium.", "So close! It hit the woodwork."]})
 bank.push({i:bank.length,t:2,a:["That’s a pen.", "Das ist ein Elfer.", "He tripped her in the box. That’s a pen."]})
-bank.push({i:bank.length,t:2,a:["He’s clear through.", "Er ist frei durch.", "Only the keeper left. He’s clear through."]})
+bank.push({i:bank.length,t:2,a:["He’s clear through.", "Er ist allein durch!", "Only the keeper left. He’s clear through."]})
 bank.push({i:bank.length,t:2,a:["We’re playing away.", "Wir spielen auswärts.", "We’re playing away at Fulham today."]})
-bank.push({i:bank.length,t:2,a:["What a comeback!", "Was für eine Aufholjagd!", "From three down to four up. What a comeback!"]})
+bank.push({i:bank.length,t:2,a:["What a comeback!", "Was für eine Aufholjagd!", "Three down at half-time and we won four–three. What a comeback!"]})
 bank.push({i:bank.length,t:2,a:["We’re through!", "Wir sind weiter!", "We’re through to the next round!"]})
 bank.push({i:bank.length,t:2,a:["She bagged a brace.", "Sie hat einen Doppelpack erzielt.", "She bagged a brace before half-time."]})
 bank.push({i:bank.length,t:2,a:["Blow the whistle!", "Pfeif ab!", "Time’s up, ref. Blow the whistle!"]})
@@ -151,7 +151,7 @@ bank.push({i:bank.length,t:4,a:["Plot twist!", "Überraschende Wendung!", "Plot 
 bank.push({i:bank.length,t:4,a:["It’s giving main character.", "Das hat Hauptfigur-Energie.", "That entrance! It’s giving main character."]})
 bank.push({i:bank.length,t:4,a:["I’m locked in.", "Ich bin voll konzentriert.", "Don’t distract me. I’m locked in."]})
 bank.push({i:bank.length,t:4,a:["That’s my Roman Empire.", "Daran muss ich ständig denken.", "That missed penalty? That’s my Roman Empire."]})
-bank.push({i:bank.length,t:4,a:["It’s a canon event.", "Das gehört wohl zum Erwachsenwerden dazu.", "Your first terrible haircut? It’s a canon event."]})
+bank.push({i:bank.length,t:4,a:["It’s a canon event.", "Da muss jeder mal durch.", "Your first terrible haircut? It’s a canon event."]})
 bank.push({i:bank.length,t:5,a:["Deadass?", "Dein Ernst?", "You walked all the way here? Deadass?"]})
 bank.push({i:bank.length,t:5,a:["It’s mad cold.", "Es ist irre kalt.", "Zip up. It’s mad cold on the platform."]})
 bank.push({i:bank.length,t:5,a:["I’m tight.", "Ich bin sauer.", "They left without me. I’m tight."]})
@@ -181,7 +181,7 @@ bank.push({i:bank.length,t:5,a:["You good?", "Alles okay bei dir?", "You look up
 bank.push({i:bank.length,t:5,a:["Don’t sleep on it.", "Unterschätz das nicht.", "That little spot makes great food. Don’t sleep on it."]})
 bank.push({i:bank.length,t:5,a:["I’m out.", "Ich bin weg.", "My train’s here. I’m out."]})
 bank.push({i:bank.length,t:5,a:["Cut it out.", "Hör damit auf.", "Quit tapping my chair. Cut it out."]})
-bank.push({i:bank.length,t:5,a:["Word up!", "Genau so ist es!", "This neighbourhood needs a park. Word up!"]})
+bank.push({i:bank.length,t:5,a:["Word up!", "Genau so ist es!", "This neighborhood needs a park. Word up!"]})
 bank.push({i:bank.length,t:6,a:["Totally rad!", "Total genial!", "That skateboard is totally rad!"]})
 bank.push({i:bank.length,t:6,a:["Gag me with a spoon!", "Igitt, wie ekelhaft!", "Ketchup on ice cream? Gag me with a spoon!"]})
 bank.push({i:bank.length,t:6,a:["Where’s the beef?", "Wo bleibt die Substanz?", "Nice speech, but where’s the beef?"]})
@@ -194,12 +194,12 @@ bank.push({i:bank.length,t:6,a:["Don’t have a cow.", "Mach kein Drama draus.",
 bank.push({i:bank.length,t:6,a:["Catch you later.", "Bis später.", "My ride’s here. Catch you later."]})
 bank.push({i:bank.length,t:6,a:["What’s your damage?", "Was ist dein Problem?", "You keep yelling. What’s your damage?"]})
 bank.push({i:bank.length,t:6,a:["That’s bogus.", "Das ist unfair.", "Only seniors get tickets? That’s bogus."]})
-bank.push({i:bank.length,t:6,a:["Like, totally.", "Ja, voll und ganz.", "Are you coming to the mall? Like, totally."]})
+bank.push({i:bank.length,t:6,a:["Like, totally.", "Ja, voll!", "Are you coming to the mall? Like, totally."]})
 bank.push({i:bank.length,t:6,a:["I’m beat.", "Ich bin völlig fertig.", "We danced all night. I’m beat."]})
 bank.push({i:bank.length,t:6,a:["That’s a bummer.", "Das ist echt schade.", "You missed the party? That’s a bummer."]})
 bank.push({i:bank.length,t:6,a:["Get real!", "Bleib mal realistisch!", "A million dollars by Friday? Get real!"]})
 bank.push({i:bank.length,t:6,a:["Don’t be a square.", "Sei kein Spießer.", "Come dance. Don’t be a square."]})
-bank.push({i:bank.length,t:6,a:["She’s a total airhead.", "Sie ist ein echter Hohlkopf.", "He was rude and said she’s a total airhead."]})
+bank.push({i:bank.length,t:6,a:["She’s a total airhead.", "Sie ist ein echter Hohlkopf.", "She forgot her own birthday. She’s a total airhead."]})
 bank.push({i:bank.length,t:6,a:["He’s a hunk.", "Er ist ein attraktiver Typ.", "That guy on the poster? He’s a hunk."]})
 bank.push({i:bank.length,t:6,a:["I’m totally buggin’.", "Ich dreh gerade durch.", "I lost my tickets. I’m totally buggin’."]})
 bank.push({i:bank.length,t:6,a:["It’s a blast.", "Das macht riesig Spaß.", "Try the new arcade. It’s a blast."]})
@@ -229,12 +229,12 @@ bank.push({i:bank.length,t:7,a:["The tree’s wonky.", "Der Baum steht schief.",
 bank.push({i:bank.length,t:7,a:["The lights are all tangled up.", "Die Lichterkette ist total verknotet.", "The lights are all tangled up again."]})
 bank.push({i:bank.length,t:7,a:["Stick a bow on it.", "Mach einfach eine Schleife drauf.", "No wrapping paper? Stick a bow on it."]})
 bank.push({i:bank.length,t:7,a:["Hands off the presents!", "Finger weg von den Geschenken!", "It’s only December tenth. Hands off the presents!"]})
-bank.push({i:bank.length,t:7,a:["Fancy a mince pie?", "Lust auf ein weihnachtliches Früchteküchlein?", "Fancy a mince pie with your tea?"]})
+bank.push({i:bank.length,t:7,a:["Fancy a mince pie?", "Lust auf ein Weihnachtstörtchen?", "Fancy a mince pie with your tea?"]})
 bank.push({i:bank.length,t:7,a:["Pass the gravy.", "Reich mal die Bratensoße rüber.", "Pass the gravy, my turkey’s a bit dry."]})
 bank.push({i:bank.length,t:7,a:["I’m stuffed.", "Ich bin pappsatt.", "No more roast potatoes. I’m stuffed."]})
 bank.push({i:bank.length,t:7,a:["Room for pudding?", "Passt noch Nachtisch rein?", "Room for pudding or shall I save you some?"]})
 bank.push({i:bank.length,t:7,a:["The turkey’s toast.", "Der Truthahn ist hinüber.", "Is that smoke? The turkey’s toast."]})
-bank.push({i:bank.length,t:7,a:["I’m in a food coma.", "Ich bin nach dem Essen völlig erledigt.", "I’m in a food coma. Save me a spot on the sofa."]})
+bank.push({i:bank.length,t:7,a:["I’m in a food coma.", "Ich bin im Fresskoma.", "I’m in a food coma. Save me a spot on the sofa."]})
 bank.push({i:bank.length,t:7,a:["Who spiked the eggnog?", "Wer hat Alkohol in den Eierpunsch gekippt?", "That tastes like rum. Who spiked the eggnog?"]})
 bank.push({i:bank.length,t:7,a:["Save me some leftovers.", "Heb mir was von den Resten auf.", "I’m working late. Save me some leftovers."]})
 bank.push({i:bank.length,t:7,a:["Any chance of a white Christmas?", "Gibt’s vielleicht Schnee zu Weihnachten?", "Any chance of a white Christmas this year?"]})
@@ -267,9 +267,9 @@ bank.push({i:bank.length,t:8,a:["Cool beans!", "Alles klar, super!", "You booked
 bank.push({i:bank.length,t:8,a:["That’s my jam.", "Das ist genau meine Musik.", "Turn it up. That’s my jam."]})
 bank.push({i:bank.length,t:8,a:["I’m having a quarter-life crisis.", "Ich stecke in einer Sinnkrise mit Mitte zwanzig.", "I’m 25 and I’m having a quarter-life crisis."]})
 bank.push({i:bank.length,t:8,a:["We’re Facebook official.", "Unsere Beziehung ist jetzt auf Facebook offiziell.", "We changed our status. We’re Facebook official."]})
-bank.push({i:bank.length,t:8,a:["I’m working on my side hustle.", "Ich bastle an meinem Nebenverdienst.", "After dinner I’m working on my side hustle."]})
+bank.push({i:bank.length,t:8,a:["I’m working on my side hustle.", "Ich arbeite an meinem Nebenprojekt.", "After dinner I’m working on my side hustle."]})
 bank.push({i:bank.length,t:8,a:["Can I get a plus-one?", "Darf ich jemanden mitbringen?", "Can I get a plus-one for the wedding?"]})
-bank.push({i:bank.length,t:8,a:["I need a staycation.", "Ich brauche Urlaub zu Hause.", "No airports this year. I need a staycation."]})
+bank.push({i:bank.length,t:8,a:["I need a staycation.", "Ich brauch Urlaub auf Balkonien.", "No airports this year. I need a staycation."]})
 bank.push({i:bank.length,t:8,a:["That’s a humblebrag.", "Das ist versteckte Angeberei.", "Complaining about your third holiday? That’s a humblebrag."]})
 bank.push({i:bank.length,t:8,a:["All the feels.", "Gefühle ohne Ende.", "Those graduation photos give me all the feels."]})
 bank.push({i:bank.length,t:9,a:["It’s giving chaos.", "Das hat Chaos-Vibes.", "Five alarms and no plan. It’s giving chaos."]})
@@ -282,7 +282,7 @@ bank.push({i:bank.length,t:9,a:["I’m delulu.", "Ich mach mir da was vor.", "I 
 bank.push({i:bank.length,t:9,a:["It’s the audacity for me.", "Diese Dreistigkeit haut mich um.", "He asked for a tip after that? It’s the audacity for me."]})
 bank.push({i:bank.length,t:9,a:["We love to see it.", "So sieht man das gern.", "She finally got promoted. We love to see it."]})
 bank.push({i:bank.length,t:9,a:["I’m dead.", "Ich lach mich kaputt.", "That impression! I’m dead."]})
-bank.push({i:bank.length,t:9,a:["This lives in my head.", "Das beschäftigt mich ständig.", "That weird advert lives in my head."]})
+bank.push({i:bank.length,t:9,a:["This lives in my head.", "Das geht mir nicht aus dem Kopf.", "That weird advert lives in my head."]})
 bank.push({i:bank.length,t:9,a:["It’s not that deep.", "Nimm das nicht so ernst.", "It’s just a meme. It’s not that deep."]})
 bank.push({i:bank.length,t:9,a:["Spill the tea.", "Erzähl den neuesten Klatsch.", "You saw them together? Spill the tea."]})
 bank.push({i:bank.length,t:9,a:["That’s the tea.", "Genau so sieht’s aus.", "We deserve better. That’s the tea."]})
@@ -345,11 +345,11 @@ bank.push({i:bank.length,t:11,a:["I’ve got butterflies.", "Ich hab Schmetterli
 bank.push({i:bank.length,t:11,a:["Let’s take it slow.", "Lass es uns langsam angehen.", "I really like you. Let’s take it slow."]})
 bank.push({i:bank.length,t:11,a:["We’re exclusive.", "Wir daten niemanden sonst.", "We both deleted the apps. We’re exclusive."]})
 bank.push({i:bank.length,t:11,a:["I’m back on the market.", "Ich bin wieder zu haben.", "Three months after the breakup, I’m back on the market."]})
-bank.push({i:bank.length,t:11,a:["It was a blind date.", "Es war ein Treffen mit jemandem, den ich noch nie gesehen hatte.", "My sister set it up. It was a blind date."]})
+bank.push({i:bank.length,t:11,a:["It was a blind date.", "Es war ein Blind Date.", "My sister set it up. It was a blind date."]})
 bank.push({i:bank.length,t:11,a:["He’s playing hard to get.", "Er gibt sich absichtlich unnahbar.", "He likes her but he’s playing hard to get."]})
 bank.push({i:bank.length,t:11,a:["I made the first move.", "Ich habe den ersten Schritt gemacht.", "I made the first move and sent a message."]})
 bank.push({i:bank.length,t:11,a:["Can I get your number?", "Gibst du mir deine Nummer?", "I’d love to see you again. Can I get your number?"]})
-bank.push({i:bank.length,t:11,a:["I swiped left.", "Ich hab das Profil weggewischt und abgelehnt.", "No bio and no photo? I swiped left."]})
+bank.push({i:bank.length,t:11,a:["I swiped left.", "Ich hab nach links gewischt.", "No bio and no photo? I swiped left."]})
 bank.push({i:bank.length,t:11,a:["She’s out of my league.", "Sie spielt in einer ganz anderen Liga als ich.", "I’d ask her out but she’s out of my league."]})
 bank.push({i:bank.length,t:11,a:["I’m not ready to settle down.", "Ich will mich noch nicht fest binden.", "I love travelling and I’m not ready to settle down."]})
 bank.push({i:bank.length,t:11,a:["We’re taking a break.", "Wir machen eine Beziehungspause.", "We need some space, so we’re taking a break."]})
@@ -384,7 +384,7 @@ bank.push({i:bank.length,t:12,a:["That’s a fake profile.", "Das Profil ist gef
 bank.push({i:bank.length,t:12,a:["That’s a bold choice.", "Das ist eine mutige Wahl.", "A wedding photo as your first pic? That’s a bold choice."]})
 bank.push({i:bank.length,t:12,a:["I’m looking for something casual.", "Ich suche etwas Lockeres.", "I’m looking for something casual this summer."]})
 bank.push({i:bank.length,t:12,a:["I’m here for the long haul.", "Ich suche etwas Langfristiges.", "I’m here for the long haul, not a fling."]})
-bank.push({i:bank.length,t:12,a:["I’m new on here.", "Ich bin neu hier auf der App.", "I’m new on here. How does this work?"]})
+bank.push({i:bank.length,t:12,a:["I’m new on here.", "Ich bin neu hier in der App.", "I’m new on here. How does this work?"]})
 bank.push({i:bank.length,t:12,a:["That’s your best pic.", "Das ist dein bestes Foto.", "That’s your best pic. Put it first."]})
 bank.push({i:bank.length,t:12,a:["Lose the sunglasses.", "Lass die Sonnenbrille weg.", "Lose the sunglasses so we can see your eyes."]})
 bank.push({i:bank.length,t:12,a:["That bio needs work.", "An dem Profiltext musst du noch feilen.", "Just one emoji? That bio needs work."]})
@@ -435,14 +435,14 @@ bank.push({i:bank.length,t:0,a:["a flatmate", "ein Mitbewohner", "My flatmate is
 bank.push({i:bank.length,t:0,a:["a chippy", "ein Fish-and-Chips-Imbiss", "The chippy’s still open."]})
 bank.push({i:bank.length,t:0,a:["a lie-in", "langes Ausschlafen", "I need a lie-in."]})
 bank.push({i:bank.length,t:0,a:["a cuppa", "eine Tasse Tee", "Put the kettle on for a cuppa."]})
-bank.push({i:bank.length,t:0,a:["the offie", "der kleine Laden für Alkohol zum Mitnehmen", "He popped into the offie."]})
+bank.push({i:bank.length,t:0,a:["the offie", "der Getränkeladen", "He popped into the offie."]})
 bank.push({i:bank.length,t:0,a:["a cabbie", "ein Taxifahrer", "Ask the cabbie."]})
 bank.push({i:bank.length,t:0,a:["a day out", "ein Tagesausflug", "We had a day out in Camden."]})
 bank.push({i:bank.length,t:0,a:["a chinwag", "ein Schwätzchen", "Time for a chinwag?"]})
 bank.push({i:bank.length,t:0,a:["a knees-up", "eine ausgelassene Feier", "What a knees-up!"]})
 bank.push({i:bank.length,t:0,a:["a cheeky pint", "ein spontanes Bierchen", "Time for a cheeky pint?"]})
 bank.push({i:bank.length,t:0,a:["a night bus", "ein Nachtbus", "We caught a night bus."]})
-bank.push({i:bank.length,t:1,a:["a chatbot", "ein Chatprogramm mit KI", "Ask the chatbot."]})
+bank.push({i:bank.length,t:1,a:["a chatbot", "ein Chatbot", "Ask the chatbot."]})
 bank.push({i:bank.length,t:1,a:["a voice clone", "eine künstlich kopierte Stimme", "That sounds like a voice clone."]})
 bank.push({i:bank.length,t:1,a:["a rough draft", "ein erster Entwurf", "Give me a rough draft."]})
 bank.push({i:bank.length,t:1,a:["a typo", "ein Tippfehler", "It spotted a typo."]})
@@ -453,8 +453,8 @@ bank.push({i:bank.length,t:1,a:["a glitch", "ein kleiner technischer Fehler", "T
 bank.push({i:bank.length,t:1,a:["a copy-paste job", "eine reine Kopierarbeit", "It looks like a copy-paste job."]})
 bank.push({i:bank.length,t:1,a:["a time-saver", "eine echte Zeitersparnis", "This tool is a time-saver."]})
 bank.push({i:bank.length,t:1,a:["a wall of text", "eine riesige Textwand", "It gave me a wall of text."]})
-bank.push({i:bank.length,t:1,a:["a follow-up", "eine Anschlussfrage", "Ask a follow-up."]})
-bank.push({i:bank.length,t:1,a:["a wild guess", "eine völlig freie Vermutung", "That’s just a wild guess."]})
+bank.push({i:bank.length,t:1,a:["a follow-up", "eine Nachfrage", "Ask a follow-up."]})
+bank.push({i:bank.length,t:1,a:["a wild guess", "ein Schuss ins Blaue", "That’s just a wild guess."]})
 bank.push({i:bank.length,t:1,a:["a quick rundown", "ein kurzer Überblick", "Give me a quick rundown."]})
 bank.push({i:bank.length,t:1,a:["a made-up source", "eine erfundene Quelle", "It cited a made-up source."]})
 bank.push({i:bank.length,t:1,a:["a free trial", "ein kostenloser Testzeitraum", "Is there a free trial?"]})
@@ -462,7 +462,7 @@ bank.push({i:bank.length,t:1,a:["a paywall", "eine Bezahlschranke", "We hit a pa
 bank.push({i:bank.length,t:1,a:["a bot reply", "eine automatische Antwort", "I got a bot reply."]})
 bank.push({i:bank.length,t:1,a:["a rabbit hole", "ein Thema zum endlosen Vertiefen", "AI art sent me down a rabbit hole."]})
 bank.push({i:bank.length,t:1,a:["a sanity check", "eine kurze Plausibilitätsprüfung", "Can you do a sanity check?"]})
-bank.push({i:bank.length,t:2,a:["a hat-trick", "drei Tore eines Spielers", "She scored a hat-trick."]})
+bank.push({i:bank.length,t:2,a:["a hat-trick", "ein Hattrick", "She scored a hat-trick."]})
 bank.push({i:bank.length,t:2,a:["a tap-in", "ein Abstauber aus kurzer Distanz", "It was an easy tap-in."]})
 bank.push({i:bank.length,t:2,a:["a belter", "ein gewaltiger Schuss", "He hit a belter."]})
 bank.push({i:bank.length,t:2,a:["a derby", "ein Lokalduell", "We won the derby."]})
@@ -492,28 +492,28 @@ bank.push({i:bank.length,t:3,a:["a guilty pleasure", "ein heimliches Vergnügen"
 bank.push({i:bank.length,t:3,a:["a tearjerker", "ein Film zum Heulen", "Bring tissues. It’s a tearjerker."]})
 bank.push({i:bank.length,t:3,a:["a flop", "ein Misserfolg", "The sequel was a flop."]})
 bank.push({i:bank.length,t:3,a:["a sleeper hit", "ein unerwarteter Publikumserfolg", "It became a sleeper hit."]})
-bank.push({i:bank.length,t:3,a:["a cliffhanger ending", "ein offener Schluss voller Spannung", "They love a cliffhanger ending."]})
+bank.push({i:bank.length,t:3,a:["a cliffhanger ending", "ein Cliffhanger-Ende", "They love a cliffhanger ending."]})
 bank.push({i:bank.length,t:3,a:["a box set", "eine komplette Seriensammlung", "We watched the whole box set."]})
 bank.push({i:bank.length,t:3,a:["a cameo", "ein kurzer Gastauftritt", "Did you catch her cameo?"]})
 bank.push({i:bank.length,t:3,a:["a remake", "eine Neuverfilmung", "Is this a remake?"]})
 bank.push({i:bank.length,t:3,a:["a prequel", "eine Vorgeschichte", "The prequel explains his childhood."]})
 bank.push({i:bank.length,t:3,a:["a double bill", "zwei Filme hintereinander", "Fancy a double bill?"]})
-bank.push({i:bank.length,t:3,a:["a spoiler alert", "eine Warnung vor verratenen Details", "Give us a spoiler alert!"]})
+bank.push({i:bank.length,t:3,a:["a spoiler alert", "eine Spoilerwarnung", "Give us a spoiler alert!"]})
 bank.push({i:bank.length,t:3,a:["a comfort show", "eine Serie zum Wohlfühlen", "This is my comfort show."]})
 bank.push({i:bank.length,t:3,a:["a binge-watch", "ein Serienmarathon", "Time for a binge-watch."]})
 bank.push({i:bank.length,t:3,a:["a freebie", "etwas gratis", "The first episode was a freebie."]})
 bank.push({i:bank.length,t:4,a:["a flex", "eine Angeberei", "Nice car. What a flex!"]})
 bank.push({i:bank.length,t:4,a:["a vibe check", "ein Stimmungscheck", "Time for a vibe check."]})
-bank.push({i:bank.length,t:4,a:["a red flag", "ein Warnzeichen", "That’s a major red flag."]})
-bank.push({i:bank.length,t:4,a:["a green light", "eine Zustimmung zum Loslegen", "We got the green light."]})
-bank.push({i:bank.length,t:4,a:["a hot mess", "ein liebenswertes Chaos", "My desk is a hot mess."]})
+bank.push({i:bank.length,t:4,a:["a red flag", "ein Warnsignal", "That’s a major red flag."]})
+bank.push({i:bank.length,t:4,a:["a green light", "grünes Licht", "We got the green light."]})
+bank.push({i:bank.length,t:4,a:["a hot mess", "ein einziges Chaos", "My desk is a hot mess."]})
 bank.push({i:bank.length,t:4,a:["a glow-down", "eine Veränderung zum Schlechteren", "That redesign was a glow-down."]})
-bank.push({i:bank.length,t:4,a:["a deep dive", "ein gründliches Eintauchen in ein Thema", "Let’s do a deep dive."]})
+bank.push({i:bank.length,t:4,a:["a deep dive", "eine eingehende Analyse", "Let’s do a deep dive."]})
 bank.push({i:bank.length,t:4,a:["a life hack", "ein cleverer Alltagstrick", "Try this life hack."]})
 bank.push({i:bank.length,t:4,a:["doomscrolling", "endloses Lesen schlechter Nachrichten", "I stayed up doomscrolling."]})
 bank.push({i:bank.length,t:4,a:["a humblebrag", "verstecktes Angeben", "Was that a humblebrag?"]})
 bank.push({i:bank.length,t:4,a:["a clapback", "eine schlagfertige Retourkutsche", "What a clapback!"]})
-bank.push({i:bank.length,t:4,a:["a roast", "eine spöttische Abrechnung", "He asked for a roast."]})
+bank.push({i:bank.length,t:4,a:["a roast", "eine scherzhafte Verspottung", "He asked for a roast."]})
 bank.push({i:bank.length,t:4,a:["a shout-out", "eine öffentliche Erwähnung als Dank", "Give her a shout-out."]})
 bank.push({i:bank.length,t:4,a:["a mood killer", "ein Stimmungskiller", "That song is a mood killer."]})
 bank.push({i:bank.length,t:4,a:["a no-brainer", "eine kinderleichte Entscheidung", "For that price it’s a no-brainer."]})
@@ -562,7 +562,7 @@ bank.push({i:bank.length,t:6,a:["a slow dance", "ein langsamer Tanz zu zweit", "
 bank.push({i:bank.length,t:6,a:["a crush", "eine heimliche Schwärmerei", "I had a crush on her."]})
 bank.push({i:bank.length,t:6,a:["a mall rat", "jemand, der ständig im Einkaufszentrum abhängt", "I was a mall rat."]})
 bank.push({i:bank.length,t:6,a:["a nerd", "ein begeisterter Spezialist oder Streber", "I was a computer nerd."]})
-bank.push({i:bank.length,t:7,a:["a dodgy jumper", "ein fragwürdiger Pulli", "Dad wore a dodgy jumper."]})
+bank.push({i:bank.length,t:7,a:["a dodgy jumper", "ein schräger Pulli", "Dad wore a dodgy jumper."]})
 bank.push({i:bank.length,t:7,a:["a Christmas cracker", "ein britisches Knallbonbon", "Pull a Christmas cracker!"]})
 bank.push({i:bank.length,t:7,a:["a paper crown", "eine Papierkrone", "I wore a paper crown."]})
 bank.push({i:bank.length,t:7,a:["a stocking", "ein Weihnachtsstrumpf", "Hang up your stocking."]})
@@ -582,7 +582,7 @@ bank.push({i:bank.length,t:7,a:["a family do", "eine Familienfeier", "We’ve go
 bank.push({i:bank.length,t:7,a:["a festive binge", "ein weihnachtlicher Genussmarathon", "We had a festive binge."]})
 bank.push({i:bank.length,t:7,a:["a Christmas grump", "ein Weihnachtsmuffel", "Don’t be a Christmas grump."]})
 bank.push({i:bank.length,t:7,a:["a holiday hangover", "ein Kater nach den Feiertagen", "I’m nursing a holiday hangover."]})
-bank.push({i:bank.length,t:8,a:["a selfie stick", "eine Halterung für Selbstporträts", "Remember the selfie stick?"]})
+bank.push({i:bank.length,t:8,a:["a selfie stick", "ein Selfiestick", "Remember the selfie stick?"]})
 bank.push({i:bank.length,t:8,a:["a throwback", "eine Erinnerung an früher", "What a throwback!"]})
 bank.push({i:bank.length,t:8,a:["a status update", "eine neue Statusmeldung", "I posted a status update."]})
 bank.push({i:bank.length,t:8,a:["a friend request", "eine Freundschaftsanfrage", "He sent me a friend request."]})
@@ -592,15 +592,15 @@ bank.push({i:bank.length,t:8,a:["a meme lord", "jemand, der ständig Memes poste
 bank.push({i:bank.length,t:8,a:["a fail whale", "das frühere Twitter-Symbol bei Überlastung", "Remember the fail whale?"]})
 bank.push({i:bank.length,t:8,a:["a bucket list", "eine Liste großer Lebenswünsche", "Japan is on my bucket list."]})
 bank.push({i:bank.length,t:8,a:["a man bun", "ein Männerdutt", "He rocks a man bun."]})
-bank.push({i:bank.length,t:8,a:["a hipster", "ein Anhänger alternativer Trends", "That café is hipster heaven."]})
+bank.push({i:bank.length,t:8,a:["a hipster", "ein Anhänger alternativer Trends", "He’s such a hipster."]})
 bank.push({i:bank.length,t:8,a:["a coffee snob", "jemand mit sehr hohen Kaffeeansprüchen", "I’m a coffee snob."]})
-bank.push({i:bank.length,t:8,a:["a binge", "ein exzessiver Konsum am Stück", "We went on a podcast binge."]})
+bank.push({i:bank.length,t:8,a:["a binge", "ein Marathon am Stück", "We went on a podcast binge."]})
 bank.push({i:bank.length,t:8,a:["a podcast junkie", "ein Podcast-Fan, der nie genug bekommt", "I’m a podcast junkie."]})
 bank.push({i:bank.length,t:8,a:["a roomie", "ein Mitbewohner", "My roomie loves yoga."]})
 bank.push({i:bank.length,t:8,a:["a rent hike", "eine kräftige Mieterhöhung", "We got another rent hike."]})
 bank.push({i:bank.length,t:8,a:["a starter home", "die erste eigene Immobilie", "We found a starter home."]})
 bank.push({i:bank.length,t:8,a:["a grown-up job", "ein richtiger Erwachsenenjob", "I got my first grown-up job."]})
-bank.push({i:bank.length,t:8,a:["a work bestie", "die beste Freundschaft im Job", "My work bestie brought snacks."]})
+bank.push({i:bank.length,t:8,a:["a work bestie", "der beste Freund / die beste Freundin im Job", "My work bestie brought snacks."]})
 bank.push({i:bank.length,t:8,a:["a weekend getaway", "ein Kurztrip am Wochenende", "We booked a weekend getaway."]})
 bank.push({i:bank.length,t:9,a:["a fit check", "das Präsentieren eines Outfits", "Time for a fit check."]})
 bank.push({i:bank.length,t:9,a:["a thirst trap", "ein bewusst verführerischer Social-Media-Post", "That selfie was a thirst trap."]})
@@ -618,7 +618,7 @@ bank.push({i:bank.length,t:9,a:["a flop era", "eine Phase voller Misserfolge", "
 bank.push({i:bank.length,t:9,a:["a glow-up challenge", "eine Challenge zur positiven Verwandlung", "They started a glow-up challenge."]})
 bank.push({i:bank.length,t:9,a:["a safe space", "ein geschützter Ort zum Austauschen", "This chat is a safe space."]})
 bank.push({i:bank.length,t:9,a:["a boundary", "eine persönliche Grenze", "I set a boundary."]})
-bank.push({i:bank.length,t:9,a:["a deal-breaker", "ein Grund, etwas auszuschließen", "Smoking is a deal-breaker."]})
+bank.push({i:bank.length,t:9,a:["a deal-breaker", "ein K.-o.-Kriterium", "Smoking is a deal-breaker."]})
 bank.push({i:bank.length,t:9,a:["a deep cut", "ein wenig bekannter Song", "She played a deep cut."]})
 bank.push({i:bank.length,t:9,a:["a close-up selfie", "ein Selbstporträt aus nächster Nähe", "She posted a close-up selfie."]})
 bank.push({i:bank.length,t:9,a:["a parasocial bond", "eine einseitige Bindung an einen Medienstar", "Fans can form a parasocial bond."]})
@@ -633,7 +633,7 @@ bank.push({i:bank.length,t:10,a:["a respawn point", "der Ort des Wiedereinstiegs
 bank.push({i:bank.length,t:10,a:["a buff", "eine Verstärkung einer Spielfigur", "My character got a buff."]})
 bank.push({i:bank.length,t:10,a:["a nerf", "eine Abschwächung im Spiel", "That ability needs a nerf."]})
 bank.push({i:bank.length,t:10,a:["a grind", "mühsames Wiederholen für Fortschritt", "This level is a grind."]})
-bank.push({i:bank.length,t:10,a:["a squad", "ein eingespieltes Team", "My squad is online."]})
+bank.push({i:bank.length,t:10,a:["a squad", "eine Truppe / Crew", "My squad is online."]})
 bank.push({i:bank.length,t:10,a:["a streak", "eine ununterbrochene Serie", "Don’t break the streak."]})
 bank.push({i:bank.length,t:10,a:["a jump scare", "ein plötzlicher Schreckmoment", "That jump scare got me."]})
 bank.push({i:bank.length,t:10,a:["an emote", "eine animierte Geste im Spiel", "Show me your new emote."]})
@@ -651,11 +651,11 @@ bank.push({i:bank.length,t:11,a:["a pick-up line", "ein Anmachspruch", "That’s
 bank.push({i:bank.length,t:11,a:["a love triangle", "eine Dreiecksbeziehung", "They’re in a love triangle."]})
 bank.push({i:bank.length,t:11,a:["a date night", "ein gemeinsamer Abend zu zweit", "Friday is date night."]})
 bank.push({i:bank.length,t:11,a:["a long-distance relationship", "eine Fernbeziehung", "We’re in a long-distance relationship."]})
-bank.push({i:bank.length,t:11,a:["a rebound", "eine Beziehung kurz nach einer Trennung", "I don’t want to be a rebound."]})
+bank.push({i:bank.length,t:11,a:["a rebound", "ein Lückenbüßer nach einer Trennung", "I don’t want to be a rebound."]})
 bank.push({i:bank.length,t:11,a:["a heartbreaker", "jemand, der Herzen bricht", "That singer is a heartbreaker."]})
 bank.push({i:bank.length,t:11,a:["a hopeless romantic", "ein hoffnungsloser Romantiker", "I’m a hopeless romantic."]})
 bank.push({i:bank.length,t:11,a:["a first kiss", "ein erster Kuss", "I remember our first kiss."]})
-bank.push({i:bank.length,t:11,a:["a secret crush", "eine heimliche Verliebtheit", "I had a secret crush on Sam."]})
+bank.push({i:bank.length,t:11,a:["a secret crush", "ein heimlicher Schwarm", "I had a secret crush on Sam."]})
 bank.push({i:bank.length,t:11,a:["a first impression", "ein erster Eindruck", "I made a good first impression."]})
 bank.push({i:bank.length,t:11,a:["a second chance", "eine zweite Chance", "Give us a second chance."]})
 bank.push({i:bank.length,t:11,a:["a wingman", "ein Freund, der beim Flirten hilft", "He’s my wingman tonight."]})
@@ -677,7 +677,7 @@ bank.push({i:bank.length,t:12,a:["a catfish", "jemand mit erfundener Online-Iden
 bank.push({i:bank.length,t:12,a:["a bot account", "ein automatisiertes Nutzerkonto", "That’s a bot account."]})
 bank.push({i:bank.length,t:12,a:["a match queue", "eine Warteliste möglicher Treffer", "Check your match queue."]})
 bank.push({i:bank.length,t:12,a:["a paid perk", "ein kostenpflichtiger Vorteil", "That filter is a paid perk."]})
-bank.push({i:bank.length,t:12,a:["a swipe session", "eine Runde durch Profile swipen", "That was a long swipe session."]})
+bank.push({i:bank.length,t:12,a:["a swipe session", "eine Swipe-Runde", "That was a long swipe session."]})
 bank.push({i:bank.length,t:12,a:["a dating drought", "eine längere Zeit ohne Dates", "My dating drought is over."]})
 bank.push({i:bank.length,t:12,a:["a profile makeover", "eine komplette Profilüberarbeitung", "I need a profile makeover."]})
 bank.push({i:bank.length,t:12,a:["a conversation starter", "ein guter Gesprächsaufhänger", "Your dog is a conversation starter."]})
@@ -706,7 +706,7 @@ bank.push({i:bank.length,t:13,a:["a goodnight text", "eine Gute-Nacht-Nachricht"
 topics.push('Gym Reaper','Nine to Die','Hangxiety','Emotional Damage','Broke AF','Resting Brunch Face')
 topicHints.push('Fitness & Muskelkater','Büro & Karriere','Party & Kater','Sprüche & Konter','Geld & Pleiten','Brunch & Kaffee');
 `gym rat|Fitnessstudio-Stammgast|My cat thinks I’m a gym rat.
-leg day|Beintraining|It’s leg day. Send a lift.
+leg day|Beintraining|It’s leg day. Wish me luck.
 spot me|sicher mich ab|Can you spot me on the bench?
 gains|Muskelzuwachs|Where are my gains?
 swole|aufgepumpt|You’re looking swole.
@@ -731,7 +731,7 @@ protein shake|Eiweißdrink|My protein shake tastes like chalk.
 meal prep|Vorkochen|Sunday means meal prep.
 gym bro|Fitnesskumpel|My gym bro brought snacks.
 gym crush|Schwarm im Fitnessstudio|My gym crush saw me trip.
-cardio bunny|Ausdauerfan|She’s a cardio bunny.
+cardio bunny|Cardio-Häschen|She’s a cardio bunny.
 chicken legs|dünne Beinchen|These chicken legs run marathons.
 abs|Bauchmuskeln|My abs are undercover.
 six-pack|Waschbrettbauch|My six-pack is on holiday.
@@ -762,7 +762,7 @@ hop on a call|kurz telefonieren|Can we hop on a call?
 ping me|schreib mir kurz|Ping me when it’s done.
 loop me in|bezieh mich mit ein|Please loop me in.
 in the loop|auf dem Laufenden|Keep me in the loop.
-out of office|außer Haus|My out of office is on.
+out of office|Abwesenheitsnotiz|My out of office is on.
 desk lunch|Mittagessen am Schreibtisch|Another sad desk lunch.
 water cooler talk|Büroklatsch|I miss the water cooler talk.
 office politics|Machtspiele im Büro|I avoid office politics.
@@ -783,7 +783,7 @@ bandwidth|freie Kapazität|Do you have the bandwidth?
 hard stop|festes Ende, ich muss pünktlich los|I have a hard stop at five.
 back-to-back|direkt hintereinander|My meetings are back-to-back.
 crunch time|heiße Endphase|It’s crunch time, team.
-fire drill|hektische Notfallaktion|Every Friday brings a fire drill.
+fire drill|hektische Notfallaktion|Another urgent client request? Every Friday brings a fire drill.
 low-hanging fruit|leicht erreichbare Ziele|Start with the low-hanging fruit.
 move the needle|etwas spürbar voranbringen|Will this move the needle?
 think outside the box|unkonventionell denken|Let’s think outside the box.
@@ -792,8 +792,8 @@ park that|das zurückstellen|Can we park that for now?
 run it by me|leg es mir kurz vor|Run it by me first.
 sign off on|offiziell genehmigen|Who can sign off on this?
 greenlight|grünes Licht geben|They might greenlight my holiday.
-push back|Widerstand leisten|We need to push back.
-pass the buck|Verantwortung abschieben|Don’t pass the buck.
+push back|dagegenhalten|We need to push back.
+pass the buck|den Schwarzen Peter weiterschieben|Don’t pass the buck.
 throw me under the bus|mich ans Messer liefern|Don’t throw me under the bus.
 pick up the slack|die Arbeit anderer auffangen|I always pick up the slack.
 learn the ropes|sich einarbeiten|Give me time to learn the ropes.
@@ -820,7 +820,7 @@ plastered|sturzbetrunken|They got plastered last night.
 hammered|völlig dicht|He turned up hammered.
 sober|nüchtern|I stayed sober all night.
 designated driver|eingeteilter nüchterner Fahrer|I’m the designated driver.
-last orders|letzte Bestellrunde|They called last orders.
+last orders|letzte Runde|They called last orders.
 my round|meine Runde|It’s my round.
 on the house|aufs Haus|Dessert is on the house.
 open bar|Freigetränke an der Bar|There’s an open bar.
@@ -832,16 +832,16 @@ throw shapes|wild abtanzen|We throw shapes on Fridays.
 night owl|Nachteule|I’m a night owl.
 afterparty|Party danach|Where’s the afterparty?
 crash at mine|bei mir übernachten|You can crash at mine.
-pass out|das Bewusstsein verlieren|I saw him pass out.
+pass out|umkippen|I saw him pass out.
 blackout|Filmriss|She had a blackout.
 a blur|eine verschwommene Erinnerung|Last night is a blur.
 piece it together|es rekonstruieren|Help me piece it together.
-drunk text|betrunkene Nachricht|I sent my boss a drunk text.
-pocket dial|versehentlicher Taschenanruf|That was a pocket dial.
-walk of shame|peinlicher Heimweg|I did the walk of shame.
+drunk text|Suff-Nachricht|I sent my boss a drunk text.
+pocket dial|Hosentaschenanruf|That was a pocket dial.
+walk of shame|peinlicher Heimweg am Morgen danach|I did the walk of shame.
 morning after|Morgen danach|The morning after was brutal.
 beer fear|Angst vor gestrigen Peinlichkeiten|I woke up with beer fear.
-the spins|Drehschwindel|I’ve got the spins.
+the spins|Mir dreht sich alles|I’ve got the spins.
 pounding headache|pochende Kopfschmerzen|I woke up with a pounding headache.
 queasy|flau im Magen|I feel queasy.
 wrecked|völlig fertig|I look wrecked.
@@ -853,7 +853,7 @@ damage control|Schadensbegrenzung|Time for damage control.
 delete the evidence|die Beweise löschen|Please delete the evidence.
 never again|nie wieder|Never again, I swear.
 call it a night|den Abend beenden|Let’s call it a night.
-Irish goodbye|Abgang ohne Verabschiedung|I pulled an Irish goodbye.
+Irish goodbye|heimlicher Abgang|I pulled an Irish goodbye.
 home safe|sicher zu Hause|Text me when you’re home safe.`.split('\n').forEach(line=>bank.push({i:bank.length,t:16,a:line.split('|')}));
 `emotional damage|seelischer Schaden|That haircut caused emotional damage.
 roast me|zieh mich durch den Kakao|Go on, roast me.
@@ -862,7 +862,7 @@ sick burn|böser Spruch|That was a sick burn.
 low blow|Schlag unter die Gürtellinie|That was a low blow.
 cheap shot|unfairer Seitenhieb|That joke was a cheap shot.
 backhanded compliment|vergiftetes Kompliment|Nice backhanded compliment, thanks.
-throw shade|versteckt lästern|Why throw shade at me?
+throw shade|versteckt lästern|Why are you throwing shade at me?
 side-eye|skeptischer Seitenblick|Even my dog gave me side-eye.
 eye roll|Augenrollen|I saw that eye roll.
 salty|angefressen|Still salty about losing?
@@ -891,7 +891,7 @@ bruised ego|angeknackstes Ego|Ice won’t fix a bruised ego.
 fragile ego|empfindliches Ego|Handle his fragile ego with care.
 rent-free|ungewollt ständig im Kopf|That insult lives rent-free in my head.
 caught off guard|kalt erwischt|That comeback caught me off guard.
-left speechless|sprachlos gemacht|I was left speechless.
+left speechless|sprachlos|I was left speechless.
 second-hand embarrassment|Fremdscham|I felt second-hand embarrassment.
 facepalm|Griff an die Stirn|That deserved a facepalm.
 foot in my mouth|ins Fettnäpfchen getreten|I put my foot in my mouth again.
@@ -900,16 +900,16 @@ own goal|Eigentor|That insult was an own goal.
 walk it back|eine Aussage zurücknehmen|Too late to walk it back.
 no hard feelings|nichts für ungut|No hard feelings, right?
 can’t take a joke|versteht keinen Spaß|He can’t take a joke.
-dish it out|verbal austeilen|You can dish it out.
+dish it out|verbal austeilen|You can dish it out, but you can’t take it.
 below the belt|unter der Gürtellinie|That comment was below the belt.
 take the L|die Niederlage akzeptieren|Just take the L.
 you wish|das hättest du gern|Me, jealous? You wish.
 mic drop|souveräner Schlusspunkt|That final line was a mic drop.`.split('\n').forEach(line=>bank.push({i:bank.length,t:17,a:line.split('|')}));
 `broke AF|komplett pleite|It’s payday and I’m broke AF.
 skint|blank|I’m skint till Friday.
-flat broke|bettelarm|We’re flat broke again.
+flat broke|völlig abgebrannt|We’re flat broke again.
 strapped for cash|knapp bei Kasse|I’m strapped for cash this month.
-short on cash|zu wenig Bargeld dabei|I’m short on cash today.
+short on cash|knapp bei Kasse|I’m short on cash today.
 penniless|mittellos|I arrived penniless.
 loaded|steinreich|His hamster looks loaded.
 rolling in it|im Geld schwimmen|They must be rolling in it.
@@ -931,10 +931,10 @@ nest egg|finanzielles Polster|That’s my little nest egg.
 spare change|übriges Kleingeld|Got any spare change?
 chump change|lächerlich kleiner Betrag|That’s chump change to him.
 pocket money|Taschengeld|I saved my pocket money.
-loose change|loses Kleingeld|I found loose change in the sofa.
+loose change|Kleingeld|I found loose change in the sofa.
 a fiver|ein Fünfer|It cost a fiver.
 money pit|Geldgrab|This car is a money pit.
-bucks|Dollar umgangssprachlich|I owe you five bucks.
+bucks|Mäuse|I owe you five bucks.
 a grand|ein Tausender|Rent is a grand.
 dough|Kohle|Where’s the dough?
 fork out|widerwillig hinblättern|I had to fork out for repairs.
@@ -1179,7 +1179,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
  ],
  [
   "Is this vintage?",
-  "Ist das ein Stück aus früheren Zeiten?",
+  "Ist das Vintage?",
   "I bought it new.",
   "Ich hab es damals neu gekauft."
  ],
@@ -1251,7 +1251,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
  ],
  [
   "Is that a dad joke?",
-  "Ist das so ein typischer Papa-Witz?",
+  "Ist das ein Flachwitz?",
   "It's a timeless classic.",
   "Das ist ein zeitloser Klassiker."
  ],
@@ -1389,9 +1389,9 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
  ],
  [
   "Is the account genuine?",
-  "Ist das Konto echt?",
+  "Ist der Account echt?",
   "It's a copycat account.",
-  "Das Konto ahmt ein anderes nach."
+  "Das ist ein Fake-Account."
  ],
  [
   "What's a content farm?",
@@ -1499,7 +1499,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
   "Did he rate the water?",
   "Hat er das Wasser bewertet?",
   "He gave it a seven.",
-  "Er gab ihm sieben Punkte."
+  "Er hat ihm eine Sieben gegeben."
  ],
  [
   "Why so many alarms?",
@@ -1569,7 +1569,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
  ],
  [
   "What's his party trick?",
-  "Was ist seine Partynummer?",
+  "Was ist sein Partytrick?",
   "He knows every postcode.",
   "Er kennt jede Postleitzahl."
  ],
@@ -1643,7 +1643,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
   "How was your first haircut alone?",
   "Wie war dein erster Friseurbesuch allein?",
   "I asked for a fringe.",
-  "Ich wollte Stirnfransen."
+  "Ich wollte einen Pony."
  ],
  [
   "Did you like an old photo?",
@@ -1661,7 +1661,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
   "Did you forget his name?",
   "Hast du seinen Namen vergessen?",
   "Halfway through the introduction.",
-  "Mitten in der Vorstellung."
+  "Mitten beim Vorstellen."
  ],
  [
   "How did the date end?",
@@ -1700,9 +1700,9 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
   "Genau beim hohen Ton."
  ],
  [
-  "Did they say enjoy your meal?",
+  "Did they say “enjoy your meal”?",
   "Haben sie guten Appetit gewünscht?",
-  "I said you too.",
+  "I said “you too”.",
   "Ich hab „Ebenfalls!“ gesagt."
  ],
  [
@@ -1785,7 +1785,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
  ],
  [
   "Can you hop on a call?",
-  "Kannst du kurz in ein Telefonat einsteigen?",
+  "Hast du kurz Zeit für einen Call?",
   "I'm in back-to-back meetings.",
   "Ich habe eine Besprechung nach der anderen."
  ],
@@ -1997,7 +1997,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
   "Who made you the star?",
   "Wer hat dich zum Star gemacht?",
   "I cast myself.",
-  "Ich habe mich selbst besetzt."
+  "Ich hab mir die Rolle selbst gegeben."
  ],
  [
   "Is this a soft launch?",
@@ -2066,24 +2066,24 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 
 // Five short exchanges per topic. Append only to preserve existing card IDs.
 ;[
-[["Which line are we on?", "In welcher Linie sitzen wir?"], ["The Northern line.", "In der Northern Line."], ["We need to change at Bank.", "Wir müssen bei Bank umsteigen."], ["That's the next stop.", "Das ist die nächste Station."], ["Mind the gap, then.", "Dann pass auf die Lücke auf."]],
+[["Which line are we on?", "Mit welcher Linie fahren wir?"], ["The Northern line.", "Mit der Northern Line."], ["We need to change at Bank.", "Wir müssen bei Bank umsteigen."], ["That's the next stop.", "Das ist die nächste Station."], ["Mind the gap, then.", "Dann pass auf den Spalt auf."]],
 [["Fancy a quick pint?", "Lust auf ein schnelles Bier?"], ["Make mine a half.", "Für mich bitte ein kleines."], ["Whose round is it?", "Wer ist mit der Runde dran?"], ["I got the last one.", "Ich hab die letzte bezahlt."], ["This one's on me, then.", "Dann geht diese auf mich."]],
-[["Is the queue moving?", "Geht bei der Schlange etwas weiter?"], ["Not an inch.", "Keinen Zentimeter."], ["Someone's jumped the queue.", "Jemand hat sich vorgedrängelt."], ["That's a bit cheeky.", "Das ist schon etwas frech."], ["Too right it is.", "Und ob das frech ist."]],
-[["Where's the nearest cashpoint?", "Wo ist der nächste Bankomat?"], ["Past the off-licence.", "Hinter dem Getränkeladen."], ["Is it far on foot?", "Ist es zu Fuß weit?"], ["Five minutes, tops.", "Höchstens fünf Minuten."], ["Cheers for that.", "Danke für den Tipp."]],
+[["Is the queue moving?", "Geht’s in der Schlange voran?"], ["Not an inch.", "Keinen Zentimeter."], ["Someone's jumped the queue.", "Jemand hat sich vorgedrängelt."], ["That's a bit cheeky.", "Das ist schon etwas frech."], ["Too right it is.", "Und ob das frech ist."]],
+[["Where's the nearest cashpoint?", "Wo ist der nächste Geldautomat?"], ["Past the off-licence.", "Hinter dem Getränkeladen."], ["Is it far on foot?", "Ist es zu Fuß weit?"], ["Five minutes, tops.", "Höchstens fünf Minuten."], ["Cheers for that.", "Danke für den Tipp."]],
 [["It's spitting outside.", "Draußen nieselt es leicht."], ["Did you bring a brolly?", "Hast du einen Schirm dabei?"], ["Left it on the bus.", "Hab ihn im Bus liegen lassen."], ["Typical London weather.", "Typisches Londoner Wetter."], ["Let's duck into that café.", "Schlüpfen wir schnell in das Café."]],
-[["What did you ask the bot?", "Was hast du den Bot gefragt?"], ["I gave it a vague prompt.", "Ich gab ihm eine ungenaue Anweisung."], ["That explains the waffle.", "Das erklärt das Geschwafel."], ["Should I be more specific?", "Soll ich genauer werden?"], ["Give it an example first.", "Gib ihm zuerst ein Beispiel."]],
+[["What did you ask the bot?", "Was hast du den Bot gefragt?"], ["I gave it a vague prompt.", "Ich hab ihm eine ungenaue Anweisung gegeben."], ["That explains the waffle.", "Das erklärt das Geschwafel."], ["Should I be more specific?", "Soll ich genauer werden?"], ["Give it an example first.", "Gib ihm zuerst ein Beispiel."]],
 [["Can it sum this up?", "Kann es das zusammenfassen?"], ["Ask for bullet points.", "Bitte um Stichpunkte."], ["How many should I request?", "Wie viele soll ich verlangen?"], ["Three should do the trick.", "Drei dürften reichen."], ["That's more like it.", "So gefällt mir das schon besser."]],
 [["Did it invent that book?", "Hat es dieses Buch erfunden?"], ["The title rings a bell.", "Der Titel kommt mir bekannt vor."], ["I can't find the author.", "Ich finde den Autor nicht."], ["Check the library catalogue.", "Schau im Bibliothekskatalog nach."], ["The reference is bogus.", "Die Quellenangabe ist erfunden."]],
 [["Why start a fresh chat?", "Warum einen neuen Chat anfangen?"], ["It confused two projects.", "Es hat zwei Projekte verwechselt."], ["Can we bring it up to speed?", "Können wir es auf den aktuellen Stand bringen?"], ["Paste in the brief.", "Füge die Aufgabenbeschreibung ein."], ["Now we're getting somewhere.", "Jetzt kommen wir voran."]],
 [["How's the draft looking?", "Wie sieht der Entwurf aus?"], ["It sounds a bit robotic.", "Er klingt etwas mechanisch."], ["Ask for a warmer tone.", "Bitte um einen herzlicheren Ton."], ["That reads much better.", "Das liest sich viel besser."], ["I'll add my own touch.", "Ich gebe dem noch meine persönliche Note."]],
 [["Who's on the bench?", "Wer sitzt auf der Ersatzbank?"], ["Our usual captain.", "Unser üblicher Kapitän."], ["Is he carrying a knock?", "Ist er leicht angeschlagen?"], ["He's fit enough to play.", "Er ist fit genug zum Spielen."], ["Bring him on at half-time.", "Wechselt ihn zur Halbzeit ein."]],
-[["Was that a handball?", "War das Handspiel?"], ["It came off his shoulder.", "Der Ball sprang von seiner Schulter ab."], ["The ref had a clear view.", "Der Schiri hatte freie Sicht."], ["Play goes on.", "Das Spiel läuft weiter."], ["The crowd's not happy.", "Das Publikum ist unzufrieden."]],
+[["Was that a handball?", "War das Handspiel?"], ["It came off his shoulder.", "Der Ball sprang von seiner Schulter ab."], ["The ref had a clear view.", "Der Schiri hatte freie Sicht."], ["Play on.", "Weiterspielen!"], ["The crowd's not happy.", "Das Publikum ist unzufrieden."]],
 [["We're a goal down.", "Wir liegen ein Tor zurück."], ["There's plenty of time left.", "Es bleibt noch reichlich Zeit."], ["We've won a corner.", "Wir haben eine Ecke herausgeholt."], ["What a header!", "Was für ein Kopfball!"], ["We're back on level terms.", "Es steht wieder unentschieden."]],
 [["How much added time?", "Wie viel Nachspielzeit gibt es?"], ["Four minutes minimum.", "Mindestens vier Minuten."], ["Keep the ball in the corner.", "Haltet den Ball an der Eckfahne."], ["They're running down the clock.", "Sie spielen auf Zeit."], ["There's the final whistle.", "Da ist der Schlusspfiff."]],
 [["Are we going away on Saturday?", "Fahren wir Samstag zum Auswärtsspiel?"], ["The away end is sold out.", "Der Gästeblock ist ausverkauft."], ["Try the ticket exchange.", "Versuch es bei der Ticketbörse."], ["I got two seats together.", "Ich habe zwei Plätze nebeneinander bekommen."], ["See you on the terraces.", "Bis dann auf der Tribüne."]],
 [["Where did we leave off?", "Wo sind wir stehen geblieben?"], ["Somewhere in season two.", "Irgendwo in der zweiten Staffel."], ["Play the recap.", "Spiel die Zusammenfassung ab."], ["That jogged my memory.", "Das hat meiner Erinnerung auf die Sprünge geholfen."], ["Now I remember the villain.", "Jetzt erinnere ich mich an den Bösewicht."]],
 [["Is the whole season out?", "Ist die ganze Staffel schon draußen?"], ["They drop an episode a week.", "Jede Woche erscheint eine Folge."], ["I hate the wait.", "Ich hasse die Warterei."], ["Save them up, then.", "Dann sammle die Folgen erst mal."], ["I'll binge it in June.", "Im Juni schaue ich alles am Stück."]],
-[["Who changed the language?", "Wer hat die Sprache geändert?"], ["It's set to Spanish.", "Spanisch ist eingestellt."], ["Switch to the original audio.", "Wechsle zum Originalton."], ["Leave the subtitles on.", "Lass die Untertitel an."], ["That works for me.", "Damit komme ich gut zurecht."]],
+[["Who changed the language?", "Wer hat die Sprache geändert?"], ["It's set to Spanish.", "Spanisch ist eingestellt."], ["Switch to the original audio.", "Wechsle zum Originalton."], ["Leave the subtitles on.", "Lass die Untertitel an."], ["That works for me.", "Das passt mir."]],
 [["Don't spoil the ending.", "Verrate mir das Ende nicht."], ["I won't say a word.", "Ich sage kein Wort."], ["Your face says it all.", "Dein Gesicht sagt alles."], ["Look away from the screen.", "Schau vom Bildschirm weg."], ["The trailer gives it away.", "Der Trailer verrät es."]],
 [["Is it worth sticking with?", "Lohnt es sich, dranzubleiben?"], ["It picks up after episode three.", "Nach Folge drei kommt es in Schwung."], ["The pilot dragged a bit.", "Die Pilotfolge zog sich etwas."], ["Give it another shot.", "Gib der Serie noch eine Chance."], ["You've talked me into it.", "Du hast mich überredet."]],
 [["Is that legit?", "Ist das echt?"], ["I swear on my life.", "Ich schwöre bei meinem Leben."], ["Sounds a bit sus to me.", "Klingt für mich etwas verdächtig."], ["I've got the screenshots.", "Ich hab die Screenshots."], ["Okay, fair enough.", "Okay, das lass ich gelten."]],
@@ -2091,11 +2091,11 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["That outfit goes hard.", "Das Outfit sieht richtig stark aus."], ["Even the bucket hat?", "Auch der Fischerhut?"], ["Especially the hat.", "Besonders der Hut."], ["I thrifted the whole fit.", "Das ganze Outfit ist aus dem Secondhandladen."], ["That's worth bragging about.", "Darauf kannst du stolz sein."]],
 [["How was the new place?", "Wie war der neue Laden?"], ["The food was mid.", "Das Essen war mittelmäßig."], ["What about the vibe?", "Und wie war die Stimmung?"], ["The music carried the night.", "Die Musik hat den Abend gerettet."], ["Say less, I'm in.", "Alles klar, ich bin dabei."]],
 [["Who's the real MVP?", "Wer ist hier wirklich der Held?"], ["The guy who brought snacks.", "Der Typ, der Snacks mitgebracht hat."], ["He came in clutch.", "Er hat uns im richtigen Moment gerettet."], ["Give him his flowers.", "Gebt ihm die verdiente Anerkennung."], ["Facts, he earned it.", "Absolut, er hat es verdient."]],
-[["You heading downtown?", "Fährst du Richtung Süden in Manhattan?"], ["I'm going uptown instead.", "Ich fahre stattdessen Richtung Norden."], ["Catch the express.", "Nimm den Schnellzug."], ["Does it stop here?", "Hält der hier?"], ["Only on weekdays.", "Nur an Werktagen."]],
+[["You heading downtown?", "Fährst du Richtung Süden in Manhattan?"], ["I'm going uptown instead.", "Ich fahre stattdessen Richtung Norden."], ["Catch the express.", "Nimm den Schnellzug."], ["Does it stop here?", "Hält der hier?"], ["Only on weekdays.", "Nur unter der Woche."]],
 [["Want a slice?", "Willst du ein Stück Pizza?"], ["Make it a plain slice.", "Für mich ein Stück Käsepizza."], ["Fold it like this.", "Klapp es so zusammen."], ["The cheese is dripping.", "Der Käse tropft herunter."], ["Grab a couple of napkins.", "Nimm ein paar Servietten."]],
 [["Where's the crew at?", "Wo steckt die Clique?"], ["Down by the courts.", "Unten bei den Basketballplätzen."], ["Are they playing pickup?", "Spielen sie spontan Basketball?"], ["They're one player short.", "Ihnen fehlt ein Spieler."], ["Tell them I'm on my way.", "Sag ihnen, ich bin unterwegs."]],
 [["Is this cab free?", "Ist dieses Taxi frei?"], ["The light's on.", "Das Licht ist an."], ["Flag it down.", "Wink es heran."], ["What's the cross street?", "Wie heißt die Querstraße?"], ["Drop me at the corner.", "Lass mich an der Ecke raus."]],
-[["You good, bro?", "Alles okay bei dir, Kumpel?"], ["I'm just beat.", "Ich bin einfach erledigt."], ["It's been a long day.", "Es war ein langer Tag."], ["Let's chill on the stoop.", "Entspannen wir uns auf der Eingangstreppe."], ["I'll bring the speaker.", "Ich bringe die Musikbox mit."]],
+[["You good, bro?", "Alles okay bei dir, Kumpel?"], ["I'm just beat.", "Ich bin einfach erledigt."], ["It's been a long day.", "Es war ein langer Tag."], ["Let's chill on the stoop.", "Lass uns auf der Treppe chillen."], ["I'll bring the speaker.", "Ich bringe die Musikbox mit."]],
 [["Did you tape the show?", "Hast du die Sendung aufgenommen?"], ["The tape ran out.", "Das Band war zu Ende."], ["Right before the finale?", "Direkt vor dem Finale?"], ["We missed the last scene.", "Uns fehlt die letzte Szene."], ["Let's catch the rerun.", "Schauen wir die Wiederholung."]],
 [["Got a spare cassette?", "Hast du eine Kassette übrig?"], ["There's a blank one upstairs.", "Oben liegt eine leere."], ["I'll record the charts.", "Ich nehme die Hitparade auf."], ["Wait for the DJ to stop talking.", "Warte, bis der DJ aufhört zu reden."], ["You clipped the intro.", "Du hast den Anfang abgeschnitten."]],
 [["Is that real leather?", "Ist das echtes Leder?"], ["It's my brother's jacket.", "Das ist die Jacke meines Bruders."], ["Check out those shoulder pads.", "Schau dir diese Schulterpolster an."], ["They're totally over the top.", "Die sind total übertrieben."], ["That's the whole point.", "Genau darum geht es doch."]],
@@ -2110,8 +2110,8 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["What's for dinner tonight?", "Was gibt es heute Abend zu essen?"], ["Whatever's in the fridge.", "Was auch immer im Kühlschrank ist."], ["We're down to two eggs.", "Wir haben nur noch zwei Eier."], ["Omelette for one, then.", "Dann eben ein Omelett für eine Person."], ["I'll do the washing-up.", "Ich übernehme den Abwasch."]],
 [["Has the warranty expired?", "Ist die Garantie abgelaufen?"], ["By a single day.", "Um genau einen Tag."], ["Do you still have the receipt?", "Hast du den Kassenbon noch?"], ["I filed it under kitchen stuff.", "Ich hab ihn unter Küchensachen abgelegt."], ["You've got a filing system?", "Du hast ein Ablagesystem?"]],
 [["Why is the washing pink?", "Warum ist die Wäsche rosa?"], ["A red sock sneaked in.", "Eine rote Socke hat sich eingeschlichen."], ["Did you separate the colours?", "Hast du nach Farben sortiert?"], ["I thought I had.", "Ich dachte schon."], ["Lesson learned the hard way.", "Das war eine schmerzhafte Lektion."]],
-[["Have you booked the plumber?", "Hast du den Installateur bestellt?"], ["He's coming between eight and six.", "Er kommt zwischen acht und sechs."], ["That's quite a window.", "Das ist ein ziemliches Zeitfenster."], ["I'll work from home.", "Ich arbeite von zu Hause aus."], ["Watch him turn up at seven.", "Wetten, er kommt um sieben?"]],
-[["What's the dress code?", "Welche Kleidung ist angesagt?"], ["It's giving garden party.", "Das wirkt wie eine Gartenparty."], ["Should I wear linen?", "Soll ich Leinen tragen?"], ["That would look so chic.", "Das würde richtig elegant aussehen."], ["I'm sold on the idea.", "Die Idee überzeugt mich."]],
+[["Have you booked the plumber?", "Hast du den Klempner bestellt?"], ["He's coming between eight and six.", "Er kommt zwischen acht und sechs."], ["That's quite a window.", "Das ist ein ziemliches Zeitfenster."], ["I'll work from home.", "Ich arbeite von zu Hause aus."], ["Watch him turn up at seven.", "Wetten, er kommt um sieben?"]],
+[["What's the dress code?", "Was ist der Dresscode?"], ["It's giving garden party.", "Das wirkt wie eine Gartenparty."], ["Should I wear linen?", "Soll ich Leinen tragen?"], ["That would look so chic.", "Das würde richtig elegant aussehen."], ["I'm sold on the idea.", "Die Idee überzeugt mich."]],
 [["How's the new haircut?", "Wie ist der neue Haarschnitt?"], ["It's giving rock star.", "Das hat Rockstar-Vibes."], ["Is that a good thing?", "Ist das positiv gemeint?"], ["It's a whole mood.", "Das hat eine ganz eigene Stimmung."], ["Count me in for that vibe.", "Bei der Stimmung bin ich dabei."]],
 [["What's your current obsession?", "Wovon bist du gerade besessen?"], ["Tiny bags are my thing.", "Winzige Taschen sind mein Ding."], ["Can your phone fit in there?", "Passt dein Handy da rein?"], ["Barely, but it's cute.", "Gerade so, aber sie ist süß."], ["Fashion over function, obviously.", "Aussehen vor Nutzen, ganz klar."]],
 [["Did you see her entrance?", "Hast du ihren Auftritt gesehen?"], ["She absolutely nailed the theme.", "Sie hat das Motto perfekt getroffen."], ["That dress ate.", "Das Kleid war der Hammer."], ["Not a single miss.", "Kein einziger Fehlgriff."], ["The shoes sealed the deal.", "Die Schuhe machten es perfekt."]],
@@ -2119,20 +2119,20 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["Did you see that landing?", "Hast du die Landung gesehen?"], ["Plus a hundred aura points.", "Hundert Coolnesspunkte dazu."], ["I almost fell over.", "Ich wäre fast umgefallen."], ["Nobody clocked it.", "Niemand hat es bemerkt."], ["Act like it was effortless.", "Tu so, als wäre es mühelos gewesen."]],
 [["Why the slow walk?", "Warum gehst du so langsam?"], ["He's aura farming again.", "Er inszeniert sich wieder extra cool."], ["Is the camera rolling?", "Läuft die Kamera?"], ["It wasn't even on.", "Sie war nicht mal an."], ["That's minus ten aura.", "Das kostet zehn Coolnesspunkte."]],
 [["Did I lose aura?", "Hab ich Coolness eingebüßt?"], ["You waved at a mannequin.", "Du hast einer Schaufensterpuppe zugewinkt."], ["It looked so real.", "Sie sah so echt aus."], ["You can still recover.", "Du kannst das noch retten."], ["I'll pretend I was stretching.", "Ich tue so, als hätte ich mich gestreckt."]],
-[["How did she stay so calm?", "Wie blieb sie so ruhig?"], ["She's got serious aura.", "Sie hat eine gewaltige Ausstrahlung."], ["Even under pressure?", "Sogar unter Druck?"], ["She didn't even flinch.", "Sie hat nicht mal gezuckt."], ["That's next-level composure.", "Das ist außergewöhnliche Gelassenheit."]],
+[["How did she stay so calm?", "Wie ist sie so ruhig geblieben?"], ["She's got serious aura.", "Sie hat eine gewaltige Ausstrahlung."], ["Even under pressure?", "Sogar unter Druck?"], ["She didn't even flinch.", "Sie hat nicht mal gezuckt."], ["That's next-level composure.", "Das ist außergewöhnliche Gelassenheit."]],
 [["What's the score now?", "Wie steht es jetzt?"], ["You're back in the positive.", "Du bist wieder im Plus."], ["Was it the trick shot?", "Lag es am Kunstwurf?"], ["It was the casual nod.", "Es war das lässige Nicken."], ["I'll take the win.", "Diesen Sieg nehme ich gern mit."]],
 [["Can I steal you for a minute?", "Kann ich dich kurz entführen?"], ["Only if you bring snacks.", "Nur wenn du Snacks mitbringst."], ["I've got chocolate.", "Ich hab Schokolade dabei."], ["Now you're talking.", "Das klingt schon besser."], ["Walk with me?", "Kommst du ein Stück mit?"]],
-[["Was that a compliment?", "War das ein Kompliment?"], ["It was meant to be.", "So war es gemeint."], ["You're making me blush.", "Du bringst mich zum Erröten."], ["That colour suits you.", "Die Farbe steht dir."], ["You're quite the charmer.", "Du bist ein echter Charmeur."]],
+[["Was that a compliment?", "War das ein Kompliment?"], ["It was meant as one.", "So war es gemeint."], ["You're making me blush.", "Du bringst mich zum Erröten."], ["That colour suits you.", "Die Farbe steht dir."], ["You're quite the charmer.", "Du bist ein echter Charmeur."]],
 [["What made you come over?", "Warum bist du zu mir rübergekommen?"], ["You caught my eye.", "Du bist mir aufgefallen."], ["Was it the dancing?", "Lag es am Tanzen?"], ["It was the smile.", "Es war das Lächeln."], ["Good answer, by the way.", "Übrigens eine gute Antwort."]],
 [["Are you free on Friday?", "Hast du Freitag Zeit?"], ["I could be persuaded.", "Ich könnte mich überreden lassen."], ["There's a rooftop gig.", "Es gibt ein Konzert auf einer Dachterrasse."], ["You had me at rooftop.", "Bei Dachterrasse hattest du mich schon."], ["I'll send the details.", "Ich schicke dir die Einzelheiten."]],
 [["Can I hold your hand?", "Darf ich deine Hand halten?"], ["I'd like that very much.", "Das würde mir sehr gefallen."], ["Want to stay a little longer?", "Willst du noch etwas bleiben?"], ["Just until the last song.", "Nur bis zum letzten Lied."], ["I'll walk you home.", "Ich begleite dich nach Hause."]],
-[["What's your opening line?", "Wie lautet dein Einstiegsspruch?"], ["I ask about their dog.", "Ich frage nach ihrem Hund."], ["What if it's not theirs?", "Und wenn es gar nicht ihrer ist?"], ["That's a conversation starter.", "Das gibt Gesprächsstoff."], ["You're playing the long game.", "Du denkst langfristig."]],
-[["Which photo should go first?", "Welches Foto soll an erster Stelle stehen?"], ["Use the candid one.", "Nimm den Schnappschuss."], ["The one where I'm laughing?", "Das, auf dem ich lache?"], ["You look approachable there.", "Da wirkst du zugänglich."], ["I'll ditch the mirror selfie.", "Ich lasse das Spiegelselfie weg."]],
+[["What's your opening line?", "Wie lautet dein Einstiegsspruch?"], ["I ask about their dog.", "Ich frage nach ihrem Hund."], ["What if it's not theirs?", "Und wenn es gar nicht ihr Hund ist?"], ["That's a conversation starter.", "Das gibt Gesprächsstoff."], ["You're playing the long game.", "Du denkst langfristig."]],
+[["Which photo should go first?", "Welches Foto soll an erster Stelle stehen?"], ["Use the candid one.", "Nimm den Schnappschuss."], ["The one where I'm laughing?", "Das, auf dem ich lache?"], ["You look approachable there.", "Da wirkst du nahbar."], ["I'll ditch the mirror selfie.", "Ich lasse das Spiegelselfie weg."]],
 [["Did we match before?", "Hatten wir schon mal ein Match?"], ["Your face looks familiar.", "Dein Gesicht kommt mir bekannt vor."], ["I deleted my old profile.", "Ich habe mein altes Profil gelöscht."], ["That explains the déjà vu.", "Das erklärt das Déjà-vu."], ["Let's start over, then.", "Dann fangen wir neu an."]],
 [["How far away is he?", "Wie weit ist er entfernt?"], ["It says two miles.", "Da steht zwei Meilen."], ["That's within walking distance.", "Das ist zu Fuß erreichbar."], ["He might be passing through.", "Vielleicht ist er nur auf der Durchreise."], ["Ask how long he's staying.", "Frag, wie lange er bleibt."]],
 [["What are you looking for here?", "Was suchst du hier?"], ["I'm open to something serious.", "Ich bin offen für etwas Ernstes."], ["Same page, then.", "Dann sind wir uns einig."], ["Let's meet somewhere public.", "Treffen wir uns an einem öffentlichen Ort."], ["How about the bookshop café?", "Wie wäre es mit dem Café im Buchladen?"]],
 [["What's her profile prompt?", "Welche Profilfrage hat sie gewählt?"], ["Two truths and a lie.", "Zwei Wahrheiten und eine Lüge."], ["Which one's the lie?", "Was davon ist gelogen?"], ["I'm guessing the skydiving bit.", "Ich tippe auf das mit dem Fallschirmspringen."], ["That's my guess too.", "Das vermute ich auch."]],
-[["How long have you got left?", "Wie viel Zeit bleibt dir noch?"], ["The match expires at noon.", "Das Match läuft mittags ab."], ["Better make the first move.", "Mach lieber den ersten Schritt."], ["I need a clever opener.", "Ich brauche einen cleveren Einstieg."], ["Keep it short and sweet.", "Mach es kurz und nett."]],
+[["How long have you got left?", "Wie viel Zeit bleibt dir noch?"], ["The match expires at noon.", "Das Match läuft mittags ab."], ["Better make the first move.", "Mach lieber den ersten Schritt."], ["I need a clever opener.", "Ich brauche einen cleveren Einstieg."], ["Keep it short and sweet.", "Halt es kurz und knackig."]],
 [["Would you rather travel or save?", "Würdest du lieber reisen oder sparen?"], ["That's a tough one.", "Das ist eine schwierige Frage."], ["You have to pick one.", "Du musst dich für eins entscheiden."], ["Travel wins every time.", "Reisen gewinnt jedes Mal."], ["Where are we headed?", "Wohin geht die Reise?"]],
 [["What's your ideal Sunday?", "Wie sieht dein idealer Sonntag aus?"], ["A lie-in and pancakes.", "Ausschlafen und Pfannkuchen."], ["Sweet or savoury?", "Süß oder herzhaft?"], ["Depends who's cooking.", "Kommt darauf an, wer kocht."], ["I'll bring the maple syrup.", "Ich bringe den Ahornsirup mit."]],
 [["Did she reply to your voice note?", "Hat sie auf deine Sprachnachricht geantwortet?"], ["She sent one back.", "Sie hat eine zurückgeschickt."], ["How did it sound?", "Wie klang sie?"], ["We have the same accent.", "Wir haben denselben Akzent."], ["Small world, isn't it?", "Klein ist die Welt, oder?"]],
@@ -2142,7 +2142,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["Is this locker taken?", "Ist dieser Spind belegt?"], ["There's a towel inside.", "Da liegt ein Handtuch drin."], ["Try the bottom row.", "Versuch es in der untersten Reihe."], ["I forgot my padlock.", "Ich habe mein Vorhängeschloss vergessen."], ["They rent them at reception.", "An der Rezeption kann man welche ausleihen."]],
 [["Did you sign up for spin?", "Hast du dich zum Spinning angemeldet?"], ["I'm on the waiting list.", "Ich bin auf der Warteliste."], ["Someone just cancelled.", "Jemand hat gerade abgesagt."], ["I'll grab that spot.", "Ich sichere mir den Platz."], ["See you in the front row.", "Wir sehen uns in der ersten Reihe."]],
 [["Can we move the meeting up?", "Können wir die Besprechung vorverlegen?"], ["My morning is packed.", "Mein Vormittag ist voll."], ["What about after lunch?", "Wie wäre es nach dem Mittagessen?"], ["I've got a gap at two.", "Um zwei habe ich eine Lücke."], ["I'll update the invite.", "Ich aktualisiere die Einladung."]],
-[["Who owns this task?", "Wer ist für diese Aufgabe zuständig?"], ["It's on my to-do list.", "Sie steht auf meiner Aufgabenliste."], ["Do you need any input?", "Brauchst du noch Anregungen?"], ["Just the latest figures.", "Nur die aktuellen Zahlen."], ["I'll send them across.", "Ich schicke sie dir rüber."]],
+[["Who owns this task?", "Wer ist für diese Aufgabe zuständig?"], ["It's on my to-do list.", "Sie steht auf meiner Aufgabenliste."], ["Do you need any input?", "Brauchst du noch etwas von mir?"], ["Just the latest figures.", "Nur die aktuellen Zahlen."], ["I'll send them across.", "Ich schicke sie dir rüber."]],
 [["Can you see my screen?", "Seht ihr meinen Bildschirm?"], ["We're still seeing your desktop.", "Wir sehen noch deinen Desktop."], ["Let me share the right window.", "Ich teile das richtige Fenster."], ["There it is.", "Da ist es."], ["Let's skip to slide five.", "Springen wir zu Folie fünf."]],
 [["Are you taking Friday off?", "Nimmst du dir Freitag frei?"], ["I've got leave to use up.", "Ich muss noch Urlaub aufbrauchen."], ["Who'll cover your shift?", "Wer übernimmt deine Schicht?"], ["I'm swapping with Jo.", "Ich tausche mit Jo."], ["Enjoy the long weekend.", "Genieß das lange Wochenende."]],
 [["How did the review go?", "Wie lief das Mitarbeitergespräch?"], ["I asked for a raise.", "Ich habe um eine Gehaltserhöhung gebeten."], ["What did your boss say?", "Was hat dein Chef gesagt?"], ["It's under consideration.", "Es wird geprüft."], ["Fingers crossed for you.", "Ich drücke dir die Daumen."]],
@@ -2151,7 +2151,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["Did I embarrass myself?", "Habe ich mich blamiert?"], ["You gave a speech.", "Du hast eine Rede gehalten."], ["At someone else's birthday?", "Beim Geburtstag von jemand anderem?"], ["It was surprisingly moving.", "Sie war überraschend rührend."], ["That's a relief.", "Da bin ich erleichtert."]],
 [["Where did we end up?", "Wo sind wir letztlich gelandet?"], ["At a late-night diner.", "In einem Imbiss, der nachts offen hat."], ["That explains the chips.", "Das erklärt die Pommes."], ["You ordered three portions.", "Du hast drei Portionen bestellt."], ["At least I shared.", "Immerhin habe ich geteilt."]],
 [["Is everyone still asleep?", "Schlafen alle noch?"], ["Nobody's answered yet.", "Noch hat niemand geantwortet."], ["I'm replaying last night.", "Ich gehe den gestrigen Abend im Kopf durch."], ["You're overthinking it.", "Du zerdenkst das Ganze."], ["Let's get some breakfast.", "Gehen wir frühstücken."]],
-[["Is that your best comeback?", "Ist das dein bester Konter?"], ["I'm saving the good stuff.", "Die guten Sprüche hebe ich mir auf."], ["For what, retirement?", "Wofür, für die Pension?"], ["That was below the belt.", "Das war unter der Gürtellinie."], ["You walked right into that one.", "Da bist du direkt reingelaufen."]],
+[["Is that your best comeback?", "Ist das dein bester Konter?"], ["I'm saving the good stuff.", "Die guten Sprüche hebe ich mir auf."], ["For what, retirement?", "Wofür, für die Rente?"], ["That was below the belt.", "Das war unter der Gürtellinie."], ["You walked right into that one.", "Da bist du direkt reingelaufen."]],
 [["Did that hit a nerve?", "Hab ich da einen wunden Punkt getroffen?"], ["In your dreams, mate.", "Träum weiter, Kumpel."], ["Your face tells a different story.", "Dein Gesicht erzählt eine andere Geschichte."], ["I'm holding back a laugh.", "Ich verkneife mir das Lachen."], ["I'll take that as a compliment.", "Das fasse ich als Kompliment auf."]],
 [["Who asked for your opinion?", "Wer hat dich nach deiner Meinung gefragt?"], ["It was free of charge.", "Die gab es gratis."], ["Can I get a refund?", "Kann ich mein Geld zurückhaben?"], ["All sales are final.", "Umtausch ausgeschlossen."], ["Well played, my friend.", "Gut gekontert, mein Freund."]],
 [["Are you always this funny?", "Bist du immer so lustig?"], ["Only on special occasions.", "Nur zu besonderen Anlässen."], ["What's the occasion today?", "Was ist heute der Anlass?"], ["You finally turned up on time.", "Du bist endlich mal pünktlich erschienen."], ["I'll give you that one.", "Den Punkt gebe ich dir."]],
@@ -2160,23 +2160,23 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["Where did my money go?", "Wo ist mein Geld geblieben?"], ["Check your subscriptions.", "Prüf deine Abos."], ["I'm paying for three gyms.", "Ich zahle für drei Fitnessstudios."], ["Do you use any of them?", "Nutzt du irgendeins davon?"], ["That's beside the point.", "Darum geht es hier nicht."]],
 [["Want to go halves?", "Wollen wir uns die Kosten teilen?"], ["I'm a bit short this week.", "Diese Woche bin ich etwas knapp bei Kasse."], ["I can cover your share.", "Ich kann deinen Anteil übernehmen."], ["I'll pay you back on Monday.", "Ich zahle es dir Montag zurück."], ["There's no hurry.", "Das eilt nicht."]],
 [["Is that within budget?", "Liegt das im Budget?"], ["It's pushing it a bit.", "Das ist schon etwas knapp."], ["Could we buy it second-hand?", "Könnten wir es gebraucht kaufen?"], ["I'll check the listings.", "Ich schaue mir die Anzeigen an."], ["Set a price limit.", "Leg eine Preisgrenze fest."]],
-[["Did you get a good deal?", "Hast du ein gutes Geschäft gemacht?"], ["I knocked twenty quid off.", "Ich habe den Preis um zwanzig Pfund gedrückt."], ["How did you manage that?", "Wie hast du das geschafft?"], ["I pointed out a scratch.", "Ich habe auf einen Kratzer hingewiesen."], ["Every little bit helps.", "Jeder kleine Betrag hilft."]],
+[["Did you get a good deal?", "Hast du ein gutes Geschäft gemacht?"], ["I knocked twenty quid off.", "Ich habe den Preis um zwanzig Pfund gedrückt."], ["How did you manage that?", "Wie hast du das geschafft?"], ["I pointed out a scratch.", "Ich habe auf einen Kratzer hingewiesen."], ["Every little bit helps.", "Kleinvieh macht auch Mist."]],
 [["Is brunch still on?", "Findet der Brunch noch statt?"], ["The kitchen closes at two.", "Die Küche schließt um zwei."], ["Can we still order eggs?", "Können wir noch Eier bestellen?"], ["Only if we hurry.", "Nur wenn wir uns beeilen."], ["I'll grab us a table.", "Ich besorge uns einen Tisch."]],
-[["How do you like your eggs?", "Wie magst du deine Eier?"], ["Sunny side up, please.", "Als Spiegeleier, nur von einer Seite gebraten."], ["White or brown toast?", "Heller oder dunkler Toast?"], ["Could I have sourdough instead?", "Könnte ich stattdessen Sauerteigbrot haben?"], ["That's a pound extra.", "Das kostet ein Pfund mehr."]],
-[["Is this seat in the sun?", "Liegt dieser Platz in der Sonne?"], ["It will be in a minute.", "Gleich wird er es sein."], ["Let's sit in the shade.", "Setzen wir uns in den Schatten."], ["The coffee's hot enough.", "Der Kaffee ist heiß genug."], ["I'll move the chairs.", "Ich stelle die Stühle um."]],
+[["How do you like your eggs?", "Wie magst du deine Eier?"], ["Sunny-side up, please.", "Als Spiegelei, bitte."], ["White or brown toast?", "Weißbrot- oder Vollkorntoast?"], ["Could I have sourdough instead?", "Könnte ich stattdessen Sauerteigbrot haben?"], ["That's a pound extra.", "Das kostet ein Pfund mehr."]],
+[["Is this seat in the sun?", "Liegt dieser Platz in der Sonne?"], ["It will be in a minute.", "Gleich schon."], ["Let's sit in the shade.", "Setzen wir uns in den Schatten."], ["The coffee's hot enough.", "Der Kaffee ist heiß genug."], ["I'll move the chairs.", "Ich stelle die Stühle um."]],
 [["Is this a flat white?", "Ist das ein Flat White?"], ["I ordered a long black.", "Ich habe einen Long Black bestellt."], ["We got our cups mixed up.", "Wir haben die Tassen vertauscht."], ["I haven't touched yours.", "Ich habe deine noch nicht angerührt."], ["Let's swap them back.", "Tauschen wir sie zurück."]],
 [["Can I try your pancakes?", "Darf ich deine Pfannkuchen probieren?"], ["Just a small bite.", "Nur einen kleinen Bissen."], ["That's half the stack!", "Das ist der halbe Stapel!"], ["I'll order another plate.", "Ich bestelle noch einen Teller."], ["Get extra syrup this time.", "Nimm diesmal mehr Sirup dazu."]],
 [["What's your latest upgrade?", "Was hast du zuletzt verbessert?"], ["I bought a sunrise alarm.", "Ich habe einen Lichtwecker gekauft."], ["Does it wake you gently?", "Weckt er dich sanft?"], ["It wakes the whole street.", "Er weckt die ganze Straße."], ["So much for inner peace.", "So viel zum inneren Frieden."]],
 [["How's the new routine going?", "Wie läuft die neue Routine?"], ["I've streamlined breakfast.", "Ich habe das Frühstück vereinfacht."], ["What's on the menu now?", "Was steht jetzt auf dem Speiseplan?"], ["Overnight oats every day.", "Jeden Tag über Nacht eingeweichte Haferflocken."], ["Even on your birthday?", "Sogar an deinem Geburtstag?"]],
 [["Do you track your water intake?", "Erfasst du, wie viel du trinkst?"], ["My bottle lights up.", "Meine Flasche leuchtet auf."], ["What does that mean?", "Was bedeutet das?"], ["It's time for a sip.", "Zeit für einen Schluck."], ["Even your bottle nags you.", "Sogar deine Flasche nervt dich mit Ermahnungen."]],
 [["What's your screen time target?", "Was ist dein Bildschirmzeitziel?"], ["Under an hour a day.", "Unter einer Stunde täglich."], ["How often do you check it?", "Wie oft kontrollierst du das?"], ["Every ten minutes or so.", "Ungefähr alle zehn Minuten."], ["Spot the irony.", "Merkst du die Ironie?"]],
-[["Why time your showers?", "Warum stoppst du deine Duschzeit?"], ["I'm shaving minutes off my routine.", "Ich spare bei meiner Routine Minuten ein."], ["What for?", "Wofür denn?"], ["More time to put my feet up.", "Mehr Zeit, um die Füße hochzulegen."], ["That's a goal I can get behind.", "Das ist ein Ziel, das ich unterstützen kann."]],
+[["Why time your showers?", "Warum stoppst du deine Duschzeit?"], ["I'm shaving minutes off my routine.", "Ich spare bei meiner Routine Minuten ein."], ["What for?", "Wofür denn?"], ["More time to put my feet up.", "Mehr Zeit, um die Füße hochzulegen."], ["That's a goal I can get behind.", "Da bin ich voll dabei."]],
 [["Is that a paper ticket?", "Ist das eine Fahrkarte aus Papier?"], ["I like a hard copy.", "Ich habe gern einen Ausdruck."], ["It's on your phone too.", "Du hast sie auch auf dem Handy."], ["What if the battery dies?", "Was, wenn der Akku leer wird?"], ["Classic unc behaviour.", "Typisches Onkelverhalten."]],
-[["Do you remember video shops?", "Erinnerst du dich an Videotheken?"], ["We went every Friday.", "Wir gingen jeden Freitag hin."], ["What if your film was already out?", "Und wenn dein Film schon verliehen war?"], ["We picked something else.", "Wir wählten etwas anderes."], ["Sounds oddly peaceful.", "Klingt seltsam friedlich."]],
+[["Do you remember video shops?", "Erinnerst du dich an Videotheken?"], ["We went every Friday.", "Wir sind jeden Freitag hin."], ["What if your film was already out?", "Und wenn dein Film schon verliehen war?"], ["We picked something else.", "Dann haben wir was anderes genommen."], ["Sounds oddly peaceful.", "Klingt seltsam friedlich."]],
 [["Did you just say groovy?", "Hast du gerade groovy gesagt?"], ["It slipped out.", "Das ist mir rausgerutscht."], ["Nobody says that anymore.", "Das sagt niemand mehr."], ["I'm bringing it back.", "Ich bringe es wieder in Mode."], ["Good luck with that one.", "Na dann viel Glück damit."]],
 [["Why do you sign your texts?", "Warum unterschreibst du deine Nachrichten?"], ["So you know it's me.", "Damit du weißt, dass ich es bin."], ["Your name is right there.", "Dein Name steht doch da."], ["Old habits die hard.", "Alte Gewohnheiten wird man schwer los."], ["Love, Uncle Dave.", "Alles Liebe, Onkel Dave."]],
-[["Is that a museum piece?", "Ist das ein Museumsstück?"], ["It's my first mobile.", "Das ist mein erstes Handy."], ["Where's the touchscreen?", "Wo ist der Touchscreen?"], ["We used actual buttons.", "Wir benutzten echte Tasten."], ["You're officially ancient.", "Du bist offiziell steinalt."]],
-[["Who made this clip?", "Wer hat diesen Clip erstellt?"], ["There's no credit anywhere.", "Nirgends steht ein Urheber."], ["Try a reverse image search.", "Versuch eine umgekehrte Bildersuche."], ["The original is from May.", "Das Original stammt aus dem Mai."], ["That's a different event.", "Das ist ein anderes Ereignis."]],
+[["Is that a museum piece?", "Ist das ein Museumsstück?"], ["It's my first mobile.", "Das ist mein erstes Handy."], ["Where's the touchscreen?", "Wo ist der Touchscreen?"], ["We used actual buttons.", "Wir hatten noch echte Tasten."], ["You're officially ancient.", "Du bist offiziell steinalt."]],
+[["Who made this clip?", "Wer hat diesen Clip erstellt?"], ["There's no credit anywhere.", "Nirgends steht ein Urheber."], ["Try a reverse image search.", "Mach eine Bilder-Rückwärtssuche."], ["The original is from May.", "Das Original stammt aus dem Mai."], ["That's a different event.", "Das ist ein anderes Ereignis."]],
 [["Why is the headline in capitals?", "Warum ist die Überschrift in Großbuchstaben?"], ["It's fishing for clicks.", "Sie soll Klicks anlocken."], ["Is there a byline?", "Gibt es eine Autorenzeile?"], ["Just a generic username.", "Nur einen nichtssagenden Benutzernamen."], ["I'd treat it with caution.", "Ich wäre damit vorsichtig."]],
 [["Does the audio match the video?", "Passt der Ton zum Video?"], ["It's slightly out of sync.", "Es ist leicht zeitversetzt."], ["Could it be a delay?", "Könnte es eine Verzögerung sein?"], ["That's one possibility.", "Das ist eine Möglichkeit."], ["Let's avoid jumping to conclusions.", "Ziehen wir keine voreiligen Schlüsse."]],
 [["What does the disclaimer say?", "Was steht im Hinweistext?"], ["It's a fictional reenactment.", "Es ist eine erfundene Nachstellung."], ["Was that clear from the start?", "War das von Anfang an klar?"], ["It was buried in the description.", "Es war in der Beschreibung versteckt."], ["Most viewers missed it.", "Die meisten Zuschauer haben es übersehen."]],
@@ -2191,7 +2191,7 @@ topicHints.push(...["Selfcare & Optimierung", "Fühlst du dich schon alt?", "KI-
 [["Did you wear the costume?", "Hast du das Kostüm getragen?"], ["I went as a pirate.", "Ich bin als Pirat gegangen."], ["Wasn't that party next week?", "War die Party nicht erst nächste Woche?"], ["I found out at the door.", "Ich habe es an der Tür erfahren."], ["At least you're ready early.", "Immerhin bist du früh fertig."]],
 [["How was the first day?", "Wie war der erste Tag?"], ["I got off on the wrong floor.", "Ich bin im falschen Stock ausgestiegen."], ["Did you ask for directions?", "Hast du nach dem Weg gefragt?"], ["I followed a delivery guy.", "Ich bin einem Lieferanten gefolgt."], ["That explains the loading bay.", "Das erklärt die Laderampe."]],
 [["Why did you go quiet?", "Warum wurdest du so still?"], ["I forgot my own postcode.", "Ich habe meine eigene Postleitzahl vergessen."], ["Did it come back to you?", "Ist sie dir wieder eingefallen?"], ["As soon as I hung up.", "Sobald ich aufgelegt hatte."], ["Brains are funny like that.", "So seltsam funktioniert unser Gehirn manchmal."]],
-[["How's Monday treating you?", "Wie läuft dein Montag bisher?"], ["My coffee's gone cold.", "Mein Kaffee ist kalt geworden."], ["Already putting out fires?", "Bist du schon dabei, Probleme zu lösen?"], ["Three before nine.", "Drei vor neun Uhr."], ["That's a rough start.", "Das ist ein harter Start."]],
+[["How's Monday treating you?", "Wie läuft dein Montag bisher?"], ["My coffee's gone cold.", "Mein Kaffee ist kalt geworden."], ["Already putting out fires?", "Schon am Brändelöschen?"], ["Three before nine.", "Schon drei, und es ist noch nicht mal neun."], ["That's a rough start.", "Das ist ein harter Start."]],
 [["Is the printer working?", "Funktioniert der Drucker?"], ["It's jammed again.", "Schon wieder Papierstau."], ["Do we need paper copies?", "Brauchen wir Ausdrucke?"], ["A PDF will do.", "Ein PDF reicht aus."], ["That's one less headache.", "Eine Sorge weniger."]],
 [["Why the early start?", "Warum fängst du so früh an?"], ["I'm trying to get ahead.", "Ich versuche vorzuarbeiten."], ["Is it paying off?", "Zahlt es sich aus?"], ["I finally have breathing room.", "Ich habe endlich etwas Luft."], ["Make the most of it.", "Nutze es aus."]],
 [["Did you see the subject line?", "Hast du den Betreff gesehen?"], ["It says we need to talk.", "Da steht, wir müssen reden."], ["My heart just sank.", "Mir ist gerade das Herz in die Hose gerutscht."], ["It's about the lunch order.", "Es geht um die Essensbestellung."], ["Talk about a false alarm.", "Das nenne ich einen Fehlalarm."]],
