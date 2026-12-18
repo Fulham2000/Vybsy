@@ -51,6 +51,7 @@ const core=[
  "/mascot-perch-opart-gold.webp",
  "/mascot-wide-shades.webp",
  "/mascot-wide-mod.webp",
+ "/mascot-wide-ink.webp",
  "/mascot-nice-one.webp",
  "/mascot-side-quest-1.webp",
  "/mascot-side-quest-2.webp",
