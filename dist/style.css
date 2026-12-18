@@ -1992,3 +1992,48 @@ html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 .hero>img[src*="mascot-all-chat"]{translate:0 6px}
 #app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{top:auto;bottom:10px;right:auto;left:44%;transform:rotate(-3deg);z-index:4}
 @media(max-width:360px){#app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{left:52%}}
+/* 5.79 Match or Ghost */
+.mogCard{background:linear-gradient(135deg,#ff5f8f,#8a3ffc)}
+.mogCard small{color:#fff3a6}
+.mogCard span span{color:#ffe4f0}
+.mogHero{padding:18px;border-radius:22px;background:linear-gradient(135deg,#ff5f8f,#8a3ffc);color:#fff;border:2px solid #191a17;box-shadow:0 4px #191a17;margin:6px 0 16px}
+.mogHero small{color:#fff3a6;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:.6471rem}
+.mogHero h1{margin:4px 0 6px;color:#fff}
+.mogHero p{margin:0;font-size:.8824rem;line-height:1.4}
+.mogRules{margin-top:10px;font-size:.8235rem}
+.mogRules summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;list-style:none}
+.mogRules summary::-webkit-details-marker{display:none}
+.mogRules summary::after{content:'›';margin-left:6px;transition:transform .2s}
+.mogRules[open] summary::after{transform:rotate(90deg)}
+.mogRules p{margin:0 0 4px}
+.mogPath{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:10px}
+.mogPath li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:18px;border:1px solid var(--rule);background:var(--card)}
+.mogPath li>span:first-child{font-size:1.6471rem;line-height:1;width:34px;text-align:center}
+.mogPath li>span:last-child{display:grid;gap:2px}
+.mogPath li small{color:var(--muted);font-size:.7647rem}
+.mogPath li.now{border:2px solid #ff5f8f;box-shadow:0 3px #191a17}
+.mogPath li.done{opacity:.75}
+.mogWins{font-size:.8235rem;margin:0 2px 12px}
+.mogPage .textAction{display:block;margin:12px auto 0;min-height:44px}
+.mogTop{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:22px;background:linear-gradient(135deg,#ff5f8f,#8a3ffc);color:#fff;margin:6px 0 10px}
+.mogFace{font-size:2.8235rem;line-height:1;display:inline-block}
+.mogWho{display:grid;gap:2px;min-width:0}
+.mogWho small{color:#fff3a6;font-weight:700;font-size:.6471rem;text-transform:uppercase;letter-spacing:.06em}
+.mogWho b{font-size:1.1765rem}
+.mogWho>span{font-size:.7647rem;color:#ffe4f0}
+.mogFace.hurt{animation:vyShake .42s ease}
+.mogFace.laugh{animation:vyPop .45s cubic-bezier(.3,1.6,.5,1)}
+.mogBar{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.8235rem;font-weight:700;margin:0 2px 10px}
+.mogBar .lost{opacity:.35}
+.mogChat{display:grid;gap:6px;margin-bottom:8px}
+.mogMsg{max-width:85%;padding:10px 14px;border-radius:20px;line-height:1.35;font-size:.9412rem}
+.mogMsg small{display:block;font-size:.6471rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px}
+.mogMsg.them{background:#ececf2;color:#191a17;border-bottom-left-radius:6px;justify-self:start}
+.mogMsg.them b{font-weight:600}
+.mogMsg.past{opacity:.6}
+.mogMsg.react{font-size:.8235rem;padding:7px 12px}
+.mogMsg.me{justify-self:end;color:#fff;border-bottom-right-radius:6px;font-size:.8235rem}
+.mogMsg.me.good{background:#2f8a3e}.mogMsg.me.bad{background:#c94b4b}
+.night .mogMsg.them{background:#2e2d36;color:#fff}
+.mogAsk{font-size:.8824rem;margin:6px 2px 10px}
+@media (prefers-reduced-motion:reduce){.mogFace.hurt,.mogFace.laugh{animation:none}}

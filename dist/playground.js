@@ -84,7 +84,7 @@ const playIcons={
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
 const practiceGames=['listen','spell','scene','shirt'],challengeGames=['cap','rush','death']
-const playCount=()=>1+practiceGames.length+2+challengeGames.length
+const playCount=()=>1+practiceGames.length+3+challengeGames.length
 const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
 const featuredPool=['listen','spell','shirt']
@@ -101,6 +101,7 @@ function playground(){
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
  <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen · 2×&nbsp;XP</small><b>${games[feat][0]}</b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
  <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
+ <h2 class="playHead">Turniere<span>1 Turnier</span></h2>${mogCard()}
  <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
  <details class="box"><summary>Bestwerte</summary>${Object.entries(state.pbs).filter(([k])=>bestLabels[k]).map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')||'<p>Schließe deine erste Übung ab.</p>'}</details></div>`
 }
@@ -543,4 +544,97 @@ function ghostTick(g){
  el.querySelector('.ghost')?.style.setProperty('--at',ghostPos(g)/max*100+'%')
  const t=document.getElementById('ghostText');if(t)t.textContent=ghostText(g)
  el.classList.toggle('ahead',g.score>ghostPos(g));el.classList.toggle('record',g.score>b)
+}
+
+// Match or Ghost: Dating-Show als Turnier. Drei Dates hintereinander, jede Nachricht ist eine Karte.
+// Richtig = Herz (sehr schnell = Spark, zwei Herzen), falsch = Red Flag. Zu viele Red Flags = geghostet, die Show beginnt von vorn.
+const mogDates=[
+ ['☕','Coffee Date','Café um die Ecke',6,3],
+ ['🍝','Dinner','Kleines Bistro mit Kerzenlicht',7,3],
+ ['🌇','Rooftop','Drinks über der Stadt · das Finale',8,2]]
+const mogPeople=[
+ ['🎧','Jules','Sammelt Vinyl, kennt jede Indie-Band'],
+ ['🛹','Kai','Skatet zur Arbeit, Meme-Lord'],
+ ['🌱','Mila','Plant Mom mit 40 Pflanzen'],
+ ['📸','Noah','Fotografiert nur auf Film'],
+ ['🧗','Zoe','Bouldert, bevor du wach bist'],
+ ['🍜','Theo','Kennt den besten Ramen der Stadt']]
+const mogYes=['Haha, love that 😂','Okay, you’re funny 😏','Same!! 🙌','Stop it 😍','Vibe check: passed ✨','You get me 🫶']
+const mogNo=['Uh… what? 😬','Weird flex, but ok','k.','That’s a bit of a red flag 🚩','Did you just…? 😐','Hmm. Moving on.']
+let mog=null
+function mogState(){state.mog??={round:0,who:null,log:[],wins:0,tries:0,best:0};return state.mog}
+function mogTopics(){return ['Flirt Mode','Swipe Talk','Match Buzz'].map(n=>topics.indexOf(n)).filter(t=>t>=0)}
+function mogPool(n){
+ const pref=shuffle(mogTopics().flatMap(t=>decks[t]||[])),rest=shuffle(allCards),ids=[]
+ for(let i=0;ids.length<n+6&&i<pref.length+rest.length;i++){const id=ids.length%3<2&&pref.length?pref.shift():rest.shift()??pref.shift();if(id!=null&&bank[id]&&!ids.includes(id)&&bank[id].a[0].length<=70)ids.push(id)}
+ return ids
+}
+function mogMsg(id){const ex=bank[id].a[2]||'';return ex&&ex.length<=120&&!ex.includes(' — ')?ex:bank[id].a[0]}
+function mogHub(){
+ show(8);const s=mogState(),fresh=!s.who
+ const path=mogDates.map(([e,t,sub],i)=>`<li class="${i<s.round?'done':i===s.round&&!fresh?'now':''}"><span aria-hidden="true">${i<s.round?'💘':e}</span><span><b>${t}</b><small>${i<s.round?'Geschafft · '+s.log[i]:i===s.round&&!fresh?'mit '+mogPeople[s.who[i]][1]+' '+mogPeople[s.who[i]][0]:sub}</small></span></li>`).join('')
+ app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="show(7)">${icon('back')} Playground</button>
+ <section class="mogHero"><small>Turnier · Dating-Show</small><h1 lang="en">Match or Ghost</h1><p>Drei Dates bis zum Match. Dein Date schreibt dir, du erkennst, was gemeint ist.</p>
+ <details class="mogRules"><summary>So funktioniert’s</summary><p>Jede richtige Antwort bringt ein Herz ❤️, eine sehr schnelle sogar einen Spark ✨ mit zwei Herzen. Jede falsche ist eine Red Flag 🚩. Beim Coffee Date und beim Dinner sind drei Red Flags erlaubt, beim Rooftop-Finale nur zwei. Wer zu viele sammelt, wird geghostet, und die Show beginnt von vorn.</p></details></section>
+ <ol class="mogPath">${path}</ol>
+ ${s.wins?`<p class="mogWins">💘 Matches bisher: <b>${s.wins}</b>${s.best?' · Bestes Finale: '+s.best+' ❤️':''}</p>`:''}
+ <button class="cta full" onclick="mogGo()">${fresh?'Show starten':'Date '+(s.round+1)+' starten'} ${icon('arrow')}</button>
+ ${fresh?'':`<button class="textAction" onclick="mogQuit()">Show abbrechen</button>`}</div>`
+}
+function mogQuit(){if(!confirm('Show wirklich abbrechen? Du startest dann wieder beim Coffee Date.'))return;const s=mogState();s.round=0;s.who=null;s.log=[];save();mogHub()}
+function mogGo(){
+ const s=mogState();if(!s.who){s.who=shuffle([0,1,2,3,4,5]).slice(0,3);s.round=0;s.log=[];s.tries++}
+ const [,, ,n,flags]=mogDates[s.round],ids=mogPool(n)
+ mog={round:s.round,who:mogPeople[s.who[s.round]],ids,j:0,n,flags,red:0,hearts:0,sparks:0,busy:false,chat:[],opts:bossOptions(ids[0]),at:0}
+ save();show(8);drawMog()
+}
+function drawMog(){
+ const m=mog,[face,name,bio]=m.who,[de,dt,dsub]=mogDates[m.round]
+ if(m.red>=m.flags||m.j>=m.n)return finishMog()
+ const id=m.ids[m.j];m.at=performance.now()
+ app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="mogHub()">${icon('back')} Match or Ghost</button>
+ <section class="mogTop"><span class="mogFace" id="mogFace" aria-hidden="true">${face}</span><span class="mogWho"><small>${de} ${dt} · Date ${m.round+1}/3</small><b>${name}</b><span>${bio}</span></span></section>
+ <div class="mogBar"><span aria-label="${m.hearts} Herzen">❤️ ${m.hearts}</span><span aria-label="${m.red} von ${m.flags} Red Flags">${'🚩'.repeat(m.red)}<span class="lost">${'🏳️'.repeat(m.flags-m.red)}</span></span><span>Nachricht ${m.j+1}/${m.n}</span></div>
+ <div class="mogChat" aria-live="polite">${m.chat.slice(-2).join('')}<div class="mogMsg them"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div></div>
+ <p class="mogAsk">Was meint ${name} mit <b lang="en">${bank[id].a[0]}</b>?</p>
+ <div class="bossOpts">${m.opts.map(x=>`<button class="box choice" onclick="mogPick(${x},this)">${bank[x].a[1]}</button>`).join('')}</div>
+ <p class="swResult" role="status" id="mogRes"></p></div>`
+}
+function mogPick(x,el){
+ const m=mog;if(!m||m.busy||page!==8)return;m.busy=true
+ const id=m.ids[m.j],ok=x===id,fast=ok&&performance.now()-m.at<2500,[,name]=m.who
+ document.querySelectorAll('.bossOpts button').forEach(b=>{b.disabled=true;if(b===el)b.classList.add(ok?'yes':'no','tapHit')})
+ if(!ok)[...document.querySelectorAll('.bossOpts button')].find(b=>b.textContent===bank[id].a[1])?.classList.add('yes','reveal')
+ if(ok){m.hearts+=fast?2:1;if(fast)m.sparks++;state.bonusXp=(state.bonusXp||0)+5}else{m.red++;if(!state.errors.includes(id))state.errors.push(id)}
+ const reply=ok?mogYes[(m.j+m.round)%mogYes.length]:mogNo[(m.j+m.round)%mogNo.length]
+ m.chat.push(`<div class="mogMsg them past"><small>${name}</small><b lang="en">${mogMsg(id)}</b></div>`,`<div class="mogMsg me ${ok?'good':'bad'}">${bank[x].a[1]}</div><div class="mogMsg them react"><b lang="en">${reply}</b></div>`)
+ const res=document.getElementById('mogRes')
+ if(res)res.innerHTML=ok?(fast?'✨ Spark! Zwei Herzen.':'❤️ Passt!'):`🚩 Red Flag · <b lang="en">${bank[id].a[0]}</b> = ${bank[id].a[1]}`
+ const face=document.getElementById('mogFace');face?.classList.add(ok?'laugh':'hurt')
+ try{answerFeedback(ok);playAnswer(ok,0)}catch{}
+ if(typeof gameFx==='function')gameFx('boss',ok,face,fast)
+ save();points.innerHTML=pointsLabel()
+ setTimeout(()=>{if(mog!==m||page!==8)return;m.j++;m.busy=false;if(m.j<m.ids.length)m.opts=bossOptions(m.ids[m.j]);drawMog()},ok?1000:1800)
+}
+function finishMog(){
+ const m=mog,s=mogState(),[face,name]=m.who,[,dt]=mogDates[m.round],ghosted=m.red>=m.flags,final=m.round===2&&!ghosted
+ let head,line,btnTxt,action
+ if(ghosted){s.round=0;s.who=null;s.log=[];head='Ghosted 👻';line=name+' hat dich auf „gelesen“ gelassen. Die Show beginnt wieder beim Coffee Date.';btnTxt='Neue Show';action='mogGo()'}
+ else{s.log[m.round]=m.hearts+' ❤️';if(final){s.wins=(s.wins||0)+1;s.best=Math.max(s.best||0,m.hearts);s.round=0;s.who=null;s.log=[];state.bonusXp=(state.bonusXp||0)+100;head='It’s a Match! 💘';line='Du hast alle drei Dates gerockt. +100 XP Bonus!';btnTxt='Neue Show';action='mogGo()'}
+  else{s.round++;const nx=mogPeople[s.who[s.round]];head='Second date? Yes! ❤️';line=name+' will dich wiedersehen. Als Nächstes: '+mogDates[s.round][1]+' mit '+nx[1]+' '+nx[0]+'.';btnTxt='Zum nächsten Date';action='mogGo()'}}
+ save();points.innerHTML=pointsLabel()
+ lastShare=`Chufflet · Match or Ghost\n${face} ${dt} mit ${name}: ${ghosted?'ghosted 👻':final?'It’s a Match! 💘':'Second date ❤️'}\n❤️ ${m.hearts} · 🚩 ${m.red}${m.sparks?' · ✨ '+m.sparks:''}\n${appUrl}`
+ app.innerHTML=`<div class="playground mogPage"><button class="back" onclick="mogHub()">${icon('back')} Match or Ghost</button>
+ <section class="box roundEnd"><small>${dt} · ${name}</small><p class="bossBig" aria-hidden="true">${ghosted?'👻':final?'💘':face}</p>
+ <p class="grade" lang="en">${head}</p><p class="gradeLine">${line}</p>
+ <p class="xpLine">❤️ ${m.hearts} · 🚩 ${m.red}${m.sparks?' · ✨ '+m.sparks+' Sparks':''}</p>
+ <button class="cta full againBtn" onclick="${action}">${btnTxt} ${icon('arrow')}</button>
+ <div class="endLinks"><button class="textAction" onclick="shareRound()">Ergebnis teilen</button><button class="textAction" onclick="show(7)">Playground</button><button class="textAction" onclick="show(0)">Zur Startseite</button></div></section></div>`
+ mog=null
+ if(typeof checkLevelUp==='function')checkLevelUp()
+ if(final&&typeof fxRun==='function'&&!document.querySelector('.levelUp'))setTimeout(()=>fxRun('goal','It’s a Match!'),250)
+}
+function mogCard(){
+ const s=state.mog||{round:0,who:null,wins:0},on=!!s.who
+ return `<button class="bossCard mogCard" onclick="mogHub()"><span class="bossFace" aria-hidden="true">💘</span><span><small>Turnier · Dating-Show${s.wins?' · '+s.wins+(s.wins===1?' Match':' Matches'):''}</small><b lang="en">Match or Ghost</b><span>${on?'Weiter mit Date '+(s.round+1)+' von 3':'Drei Dates bis zum Match · Sieg: +100 XP'}</span></span>${icon('arrow')}</button>`
 }

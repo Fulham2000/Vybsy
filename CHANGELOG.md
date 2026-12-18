@@ -3,6 +3,9 @@
 Jede Änderung an der App wird hier eingetragen, die neueste steht oben.
 Arbeitsweise: Bearbeitet wird immer nur an einer Stelle (derzeit Claude). Jede Änderung wird sofort auf GitHub (Zweig `main`) gespeichert, Cloudflare veröffentlicht sie automatisch auf https://chufflet.rudolf-stelzer.workers.dev. Die Versionsnummer steht in der App unter Optionen → App.
 
+## 18.12.2026
+- **5.79** – Erstes Turnier im Playground: Match or Ghost. Drei Dates (Coffee Date, Dinner, Rooftop) mit ausgelosten Dates; jede Nachricht ist eine Slang-Karte. Richtig = Herz, sehr schnell = Spark (zwei Herzen), falsch = Red Flag. Zu viele Red Flags: geghostet, die Show beginnt von vorn. Match: +100 XP. Neues Speicherfeld `mog`; ältere Lernstände bleiben unverändert.
+
 ## 17.12.2026
 - **5.78** – Kontext statt bloßer Übersetzung: Jede Karte zeigt jetzt Stilebene (formell bis derb), wer den Ausdruck benutzt und wann man ihn besser vermeidet.
 - **5.77** – Neues Maskottchen All Chat (freigestellt mit Tasche und Roboter-Graffiti) mit zweiter Variante Sketchy als Strichzeichnung, offline verfügbar
