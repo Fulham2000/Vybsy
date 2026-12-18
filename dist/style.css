@@ -2179,3 +2179,18 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app:focus:not(:focus-visible){outline:none}
 [data-cup="roast"],.roastCard{--cA:#ff5a4e;--cB:#8a1a3c;--cK:#ffe2a8}
 [data-cup="office"],.officeCard{--cA:#3a7bd5;--cB:#1d2f6f;--cK:#d9f1ff}
+/* 5.82 Playground schlanker */
+#app .playHero>p.playStats{font-size:.8235rem;font-weight:700;color:#fff;margin:6px 0 14px;font-variant-numeric:tabular-nums}
+.playGrid>.playTile:last-child:nth-child(odd){grid-column:1/-1}
+.speedBox{display:grid;border-radius:20px;overflow:hidden;background:#17171c}
+.speedBox>.arcade{border-radius:0;border:0}
+.lifeSwitch{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 16px 10px;color:#d9d9e0;font-size:.7647rem;cursor:pointer}
+.lifeSwitch b{color:#fff}
+.lifeSwitch input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:#ffffff2e;position:relative;margin:0;transition:background .2s var(--ease)}
+.lifeSwitch input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0006;transition:transform .25s var(--spring)}
+.lifeSwitch input:checked{background:#e5ff7a}
+.lifeSwitch input:checked::after{transform:translateX(18px)}
+.lifeSwitch input:focus-visible{outline:3px solid #7652d5;outline-offset:2px}
+.night .speedBox{border:1.5px solid #3a3a46}
+#app .playHero>p.playStats{display:block;max-width:62%}
+#app .playHero>p.playStats{max-width:none;white-space:nowrap;font-size:.7647rem;position:relative;z-index:1}

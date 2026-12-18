@@ -83,7 +83,8 @@ const playIcons={
  share:'<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>'
 }
 const pIcon=k=>'<svg class="pIcon" aria-hidden="true" viewBox="0 0 24 24">'+playIcons[k]+'</svg>'
-const practiceGames=['listen','spell','scene','shirt'],challengeGames=['cap','rush','death']
+// 5.82: Main Character ist nicht mehr im Playground (die Turniere decken Pub, Date und Büro ab), One Life ist ein Schalter im Speedrun
+const practiceGames=['listen','spell','shirt'],challengeGames=['cap','rush']
 const playCount=()=>1+practiceGames.length+2+cupKeys.length+challengeGames.length
 const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5',gap:'#ffe7a8',spell:'#e3d9ff',scene:'#ffdcc8'}
 // Spiel des Tages: wechselt täglich, doppelte XP
@@ -95,16 +96,20 @@ function playground(){
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
  const tile=k=>`<button class="playTile gameCard${k===feat?' featured':''}" style="--tile:${tileColors[k]}" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="cover" aria-hidden="true"><span class="tileIco">${pIcon(k)}</span><i class="playBtn"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg></i></span><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></button>`
  const best=k=>{if(k==='cap')return state.capBest?'Best '+state.capBest.score+'/20':'Noch kein Rekord';const b=state.pbs[k];return b?'Best '+b.score+(['rush','death'].includes(k)?'':'/'+b.total):'Noch kein Rekord'}
- const arcade=k=>`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
+ const arcade=k=>k==='rush'?speedCard(best):`<button class="arcade" onclick="${extraPlay[k]?extraPlay[k][0]:`launch('${k}')`}"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>${extraPlay[k]?extraPlay[k][1]:games[k][0]}</b>${k===feat?'<em class="xp2">2× XP</em>':''}<span>${extraPlay[k]?extraPlay[k][2]:games[k][1]}</span></span><small>${best(k)}</small></button>`
  const feat=featuredGame()
- app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p>${playCount()} Mini-Games · Tippen und losspielen</p><div class="lootCounts"><span><strong>${playCount()}</strong>Spiele</span><span><strong>${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)}</strong>Rekorde</span><span><strong>${done} / 5</strong>Heute</span></div>
+ app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p class="playStats">${playCount()} Spiele · ${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)} Rekorde · ${done}/5 heute</p>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
- <button class="featPlay" style="--tile:${tileColors[feat]||'#fff'}" onclick="launch('${feat}')"><span class="tileIco">${pIcon(feat)}</span><span><small>Heute empfohlen</small><b>${games[feat][0]} <em class="x2">2×&nbsp;XP</em></b><span>${games[feat][1]}</span></span>${icon('arrow')}</button>
- <h2 class="playHead">Turniere<span>${cupKeys.length} Turniere</span></h2>${cupCards()}
+ <h2 class="playHead">Turniere<span>${cupKeys.length+1} Turniere</span></h2>${bossCard()}${cupCards()}
  <h2 class="playHead">Spiele zum Üben<span>${practiceGames.length} Spiele</span></h2><div class="playGrid">${practiceGames.map(tile).join('')}</div>
  
- <h2 class="playHead">Challenges<span>${challengeGames.length+2} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div>${bossCard()}<div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
- ${(()=>{const rows=Object.entries(state.pbs).filter(([k])=>bestLabels[k]);return rows.length?`<details class="box"><summary>Bestwerte</summary>${rows.map(([k,b])=>'<p>'+bestLabels[k]+' · '+b.score+(['rush','death','survival'].includes(k)?' Treffer':' / '+b.total)+' · '+pretty(b.day)+'</p>').join('')}</details>`:''})()}</div>`
+ <h2 class="playHead">Challenges<span>${challengeGames.length+1} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div><div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
+ </div>`
+}
+function speedCard(best){
+ const k=state.oneLife?'death':'rush'
+ return `<div class="speedBox"><button class="arcade" onclick="launch('${k}')"><span class="tileIco">${pIcon(k)}</span><span class="arcText"><b>Speedrun${state.oneLife?' · Ein Leben':''}</b><span>${state.oneLife?'Gemischte Fragen bis zum ersten Fehler':games.rush[1]}</span></span><small>${best(k)}</small></button>
+ <label class="lifeSwitch"><input type="checkbox" class="switch" role="switch" ${state.oneLife?'checked':''} onchange="state.oneLife=this.checked;save();const y=scrollY;playground();scrollTo(0,y)"><span><b>Ein Leben</b> · endet beim ersten Fehler</span></label></div>`
 }
 // Main Character: kleine Rollenspiele
 const sceneList=[
@@ -522,7 +527,7 @@ function finishBoss(){
 function bossCard(){
  const b=state.boss?.week===weekKey()?state.boss:{won:false,tries:0,best:0},[face,name,sub]=weekBoss()
  const left=7-((new Date().getDay()+6)%7)
- return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Boss der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg:&nbsp;+150 XP'}</span></span>${icon('arrow')}</button>`
+ return `<button class="bossCard${b.won?' won':''}" onclick="bossFight()"><span class="bossFace" aria-hidden="true">${face}</span><span><small>Turnier der Woche${b.won?' · besiegt ✓':' · '+left+(left===1?' Tag':' Tage')}</small><b lang="en">${name}</b><span>${b.won?'Besiegt! Nochmal zum Spaß kämpfen.':sub+' · Sieg:&nbsp;+150 XP'}</span></span>${icon('arrow')}</button>`
 }
 
 // Rekord-Geist: dein bisheriger Rekord läuft in Speedrun und One Life als Schatten mit
