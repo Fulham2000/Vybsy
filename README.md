@@ -1,4 +1,4 @@
-# Chufflet · Version 5.86
+# Chufflet · Version 5.87
 
 Vormals Vybsy. Die Web-App läuft auf Cloudflare unter chufflet.rudolf-stelzer.workers.dev.
 
