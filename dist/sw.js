@@ -41,8 +41,6 @@ const core=[
  "/mascot-punk-swing.webp",
  "/mascot-punk-tile.webp",
  "/mascot-punk-peek.webp",
- "/mascot-sit-denim.webp",
- "/mascot-sit-mod.webp",
  "/mascot-perch-hound.webp",
  "/mascot-perch-opart.webp",
  "/mascot-lean-outta.webp",
