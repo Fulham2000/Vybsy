@@ -2203,3 +2203,9 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .hero:has(>img[src*="mascot-sit-"])>div{position:relative;z-index:2}
 #app .hero:has(>img[src*="mascot-sit-"]) .heroBubble{top:calc(var(--sitw) * -.3);right:auto;left:min(18%,90px);transform:rotate(-3deg)}
 #app .hero:has(>img[src*="mascot-sit-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
+/* 5.85: Houndstooth und Op Art sitzen auf der Oberkante: Hände und Sitz bei 62 % der Bildhöhe (565×963), Beine hängen vorn über die Karte */
+#app .hero:has(>img[src*="mascot-perch-"]){--pw:clamp(120px,34vw,150px);margin-top:calc(var(--pw) * 1.056 + 4px)}
+#app .hero>img[src*="mascot-perch-"]{position:absolute;top:0;bottom:auto;right:3%;width:var(--pw);max-height:none;translate:0 -59.5%;z-index:1;pointer-events:none}
+#app .hero:has(>img[src*="mascot-perch-"])>div{position:relative;z-index:2}
+#app .hero:has(>img[src*="mascot-perch-"]) .heroBubble{top:calc(var(--pw) * -.82);right:auto;left:min(14%,70px);transform:rotate(-3deg)}
+#app .hero:has(>img[src*="mascot-perch-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
