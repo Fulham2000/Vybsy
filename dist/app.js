@@ -758,11 +758,11 @@ function fxAll(on){state.fx={};for(const [k] of fxKeys()){state.fx[k]=on;const e
 // In der iPhone-App braucht ein anderes Symbol nativen Code; dort ist der Abschnitt ausgeblendet. Vorlagen 1024 px liegen in app-icons/.
 const appIcons=[['hangloose','Hang Loose'],['hangbot','Hang Bot'],['classic','Classic']]
 const appBgs=[['blau','Blau','#0179FF'],['pink','Pink','#FF4FA3'],['nacht','Nacht','#17193A']]
-const webStandalone=!iphoneApp&&!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches)
+const webStandalone=!iphoneApp&&!!(globalThis.navigator?.standalone||globalThis.matchMedia?.('(display-mode: standalone)').matches)
 const iconSrc=(id,bg)=>'/logos/icon-'+id+'-'+bg+'-180.png'
 const appBg=()=>appBgs.some(b=>b[0]===state.appBg)?state.appBg:'blau'
-function applyAppIcon(){document.querySelectorAll('link[rel="apple-touch-icon"]').forEach(l=>l.setAttribute('href',state.appIcon?iconSrc(state.appIcon,appBg()):'/logos/chufflet-v1-180.png'))}
-{const u=new URLSearchParams(location.search),q=u.get('icon'),b=u.get('bg');if(appIcons.some(i=>i[0]===q)){state.appIcon=q;state.appBg=appBgs.some(x=>x[0]===b)?b:'blau';save();history.replaceState(null,'',location.pathname)}applyAppIcon()}
+function applyAppIcon(){document.querySelectorAll?.('link[rel="apple-touch-icon"]').forEach(l=>l.setAttribute('href',state.appIcon?iconSrc(state.appIcon,appBg()):'/logos/chufflet-v1-180.png'))}
+try{const u=new URLSearchParams(location.search),q=u.get('icon'),b=u.get('bg');if(appIcons.some(i=>i[0]===q)){state.appIcon=q;state.appBg=appBgs.some(x=>x[0]===b)?b:'blau';save();history.replaceState(null,'',location.pathname)}applyAppIcon()}catch{}
 function renderAppIcon(){const el=document.getElementById('appIconBox');if(el)el.outerHTML=appIconBox()}
 function pickAppIcon(id){state.appIcon=id;state.appBg=appBg();save();applyAppIcon();renderAppIcon();notify(webStandalone?'Ausgewählt. Folge den Schritten unten.':'Ausgewählt. Jetzt in Safari: Teilen → Zum Home-Bildschirm.')}
 function pickAppBg(bg){state.appBg=bg;if(!state.appIcon)state.appIcon='hangloose';save();applyAppIcon();renderAppIcon()}
