@@ -6,8 +6,8 @@ function homeFace(){
  if(state.mascotPicked)return own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false&&state.season>=2?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>'+lookRide(state.season):mascotImage(own)+(state.season>=2?lookRide(state.season):'')
  // Original und Arctic: oben immer Hang Loose
  if(state.season===0||state.season===6)return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
- // Miami: oben immer Peekaboo (5.65)
- if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Peekaboo')||own)
+ // Miami: oben immer Houndstooth, sitzt auf der Karte (5.85; vorher Peekaboo)
+ if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Houndstooth')||own)
  if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
  // Christmas: oben immer Hang Loose mit Weihnachtsmütze (5.66)
  if(state.season===1)return mascotImage(['mascot-punk-hang-xmas.webp','Hang Loose Xmas',undefined,'scene'])
