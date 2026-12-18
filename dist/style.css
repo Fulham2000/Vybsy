@@ -2213,3 +2213,8 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 .settings .bgPick button[aria-pressed=true]{background:var(--accent-fill);border-color:var(--ink);color:var(--ink);font-weight:600}
 .settings .iconSteps{margin:14px 0 0;padding-left:20px;display:grid;gap:10px;font-size:.8235rem;line-height:1.4}
 .settings .iconSteps .sample{display:inline-flex;margin:0 4px 0 0;padding:6px 10px}
+
+/* 5.91: Fragekarte im Quiz hebt sich ab – Bühne: weicher Schatten und feine Farbkante in der Look-Farbe */
+#app .quiz .qCard{position:relative;overflow:hidden;background:var(--card);border-color:transparent;box-shadow:0 1px 2px #1a1c2a14,0 8px 24px -6px color-mix(in srgb,var(--ink) 28%,transparent),0 24px 48px -20px #1a1c2a26}
+#app .quiz .qCard::before{content:'';position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,var(--ink),color-mix(in srgb,var(--ink) 40%,#b48cff));pointer-events:none}
+.night #app .quiz .qCard{border-color:color-mix(in srgb,var(--ink) 18%,var(--border));box-shadow:0 0 0 1px #ffffff08,0 10px 30px -8px color-mix(in srgb,var(--ink) 34%,transparent),0 24px 48px -20px #000c}
