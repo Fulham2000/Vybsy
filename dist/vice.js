@@ -1,7 +1,7 @@
 topics.push('Vice Vibes')
 topicHints.push('Gaming & Street Slang')
-;[["We got this before GTA 6.", "Das kam noch vor GTA 6.", "We got flying taxis before GTA 6."],
- ["I'm so hyped.", "Ich bin total heiß drauf.", "I'm so hyped for Vice City."],
+;[["We got this before the sequel.", "Das kam noch vor der Fortsetzung.", "We got flying taxis before the sequel."],
+ ["I'm so hyped.", "Ich bin total heiß drauf.", "I'm so hyped for the new map."],
  ["The wait is killing me.", "Die Warterei macht mich fertig.", "Another countdown? The wait is killing me."],
  ["That trailer goes hard.", "Der Trailer knallt richtig.", "That trailer goes hard with the bass up."],
  ["Run it back.", "Spiel das noch mal ab.", "Run it back, I missed the gator in the trailer."],
@@ -39,7 +39,7 @@ topicHints.push('Gaming & Street Slang')
  ["Blast the radio!", "Dreh das Radio voll auf!", "Blast the radio, it's our song!"],
  ["The bass is bumping.", "Der Bass wummert.", "The bass is bumping down the block."],
  ["This place is popping.", "Hier geht richtig was ab.", "This place is popping after dark."],
- ["It's giving Vice City.", "Das hat total den Vice-City-Vibe.", "Pink skies and palm trees? It's giving Vice City."],
+ ["It's giving Miami nights.", "Das hat total Miami-Nacht-Vibes.", "Pink skies and palm trees? It's giving Miami nights."],
  ["This party is lit.", "Auf der Party geht die Post ab.", "Even the DJ is dancing. This party is lit."],
  ["That's a whole mood.", "Das trifft genau meine Stimmung.", "That sleepy flamingo is a whole mood."],
  ["Only in Leonida.", "So was gibt's nur in Leonida.", "A gator at the gas station? Only in Leonida."],

@@ -1,5 +1,5 @@
 topics.push('For Pete’s Sake!')
-topicHints.push('Pete Doherty · UK Indie')
+topicHints.push('UK Indie · Gigs & Bands')
 ;[["For Pete's sake!", "Um Himmels willen!", "For Pete's sake, who packed the tambourine?"],
  ["Fancy a gig tonight?", "Lust auf ein Konzert heute Abend?", "Fancy a gig tonight in Camden?"],
  ["Who's on the bill?", "Wer tritt auf?", "Who's on the bill besides the headliners?"],
