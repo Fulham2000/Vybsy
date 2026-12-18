@@ -958,7 +958,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 svg.karma{overflow:hidden}
 
 
-.hero>img[src$="-error.webp"]{translate:0 12px}
 
 .mascotPick>[data-family]{position:relative}
 .mascotPick>[data-family] small{position:absolute;top:3px;right:3px;background:var(--card);color:var(--ink);border-radius:12px;padding:2px 5px}
@@ -1986,10 +1985,6 @@ html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 /* 5.74: Zwischenüberschriften in allen Options-Kästen */
 .settings .box .lookLabel{margin:16px 0 8px;font-size:.7059rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .settings .box h3+.lookLabel{margin-top:4px}
-/* 5.77: All Chat – freigestellt mit Tasche und Roboter-Graffiti (All Chat 5.88 entfernt; gilt weiter für Sketchy) */
-.hero>img[src*="mascot-all-chat"]{translate:0 6px}
-#app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{top:auto;bottom:10px;right:auto;left:44%;transform:rotate(-3deg);z-index:4}
-@media(max-width:360px){#app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{left:52%}}
 /* 5.79 Match or Ghost */
 .mogCard{background:linear-gradient(135deg,#ff5f8f,#8a3ffc)}
 .mogCard small{color:#fff3a6}
@@ -2194,12 +2189,6 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .playHero>p.playStats{max-width:none;white-space:nowrap;font-size:.7647rem;position:relative;z-index:1}
 /* 5.83: Zweitbedeutung unter der Lösung */
 .cardHint{margin:6px 0 0;color:#5b5f57;font-size:.8824rem;line-height:1.4}
-/* 5.85: Op Art und Op Art Gold (bis 5.87 auch Houndstooth) sitzen auf der Oberkante: Hände und Sitz bei 62 % der Bildhöhe (565×963), Beine hängen vorn über die Karte */
-#app .hero:has(>img[src*="mascot-perch-"]){--pw:clamp(120px,34vw,150px);margin-top:calc(var(--pw) * 1.056 + 4px)}
-#app .hero>img[src*="mascot-perch-"]{position:absolute;top:0;bottom:auto;right:3%;width:var(--pw);max-height:none;translate:0 -59.5%;z-index:1;pointer-events:none}
-#app .hero:has(>img[src*="mascot-perch-"])>div{position:relative;z-index:2}
-#app .hero:has(>img[src*="mascot-perch-"]) .heroBubble{top:calc(var(--pw) * -.82);right:auto;left:min(14%,70px);transform:rotate(-3deg)}
-#app .hero:has(>img[src*="mascot-perch-"]) .heroBubble:after{left:auto;right:-10px;bottom:auto;top:50%;margin-top:-8px;transform:rotate(-45deg);border-bottom-right-radius:4px}
 /* 5.86: Outta Sight, Leather Mod, Cat Eye lehnen auf der Oberkante: Hände bei 93 % der Bildhöhe (540×≈555), Finger ragen leicht über die Karte */
 #app .hero:has(>img[src*="mascot-lean-"]){--lw:clamp(130px,37vw,160px);margin-top:calc(var(--lw) * .96 + 4px)}
 #app .hero>img[src*="mascot-lean-"]{position:absolute;top:0;bottom:auto;right:3%;width:var(--lw);max-height:none;translate:0 -93%;z-index:1;pointer-events:none}
