@@ -1497,9 +1497,7 @@ body:has(.welcome) nav{display:none}
 
 /* 5.47 Swag Santa: Kopf nicht unter der Sprechblase */
 .hero>img[src*="mascot-santa"]{translate:0 22px;max-height:150px}
-/* 5.47 Incognito, Coffee Santa, Turbo Sleigh: Köpfe frei von der Sprechblase */
-.hero>img[src*="mascot-incognito"]{max-height:170px}
-.hero:has(>img[src*="mascot-incognito"]) .heroBubble{top:auto;bottom:12px;right:12px;transform:rotate(-2deg)}
+/* 5.47 Coffee Santa, Turbo Sleigh: Köpfe frei von der Sprechblase (Incognito 5.88 entfernt) */
 .hero>img[src*="mascot-santa-coffee"]{translate:0 22px;max-height:150px}
 .hero>img[src*="mascot-santa-sleigh"]{width:40%;max-height:none;translate:0 36px}
 
@@ -1988,7 +1986,7 @@ html #app .lootRoom .sticker:not(.locked) b{color:#1b1b20}
 /* 5.74: Zwischenüberschriften in allen Options-Kästen */
 .settings .box .lookLabel{margin:16px 0 8px;font-size:.7059rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .settings .box h3+.lookLabel{margin-top:4px}
-/* 5.77: All Chat – freigestellt mit Tasche und Roboter-Graffiti */
+/* 5.77: All Chat – freigestellt mit Tasche und Roboter-Graffiti (All Chat 5.88 entfernt; gilt weiter für Sketchy) */
 .hero>img[src*="mascot-all-chat"]{translate:0 6px}
 #app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{top:auto;bottom:10px;right:auto;left:44%;transform:rotate(-3deg);z-index:4}
 @media(max-width:360px){#app .hero:has(>img[src*="mascot-all-chat"]) .heroBubble{left:52%}}
@@ -2196,7 +2194,7 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .playHero>p.playStats{max-width:none;white-space:nowrap;font-size:.7647rem;position:relative;z-index:1}
 /* 5.83: Zweitbedeutung unter der Lösung */
 .cardHint{margin:6px 0 0;color:#5b5f57;font-size:.8824rem;line-height:1.4}
-/* 5.85: Houndstooth und Op Art sitzen auf der Oberkante: Hände und Sitz bei 62 % der Bildhöhe (565×963), Beine hängen vorn über die Karte */
+/* 5.85: Op Art und Op Art Gold (bis 5.87 auch Houndstooth) sitzen auf der Oberkante: Hände und Sitz bei 62 % der Bildhöhe (565×963), Beine hängen vorn über die Karte */
 #app .hero:has(>img[src*="mascot-perch-"]){--pw:clamp(120px,34vw,150px);margin-top:calc(var(--pw) * 1.056 + 4px)}
 #app .hero>img[src*="mascot-perch-"]{position:absolute;top:0;bottom:auto;right:3%;width:var(--pw);max-height:none;translate:0 -59.5%;z-index:1;pointer-events:none}
 #app .hero:has(>img[src*="mascot-perch-"])>div{position:relative;z-index:2}
