@@ -1,8 +1,8 @@
 const images='chufflet-img-v2'
-const version='chufflet-238',media='chufflet-audio-v1'
+const version='chufflet-239',media='chufflet-audio-v1'
 const core=[
  "/",
- "/style.css?v=187",
+ "/style.css?v=188",
  "/phrases.js?v=45",
  "/art.js?v=37",
  "/weather.js?v=25",

@@ -2450,3 +2450,29 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .homeCups{margin:16px 0 8px}
 [data-season="2"] #app .homeCups>h2.cupHomeHead>span{display:inline-block;background:var(--pink);font:700 .62em var(--body-font);padding:7px 14px;color:#4a0b2c;border-radius:6px;box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3.5px #ffffffcc}
 .night[data-season="2"] #app .homeCups>h2.cupHomeHead>span{background:#a83a76;color:#fff}
+/* Design-Runde 2 (19.12.2026): Themenkarten ohne Seitenstreifen, Kopfzeile in Glas, feinerer Quiz-Fortschritt, Tab-Symbol mit Füllung */
+#app .tile.topicCard::before{display:none}
+:root{--hdrH:88px}
+@media(max-width:620px){:root{--hdrH:71px}}
+@media(max-height:700px){:root{--hdrH:60px}}
+@supports (animation-timeline:scroll()){
+ @keyframes chHdrGlass{to{opacity:1}}
+ @keyframes chHdrLogo{to{transform:scale(.86)}}
+ body>header{position:sticky;top:env(safe-area-inset-top,0px);z-index:6}
+ body>header::before{content:"";position:absolute;z-index:-1;left:calc(50% - 50vw);right:calc(50% - 50vw);top:calc(0px - env(safe-area-inset-top,0px));bottom:0;background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-bottom:.5px solid var(--border);opacity:0;pointer-events:none;animation:chHdrGlass linear both;animation-timeline:scroll(root);animation-range:0 40px}
+ body>header .logo{transform-origin:left center;animation:chHdrLogo linear both;animation-timeline:scroll(root);animation-range:0 60px}
+ :root:root .jumpBar{top:calc(env(safe-area-inset-top,0px) + var(--hdrH))}
+ :root:root .spotGroup,:root:root .spotGroup>h2{scroll-margin-top:calc(72px + var(--hdrH) + env(safe-area-inset-top,0px))}
+ :root:root .settings .lookPreview{top:calc(env(safe-area-inset-top,0px) + var(--hdrH) + 8px)}
+ @media(prefers-reduced-motion:reduce){body>header .logo{animation:none}}
+}
+#app .quiz .bar.seg{height:4px;gap:3px}
+#app .quiz .bar.seg i{border-radius:2px;transition:background-color .35s ease,opacity .35s ease}
+#app .quiz .bar:not(.seg){height:4px;border-radius:2px}
+#app .quiz .bar:not(.seg) i{border-radius:2px;transition:width .35s ease}
+:root:root:root:root:root nav button.on svg{background:none}
+nav button.on svg path{fill:currentColor}
+nav button.on[onclick="show(7)"] svg path{stroke:var(--paper)}
+:root:root:root:root nav button.on{color:color-mix(in srgb,var(--lk-fill-2,var(--ink)) 78%,var(--text,var(--ink)))}
+.night:root:root:root nav button.on{color:color-mix(in srgb,var(--lk-fill,#fff) 70%,#fff)}
+:root:root:root:root:root nav button.on svg{color:inherit;stroke:currentColor}
