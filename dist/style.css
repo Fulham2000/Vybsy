@@ -2363,3 +2363,12 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 .homeCups .cupCard{margin:0 0 10px}
 :root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app :is(.switcher,.optionNav) [aria-pressed=true]{background:var(--lk-fill);color:var(--lk-on)}
 @media (max-height:700px){#app .qCard.lexQ{min-height:0;padding:12px 14px;margin:8px 0 6px}#app .lexQ h1{padding:8px 2px}#app .lexQ .hearts .circle,#app .lexQ .qSound{width:38px;height:38px;min-height:38px}#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice){min-height:50px;padding:9px 12px}}
+#app .qCard.lexQ .hearts .circle:is(:first-child,:last-child){background:#ffffff14;color:#fff;border:1.5px solid #ffffffa6}
+#app .qCard.lexQ .hearts .circle.saved:is(:first-child,:last-child){background:#fff;color:var(--qt)}
+#app .qCard.lexQ.shirtBox .hearts .circle:is(:first-child,:last-child){background:var(--card);color:var(--text);border-color:color-mix(in srgb,var(--text) 40%,transparent)}
+/* Chelsea: Die Zweitfarbe ist fast weiß; als Kartenton dient ein klassisches Chelsea-Blau */
+:root[data-season="9"]{--lk-2:#5b82c0}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .jumpBar{background:color-mix(in srgb,var(--paper) 92%,transparent)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .jumpBar button{background:var(--card);border-color:var(--border);color:var(--text)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .jumpBar button.on{background:var(--lk-fill);border-color:var(--lk-fill);color:var(--lk-on)}
+#app:focus,#app:focus-visible{outline:none} /* 5.92: Seitencontainer bekommt nach dem Wechsel den Fokus, aber keinen Rahmen */
