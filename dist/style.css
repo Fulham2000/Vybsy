@@ -2288,3 +2288,78 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .topicCard .tcDe{text-transform:none;letter-spacing:0;font-weight:500}
 #app .topicGrid .moreTile small,#app .topicGrid .moreTile .moreOpen>span,#app .spotGroup.open .topicGrid .moreTile .moreClose{color:var(--ink)}
 #app .topicGrid .moreTile{background:var(--card);border-color:color-mix(in srgb,var(--tone) 55%,var(--border));color:var(--text)}
+
+/* 5.92 Einheitliche Fragekarte (System wie Lexicourt) für Quiz, Übungen, Challenges und Turniere */
+#app .qCard.lexQ{--qt:var(--q-tone,var(--ink));position:relative;display:flex;flex-direction:column;margin:12px 0 10px;padding:15px 16px;min-height:clamp(154px,28svh,300px);border-radius:20px;border:1px solid color-mix(in srgb,var(--qt) 60%,#000);background:radial-gradient(circle at 100% 100%,transparent 0 22px,#ffffff14 23px 24px,transparent 25px 34px,#ffffff10 35px 36px,transparent 37px 46px,#ffffff0c 47px 48px,transparent 49px),linear-gradient(150deg,color-mix(in srgb,var(--qt) 68%,#000) 0%,color-mix(in srgb,var(--qt) 46%,#000) 100%);color:#fff;box-shadow:0 14px 30px -18px color-mix(in srgb,var(--qt) 70%,#000);text-align:left;overflow:hidden}
+#app .qCard.lexQ::before{display:none}
+#app .lexQ .qRow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#app .lexQ .qKick{font-size:.7059rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.95}
+#app .lexQ .hearts{display:flex;gap:6px}
+#app .lexQ .hearts .circle,#app .lexQ .qSound{display:grid;place-items:center;width:42px;height:42px;min-height:42px;padding:0;border-radius:50%;background:#ffffff14;border:1.5px solid #ffffffa6;color:#fff}
+#app .lexQ .hearts .circle svg,#app .lexQ .qSound svg{width:20px;height:20px;stroke:#fff}
+#app .lexQ .hearts .circle.saved{background:#fff}
+#app .lexQ .hearts .circle.saved svg{stroke:var(--qt);fill:var(--qt)}
+#app .lexQ h1{margin:auto 0;padding:14px 4px;text-align:center;font-size:clamp(1.35rem,6.6vw,2.05rem);line-height:1.18;font-weight:750;letter-spacing:-.02em;color:#fff;overflow-wrap:anywhere}
+#app .lexQ .qDe{display:block;margin:-6px 0 10px;text-align:center;font-size:1rem;font-weight:600;color:#fff;opacity:.92}
+#app .lexQ .qDe+.hint,#app .lexQ p{color:#ffffffe6}
+#app .lexQ .qFoot{margin-top:auto}
+#app .lexQ .qFoot small{font-size:.8235rem;font-weight:500;color:#ffffffde;text-transform:none;letter-spacing:0}
+#app .lexQ .ultraBadge{align-self:center;margin:6px 0 0}
+#app .lexQ .textAction{color:#fff;text-decoration:underline;text-underline-offset:3px;align-self:center}
+#app .lexQ .qListen{align-self:center;display:inline-flex;align-items:center;gap:8px;margin:auto 0 6px;padding:13px 22px;min-height:48px;border-radius:999px;background:#fff;color:color-mix(in srgb,var(--qt) 60%,#000);font-weight:700}
+#app .lexQ .qListen svg{stroke:currentColor}
+#app .lexQ.chatBox .chatLine{margin:14px 0 8px}
+#app .lexQ.chatBox .bubble.them{background:#fff;color:#1d1d1f}
+#app .lexQ.chatBox h1.msg{font-size:1.2rem;color:#1d1d1f;text-align:left;padding:0;margin:0}
+#app .lexQ.shirtBox{background:linear-gradient(150deg,color-mix(in srgb,var(--qt) 30%,var(--card)) 0%,color-mix(in srgb,var(--qt) 16%,var(--card)) 100%);color:var(--text)}
+#app .lexQ.shirtBox :is(.qKick,.qFoot small){color:var(--text)}
+#app .lexQ.shirtBox :is(.hearts .circle,.qSound){border-color:color-mix(in srgb,var(--text) 40%,transparent);color:var(--text);background:var(--card)}
+#app .lexQ.shirtBox :is(.hearts .circle,.qSound) svg{stroke:var(--text)}
+#app .qExtras{margin:0 0 6px}
+#app .qExtras:empty{display:none}
+#app .qExtras .example{margin:4px 0}
+/* Antworten als Zeilen mit Buchstaben A, B, C */
+#app :is(.quiz,.bossOpts,.replies){counter-reset:opt}
+#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice){counter-increment:opt;display:flex;align-items:center;gap:12px;text-align:left;min-height:59px;padding:12px 14px;border-radius:var(--card-radius,16px);background:var(--card);border:1px solid var(--border);color:var(--text);box-shadow:0 1px 2px color-mix(in srgb,var(--text) 5%,transparent)}
+#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice)::before{content:counter(opt,upper-alpha);flex:none;display:grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:color-mix(in srgb,var(--ink) 10%,var(--card));color:var(--text);font-size:.8235rem;font-weight:800}
+#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice).yes::before{background:#1f8a4c;color:#fff;content:"✓"}
+#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice).no::before{background:#c0392b;color:#fff;content:"✕"}
+#app .replies>.choice.reply{width:100%;max-width:none;border-radius:var(--card-radius,16px)}
+#app .swCard.lexSw{--qt:var(--q-tone,var(--ink));background:linear-gradient(150deg,color-mix(in srgb,var(--qt) 68%,#000),color-mix(in srgb,var(--qt) 46%,#000));color:#fff;border:1px solid color-mix(in srgb,var(--qt) 60%,#000);border-radius:20px}
+#app .swCard.lexSw b{color:#fff;font-size:clamp(1.35rem,6.6vw,2.05rem);font-weight:750}
+#app .swCard.lexSw .swDe{color:#fff;opacity:.92}
+#app .quiz .replies>.choice.reply:not(.yes):not(.no),.night #app .quiz .replies>.choice.reply:not(.yes):not(.no){background:var(--card);border-color:var(--border);color:var(--text)}
+#app .quiz>.choice:not(.yes):not(.no),.night #app .quiz>.choice:not(.yes):not(.no){background:var(--card);border-color:var(--border);color:var(--text)}
+/* 5.92 Turniere wie in Wordcraft: Niveau A2–C1, Übersicht, schlanker Kopf, Fragekarte mit Nachricht */
+.cupLevels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:2px 0 8px;padding:4px;border-radius:18px;background:var(--card);border:1px solid var(--border)}
+.cupLevels button{min-height:52px;padding:6px 2px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;color:var(--text);transition:background .18s,color .18s}
+.cupLevels button b{font-size:1.06em;font-weight:800;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.cupLevels button small{color:inherit;font-size:max(10.5px,.66em);font-weight:600;opacity:.72;line-height:1.15;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cupLevels button.on{background:var(--lk-fill,var(--ink));color:var(--lk-on,var(--paper))}
+.cupLevels button.on small{opacity:.85}
+.cupLevels button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.cupLevelNote{margin:0 2px 14px;font-size:max(12px,.8125em);color:var(--muted);line-height:1.35}
+.cupLevelNote b{color:var(--ink)}
+.cupSummary{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 14px}
+.cupSummary span{padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--border);font-size:max(12px,.8125em);color:var(--muted)}
+.cupSummary b{color:var(--ink);font-variant-numeric:tabular-nums}
+.mogBar i.slot{display:inline-block;width:11px;height:11px;margin-left:2px;border:1.5px dashed currentColor;border-radius:50%;opacity:.45;vertical-align:-1px}
+#app .mogTop.mogSlim{padding:10px 14px;margin:4px 0 8px;gap:10px}
+#app .mogSlim .mogFace{font-size:2em}
+#app .mogSlim.prepTop .mogFace svg{width:30px;height:30px}
+#app .mogSlim .mogWho b{font-size:1.02em}
+#app .mogSlim .mogBar{display:flex;justify-content:flex-start;gap:12px;margin:1px 0 0;padding:0;background:none;border:0;font-size:.95em}
+#app .lexQ.mogQ{min-height:0}
+#app .lexQ .mogQMsg{margin:12px 0 0;padding:10px 14px;border-radius:18px;border-bottom-left-radius:6px;background:#fff;color:#1d1d1f;font-size:.92em;line-height:1.4;max-width:92%}
+#app .lexQ .mogQMsg mark{background:none;color:inherit;font-weight:800;box-shadow:inset 0 -.45em color-mix(in srgb,var(--qt) 35%,transparent)}
+#app .lexQ .mogQAsk{margin:12px 0 0;font-size:.82em;color:#fff;opacity:.8;text-align:center}
+#app .lexQ.mogQ h1{margin:0;padding:2px 4px 12px}
+#app .bossOpts{display:grid;gap:8px}
+#app .bossOpts>.choice{margin:0;font-size:.9412rem;font-weight:600}
+#app .lexQ h1,#app .swCard.lexSw b{font-family:var(--body-font)}
+.homeCups{margin:14px 0 4px}
+.cupHomeHead{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px;font-size:1.1rem}
+.cupHomeHead .textAction{min-height:44px;color:var(--ink);font-size:.8824rem;font-weight:700}
+.homeCups .cupCard{margin:0 0 10px}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app :is(.switcher,.optionNav) [aria-pressed=true]{background:var(--lk-fill);color:var(--lk-on)}
+@media (max-height:700px){#app .qCard.lexQ{min-height:0;padding:12px 14px;margin:8px 0 6px}#app .lexQ h1{padding:8px 2px}#app .lexQ .hearts .circle,#app .lexQ .qSound{width:38px;height:38px;min-height:38px}#app :is(.quiz>.choice,.bossOpts>.choice,.replies>.choice){min-height:50px;padding:9px 12px}}

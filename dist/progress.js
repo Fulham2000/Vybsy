@@ -64,7 +64,15 @@ const hiddenLoot=[
  ['Second Opinion','Manchmal braucht es einen zweiten Befund.','Nach mindestens drei Fehlversuchen dieselbe Karte richtig beantwortet','Die erste Diagnose lautete hoffnungslos.'],
  ['Ghost Writer','Lass eine ganze Kategorie spuken.','Einen Ghost-Sticker gesammelt','Dein Vokabelheft ist jetzt ein Spukhaus.'],
  ['Full Moon','Ein ganzer Monat passt in einen Tag.','31 richtige Antworten an einem Tag','Der Werwolf hat heute Vokabeldienst.'],
- ['The Undertaker','Sammle für jedes Thema ein Original.','Alle Original-Sticker gesammelt','Alle Themen unter der Erde. Und du lernst immer noch.']
+ ['The Undertaker','Sammle für jedes Thema ein Original.','Alle Original-Sticker gesammelt','Alle Themen unter der Erde. Und du lernst immer noch.'],
+ // 5.92: sieben neue Secrets, zusammen 25
+ ['Night Shift Regular','Komm wieder. Und wieder. Und wieder.','30 Tage in Folge gelernt','Der Kalender hat aufgegeben, dich zu warnen.'],
+ ['Crowd Pleaser','Das Publikum tobt, die Kamera läuft.','Ein Turnier gewonnen','Der Applaus hallt noch durch die Gruft.'],
+ ['Grand Tour','Jede Ecke der Stadt hat dich schon gesehen.','In jeder Kategorie mindestens eine Karte gewusst','Kein Viertel ist mehr sicher vor dir.'],
+ ['Haunted Library','Hier spukt es zwischen den Regalen.','500 Karten gelernt','Die Bibliothekarin flüstert deinen Namen.'],
+ ['Centurion','Hundert sind keine Zahl, sondern ein Statement.','100 richtige Antworten an einem Tag','Die Sanduhr hat um Gnade gebeten.'],
+ ['Boss Slayer','Der Boss hat schon schlechter geschlafen.','Einen Boss der Woche besiegt','Der Boss bucht jetzt Nachhilfe.'],
+ ['Top Shelf','Ganz oben ist die Luft dünn.','Ein Turnier auf C1 gewonnen','Selbst der Sensenmann nickt anerkennend.']
 ]
 secrets.push(...hiddenLoot.map(x=>x[0]))
 clues.push(...hiddenLoot.map(x=>x[2]))
@@ -72,13 +80,16 @@ const whispers=['Eine Minute Privatsphäre reicht.','Wenn selbst die Fledermäus
 const epitaphs=['Die Sitzung war produktiv.','Dein Schlafrhythmus wird im engsten Kreis beigesetzt.','Letzte Runde. Das sagt jeder.','Die Traueranzeige war schon bezahlt.','Der Kardiologe bestellt einen zweiten Dienstwagen.','Die roten Flaggen ergeben schon eine Tagesdecke.','Die Manege schweigt betroffen.','Der Clown hat den Zirkus geerbt.','Die Sanduhr hat ihr Testament gemacht.',...hiddenLoot.map(x=>x[3])]
 function ghostArt(i,topic=false){
  const tint=['#cbb6ff','#ffae96','#9de5d9','#ffe28c'][i%4]
- return `<svg class="pic ghostPic" aria-hidden="true" viewBox="0 0 60 60"><path fill="${tint}" d="M5 50V26a21 21 0 0 1 42 0v24l-7-5-7 7-7-7-7 7-7-7Z"/><path d="M16 22v5m15-5v5m-12 6q5 ${i%2?7:-5} 10 0M47 4v10m-5-5h10"/><g transform="translate(30 30) scale(.48)">${drawings[topic?i:[19,7,16,10,11,12,26,23,25,20,1,6,2,4,22,27,9,15][i]]}</g></svg>`
+ return `<svg class="pic ghostPic" aria-hidden="true" viewBox="0 0 60 60"><path fill="${tint}" d="M5 50V26a21 21 0 0 1 42 0v24l-7-5-7 7-7-7-7 7-7-7Z"/><path d="M16 22v5m15-5v5m-12 6q5 ${i%2?7:-5} 10 0M47 4v10m-5-5h10"/><g transform="translate(30 30) scale(.48)">${drawings[topic?i:[19,7,16,10,11,12,26,23,25,20,1,6,2,4,22,27,9,15,8,28,0,3,18,14,31][i]??drawings[0]]}</g></svg>`
 }
 function ghostCount(t){return decks[t].filter(id=>state.progress.words[id]?.ok>=2).length}
 function secretCheck(day,won,w={},speed,back){
  const p=state.progress
  const tests=[speed>0&&speed<=1000,w.recallGap>=14,state.records.night?.[day]>=10,state.best>=13,w.n>=5&&w.ok===w.n,back>=3,
- topics.some((_,i)=>p.badges['g'+i]),p.days[day]?.ok>=31,topics.every((_,i)=>p.badges['h'+3*i])]
+ topics.some((_,i)=>p.badges['g'+i]),p.days[day]?.ok>=31,topics.every((_,i)=>p.badges['h'+3*i]),
+ p.run>=30||p.top>=30,typeof cupKeys!=='undefined'&&cupKeys.some(k=>(k==='mog'?state.mog:state.cupx?.[k])?.wins>0),
+ topics.every((_,t)=>decks[t]?.some(id=>p.words[id]?.ok>0)),state.learned.length>=500,p.days[day]?.ok>=100,(state.boss?.wins||0)>0||state.boss?.won===true,
+ typeof cupKeys!=='undefined'&&cupKeys.some(k=>(k==='mog'?state.mog:state.cupx?.[k])?.wall?.some(e=>e.l===3))]
  tests.forEach((yes,i)=>{if(yes)milestone('s'+(i+9),day,won)})
 }
 function secretShelf(){
@@ -231,6 +242,7 @@ function badgeMeta(k){
  return [[prizes,streaks,secrets][z][i],[daily[i]+' an einem Tag',combos[i]+' in Folge',clues[i]][z],z===0?charm(i):icons[i+9*z]]
 }
 function celebrateLoot(won){
+ won=won.filter(k=>!/^[dt]/.test(k)) // 5.92: Tagestrophäen und Treffer-Trophäen gibt es im Loot nicht mehr
  if(!won.length)return
  const k=won.at(-1),[name,reason,pic]=badgeMeta(k)
  state.progress.latest={key:k,date:dayKey()}
@@ -476,12 +488,13 @@ function loot(tab=lootTab){
  const p=state.progress,earned=prefix=>Object.keys(p.badges).filter(k=>k.startsWith(prefix)).length
  const today=p.days[dayKey()]?.ok||0
  const bestDay=Math.max(0,...Object.values(p.days).map(d=>d.ok))
- const totals=[daily.filter(x=>x<=bestDay).length+earned('t'),earned('s'),earned('h')+earned('g')]
- const caps=[daily.length+combos.length,secrets.length,topics.length*(ranks.length+1)]
- const labels=['Trophäen','Secrets','Sticker']
+ // 5.92: Trophäen entfernt; Loot zeigt Secrets, Sticker und Rekorde
+ const totals=[earned('s'),earned('h')+earned('g')]
+ const caps=[secrets.length,topics.length*(ranks.length+1)]
+ const labels=['Secrets','Sticker']
  const next=daily.findIndex(x=>x>today)
  const target=next<0?daily[daily.length-1]:daily[next]
- const head=`<section class="brainIntro"><small class="secKick">${icon('cup')}Deine Sammlung</small><h1>Loot</h1>${mascotImage(mascots.find(m=>m[1]==='Royal Raccoon'))}
+ const head=`<section class="brainIntro"><small class="secKick">${icon('cup')}Deine Sammlung</small><h1>Loot</h1>${mascotImage(mascots[state.mascot]||mascots[0])}
  ${state.dark?'<p>Behalten bis ans Lebensende. Backup empfohlen.</p>':''}
  <div class="lootCounts">${labels.map((name,i)=>`<span><strong>${totals[i]} / ${caps[i]}</strong>${name}</span>`).join('')}</div></section>`
  const goal=`<section class="box nextPrize"><span class="pin">${charm(next<0?daily.length-1:next)}</span><div><small>${next<0?'Alle Daily Quests geschafft':'Nächste Tagestrophäe'}</small><h3>${prizes[next<0?daily.length-1:next]}</h3>${meter(100*today/target)}<span>${today} heute richtig${next<0?'':' · noch '+(target-today)}</span></div></section>`
@@ -493,8 +506,7 @@ function loot(tab=lootTab){
  const newest=recent.sort((a,b)=>b[1].localeCompare(a[1])||Number(b[0]===p.latest?.key)-Number(a[0]===p.latest?.key))[0]
  const highlight=newest?`<div class="recentPrize"><span>Zuletzt gewonnen · ${pretty(newest[1])}</span><b>${badgeMeta(newest[0])[0]}</b></div>`:''
  const panels=[
- ()=>goal+highlight+'<h2>Tagestrophäen</h2><p class="hint">Zuletzt gewonnen am angegebenen Datum.</p>'+badgeGrid('d',prizes)+'<h2>Treffer in Folge</h2><p class="hint">Dein Rekord · '+state.best+'</p>'+badgeGrid('t',streaks)+(typeof cupVitrine==='function'?cupVitrine():''),
- secretShelf,
+ ()=>secretShelf()+(typeof cupVitrine==='function'?cupVitrine():''),
  ()=>'<h2>Stickeralbum</h2>'+stickerBook(),records]
  app.innerHTML='<div class="brainStats lootRoom hall chartsV">'+head+switcher([...labels,'Rekorde'],tab,'loot').replace('class="switcher"','class="switcher lootSwitch"')+panels[tab]()+'</div>'
  if(retain)app.querySelector('.lootSwitch [aria-pressed=true]')?.focus({preventScroll:true})
