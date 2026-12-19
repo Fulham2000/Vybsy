@@ -2388,3 +2388,9 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 @keyframes ansSplitR{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1)}40%{transform:translate(3px,0) rotate(6deg)}100%{opacity:0;transform:translate(14px,60px) rotate(26deg)}}
 .night .ansBroken path{fill:#b9b3cc;stroke:#1d1a26}
 #jump:empty{display:none}
+/* 5.94 Prüfung: Kontrast in dunklen Motiven, Willkommensdialog über der Kopfzeile, Tippflächen ab 44 px */
+.night :is(.rangePick button[aria-pressed=true],.plot [aria-pressed=true] small,#app .trainingModes button[aria-pressed=true]){color:var(--text)}
+#app:has(.welcome){position:relative;z-index:60}
+#app :is(.hearts .circle,.qSound){position:relative}
+#app :is(.hearts .circle,.qSound)::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
+.favTopics button{min-height:44px}
