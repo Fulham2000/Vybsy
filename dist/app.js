@@ -445,25 +445,26 @@ function tileProgress(i,count){
  const label=n&&next&&left<=5?'Noch '+left+' bis '+next[1]:'richtig'
  return '<span class="tileScore"><b>'+n+' / '+total+'</b> <span aria-label="'+(label==='richtig'?'richtig':'Noch '+left+' bis '+next[2])+'">'+label+'</span><i aria-hidden="true" style="--pct:'+100*n/total+'%"></i>'+(k?'<em class="medal" aria-label="'+topicTiers[k-1][2]+'">'+topicTiers[k-1][1]+'</em>':'')+'</span>'
 }
+// 5.92: Alle Kategorien in drei Gruppen. Pro Gruppe zwei Karten sichtbar, der Rest klappt auf (System wie Lexicourt)
 const homeSections=[
- ["What’s Poppin’?", "Zeitgeist 2026", [31,20,28,23]],
- ["Street Talk", "Slang Spots", [0,5,2,6,17,7,24,26]],
- ["The Daily Grind", "Alltag & Job", [14,15,18,19,8,25,27,29]],
- ["After Hours", "Dating & Nachtleben", [12,13,11,16]],
- ["Gen Check", "Gen Alpha bis Gen Z", [10,4,21,9]],
- ["Bot or Not?", "AI & Co.", [1,22,3]]
+ ["What’s Poppin’?", "Zeitgeist, Gen Z & KI", [31,20,28,23,10,9,4,21,1,22,3,26,24]],
+ ["Street Talk", "Slang Spots & Nachtleben", [0,5,30,29,2,6,7,17,11,12,13,16]],
+ ["The Daily Grind", "Alltag & Job", [14,15,18,19,8,25,27]]
 ]
-function homeSecs(){const t=topics.indexOf('Miami Vibes');return state.season===2&&t>=0?[['Miami Vibes','Spanglish & 305 · nur im Miami-Look',[t]],...homeSections]:homeSections}
+const homeShown=2
+function homeSecs(){return homeSections}
 function topicSections(){
  const counts=topics.map(()=>0)
  for(const id of state.learned)counts[bank[id].t]++
- return homeSecs().map(([title,hint,ids],k)=>`<section class="spotGroup" aria-labelledby="spot-${k}">
+ return homeSecs().map(([title,hint,ids],k)=>`<section class="spotGroup" data-group="${k}" aria-labelledby="spot-${k}">
  <h2 id="spot-${k}"><span lang="en">${title}</span><small>${hint}</small></h2>
- <div class="grid spots-${ids.length}">${ids.map((i,n)=>n<4?topicTile(i,counts):topicTile(i,counts).replace('class="tile"','class="tile extra"')).join('')}${ids.length>4?`<button class="tile moreTile moreBar" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>+${ids.length-4} ${ids.length-4===1?'weitere Kategorie':'weitere Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>`).join('')+
+ <div class="grid topicGrid">${ids.map((i,n)=>topicTile(i,counts,n>=homeShown)).join('')}${ids.length>homeShown?`<button class="moreTile moreBar" aria-expanded="false" onclick="toggleSpot(this)"><span class="moreOpen"><small>Sneaky, sneaky</small><b>+${ids.length-homeShown} ${ids.length-homeShown===1?'weitere Kategorie':'weitere Kategorien'}</b><span>Lass mich raus!</span></span><span class="moreClose">Okay, versteck dich wieder</span><img class="peekFace" src="${mascots[state.mascot||0]?.[0]||'face.svg'}" alt=""></button>`:''}</div></section>`).join('')+
  `<button class="toplink reviewLink" onclick="start(${errors})">${art(mix)}<b>My Bad!</b><span>Revenge Round · ${state.errors.length} offen</span>${icon('arrow')}</button>`
 }
 function toggleSpot(b){const open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.closest('.spotGroup').classList.toggle('open',open);if(!open)b.closest('.spotGroup').scrollIntoView({block:'nearest'})}
-function topicTile(i,counts){return `<button class="tile" data-topic="${i+1}" data-tier="${topicTier(counts[i],decks[i].length)}" onclick="chooseCategory(${i})"><span class="progressIcon" style="--learned:${counts[i]/decks[i].length*100}%">${art(i)}${counts[i]===decks[i].length?'<b aria-label="Abgeschlossen">✓</b>':''}</span>${icon('arrow')}${tileSticker(i,counts)}<strong>${topics[i]||"My Bad!"}</strong><span class="hint">${topicHints[i]||'Fehlertraining'}</span>${tileProgress(i,counts[i])}</button>`}
+// 5.92: Kategoriekarte im Lexicourt-System: Abzeichen, Zähler, Name, Untertitel, Fortschrittsbalken
+function topicTile(i,counts,extra){const n=counts[i],total=decks[i].length,done=n===total
+ return `<button class="tile topicCard${extra?' extra':''}" data-topic="${i+1}" data-tier="${topicTier(n,total)}" onclick="chooseCategory(${i})" aria-label="${topics[i]}: ${n} von ${total} richtig"><span class="tcTop"><span class="tcBadge">${art(i)}${done?'<b aria-hidden="true">✓</b>':''}</span><span class="tcCount">${n}<small>/${total}</small></span></span>${tileSticker(i,counts)}<b class="tcName" lang="en">${topics[i]}</b><small class="tcDe">${topicHints[i]||''}</small><span class="tcBar" aria-hidden="true"><i style="width:${(n/total*100).toFixed(1)}%"></i></span></button>`}
 function show(p){
  clearTimeout(rushTimer)
  if(state.game?.deadline<=Date.now()&&p!==4){
@@ -485,7 +486,6 @@ function show(p){
  const g=state.game
  nav.querySelector('.on')?.setAttribute('aria-current','page')
  if(!p)app.innerHTML=(state.welcomed?'':welcomeScreen())+`<section class="hero">${heroBubble()}<div><small>${g?'Laufende Runde':'Quick Spin'}</small><h1>${g?g.name:greeting()[0]}</h1><p>${g?(g.deadline?(g.deadline<=Date.now()?'Zeit abgelaufen':g.score+' richtig'):(g.j+Number(g.pick!==undefined))+'/'+g.ids.length):(state.roundLen||10)+' Sätze · in 2 Minuten'}</p><button class="cta" onclick="${g?'show(4)':'start(mix)'}">${g?(g.deadline<=Date.now()?'Ergebnis':state.season===3?'Back on Track':'Fortsetzen'):greeting()[1]} ${icon('arrow')}</button></div>${homeFace()}</section>
- ${homeStrip()}
  <div class="powerTiles"><button class="power play" onclick="show(7)" aria-label="Playground: ${typeof playCount==='function'?playCount():''} Spiele">${padArt()}<span class="pwrTxt"><small>Spiele</small><b>Playground</b><span>${typeof playCount==='function'?playCount()+' Mini-Games':'Mini-Games'}</span></span><i class="pwrGo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7Z"/></svg></i></button><button class="power top" onclick="show(5)" aria-label="Charts: Deine Ranglisten"><span class="pwrArt cup">${chartTrophy()}</span><span class="pwrTxt"><small>Ranglisten</small><b lang="en">Charts</b><span>Wer ist vorn?</span></span><i class="pwrGo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i></button></div>
  ${ticker(0)}
  <div class="jumpBar" role="navigation" aria-label="Kategorien">${homeSecs().map(([t],k)=>`<button onclick="document.getElementById('spot-${k}').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})">${t.replace(/[?]/g,'').replace(/’$/,'’').replace('The ','')}</button>`).join('')}</div>
@@ -523,7 +523,7 @@ function start(t,mode='classic'){
  let ids=t===-1?bank.map(x=>x.i):t===broken?state.broken:t===favorites?state.fav:t===errors?state.errors||[]:decks[t]
  if(t===mix){
   const len=state.roundLen||10,fav=(state.favTopics||[]).filter(t=>decks[t]?.length)
-  const miamiT=topics.indexOf('Miami Vibes'),spin=decks.map((d,k)=>k===miamiT&&state.season!==2?[]:d)
+  const spin=decks // 5.92: Miami Vibes ist jetzt eine normale Kategorie in Street Talk
   const favPick=fav.length?shuffle(fav.flatMap(t=>decks[t])).slice(0,Math.round(len*.6)):[]
   const first=favPick.concat(shuffle(spin.slice(0,mix).filter(d=>d.length)).slice(0,len).map(deck=>shuffle(deck)[0]).filter(id=>!favPick.includes(id))).slice(0,len)
   ids=first.concat(shuffle(spin.flat().filter(id=>!first.includes(id))).slice(0,len-first.length))

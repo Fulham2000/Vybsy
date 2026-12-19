@@ -2262,3 +2262,29 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 /* 5.92 Live-Vorschau im Look: Akzentfläche mit passender Schrift */
 :root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .lookPreview{background:radial-gradient(color-mix(in srgb,var(--lk-on) 14%,transparent) 1.5px,transparent 2px) 0 0/20px 20px,linear-gradient(112deg,var(--lk-fill),var(--lk-fill-2));color:var(--lk-on)}
 :root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .lookPreview :is(small,strong,span){color:var(--lk-on)}
+/* 5.92 Kategoriekarten im Lexicourt-System. Ton je Gruppe: What's Poppin' = Akzent, Street Talk = Zweitfarbe, Daily Grind = Mischung */
+.spotGroup{--tone:var(--lk-fill,var(--ink))}
+.spotGroup[data-group="1"]{--tone:var(--lk-2,var(--ink))}
+.spotGroup[data-group="2"]{--tone:color-mix(in srgb,var(--lk-fill,var(--ink)) 50%,var(--lk-2,var(--ink)))}
+#app .topicGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:730px){#app .topicGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#app .grid .tile.topicCard{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:0;min-height:150px;padding:13px 13px 14px 16px;border-radius:var(--card-radius,18px);background:radial-gradient(130% 90% at 100% 0%,color-mix(in srgb,var(--tone) 14%,transparent) 0%,transparent 62%),var(--card);border:1px solid var(--border);box-shadow:0 1px 2px color-mix(in srgb,var(--text) 6%,transparent),0 8px 20px -14px color-mix(in srgb,var(--text) 30%,transparent);overflow:hidden;text-align:left;color:var(--text)}
+#app .tile.topicCard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tone);opacity:.9}
+#app .tile.topicCard>svg{display:none}
+.topicCard .tcTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.topicCard .tcBadge{position:relative;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1px var(--border),0 4px 10px -4px var(--tone)}
+#app .topicCard .tcBadge .pic{width:34px;height:34px;margin:0;border-radius:50%;background:none}
+.topicCard .tcBadge b{position:absolute;right:-4px;bottom:-4px;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--tone);color:var(--paper);font-size:.7rem;box-shadow:0 0 0 2px var(--card)}
+.topicCard .tcCount{font-weight:750;font-size:.95em;font-variant-numeric:tabular-nums;letter-spacing:-.02em;color:color-mix(in srgb,var(--tone) 72%,var(--text))}
+.topicCard .tcCount small{font-size:.78em;font-weight:600;opacity:.6;color:var(--text)}
+#app .topicCard .tcName{display:block;font-size:1.02em;font-weight:750;line-height:1.2;letter-spacing:-.03em;color:var(--text)}
+#app .topicCard .tcDe{display:block;margin-top:3px;font-size:max(12px,.76em);line-height:1.3;color:var(--muted)}
+.topicCard .tcBar{display:block;margin-top:auto;padding-top:12px}
+.topicCard .tcBar::before{content:"";display:block;height:5px;border-radius:6px;background:var(--border)}
+.topicCard .tcBar i{display:block;height:5px;margin-top:-5px;border-radius:6px;background:var(--tone)}
+#app .topicCard .tSticker{position:absolute;top:13px;right:56px}
+#app .topicGrid .moreTile.moreBar{grid-column:1/-1;border-style:dashed}
+#app .spotGroup:not(.open) .tile.topicCard.extra{display:none}
+#app .topicCard .tcDe{text-transform:none;letter-spacing:0;font-weight:500}
+#app .topicGrid .moreTile small,#app .topicGrid .moreTile .moreOpen>span,#app .spotGroup.open .topicGrid .moreTile .moreClose{color:var(--ink)}
+#app .topicGrid .moreTile{background:var(--card);border-color:color-mix(in srgb,var(--tone) 55%,var(--border));color:var(--text)}
