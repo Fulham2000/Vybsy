@@ -2489,3 +2489,43 @@ nav button.on[onclick="show(7)"] svg path{stroke:var(--paper)}
 .night #app .qCard.lexQ{box-shadow:inset 0 1px 0 #ffffff26,inset 0 0 0 .5px #ffffff14,0 1px 2px #0000004d,0 18px 36px -20px #000c}
 #app .topicCard .tcBadge{background:color-mix(in srgb,var(--tone) 14%,var(--card));box-shadow:none}
 .night #app .topicCard .tcBadge{background:color-mix(in srgb,var(--tone) 22%,var(--card))}
+/* Einstieg mit drei Kernspielen (19.12.2026) */
+#app .starterHint{margin:-4px 0 12px}
+#app .starterAll{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:16px 0 8px;border-radius:var(--r-s,14px);background:var(--card);color:var(--text);font-weight:650;box-shadow:0 0 0 .5px var(--border),0 1px 2px #0000000d}
+#app .starterAll:active{transform:scale(.98)}
+/* 5.99: Frageseite passt auf einen Bildschirm – Fokusmodus ohne Kopf und Tab-Leiste (Zurück-Pfeil oben links), kompakte Karte, Extras in einer Zeile */
+body[data-page="4"]:has(#app>.quiz) header,body[data-page="4"]:has(#app>.quiz) nav{display:none}
+body[data-page="4"]:has(#app>.quiz){padding-top:calc(env(safe-area-inset-top) + 6px);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+body[data-page="4"] .quiz .full{scroll-margin-bottom:calc(14px + env(safe-area-inset-bottom))}
+#app .quiz .qCard.lexQ{min-height:clamp(128px,20svh,190px);margin:8px 0 6px}
+#app .quiz .qExtras{display:flex;flex-wrap:wrap;align-items:center;column-gap:14px;margin:0 0 2px}
+#app .quiz .qExtras>*{flex:1 1 100%}
+#app .quiz .qExtras>.exampleReveal,#app .quiz .qExtras>.usageBox:not([open]){flex:0 1 auto;margin:0}
+#app .quiz .usageBox:not([open]) .uChips{display:none}
+#app .quiz .usageBox summary{min-height:40px}
+#app .quiz .qExtras>.usageBox:not([open]){border-top:0;padding-top:0}
+body[data-page="4"] .shirtBox .teeWrap{width:min(88%,300px,26svh)}
+@media (max-height:620px){
+ #app .quiz .qCard.lexQ{min-height:0;padding:10px 13px;margin:6px 0 4px}
+ #app .quiz .qCard.lexQ h1{font-size:1.3rem;margin:2px 0}
+ #app .quiz .box.choice{padding:8px 11px;margin:4px 0;line-height:1.3}
+ #app .quiz .hardPass{margin:8px 0 2px;padding:6px 12px}
+ #app .quiz .hardPass svg{width:32px;height:28px}
+ #app .quiz>.row{min-height:40px}
+ #app .quiz .qCard h1{padding:2px}
+ #app .quiz .lexQ .hearts .circle,#app .quiz .lexQ .qSound{width:32px;height:32px;min-height:32px;min-width:32px;padding:0}
+ #app .quiz .box.choice{min-height:44px}
+ #app .quiz .hardPass{min-height:44px}
+ #app .quiz .usageBox summary,#app .quiz .exampleReveal{min-height:36px}
+ #app .quiz .qCard.lexQ h1{font-size:1.2rem;line-height:1.12}
+ #app .quiz .hardPass{padding-block:4px}
+ #app .quiz .hardPass span span{display:none}
+ #app .quiz>.barRow{margin-block:2px}
+ #app .quiz>small{display:block;margin:2px 0 0;font-size:.65rem;line-height:1.2}
+ #app .quiz .box.choice{padding-block:6px}
+ #app .quiz .replies>.choice{min-height:44px;padding-block:6px}
+ #app .quiz .replies>.choice{font-size:.88rem;line-height:1.25;margin-block:2px}
+ #app .quiz .chatBox>.textAction{min-height:30px;padding-block:2px}
+ #app .quiz .qExtras{margin:0}
+ body[data-page="4"]:has(#app>.quiz){padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+}

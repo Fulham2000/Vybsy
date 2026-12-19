@@ -91,6 +91,8 @@ const tileColors={shirt:'#ffd1e6',listen:'#ffd6e0',flip:'#d4e8ff',talk:'#ddf7b5'
 const featuredPool=['listen','spell','shirt']
 function featuredGame(day=dayKey()){const n=Math.round(new Date(day+'T12:00:00')/864e5);return featuredPool[n%featuredPool.length]}
 const extraPlay={scene:['scenes()','Main Character','Kleine Rollenspiele: Pub, Date, Büro, Gruppenchat'],cap:['capGame()','Cap or No Cap?','Echt oder gelogen? 20 Karten wischen']}
+// Einstieg (19.12.2026): Neue Spieler sehen drei Kernspiele; alles öffnet sich nach 50 Antworten oder per Tipp.
+const starterView=()=>!state.allGames&&(state.n||0)<50
 function playground(){
  const daily=dailySet(),g=state.game
  const done=daily.score!=null?5:g?.mode==='daily'&&g.day===dayKey()?g.j+Number(g.pick!==undefined):0
@@ -100,10 +102,10 @@ function playground(){
  const feat=featuredGame()
  app.innerHTML=`<div class="playground"><section class="playHero"><small class="secKick">${icon('game')}Spiele</small><h1>The Playground</h1>${padArt('playPad')}<p class="playStats">${playCount()} Spiele · ${Object.keys(state.pbs||{}).filter(k=>bestLabels[k]).length+(state.capBest?1:0)} Rekorde · ${done}/5 heute</p>
  <button class="dailyPlay" onclick="launch('daily')"><span><small>Daily Mix</small><b>${daily.score!=null?'Heute '+daily.score+'/5 geschafft':'Dein Mix für heute'}</b><span class="dots">${[0,1,2,3,4].map(i=>`<i class="${i<done?'on':''}"></i>`).join('')}</span></span><span class="playGo">${daily.score!=null?'Nochmal':'Los'} ${icon('arrow')}</span></button></section>
- <h2 class="playHead">Turniere<span>${cupKeys.length+1} Turniere</span></h2>${cupCards()}${bossCard()}
+ ${starterView()?`<h2 class="playHead">Starte hier<span>3 Spiele</span></h2><p class="hint starterHint">Oben dein Daily Mix, dazu eine Show und ein Spiel auf Zeit. Nach ein paar Runden öffnet sich der ganze Playground.</p><div class="cupList">${cupCard('mog',1)}</div><div class="arcadeList">${speedCard(best)}</div><button class="starterAll" onclick="state.allGames=true;save();playground();scrollTo(0,0)">Alle ${playCount()} Spiele zeigen</button></div>`:`<h2 class="playHead">Turniere<span>${cupKeys.length+1} Turniere</span></h2>${cupCards()}${bossCard()}
  
  <h2 class="playHead">Challenges<span>${challengeGames.length+1} Spiele</span></h2><div class="arcadeList clockList">${clockCard()}</div><div class="arcadeList">${challengeGames.map(arcade).join('')}</div>
- </div>`
+ </div>`}`
 }
 function speedCard(best){
  const k=state.oneLife?'death':'rush'
