@@ -2394,3 +2394,22 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app :is(.hearts .circle,.qSound){position:relative}
 #app :is(.hearts .circle,.qSound)::after{content:'';position:absolute;left:50%;top:50%;width:max(100%,44px);height:max(100%,44px);transform:translate(-50%,-50%)}
 .favTopics button{min-height:44px}
+/* 5.95 Neue Turniere: Show-Farben und kleine Animationen in der Live-Anzeige */
+[data-cup="chat"],.chatCard{--cA:#21b573;--cB:#0f6b74;--cK:#e6ffef}
+[data-cup="vlog"],.vlogCard{--cA:#ff4fa3;--cB:#ff8a3d;--cK:#fff1c9}
+[data-cup="bus"],.busCard{--cA:#d7282f;--cB:#3b0d1d;--cK:#ffe08a}
+[data-cup="tea"],.teaCard{--cA:#8a6bbf;--cB:#2f3e7a;--cK:#f8e7c2}
+[data-cup="fest"],.festCard{--cA:#7a5a2b;--cB:#2d6b4f;--cK:#ffe9a6}
+:is([data-cup="chat"],[data-cup="vlog"],[data-cup="bus"],[data-cup="tea"],[data-cup="fest"]) .mogTop{position:relative;overflow:hidden;isolation:isolate}
+:is([data-cup="chat"],[data-cup="vlog"],[data-cup="bus"],[data-cup="tea"],[data-cup="fest"]) .mogTop::after{position:absolute;pointer-events:none;z-index:-1;font-size:1rem;line-height:1}
+[data-cup="chat"] .mogTop::after{content:'• • •';right:14px;bottom:10px;padding:4px 8px;border-radius:10px 10px 10px 2px;background:#ffffff2e;color:#fff;font-weight:700;letter-spacing:1px;animation:chTyping 1.4s ease-in-out infinite}
+[data-cup="vlog"] .mogTop::after{content:'❤️';right:86px;bottom:-6px;animation:chFloat 2.6s ease-in infinite}
+[data-cup="bus"] .mogTop::after{content:'🚌';left:-30px;bottom:4px;font-size:1.1rem;animation:chDrive 6s linear infinite}
+[data-cup="tea"] .mogTop::after{content:'';right:92px;top:6px;width:10px;height:22px;border-radius:50%;border-left:2px solid #ffffff99;animation:chSteam 2.2s ease-in-out infinite}
+[data-cup="fest"] .mogTop::after{content:'';inset:0;background:repeating-linear-gradient(105deg,transparent 0 14px,#ffffff2a 14px 15px);background-size:100% 40px;animation:chRain .8s linear infinite}
+@keyframes chTyping{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-3px);opacity:1}}
+@keyframes chFloat{0%{transform:translateY(0) scale(.7);opacity:0}20%{opacity:.9}100%{transform:translateY(-64px) scale(1.1);opacity:0}}
+@keyframes chDrive{0%{transform:translateX(0)}100%{transform:translateX(calc(100vw + 40px))}}
+@keyframes chSteam{0%{transform:translateY(6px) scaleX(1);opacity:0}40%{opacity:.9}100%{transform:translateY(-14px) scaleX(-1);opacity:0}}
+@keyframes chRain{from{background-position:0 0}to{background-position:-8px 40px}}
+@media (prefers-reduced-motion:reduce){:is([data-cup="chat"],[data-cup="vlog"],[data-cup="bus"],[data-cup="tea"],[data-cup="fest"]) .mogTop::after{animation:none}}
