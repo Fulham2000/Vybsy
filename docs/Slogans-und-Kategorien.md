@@ -35,7 +35,7 @@ Die 20 Kategorien stehen in der Reihenfolge der Startseite. Jede enthält 50 Aus
 | 13 | No Cap | Kein Witz | Modewörter |
 | 14 | Yo, What’s Good? | Hey, was geht? | Bronx und New York |
 | 15 | Totally Rad! | Voll abgefahren! | Die 80er |
-| 16 | Ho Ho Nope! | Ho, ho, bloß nicht! | Weihnachten mit Bad Santa |
+| 16 | Ho Ho Nope! | Ho, ho, bloß nicht! | Weihnachten mit Grumpy Santa |
 | 17 | Adulting 101 | Erwachsensein für Anfänger | Gen Y und Millennials |
 | 18 | It’s Giving | Das hat so was von … | Gen Z |
 | 19 | Aura Points | Punkte für Coolness | Gen Alpha |

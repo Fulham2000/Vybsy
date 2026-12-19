@@ -106,6 +106,7 @@ Prioritäten: **Hoch** = wahrscheinlicher Blocker oder Absturz im Review · **Mi
 - **Problem:** „Bad Santa“ ist ein Filmtitel. Als bloßer Ausdruck ist das Risiko gering, als Name einer Kategorie und eines Klangthemas eher nicht.
 - **Empfehlung:** In „Grumpy Santa“ umbenennen. Lernstände bleiben erhalten, weil Kategorien nach Nummer gespeichert werden.
 - **Priorität:** Niedrig
+- **Erledigt 19.12.2026:** Untertitel und Klangthema heißen jetzt „Grumpy Santa“. Store-Texte stehen in docs/APPSTORE.md.
 
 ### 3.4 Marken in Lernkarten (bewusst belassen)
 - **Stelle:** Karten mit TikTok (9×), Instagram (3×), ChatGPT (2×), Netflix, YouTube, Twitch, Tinder, Hinge, Bumble, Chelsea (2×), Rolex/„Rollie“, „Spider-Verse“ in `usage.js:95`
