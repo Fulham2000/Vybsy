@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+ <radialGradient id="bg" cx="30%" cy="22%" r="95%"><stop offset="0" stop-color="#4d9bff"/><stop offset=".45" stop-color="#1f5fe6"/><stop offset="1" stop-color="#0a2a8a"/></radialGradient>
+ <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#9fd0ff" stop-opacity=".55"/><stop offset="1" stop-color="#9fd0ff" stop-opacity="0"/></radialGradient>
+ <linearGradient id="bub" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#eef4ff"/><stop offset="1" stop-color="#c9dcff"/></linearGradient>
+ <linearGradient id="hrt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8cc6"/><stop offset=".55" stop-color="#ff3f9a"/><stop offset="1" stop-color="#d61a7a"/></linearGradient>
+ <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="22" stdDeviation="26" flood-color="#051a5c" flood-opacity=".55"/></filter>
+ <filter id="hs" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#8a0047" flood-opacity=".5"/></filter>
+ <mask id="cm"><rect width="1024" height="1024" fill="#000"/>
+  <path d="M682 344A250 250 0 1 0 682 680" fill="none" stroke="#fff" stroke-width="128" stroke-linecap="round"/>
+  <path d="M300 690L238 812L382 744Z" fill="#fff" stroke="#fff" stroke-width="24" stroke-linejoin="round"/></mask>
+</defs>
+<rect width="1024" height="1024" fill="url(#bg)"/>
+<!-- Lichtschein und feine Diagonale -->
+<circle cx="470" cy="500" r="420" fill="url(#glow)"/>
+<path d="M-60 300L420-60H560L-60 440Z" fill="#fff" opacity=".07"/>
+<!-- Blase-C mit Glanz -->
+<g filter="url(#sh)"><rect width="1024" height="1024" fill="url(#bub)" mask="url(#cm)"/></g>
+<path d="M330 360A230 230 0 0 1 560 270" fill="none" stroke="#fff" stroke-width="26" stroke-linecap="round" opacity=".9"/>
+<!-- Herz mit Glanzpunkt -->
+<g filter="url(#hs)"><path transform="translate(752 632) scale(4.6)" d="M0 8C-6-1-18 0-18 10C-18 20-6 26 0 32C6 26 18 20 18 10C18 0 6-1 0 8Z" fill="url(#hrt)"/></g>
+<ellipse cx="700" cy="690" rx="20" ry="12" transform="rotate(-35 700 690)" fill="#fff" opacity=".75"/>
+<!-- Funkeln -->
+<g fill="#fff"><path d="M820 230l12 34 34 12-34 12-12 34-12-34-34-12 34-12z" opacity=".95"/><path d="M880 370l7 19 19 7-19 7-7 19-7-19-19-7 19-7z" opacity=".7"/><circle cx="210" cy="250" r="7" opacity=".6"/></g>
+</svg>
