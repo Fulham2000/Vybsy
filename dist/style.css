@@ -2372,3 +2372,19 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 :root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .jumpBar button{background:var(--card);border-color:var(--border);color:var(--text)}
 :root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .jumpBar button.on{background:var(--lk-fill);border-color:var(--lk-fill);color:var(--lk-on)}
 #app:focus,#app:focus-visible{outline:none} /* 5.92: Seitencontainer bekommt nach dem Wechsel den Fokus, aber keinen Rahmen */
+/* Antwort-Effekt (5.93): richtig = Herz fliegt vorbei, falsch = kleines gebrochenes Herz fällt. Ersetzt die Engel-/Gewitter-Szene. */
+.ansFx{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.ansFx svg{position:absolute;display:block}
+.ansHeart,.ansTrail{left:-70px;top:62%;width:58px;height:55px;fill:#ff4f8b;stroke:#fff;stroke-width:6;filter:drop-shadow(0 6px 10px #b3124a55);animation:ansFly 1s cubic-bezier(.3,.6,.4,1) forwards}
+.ansTrail{width:22px;height:21px;stroke-width:8;opacity:0;animation-name:ansTrail}
+.ansTrail.t0{animation-delay:.07s;fill:#ff8fb7}.ansTrail.t1{animation-delay:.14s;fill:#ffb3cf;top:66%}.ansTrail.t2{animation-delay:.21s;fill:#ff8fb7;top:58%}
+@keyframes ansFly{0%{transform:translate(0,0) rotate(-18deg) scale(.7)}35%{transform:translate(42vw,-14vh) rotate(-4deg) scale(1.15)}70%{transform:translate(82vw,-30vh) rotate(10deg) scale(1)}100%{transform:translate(calc(100vw + 140px),-44vh) rotate(18deg) scale(.85)}}
+@keyframes ansTrail{0%{opacity:0;transform:translate(0,0) scale(.6)}20%{opacity:.95}100%{opacity:0;transform:translate(calc(100vw + 100px),-40vh) scale(1)}}
+.ansBroken{left:50%;top:44%;width:46px;height:44px;margin:-22px 0 0 -23px;overflow:visible}
+.ansBroken path{fill:#8f8aa0;stroke:#fff;stroke-width:6;stroke-linejoin:round}
+.ansBroken g{transform-box:fill-box;transform-origin:center}
+.ansBroken .l{animation:ansSplitL .95s ease-in forwards}.ansBroken .r{animation:ansSplitR .95s ease-in forwards}
+@keyframes ansSplitL{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1)}40%{transform:translate(-3px,0) rotate(-6deg)}100%{opacity:0;transform:translate(-14px,60px) rotate(-26deg)}}
+@keyframes ansSplitR{0%{opacity:0;transform:scale(.6)}20%{opacity:1;transform:scale(1)}40%{transform:translate(3px,0) rotate(6deg)}100%{opacity:0;transform:translate(14px,60px) rotate(26deg)}}
+.night .ansBroken path{fill:#b9b3cc;stroke:#1d1a26}
+#jump:empty{display:none}
