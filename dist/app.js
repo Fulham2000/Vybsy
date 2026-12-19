@@ -106,9 +106,9 @@ const about={contact:'',imprint:''} // Kontakt kommt mit dem Impressum (Entwurf:
 // Maskottchen-Auswahl
 const mascots=[['face.svg','Classic'],['mascot-bun.svg','Brand Bun'],['mascot-space.svg','Space Buns'],['mascot-nocap.svg','No Cap'],['mascot-slay.svg','Slay'],['mascot-gold.svg','Gold Tooth'],['crush-dogs.webp','Original',0],['crush-dogs.webp','Mütze',1],['crush-dogs.webp','Regenjacke',2],['dog-outfits.webp','Christmas',0],['dog-outfits.webp','Rainy Day',1],['dog-outfits.webp','Sylvi ♥',2],['mascot-robot.webp?v=3','Butler Bot',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-duo.webp','Bot & Pug',undefined,'scene'],['mascot-raccoon.webp','Royal Raccoon',undefined,'scene'],['mascot-santa.webp?v=3','Swag Santa',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-lowkey.webp','Lowkey Selfie',undefined,'scene'],['face.svg','Classic'],['face.svg','Classic'],['face.svg','Classic'],['mascot-keep-it-real.webp','Keep It Real',undefined,'scene'],['mascot-bar-banter.webp','Bar Banter',undefined,'scene'],['mascot-punk-hang.webp','Hang Loose',undefined,'scene'],['mascot-punk-swing.webp','Mood Swing',undefined,'scene'],['mascot-punk-tile.webp','Pink Tile',undefined,'scene'],['mascot-robo-hang.webp','Hang Bot',undefined,'scene'],['mascot-robo-swing.webp','Swing Bot',undefined,'scene'],['mascot-robo-tile.webp','Pink Bot',undefined,'scene'],['mascot-vlogger.webp','London Vlogger',undefined,'scene'],['mascot-santa-coffee.webp','Coffee Santa',undefined,'scene'],['mascot-santa-sleigh.webp','Turbo Sleigh',undefined,'scene'],['mascot-punk-peek.webp','Peekaboo',undefined,'scene'],['mascot-nice-one.webp','Nice One',undefined,'scene'],['mascot-side-quest-1.webp','Holly Jolly',undefined,'scene'],['mascot-side-quest-2.webp','Check Mate',undefined,'scene'],['mascot-side-quest-3.webp','Groovy',undefined,'scene'],['mascot-side-quest-4.webp','Mod Squad',undefined,'scene'],['mascot-side-quest-5.webp','Plaid Up',undefined,'scene'],['mascot-side-quest-6.webp','Dotty',undefined,'scene'],['face.svg','Classic'],['face.svg','Classic'],['face.svg','Classic'],['face.svg','Classic'],['face.svg','Classic'],['face.svg','Classic'],['mascot-lean-outta.webp','Outta Sight',undefined,'scene'],['mascot-lean-groovy.webp','Leather Mod',undefined,'scene'],['mascot-lean-outta.webp','Outta Sight',undefined,'scene'],['mascot-lean-outta.webp','Outta Sight',undefined,'scene'],['face.svg','Classic'],['face.svg','Classic'],['mascot-wide-shades.webp','Peekaboo Shades',undefined,'scene'],['mascot-wide-mod.webp','Peekaboo Mod',undefined,'scene'],['mascot-wide-ink.webp','Peekaboo Ink',undefined,'scene'],['mascot-wide-xmas.webp','Peekaboo Xmas',undefined,'scene'],['mascot-wide-beats.webp','Peekaboo Beats',undefined,'scene'],['mascot-wide-master.webp','Peekaboo Master',undefined,'scene'],['mascot-wide-modboy.webp','Mod Boy',undefined,'scene'],['mascot-wide-modgirl.webp','Mod Girl',undefined,'scene']]
 // 5.87: Sit Tight (43) und Mod Lean (44) entfernt, 5.88: All Chat (41), Cat Eye (49), Ginger (50), Houndstooth Gold (51), Houndstooth (45), Lord Pug (13), Incognito (30); 5.90: Human Error, Cozy Error, by AI (19–21), Sketchy (42), Op Art (46), Op Art Gold (52); die Plätze bleiben, damit gespeicherte Nummern gültig sind
-const retiredMascots=[13,19,20,21,30,41,42,43,44,45,46,49,50,51,52]
+const retiredMascots=[13,14,15,17,18,19,20,21,22,23,26,30,31,41,42,43,44,45,46,49,50,51,52] // 5.92: Bot & Pug, Royal Raccoon, London Vlogger, Lowkey Selfie, Keep It Real, Bar Banter, Pink Tile, Coffee Santa entfernt
 const stepMascot=(i,d)=>{do{i=(i+d+mascots.length)%mascots.length}while(retiredMascots.includes(i));return i}
-const mascotFamilies=[[0,1,2,3,4,5],[6,7,8,9,10,11],[12],[14],[15],[16,31,32],[17,18],[22,23,34],[24,25,26,33,53,54,55,56,57,58,59,60],[27,28,29],[35,36,37,38,39,40],[47,48]]
+const mascotFamilies=[[0,1,2,3,4,5],[6,7,8,9,10,11],[12],[16,32],[34],[24,25,33,53,54,55,56,57,58,59,60],[27,28,29],[35,36,37,38,39,40],[47,48]]
 function previewMascot(button,i){
  const grid=button.closest('.mascotChooser')
  const family=mascotFamilies.findIndex(ids=>ids.includes(i))
@@ -208,7 +208,7 @@ function welcomeScreen(){
  const pickBtn=(on,html,click)=>`<button class="obPick" aria-pressed="${on}" onclick="${click}">${html}</button>`
  if(st===1)return wrap('Was willst du draufhaben?',`${dots}<h1>Was willst du draufhaben?</h1><p>Wähle, so viel du willst. Diese Themen kommen öfter dran.</p><div class="obGrid">${onboardThemes.map(([e,n],i)=>pickBtn(onboard.themes.includes(i),'<b>'+e+'</b>'+n,`onboard.themes=onboard.themes.includes(${i})?onboard.themes.filter(x=>x!==${i}):[...onboard.themes,${i}];this.setAttribute('aria-pressed',onboard.themes.includes(${i}))`)).join('')}</div><button class="cta" onclick="welcomeStep(2)">Weiter ${icon('arrow')}</button>`)
  if(st===2)return wrap('Wie gut ist dein Englisch?',`${dots}<h1>Wie gut ist dein Englisch?</h1><div class="obList">${[['🐣','Geht so','Die falschen Antworten sind leicht zu erkennen.'],['😎','Ganz okay','Ein bisschen Nachdenken.'],['🔥','Ziemlich gut','Alle Antworten sehen fast gleich aus.']].map(([e,n,h],i)=>pickBtn(onboard.level===i,'<b>'+e+'</b><span><strong>'+n+'</strong>'+h+'</span>',`onboard.level=${i};welcomeStep(3)`)).join('')}</div><button class="textAction" onclick="welcomeStep(1)">Zurück</button>`)
- if(st===3)return wrap('Welcher Look gefällt dir?',`${dots}<h1>Welcher Look gefällt dir?</h1><p>Lässt sich jederzeit unter Optionen ändern.</p><div class="obList">${[[6,'🧊','Kühl und klar, mit Hang Loose'],[4,'❄️','Verschneit und gemütlich'],[1,'🎄','Weihnachten mit Swag Santa'],[2,'🌴','Neon und Palmen mit Peekaboo'],[0,'✨','Hell und schlicht']].map(([k,e,h])=>pickBtn(state.season===k,'<b>'+e+'</b><span><strong>'+seasons[k]+'</strong>'+h+'</span>',`state.season=${k};state.mascotPicked=false;applyTheme(state.theme);save();welcomeStep(4)`)).join('')}</div><button class="textAction" onclick="welcomeStep(2)">Zurück</button>`)
+ if(st===3)return wrap('Welcher Look gefällt dir?',`${dots}<h1>Welcher Look gefällt dir?</h1><p>Lässt sich jederzeit unter Optionen ändern.</p><div class="obList">${[[7,'🌸','Pastell, hell und freundlich'],[8,'🌳','Parkgrün, ruhig und klar'],[9,'⚓','Marine und Gold, dunkel'],[10,'🎨','Street-Art, dunkel und kantig'],[11,'🏛️','Kalkstein und Burgund, hell'],[12,'🎸','Bühne mit Bernstein und Magenta, dunkel']].map(([k,e,h])=>pickBtn(state.season===k,'<b>'+e+'</b><span><strong>'+seasons[k]+'</strong>'+h+'</span>',`state.season=${k};state.mascotPicked=false;applyTheme(state.theme);save();welcomeStep(4)`)).join('')}</div><button class="textAction" onclick="welcomeStep(2)">Zurück</button>`)
  if(st===4)return wrap('Wie viel Zeit hast du am Tag?',`${dots}<h1>Wie viel Zeit am Tag?</h1><p>Daraus wird deine Daily Quest.</p><div class="obList">${[['☕','2 Minuten',10],['🎧','5 Minuten',20],['🧠','15 Minuten',50]].map(([e,n,g])=>pickBtn(onboard.goal===g,'<b>'+e+'</b><span><strong>'+n+'</strong>'+g+' richtige Antworten</span>',`onboard.goal=${g};welcomeDone()`)).join('')}</div><button class="textAction" onclick="welcomeStep(3)">Zurück</button>`)
  return wrap('Willkommen',`<span class="heroSticker big">CRUSH?</span>${homeFace()}<h1>Verliebt oder zerquetscht?</h1><p>Lern das Englisch, das dir in der Schule keiner beigebracht hat. Echter Slang, kleine Spiele, große Erfolge.</p><button class="cta" onclick="welcomeStep(1)">Los geht’s ${icon('arrow')}</button><button class="textAction" onclick="state.welcomed=true;save();show(0)">Erst mal umschauen</button>`)
 }
@@ -325,7 +325,7 @@ function loadState(){
  const valid=id=>Number.isInteger(id)&&!!bank[id]
  try{
   const saved=JSON.parse(localStorage.getItem('chufflet-v1')??'null')
-  if(!saved){fresh.seenVersion=appVersion.n;fresh.season=6;return fresh} // 5.40: neue Nutzer starten im Look Arctic
+  if(!saved){fresh.seenVersion=appVersion.n;fresh.season=defaultLook;return fresh} // 5.92: neue Nutzer starten im Look Notting Hill
   if(Number.isInteger(saved.passCount)&&saved.passCount>0&&saved.passCount<100){
    fresh.passCount=saved.passCount
    fresh.passUsed=saved.passUsed===true
@@ -343,7 +343,7 @@ function loadState(){
   for(const k of ['display','size','space','shape'])if([0,1,2].includes(saved[k]))fresh[k]=saved[k]
   fresh.skyMotion=saved.skyMotion===undefined?saved.effects!==false:saved.skyMotion===true
   fresh.night=saved.night===true
-  fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:0
+  fresh.season=Number.isInteger(saved.season)&&seasons[saved.season]?saved.season:defaultLook
   fresh.sound=Number.isInteger(saved.sound)&&sounds[saved.sound-1]?saved.sound:0
   fresh.auto=saved.auto===true
   fresh.lootSound=saved.lootSound!==false
@@ -355,11 +355,12 @@ function loadState(){
   if([5,10,20].includes(saved.roundLen))fresh.roundLen=saved.roundLen
   if([0,1,2].includes(saved.level))fresh.level=saved.level
   fresh.welcomed=saved.welcomed===true||Number(saved.n)>0
-  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<mascots.length)fresh.mascot=({13:14,30:17,49:47,50:47})[saved.mascot]??saved.mascot
+  if(Number.isInteger(saved.mascot)&&saved.mascot>=0&&saved.mascot<mascots.length)fresh.mascot=({49:47,50:47})[saved.mascot]??saved.mascot
   fresh.mascotPicked=saved.mascotPicked===true
+  if(retiredMascots.includes(fresh.mascot)){fresh.mascot=24;fresh.mascotPicked=false} // 5.92: entfernte Maskottchen fallen auf Hang Loose
   // 5.90: ganze Gruppen entfernt (Error, Chat, Sitzend) → wieder das Maskottchen des Looks
   if([19,20,21,41,42,43,44,45,46,51,52].includes(fresh.mascot)){fresh.mascot=0;fresh.mascotPicked=false}
-  if(['hangloose','hangbot','classic'].includes(saved.appIcon))fresh.appIcon=saved.appIcon
+  if(['hangloose','hangbot'].includes(saved.appIcon))fresh.appIcon=saved.appIcon
   if(['blau','pink','nacht'].includes(saved.appBg))fresh.appBg=saved.appBg
   if(saved.sceneBest&&typeof saved.sceneBest==='object')fresh.sceneBest=Object.fromEntries(Object.entries(saved.sceneBest).filter(([k,v])=>/^[a-z]+$/.test(k)&&[0,1,2,3,4].includes(v)))
   if(Array.isArray(saved.favTopics))fresh.favTopics=[...new Set(saved.favTopics.filter(t=>Number.isInteger(t)&&t>=0&&t<mix))]
@@ -713,7 +714,7 @@ const autoNight=window.matchMedia?.('(prefers-color-scheme: dark)')
 autoNight?.addEventListener?.('change',()=>{if(state.display===2)applyTheme(state.theme)})
 function applyTheme(i){
  state.theme=i
- state.night=state.display===2?!!autoNight?.matches:state.display===1
+ state.night=darkLooks.includes(state.season) // 5.92: Hell oder dunkel bestimmt das Motiv
  const root=document.documentElement,hr=new Date().getHours()
  root.dataset.dayTime=hr>=5&&hr<11?'morning':hr<17&&hr>=11?'day':hr>=17&&hr<21?'evening':'late'
  Object.assign(root.dataset,{theme:i,season:state.season,size:state.size,space:state.space,shape:state.shape})
@@ -730,9 +731,10 @@ function styleChoice(key,i){
  document.querySelectorAll('[data-setting="'+key+'"] button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))
  document.getElementById('colors').hidden=!!state.season
  document.getElementById('paletteName').textContent=state.season?seasons[state.season]:themes[state.theme]
+ const info=document.getElementById('lookInfo');if(info)info.textContent=lookInfo[state.season]||''
 }
 function resetLook(){
- for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,key==='season'?6:0) // Standard-Look ist Arctic
+ for(const key of ['theme','season','display','size','space','shape'])styleChoice(key,key==='season'?defaultLook:0) // Standard-Look ist Notting Hill
  state.skyMotion=true;document.getElementById('skyMotion').checked=true;scenery();save()
 }
 function optionTab(i){
@@ -758,7 +760,7 @@ function fxSync(){const c=document.getElementById('fxCount');if(c)c.textContent=
 function fxAll(on){state.fx={};for(const [k] of fxKeys()){state.fx[k]=on;const el=document.getElementById('fx_'+k);if(el)el.checked=on}save();fxSync()}
 // 5.89: App-Symbol für den Home-Bildschirm (Safari): drei Maskottchen, drei Hintergründe. Ohne Auswahl bleibt das Original-Symbol.
 // In der iPhone-App braucht ein anderes Symbol nativen Code; dort ist der Abschnitt ausgeblendet. Vorlagen 1024 px liegen in app-icons/.
-const appIcons=[['hangloose','Hang Loose'],['hangbot','Hang Bot'],['classic','Classic']]
+const appIcons=[['hangloose','Hang Loose'],['hangbot','Hang Bot']] // 5.92: Classic entfernt
 const appBgs=[['blau','Blau','#0179FF'],['pink','Pink','#FF4FA3'],['nacht','Nacht','#17193A']]
 const webStandalone=!iphoneApp&&!!(globalThis.navigator?.standalone||globalThis.matchMedia?.('(display-mode: standalone)').matches)
 const iconSrc=(id,bg)=>'/logos/icon-'+id+'-'+bg+'-180.png'
@@ -773,7 +775,7 @@ function copyIconLink(){const u=location.origin+'/?icon='+(state.appIcon||'hangl
 function appIconBox(){
  if(iphoneApp)return ''
  const bg=appBg()
- return `<section class="box lookSec" id="appIconBox"><h3>App-Symbol</h3><p class="lookHint">Für deinen Home-Bildschirm: drei Maskottchen, Hintergrund in drei Farben.</p>
+ return `<section class="box lookSec" id="appIconBox"><h3>App-Symbol</h3><p class="lookHint">Für deinen Home-Bildschirm: zwei Maskottchen, Hintergrund in drei Farben.</p>
  <div class="iconPick" role="group" aria-label="App-Symbol">${appIcons.map(([id,t])=>`<button aria-pressed="${state.appIcon===id}" onclick="pickAppIcon('${id}')"><img src="${iconSrc(id,bg)}" width="64" height="64" alt="" decoding="async">${t}</button>`).join('')}</div>
  <p class="lookLabel">Hintergrund</p><div class="bgPick" role="group" aria-label="Hintergrund des App-Symbols">${appBgs.map(([id,t,c])=>`<button aria-pressed="${!!state.appIcon&&bg===id}" onclick="pickAppBg('${id}')"><i style="background:${c}"></i>${t}</button>`).join('')}</div>
  ${webStandalone?`<ol class="iconSteps"><li><button class="sample" onclick="exportBackup()">Sicherung speichern</button> Damit dein Lernstand mitkommt.</li><li><button class="sample" onclick="copyIconLink()">Link kopieren</button> und in Safari öffnen.</li><li>In Safari: Teilen → „Zum Home-Bildschirm“.</li><li>Die neue App öffnen, Optionen → Daten → „Datei laden“. Danach das alte Symbol löschen.</li></ol>`:`<p>Jetzt in Safari auf Teilen → „Zum Home-Bildschirm“ tippen: Chufflet erscheint mit diesem Symbol. Ein Symbol, das schon auf dem Home-Bildschirm liegt, ändert iOS nicht nachträglich.</p>`}
@@ -786,10 +788,9 @@ function options(){
  <div class="optionNav" role="group" aria-label="Bereiche">${['Look','Lernen','Töne','Daten'].map((name,i)=>`<button onclick="optionTab(${i})" aria-pressed="${i===0}">${name}</button>`).join('')}</div>
  <div class="optionPane">
  <div class="lookPreview"><div><small id="paletteName">${state.season?seasons[state.season]:themes[state.theme]}</small><strong>Alright, mate?</strong><span>Na, alles klar? · Live-Vorschau</span></div>${art(0)}</div>
- <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Darstellung</p>${group('display','Darstellung',['Hell','Nacht','System'])}
- <p class="lookLabel">Motiv</p>${group('season','Motiv',seasons)}
+ <section class="box lookSec"><h3>Stil</h3><p class="lookLabel">Motiv · London</p>${group('season','Motiv',seasons)}<p class="lookHint" id="lookInfo">${lookInfo[state.season]||''}</p>
  <div id="colors" ${state.season?'hidden':''}><p class="lookLabel">Farbe</p><div class="swatches" role="group" aria-label="Farbpalette" data-setting="theme">${themes.map((n,i)=>`<button data-theme="${i}" aria-pressed="${state.theme===i}" onclick="styleChoice('theme',${i})"><i aria-hidden="true"></i>${n}</button>`).join('')}</div></div></section>
- <section class="box lookSec"><h3>Maskottchen</h3><p class="lookHint">Zum Blättern wischen · Antippen zeigt alle Varianten. Dein Maskottchen erscheint oben auf der Startseite.</p>${mascotGrid(1)}${state.mascotPicked?'<button class="restoreLook" onclick="state.mascotPicked=false;save();show(3)">Maskottchen passend zum Look</button>':''}${toggle('lookProps','Outfit passend zum Motiv (Brille, Mütze, Hut)',state.lookProps!==false)}</section>${appIconBox()}
+ <section class="box lookSec"><h3>Maskottchen</h3><p class="lookHint">Zum Blättern wischen · Antippen zeigt alle Varianten. Dein Maskottchen erscheint oben auf der Startseite.</p>${mascotGrid(1)}${state.mascotPicked?'<button class="restoreLook" onclick="state.mascotPicked=false;save();show(3)">Standard-Maskottchen verwenden</button>':''}</section>${appIconBox()}
  <section class="box lookSec"><h3>Lernkarten</h3><p class="lookLabel">Schrift</p>${group('size','Schriftgröße',['Standard','Größer','Groß'])}
  <p class="lookLabel">Abstand</p>${group('space','Kartenabstand',['Normal','Kompakt','Luftig'])}
  <p class="lookLabel">Ecken</p>${group('shape','Kartenecken',['Sanft','Eckig','Rund'])}</section>
@@ -969,7 +970,7 @@ function charts(i=chartIndex){
 function chartPractice(i){const ids=[...new Set(chartRows(i).map(r=>r.id))].filter(id=>bank[id]);if(!ids.length)return;state.game={mode:'classic',ids:shuffle(ids),topic:null,elapsed:0,name:chartDefs[i][0]==='My Nemesis'?'My Bad!':'Replay',j:0,combo:0,wrong:0,score:0};save();show(4)}
 
 initProgress()
-if(new URLSearchParams(location.search).get("look")==="miami"){if(state.season!==2){state.season=2;save()}history.replaceState(null,"",location.pathname+location.hash)}
+if(new URLSearchParams(location.search).get("look")==="miami")history.replaceState(null,"",location.pathname+location.hash) // 5.92: Miami-Look gibt es nicht mehr
 applyTheme(state.theme)
 show(0)
 checkRelease()

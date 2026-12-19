@@ -2081,11 +2081,13 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 [data-setting="season"]{flex-wrap:wrap;justify-content:center}
 [data-setting="season"] button{flex:0 1 calc(33.333% - 3px);display:inline-flex;align-items:center;justify-content:center;gap:6px}
 [data-setting="season"] button::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px #0002}
-[data-setting="season"] button:nth-child(1)::before{background:#c8f560}
-[data-setting="season"] button:nth-child(2)::before{background:linear-gradient(135deg,#c8102e 50%,#1f7a3a 50%)}
-[data-setting="season"] button:nth-child(3)::before{background:linear-gradient(135deg,#ff4fa3,#29d3e0)}
-[data-setting="season"] button:nth-child(4)::before{background:#8fb7d8}
-[data-setting="season"] button:nth-child(5)::before{background:#0a5cff}
+/* 5.92: Farbpunkte der London-Looks (Akzent und Zweitfarbe) */
+[data-setting="season"] button:nth-child(1)::before{background:linear-gradient(135deg,#e8929b 50%,#6fa8dc 50%)}
+[data-setting="season"] button:nth-child(2)::before{background:linear-gradient(135deg,#1f5e43 50%,#c5a059 50%)}
+[data-setting="season"] button:nth-child(3)::before{background:linear-gradient(135deg,#0e1a2b 50%,#d4b483 50%)}
+[data-setting="season"] button:nth-child(4)::before{background:linear-gradient(135deg,#171717 50%,#ff5a36 50%)}
+[data-setting="season"] button:nth-child(5)::before{background:linear-gradient(135deg,#7c2d3a 50%,#b89763 50%)}
+[data-setting="season"] button:nth-child(6)::before{background:linear-gradient(135deg,#141218 50%,#f59e0b 50%)}
 .mascotRow{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
 :root{--ease:cubic-bezier(.25,.1,.25,1);--spring:cubic-bezier(.3,1.4,.5,1)}
 #app.pageIn>*{animation:pageIn .32s var(--ease) both}
@@ -2224,3 +2226,39 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 #app .hero>img:is([src*="mascot-lowkey.webp"],[src*="mascot-raccoon.webp"]){scale:1.2}
 #app .hero>img[src*="mascot-robot.webp"]{scale:1.15}
 #app .hero>img[src*="mascot-santa-sleigh.webp"]{scale:1.25}
+
+/* 5.92 London-Looks: sechs Motive ersetzen Original, Christmas, Miami, Winter und Arctic.
+   --lk-fill ist die Akzentfläche, --lk-on die Schrift darauf, --ink die textsichere Akzentfarbe (WCAG AA auf --paper und --card).
+   Hell: Notting Hill (7), Fulham (8), Kensington (11). Dunkel: Chelsea (9), Shoreditch (10), Camden (12) */
+:root[data-season="7"]{--paper:#faf7f2;--card:#fffdf9;--card-2:#f1ebe1;--lk-fill:#e8929b;--lk-fill-2:#d97782;--lk-on:#2f2a26;--lk-2:#6fa8dc;--ink:#a8404e;--text:#2f2a26;--muted:#5f5650;--border:#e6ddd0}
+:root[data-season="8"]{--paper:#f4f7f5;--card:#fbfdfc;--card-2:#e6eee9;--lk-fill:#1f5e43;--lk-fill-2:#16482f;--lk-on:#fff;--lk-2:#c5a059;--ink:#1f5e43;--text:#1b2621;--muted:#4a5a52;--border:#d7e2db}
+:root[data-season="9"]{--paper:#0e1a2b;--card:#16263d;--card-2:#1d3150;--lk-fill:#d4b483;--lk-fill-2:#b8955f;--lk-on:#0e1a2b;--lk-2:#e2e8f0;--ink:#d4b483;--text:#f8fafc;--muted:#b7c2d2;--border:#2a3f5e}
+:root[data-season="10"]{--paper:#171717;--card:#262626;--card-2:#303030;--lk-fill:#ff5a36;--lk-fill-2:#e5401c;--lk-on:#171717;--lk-2:#38bdf8;--ink:#ff7a5c;--text:#fafafa;--muted:#bdbdbd;--border:#3a3a3a}
+:root[data-season="11"]{--paper:#fbf9f5;--card:#fffefb;--card-2:#efeae2;--lk-fill:#7c2d3a;--lk-fill-2:#5e1f2a;--lk-on:#fff;--lk-2:#b89763;--ink:#7c2d3a;--text:#241e1c;--muted:#5b514c;--border:#e3dcd0}
+:root[data-season="12"]{--paper:#141218;--card:#211d28;--card-2:#2b2634;--lk-fill:#f59e0b;--lk-fill-2:#d98206;--lk-on:#141218;--lk-2:#ec4899;--ink:#f7b23b;--text:#f5f3ff;--muted:#c3bdd0;--border:#3a3346}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]){--lime:color-mix(in srgb,var(--lk-fill) 30%,var(--paper));--lime-accent:var(--lime);--pop:color-mix(in srgb,var(--lk-2) 24%,var(--paper));--wash:color-mix(in srgb,var(--lk-fill) 9%,var(--card));--accent-fill:color-mix(in srgb,var(--lk-fill) 16%,var(--card));--rule:color-mix(in srgb,var(--text) 12%,transparent)}
+:root.night:is([data-season="9"],[data-season="10"],[data-season="12"]){--lime:color-mix(in srgb,var(--lk-fill) 34%,var(--card))}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) body{background:var(--paper);color:var(--text)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) nav{background:color-mix(in srgb,var(--paper) 92%,transparent);border-color:var(--border)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) nav .on{color:var(--text)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .on svg{background:var(--lk-fill);color:var(--lk-on)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .hero{background:radial-gradient(color-mix(in srgb,var(--lk-on) 16%,transparent) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,var(--lk-fill) 0%,var(--lk-fill-2) 100%);box-shadow:0 12px 28px -16px var(--lk-fill-2)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .hero>div :is(h1,p,small){color:var(--lk-on)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .hero .cta{background:var(--lk-on);color:var(--lk-fill-2)}
+:root:is([data-season="7"],[data-season="9"],[data-season="10"],[data-season="12"]) #app .hero .cta{color:#fff}
+:root[data-season="7"] #app .hero .cta{color:#fff}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) :is(#points,.ticker){background:var(--lk-fill);color:var(--lk-on);border-color:var(--lk-fill)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .ticker .tw{color:inherit}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .spotGroup h2>span{color:var(--ink)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .cta:not(.hero .cta){background:var(--lk-fill);color:var(--lk-on)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .chartsV .chartPicker button[aria-pressed=true]{background:var(--lk-fill);border-color:var(--lk-fill);color:var(--lk-on);box-shadow:none}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .welcomeCard{background:var(--card);border-color:var(--lk-fill);box-shadow:6px 6px 0 var(--lk-fill)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .welcomeCard .textAction{color:var(--ink)}
+:root.night:is([data-season="9"],[data-season="10"],[data-season="12"]) :is(p,.hint,.tile .hint,.example,.usage,.counter,nav button){color:var(--muted)}
+:root.night:is([data-season="9"],[data-season="10"],[data-season="12"]) :is(.tile,.box,.quiz .box:first-of-type){color:var(--text)}
+:root.night:is([data-season="9"],[data-season="10"],[data-season="12"]) .on svg{color:var(--lk-on)}
+/* Motiv-Beschreibung unter der Auswahl */
+.lookHint{margin:10px 2px 0;font-size:.8235rem;line-height:1.45;color:var(--muted)}
+/* 5.92 Live-Vorschau im Look: Akzentfläche mit passender Schrift */
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .lookPreview{background:radial-gradient(color-mix(in srgb,var(--lk-on) 14%,transparent) 1.5px,transparent 2px) 0 0/20px 20px,linear-gradient(112deg,var(--lk-fill),var(--lk-fill-2));color:var(--lk-on)}
+:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) .lookPreview :is(small,strong,span){color:var(--lk-on)}

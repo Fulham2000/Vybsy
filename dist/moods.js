@@ -1,17 +1,20 @@
 // 5.47/5.48: Original + (3) und London (5) gelöscht; die Plätze bleiben frei, damit gespeicherte Looks ihre Nummer behalten
-const seasons=['Original','Christmas','Miami',null,'Winter',null,'Arctic']
+// 5.92: Die alten Motive (Original, Christmas, Miami, Winter, Arctic) sind weg. Ihre Nummern bleiben leer,
+// damit gespeicherte Stände sauber auf den Standard-Look Notting Hill fallen.
+const seasons=[null,null,null,null,null,null,null,'Notting Hill','Fulham','Chelsea','Shoreditch','Kensington','Camden']
+const defaultLook=7,darkLooks=[9,10,12]
+const lookInfo={
+ 7:'Pastellfarbene Häuserzeilen treffen auf ruhige, warme Neutrals. Ein freundlicher, leichter Look mit charmantem Indie-Flair.',
+ 8:'Inspiriert von grünen Parks an der Themse und klassischen Backstein-Vierteln. Aufgeräumt, ruhig und angenehm für langes, fokussiertes Spielen.',
+ 9:'Tiefes Marineblau und feine Goldakzente sorgen für eine zeitlose, elegante Atmosphäre. Ein ruhiger Dark-Mode mit klassischem Boutique-Charakter.',
+ 10:'Dunkle Loft-Flächen treffen auf markante Street-Art-Akzente. Ideal für alle, die es modern, kontrastreich und ein wenig kantig mögen.',
+ 11:'Warmer Kalkstein und tiefes Burgund erinnern an historische Galerien und Museen. Ein sehr ausgewogener, hochwertiger Light-Mode ohne Hektik.',
+ 12:'Dunkle Bühnenoptik kombiniert mit warmem Bernstein und kräftigem Magenta. Ein ausdrucksstarker Style mit echtem Wiedererkennungswert.'}
 function homeFace(){
  const own=mascots[state.mascot]||mascots[0]
- // Selbst gewähltes Maskottchen hat Vorrang vor dem Look-Maskottchen (5.75)
- if(state.mascotPicked)return own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false&&state.season>=2?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>'+lookRide(state.season):mascotImage(own)+(state.season>=2?lookRide(state.season):'')
- // Original und Arctic: oben immer Hang Loose
- if(state.season===0||state.season===6)return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
- // Miami: oben immer Peekaboo (5.90; 5.85–5.87 Houndstooth, 5.88–5.89 Op Art)
- if(state.season===2)return mascotImage(mascots.find(m=>m[1]==='Peekaboo')||own)
- if(state.season>=2)return (own[2]===undefined&&own[3]!=='scene'&&state.lookProps!==false?'<div class="lookFace">'+mascotImage(own)+lookProp(state.season)+'</div>':mascotImage(own))+lookRide(state.season)
- // Christmas: oben immer Hang Loose mit Weihnachtsmütze (5.66)
- if(state.season===1)return mascotImage(['mascot-punk-hang-xmas.webp','Hang Loose Xmas',undefined,'scene'])
- return mascotImage(own)
+ // 5.92: London-Looks haben keine Look-Accessoires mehr. Selbst gewähltes Maskottchen hat Vorrang, sonst Hang Loose
+ if(state.mascotPicked)return mascotImage(own)
+ return mascotImage(mascots.find(m=>m[1]==='Hang Loose')||own)
 }
 // v2.2 Looks: Accessoires im Koordinatensystem der Maskottchen (210×184, Kopf um -12° gedreht)
 function lookProp(s){
