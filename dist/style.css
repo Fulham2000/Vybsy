@@ -2413,3 +2413,40 @@ body:is([data-page="4"],[data-page="8"]) #skyline{display:none}
 @keyframes chSteam{0%{transform:translateY(6px) scaleX(1);opacity:0}40%{opacity:.9}100%{transform:translateY(-14px) scaleX(-1);opacity:0}}
 @keyframes chRain{from{background-position:0 0}to{background-position:-8px 40px}}
 @media (prefers-reduced-motion:reduce){:is([data-cup="chat"],[data-cup="vlog"],[data-cup="bus"],[data-cup="tea"],[data-cup="fest"]) .mogTop::after{animation:none}}
+/* Design-Feinschliff 19.12.2026 (HIG): Glas-Tab-Leiste, Ton-in-Ton-Turnierkarten, Kachelpaar, ruhigeres Hero-Muster, eine Überschriften-Schrift, flache Sneaky-Boxen, dezenteres Laufband, zwei Radien und 8-px-Raster */
+:root{--r-s:14px;--r-l:22px}
+:root:root:root nav{background:color-mix(in srgb,var(--paper) 72%,transparent);-webkit-backdrop-filter:saturate(180%) blur(24px);backdrop-filter:saturate(180%) blur(24px);border-top:.5px solid var(--border);box-shadow:none}
+#app .bossCard.cupCard{background:radial-gradient(120% 80% at 0% 0%,#ffffff1f 0,transparent 55%),linear-gradient(160deg,color-mix(in oklab,color-mix(in oklab,var(--cA) 55%,var(--cB)) 90%,white) 0%,color-mix(in oklab,color-mix(in oklab,var(--cA) 55%,var(--cB)) 88%,black) 100%);box-shadow:inset 0 1px 0 #ffffff47,inset 0 0 0 .5px #ffffff1f,0 1px 2px #0000001a,0 12px 26px -18px color-mix(in srgb,var(--cB) 70%,black)}
+#app .powerTiles .power.play{background:radial-gradient(120% 90% at 100% 0%,#ffffff1c 0,transparent 60%),linear-gradient(160deg,oklch(53% .19 280) 0%,oklch(46% .19 284) 100%);border:0;box-shadow:inset 0 1px 0 #ffffff3d,0 1px 2px #0000001a,0 10px 22px -16px oklch(35% .19 284)}
+#app .powerTiles .power.top{background:radial-gradient(120% 90% at 100% 0%,#ffffff1c 0,transparent 60%),linear-gradient(160deg,oklch(53% .085 195) 0%,oklch(46% .085 200) 100%);border:0;box-shadow:inset 0 1px 0 #ffffff3d,0 1px 2px #0000001a,0 10px 22px -16px oklch(32% .08 200)}
+.night #app .powerTiles .power.play{background:radial-gradient(120% 90% at 100% 0%,#ffffff14 0,transparent 60%),linear-gradient(160deg,oklch(45% .16 280) 0%,oklch(39% .16 284) 100%)}
+.night #app .powerTiles .power.top{background:radial-gradient(120% 90% at 100% 0%,#ffffff14 0,transparent 60%),linear-gradient(160deg,oklch(45% .075 195) 0%,oklch(39% .075 200) 100%)}
+#app .powerTiles .power.top .pwrTxt small{color:#ffe08a}
+/* Hero-Punkte halb so stark */
+:root:root[data-season="1"] .hero{background-image:radial-gradient(#ffffff38 1.5px,transparent 2px)}
+:root:root[data-season="2"] #app .hero{background:radial-gradient(#ffffff1c 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#ff86c1 0%,#ff70b5 55%,#f45ea8 100%)}
+:root:root.night[data-season="2"] #app .hero{background:radial-gradient(#ffffff11 1.5px,transparent 2px) 0 0/24px 24px,linear-gradient(160deg,#e05a9e 0%,#c94a8c 60%,#a83a76 100%)}
+:root:root[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#fff 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#eef4ff 0 60%,transparent 61%),radial-gradient(#ffffff2a 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#0040dd 0%,#0062e6 45%,#007aff 100%)}
+:root:root.night[data-season="6"] #app .hero{background:radial-gradient(ellipse 70% 40% at 20% 118%,#2c2c2e 0 60%,transparent 61%),radial-gradient(ellipse 60% 35% at 85% 122%,#242426 0 60%,transparent 61%),radial-gradient(#ffffff20 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,#0a1f4d 0%,#0a3d91 55%,#0a5ed6 100%)}
+:root:root:is([data-season="7"],[data-season="8"],[data-season="9"],[data-season="10"],[data-season="11"],[data-season="12"]) #app .hero{background:radial-gradient(color-mix(in srgb,var(--lk-on) 8%,transparent) 1.5px,transparent 2px) 0 0/22px 22px,linear-gradient(160deg,var(--lk-fill) 0%,var(--lk-fill-2) 100%)}
+/* Eine Überschriften-Schrift */
+#app .homeCups>h2.cupHomeHead{font:400 1.6471rem/1.2 var(--display-font);letter-spacing:-.55px;margin:24px 1px 8px}
+#app .homeCups>h2.cupHomeHead .textAction{font-family:var(--font,Inter),-apple-system,system-ui,sans-serif;letter-spacing:0}
+@media(max-width:370px){#app .homeCups>h2.cupHomeHead{font-size:1.1765rem}}
+/* Sneaky-Boxen flach, leicht getönt */
+#app .grid .moreTile{border:0;background:color-mix(in srgb,#c2417d 9%,var(--card,#fff));box-shadow:inset 0 0 0 .5px color-mix(in srgb,#c2417d 22%,transparent)}
+.night #app .grid .moreTile{background:color-mix(in srgb,#c2417d 16%,var(--card,#1c1c1e))}
+/* Laufband ruhiger */
+#app .ticker{transform:rotate(-.5deg);background-image:linear-gradient(#ffffff26,#ffffff26);border-block-width:0}
+#app .ticker.alt{transform:rotate(.4deg)}
+.night #app .ticker{background-image:linear-gradient(#0000002e,#0000002e)}
+#app .ticker>div{padding:6px 0}
+/* Zwei Radien, 8-px-Raster */
+#app :is(.hero,.power,.tile.topicCard,.toplink,.bossCard,.playHero,.brainIntro,.box,.hallLink,.cupLevels,.arcade,.speedBox,.lookPreview,.grid .moreTile){border-radius:var(--r-l)}
+#app :is(.cta,.dailyPlay,.rangePick,.optionNav,.selectLine,.switcher,.heroBubble){border-radius:var(--r-s)}
+:root:not([data-space="1"]):not([data-space="2"]) #app :is(.grid,.powerTiles){gap:16px}
+@media(max-width:370px){:root:not([data-space="1"]):not([data-space="2"]) #app :is(.grid,.powerTiles){gap:8px}}
+#app .powerTiles{margin:16px 0 8px}
+#app .homeCups{margin:16px 0 8px}
+[data-season="2"] #app .homeCups>h2.cupHomeHead>span{display:inline-block;background:var(--pink);font:700 .62em var(--body-font);padding:7px 14px;color:#4a0b2c;border-radius:6px;box-shadow:inset 0 0 0 2px var(--pink),inset 0 0 0 3.5px #ffffffcc}
+.night[data-season="2"] #app .homeCups>h2.cupHomeHead>span{background:#a83a76;color:#fff}
